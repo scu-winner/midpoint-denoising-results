@@ -567,7 +567,7 @@ main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="ga
     <li><strong>对公开权重的 SUPPORT / DeepCAD / SRDTrans（所有数据集）：</strong>主要指标都领先。
       <ul>
         <li>FAST：相关 0.954，三者为 0.79 / 0.79 / 0.66；SNR 26.6，三者为 10.2 / 16.5 / 4.8。</li>
-        <li>QuasAr（6 个细胞平均）：相关 0.925，三者为 0.77 / 0.79 / 0.44。</li>
+        <li>QuasAr（6 个细胞平均）：相关 0.927，三者为 0.77 / 0.79 / 0.44；SNR 28.6，三者为 9.4 / 19.2 / 4.0。</li>
         <li>Voltron part3：相关 0.826，三者为 0.73 / 0.46 / 0.44。</li>
         <li>Voltron 原代：相关 0.379，SNR 29.8，均为最高。</li>
         <li>Janelia（6 只动物）：相关 0.379，SNR 3.39，均为最高。</li>
@@ -586,12 +586,12 @@ main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="ga
     <li><strong>对录像内训练的基线（同一录像、作者损失、1 万步）：</strong>
       <ul>
         <li>FAST（Ours 用 2 万步模型）：相关 0.954，DeepCAD 为 0.947；4×4 小块相关 0.932 对 0.914，小块 SNR 17.4 对 16.1，Ours 更高；形状误差 0.041 对 0.077，Ours 更小；画面闪烁也更小。但整段 spike SNR 仍落后，26.6 对 31.8。</li>
-        <li>QuasAr：录像内训练的 DeepCAD 略高，相关 0.929 对 0.925，SNR 29.7 对 27.1。</li>
+        <li>QuasAr（Ours 用 2 万步模型）：录像内训练的 DeepCAD 仍略高，相关 0.929 对 0.927，SNR 29.7 对 28.6；但 Ours 的形状误差更小，0.042 对 0.051。录像内训练的 SRDTrans（0.920 / 22.0）和 SUPPORT（0.897 / 15.6）都低于 Ours。</li>
         <li>Voltron part3：录像内训练的 SUPPORT 更高，相关 0.841 对 0.826。</li>
         <li>中性粒细胞：RMSE 和时间相关 Ours 领先，SSIM 落后（0.239 对 0.244）。</li>
       </ul>
     </li>
-    <li><strong>正在跑：</strong>QuasAr 和 Voltron part3 的 2 万步录像内训练。FAST 换成 2 万步模型后，小块 SNR 从 15.5 升到 17.4，所以预计这两个也会提升。训完后更新本页。</li>
+    <li><strong>正在跑：</strong>QuasAr 和 Voltron part3 用整幅视野（原 64×64 随机裁剪）重训 2 万步，用来追录像内训练的 DeepCAD 和 SUPPORT；中性粒细胞和 OT 试完整 TTA，用来补 SSIM。训完后更新本页。</li>
   </ul>
 </template>
 </body>
