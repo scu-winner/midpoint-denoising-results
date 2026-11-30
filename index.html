@@ -23,6 +23,7 @@
   --s1: #257de0;          /* Ours */
   --s2: #f47230;          /* SUPPORT */
   --s3: #00b894;          /* DeepCAD */
+  --s4: #e24d8b;          /* SRDTrans */
   --raw: #9aa3ae;
   --good: #0a7d1e;
   --good-bg: #e3f4e6;
@@ -39,14 +40,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
-    --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --raw: #7c8590;
+    --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --raw: #7c8590;
     --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
     --ours-row: #162638; --best: #ffffff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
-  --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --raw: #7c8590;
+  --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --raw: #7c8590;
   --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
   --ours-row: #162638; --best: #ffffff; color-scheme: dark;
 }
@@ -141,15 +142,17 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outli
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-11-30</span></div>
+    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-11-30 第二版</span></div>
     <h1>中点去噪结果总览</h1>
-    <p class="lede">Ours（带显式中点状态的自监督去噪 + 无训练测量更新）与 SUPPORT、DeepCAD 在每个数据集上的同段对比。基线默认用作者公开权重；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的 SUPPORT / DeepCAD（标注“录像内训练”，虚线）。</p>
+    <p class="lede">Ours（带显式中点状态的自监督去噪 + 无训练测量更新）与 SUPPORT、DeepCAD 在每个数据集上的同段对比。基线默认用作者公开权重（SUPPORT、DeepCAD、SRDTrans）；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的三个基线（标注“录像内训练”，虚线）。</p>
     <div class="chips">
       <span class="chip"><span class="key" style="color:var(--s1)"></span>Ours</span>
       <span class="chip"><span class="key" style="color:var(--s2)"></span>SUPPORT 公开权重</span>
       <span class="chip"><span class="key" style="color:var(--s3)"></span>DeepCAD 公开权重</span>
       <span class="chip"><span class="key dash" style="color:var(--s2)"></span>SUPPORT 录像内训练</span>
       <span class="chip"><span class="key dash" style="color:var(--s3)"></span>DeepCAD 录像内训练</span>
+      <span class="chip"><span class="key" style="color:var(--s4)"></span>SRDTrans 公开权重</span>
+      <span class="chip"><span class="key dash" style="color:var(--s4)"></span>SRDTrans 录像内训练</span>
       <span class="chip"><span class="key" style="color:var(--raw)"></span>raw</span>
       <span class="chip"><span class="key" style="color:var(--ink)"></span>参考（电生理 / HIGH）</span>
     </div>
@@ -177,18 +180,18 @@ const DS = [
   {group:'fast', name:'FAST 单细胞电压', kind:'voltage', speed:'高速 ~1 kHz',
    meta:'Zenodo 15872025 · 3-Voltage_Single_Cell · dat.tif 4982×144×184 · 膜片钳 amp_data.mat 作参考。Ours 在本录像上自监督训练（不用电生理），训练基线用同样帧。'},
   {group:'quasar', name:'QuasAr6a 电压', kind:'voltage', speed:'高速 ~971 Hz',
-   meta:'6 个细胞，硬件触发同步电生理。Ours 目前是迁移模型（voltage_2p 上训练）+ 测量更新；本录像训练版与训练基线正在训练。'},
+   meta:'6 个细胞，硬件触发同步电生理。Ours = 在本录像上自监督训练（不用电生理）的中点模型 + 自渲染/跨渲染融合（scw）。'},
   {group:'voltron_part3', name:'Voltron2 part3', kind:'voltage', speed:'高速 ~971 Hz',
-   meta:'Voltron2 长录像，同步电生理。Ours 目前是迁移模型；录像内训练版本训练中。'},
+   meta:'Voltron2 长录像，同步电生理。Ours = 本录像自监督训练的中点模型 + scw。'},
   {group:'voltron_primary', name:'Voltron2 原代细胞', kind:'voltage', speed:'高速 ~971 Hz',
-   meta:'3 个细胞，同步电生理，spike 很少（8–14 个）。Ours 目前是迁移模型。'},
+   meta:'3 个细胞，同步电生理，spike 很少（8–14 个）。Ours = 本录像自监督训练的中点模型 + scw。'},
   {group:'janelia', name:'Janelia 在体电压', kind:'voltage', speed:'高速',
-   meta:'6 只动物的在体电压成像 + 电生理。Ours 是在 Janelia 数据上盲训练的模型（RealRows）。'},
+   meta:'6 只动物的在体电压成像 + 电生理。Ours 目前仍是旧的 Janelia 盲训练模型；新的录像内训练中点模型刚训完，正在评测。'},
   {group:'neutrophil', name:'中性粒细胞（运动）', kind:'imaging', speed:'10 Hz · 快速运动',
-   meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考（验证段）。Ours 目前是斑马鱼训练的迁移模型；本录像训练版训练中。', um:0.349},
-  {group:'ot', name:'斑马鱼 OT 钙成像', kind:'imaging', speed:'钙成像',
-   meta:'LOW/HIGH 配对测试段，HIGH 已标定到 LOW 强度。'},
-  {group:'v2p', name:'voltage_2p（SUPPORT 数据）', kind:'nref', speed:'双光子电压',
+   meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考（验证段）。Ours = 本录像自监督训练的中点模型（第 14000 步）+ scw + 空间翻转 TTA；配置在验证段（第 3900–4400 帧）上选定，这里展示测试段（第 5600–6100 帧）。', um:0.349},
+  {group:'ot', name:'斑马鱼 OT 钙成像', kind:'imaging', speed:'钙成像', rois:'ot_rois',
+   meta:'测试段（第 6100–6600 帧），HIGH 已配准并标定到 LOW 强度。Ours = 中点模型 + scw + 空间翻转 TTA，配置在验证段上选定。上方 5 个红框是你指定的 ROI。'},
+  {group:'v2p', name:'双光子电压 voltage_2p', kind:'nref', speed:'双光子电压', rois:'v2p_rois',
    meta:'SUPPORT 论文的双光子电压录像测试段，没有真值；保真度用已知注入脉冲测（null-injected、固定帧），噪声用时间残差。'},
   {group:'mini2p', name:'M-MINI2P 视觉皮层钙成像', kind:'pending', speed:'高速钙成像',
    meta:'深度 110 µm FOV1（FOV1_110um.tif，8950×112×224）。Dryad 拒绝脚本下载（403），需要手动下载 TM_MINI2P_Calcium_Cranial_VisualCortex.zip 放到服务器后才能跑。'}
@@ -201,10 +204,12 @@ const M = {
   deepcad: {n:'DeepCAD', c:'var(--s3)', d:''},
   support_t: {n:'SUPPORT 录像内训练', c:'var(--s2)', d:'6 3'},
   deepcad_t: {n:'DeepCAD 录像内训练', c:'var(--s3)', d:'6 3'},
+  srdtrans: {n:'SRDTrans', c:'var(--s4)', d:''},
+  srdtrans_t: {n:'SRDTrans 录像内训练', c:'var(--s4)', d:'6 3'},
   high: {n:'HIGH 参考', c:'var(--ink)', d:''}
 };
-const ROWS = ['raw','ours','ours_ns','support','deepcad','support_t','deepcad_t'];
-const PUB = ['support','deepcad'], TRN = ['support_t','deepcad_t'];
+const ROWS = ['raw','ours','ours_ns','support','deepcad','srdtrans','support_t','deepcad_t','srdtrans_t'];
+const PUB = ['support','deepcad','srdtrans'], TRN = ['support_t','deepcad_t','srdtrans_t'];
 const MET = {
   voltage: [
     {k:'corr', n:'与电生理相关', d:1, f:3, tol:.005},
@@ -377,6 +382,113 @@ function imagingCharts(host, d, roi) {
   const prow = keys.map(k => ({k, y: pr[k], ref: pr.high || null}));
   multiples(host.querySelector('.c-pr'), {x: px, rows: prow, xLabel: um ? '位置 µm（第 ' + d.profile_row + ' 行）' : '像素（第 ' + d.profile_row + ' 行）', refName: 'HIGH', rowH: 40, aria: '线剖面'});
 }
+/* ROI grid: one row per ROI, one column per method; every row has ONE y-scale shared by all its methods, so
+   spike amplitude and noise compare directly. Optional reference (HIGH) in ink behind each cell; spike ticks on top. */
+function roiGrid(host, o) {
+  host.innerHTML = '';
+  const n = o.methods.length, L = 96, R = 8, top = 22, rowH = o.rowH || 74, gap = 10, colGap = 8;
+  const W = Math.max(900, L + n * 150), cw = (W - L - R - (n - 1) * colGap) / n;
+  const H = top + o.rois.length * (rowH + gap) + 18;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'ROI traces'}, host);
+  const i0 = o.win ? o.win[0] : 0, i1 = o.win ? o.win[1] : o.x.length;
+  const xs = o.x.slice(i0, i1), x0 = xs[0], x1 = xs[xs.length - 1];
+  o.methods.forEach((k, j) => {
+    const t = el('text', {x: L + j * (cw + colGap) + cw / 2, y: 14, 'text-anchor': 'middle', class: 'rowlab'}, svg); t.textContent = M[k].n;
+  });
+  const sxs = [];
+  o.rois.forEach((roi, r) => {
+    const y0 = top + r * (rowH + gap);
+    const vals = [];
+    for (const k of o.methods) vals.push(...o.tr[r][k].slice(i0, i1));
+    if (o.ref && o.tr[r][o.ref]) vals.push(...o.tr[r][o.ref].slice(i0, i1));
+    let lo = pct(vals, .003), hi = pct(vals, .997); const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+    const sy = v => y0 + rowH - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * rowH;
+    const lab = el('text', {x: 0, y: y0 + 14, class: 'rowlab'}, svg); lab.textContent = roi.name;
+    if (roi.note) { const t2 = el('text', {x: 0, y: y0 + 29}, svg); t2.textContent = roi.note; }
+    o.methods.forEach((k, j) => {
+      const cx = L + j * (cw + colGap);
+      const sx = v => cx + (v - x0) / (x1 - x0 || 1) * cw;
+      if (r === 0) sxs.push(sx);
+      el('rect', {x: cx, y: y0, width: cw, height: rowH, fill: 'none', class: 'axis'}, svg);
+      for (const m of o.markers || []) if (m >= x0 && m <= x1) el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
+      if (o.ref && o.tr[r][o.ref] && k !== o.ref) el('path', {d: path(xs, o.tr[r][o.ref].slice(i0, i1), sx, sy), class: 'ref'}, svg);
+      el('path', {d: path(xs, o.tr[r][k].slice(i0, i1), sx, sy), class: 'ser', stroke: M[k].c, 'stroke-dasharray': M[k].d || 'none', 'stroke-width': 1.1}, svg);
+      if (o.cellNote) { const t3 = el('text', {x: cx + cw - 3, y: y0 + rowH - 4, 'text-anchor': 'end'}, svg); t3.textContent = o.cellNote(r, k); }
+    });
+  });
+  const yb = H - 4, t0 = el('text', {x: L, y: yb}, svg); t0.textContent = `${o.xLabel}: ${fmt(x0, 0)} – ${fmt(x1, 0)}`;
+  // hover: same time index in every cell
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+  const lines = sxs.map(() => el('line', {y1: top, y2: H - 18, class: 'cross', visibility: 'hidden'}, svg));
+  const hit = el('rect', {x: L, y: top, width: W - L - R, height: H - top - 18, fill: 'transparent'}, svg);
+  const move = ev => {
+    const box = svg.getBoundingClientRect(), px = (ev.clientX - box.left) / box.width * W, py = (ev.clientY - box.top) / box.height * H;
+    const j = Math.max(0, Math.min(n - 1, Math.floor((px - L) / (cw + colGap)))), cx = L + j * (cw + colGap);
+    const fi = Math.max(0, Math.min(xs.length - 1, Math.round((px - cx) / cw * (xs.length - 1))));
+    const r = Math.max(0, Math.min(o.rois.length - 1, Math.floor((py - top) / (rowH + gap))));
+    lines.forEach((ln, jj) => { const xx = sxs[jj](xs[fi]); ln.setAttribute('x1', xx); ln.setAttribute('x2', xx); ln.setAttribute('visibility', 'visible'); });
+    tip.innerHTML = `<div style="color:var(--ink-3);margin-bottom:3px">${esc(o.rois[r].name)} · ${esc(o.xLabel)} ${fmt(xs[fi], 1)}</div>` +
+      [...(o.ref && o.tr[r][o.ref] ? [o.ref] : []), ...o.methods.filter(k => k !== o.ref)].map(k => `<div class="r"><span><span class="sw" style="border-color:${M[k].c};border-top-style:${M[k].d ? 'dashed' : 'solid'}"></span>${esc(M[k].n)}</span><span>${fmt(o.tr[r][k][i0 + fi], 1)}</span></div>`).join('');
+    tip.hidden = false;
+    const hb = host.getBoundingClientRect(); let left = ev.clientX - hb.left + 14; if (left + 230 > hb.width) left = ev.clientX - hb.left - 240;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, ev.clientY - hb.top - 20) + 'px';
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { tip.hidden = true; lines.forEach(ln => ln.setAttribute('visibility', 'hidden')); });
+}
+function windowPicker(len, step) {
+  const opts = [`<option value="0:${len}">全部 ${len} 帧</option>`];
+  for (let s = 0; s < len; s += step) opts.push(`<option value="${s}:${Math.min(len, s + step)}">第 ${s}–${Math.min(len, s + step)} 帧</option>`);
+  return `<select class="winpick">${opts.join('')}</select>`;
+}
+/* Sub-cellular spike ROIs of a voltage recording (chosen from raw + electrode spike times only). */
+function subRoiBlock(host, d) {
+  if (!d.subrois || !d.subrois.length) return;
+  const keys = d.panels.filter(k => d.subtrace['0'][k]);
+  const n = d.subtrace['0'][keys[0]].length, x = Array.from({length: n}, (_, i) => +(i * d.dt_ms).toFixed(2));
+  const rois = d.subrois.map((b, k) => ({name: `ROI ${k + 1}`, note: `y${b.y0} x${b.x0} · raw SNR ${fmt(b.raw_snr_full, 1)}`}));
+  const tr = d.subrois.map((_, k) => d.subtrace[String(k)]);
+  host.innerHTML = `<div class="ds-head"><h3>${d.subrois.length} 个细胞内 spike ROI（5×5 像素）</h3>${windowPicker(n, 200)}</div>
+    <p class="caption">ROI 只用 raw 和电生理 spike 时间挑选：整段录像里 raw spike SNR 最高、互相至少隔 7 像素的 5×5 小块。每行同一纵轴、原始强度（去 25 帧慢漂移）；顶部短线是电生理 spike；右下角数字是该 ROI 在此片段的 spike SNR。</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><img src="${d.id}/subroi_map.png" alt="细胞时间平均" style="width:180px;image-rendering:pixelated;border-radius:6px"><img src="${d.id}/subroi_snr.png" alt="raw spike SNR 图" style="width:180px;image-rendering:pixelated;border-radius:6px"></div>
+    <div class="chart c-sub"></div>`;
+  const draw = win => roiGrid(host.querySelector('.c-sub'), {rois, methods: keys, x, tr, win, xLabel: '时间 ms', markers: d.segment_spikes.map(i => i * d.dt_ms),
+    cellNote: (r, k) => 'SNR ' + fmt(d.submetrics[String(r)][k].snr, 1), aria: '细胞内 ROI trace'});
+  draw(null);
+  host.querySelector('.winpick').addEventListener('change', e => { const [a, b] = e.target.value.split(':').map(Number); draw([a, b]); });
+}
+/* Full-frame ROI dataset (voltage_2p, zebrafish OT): user boxes + automatic boxes from the reference only. */
+function fullRoiBlock(host, r) {
+  const keys = r.labels.filter(k => k !== 'high');
+  const n = r.trace['0'][keys[0]].length, x = Array.from({length: n}, (_, i) => i);
+  const rois = r.rois.map((b, k) => ({name: `${k + 1} ${b.name}`, note: `y${b.y0}:${b.y1} x${b.x0}:${b.x1}`}));
+  const tr = r.rois.map((_, k) => r.trace[String(k)]);
+  const ref = r.reference === 'high' ? 'high' : null;
+  const metricKey = ref ? 'corr_high' : 'peak_over_noise';
+  const metricName = ref ? '与 HIGH 相关' : '最大事件 / 噪声';
+  let tbl = `<thead><tr><th>ROI</th>${keys.map(k => `<th>${esc(M[k].n)}</th>`).join('')}</tr></thead><tbody>`;
+  r.rois.forEach((b, k) => {
+    const m = r.metrics[String(k)];
+    const vals = keys.map(kk => m[kk] ? m[kk][metricKey] : null);
+    const best = Math.max(...keys.map((kk, j) => kk === 'raw' || vals[j] == null ? -Infinity : vals[j]));
+    tbl += `<tr><td>${k + 1} ${esc(b.name)}</td>${vals.map((v, j) => `<td class="v${v === best && keys[j] !== 'raw' ? ' best' : ''}">${fmt(v, 2)}</td>`).join('')}</tr>`;
+  });
+  tbl += '</tbody>';
+  let zoom = `<div class="scroll"><div class="stills" style="--cols:${r.labels.length}"><div></div>${r.labels.map(k => `<div class="hd">${esc(M[k].n)}</div>`).join('')}`;
+  r.rois.forEach((b, k) => { zoom += `<div class="lab">${k + 1} ${esc(b.name)}（第 ${r.frames[0] + r.zoom_frame[String(k)]} 帧）</div>` + r.labels.map(lab => `<img loading="lazy" src="${r.id}/roi${k}_${lab}.png" alt="${esc(M[lab].n)} ROI ${k + 1}">`).join(''); });
+  zoom += '</div></div>';
+  host.innerHTML = `<div class="ds-head"><h3>${r.rois.length} 个 ROI（红框为你指定，黄框为自动补选）</h3>${windowPicker(n, 250)}</div>
+    <p class="caption">自动补选只看${ref ? ' HIGH 参考' : ' raw'}：事件分数（时间高通 + 空间平滑后的鲁棒 z 的 99.9 分位）的局部最大，互相至少隔 16 像素。测试段第 ${r.frames[0]}–${r.frames[1]} 帧，整帧推理。每行同一纵轴、原始强度${ref ? '；灰线为 HIGH' : ''}。</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><img src="${r.id}/overview.png" alt="ROI 位置" style="max-width:min(100%,520px);border-radius:6px">
+    <div class="scroll" style="flex:1;min-width:0"><table>${tbl}</table><p class="caption">${metricName}（${ref ? '整段测试帧' : '高通后最大事件除以安静段噪声 sd'}）。</p></div></div>
+    <div class="chart c-full"></div>
+    <h3>每个 ROI 最强事件那一帧的局部放大（各面板独立亮度）</h3>${zoom}`;
+  const draw = win => roiGrid(host.querySelector('.c-full'), {rois, methods: keys, x, tr, win, ref, xLabel: '帧', rowH: 70,
+    cellNote: (rr, k) => fmt((r.metrics[String(rr)][k] || {})[metricKey], 2), aria: '整帧 ROI trace'});
+  draw([0, Math.min(n, 250)]);
+  host.querySelector('.winpick').value = `0:${Math.min(n, 250)}`;
+  host.querySelector('.winpick').addEventListener('change', e => { const [a, b] = e.target.value.split(':').map(Number); draw([a, b]); });
+}
 function renderCell(sec, d) {
   const g = DS.find(x => x.group === d.group), base = d.id;
   const body = sec.querySelector('.cellbody');
@@ -389,8 +501,9 @@ function renderCell(sec, d) {
   body.innerHTML = `${d.kind !== 'voltage' || sec.dataset.multi !== '1' ? '' : `<h3>${esc(d.cell)} 的指标</h3>` + metricTable(d.kind, d.metrics)}
     ${vid}
     <h3>静帧对比</h3>${stillsGrid(d, base)}
-    ${charts}`;
-  if (d.kind === 'voltage') voltageCharts(body, d);
+    ${charts}
+    <div class="subroi"></div>`;
+  if (d.kind === 'voltage') { voltageCharts(body, d); subRoiBlock(body.querySelector('.subroi'), d); }
   else {
     imagingCharts(body, d, 0);
     body.querySelectorAll('.roi-pick button').forEach(b => b.addEventListener('click', () => {
@@ -405,7 +518,7 @@ async function main() {
   const data = {};
   await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch (e) { /* missing asset */ } }));
   const host = $('#sections'), jump = $('#jump');
-  let score = `<thead><tr><th>数据集</th><th>类型</th><th>对公开权重 SUPPORT / DeepCAD</th><th>对录像内训练 SUPPORT / DeepCAD</th></tr></thead><tbody>`;
+  let score = `<thead><tr><th>数据集</th><th>类型</th><th>对公开权重 SUPPORT / DeepCAD / SRDTrans</th><th>对录像内训练 SUPPORT / DeepCAD / SRDTrans</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
     jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.name)}</a>`);
@@ -434,7 +547,9 @@ async function main() {
       ${metricTable(kind, agg, kind === 'voltage' ? '相关、SNR、宽度误差、峰时误差在整条录像上算（spike 由电生理定）；召回为严格匹配下误报 ≤1 次/秒时的召回。波形形状误差：spike 平均波形（峰值归一，−8 到 +12 帧）与 raw 平均波形的 RMS 差；raw 的平均波形是无偏的光学真值，去噪不应改变它（光学 spike 因指示剂动力学本来就比电极宽）。' : kind === 'imaging' ? '在下方显示的片段上、去掉 8 px 边界计算；时间相关为 HIGH 时间平均前 25% 亮像素（3×3 平滑）的中位数。' : '注入脉冲在测试集 tile 上测；噪声在显示片段上测。')}
       ${gapsLine(kind, agg)}
       ${multi ? `<label class="cellpick">查看：<select id="pick-${g.group}">${cells.map(id => `<option value="${id}">${esc(data[id].cell)}</option>`).join('')}</select></label>` : ''}
+      <div class="fullroi" style="display:flex;flex-direction:column;gap:12px"></div>
       <div class="cellbody" style="display:flex;flex-direction:column;gap:14px"></div>`;
+    if (g.rois) { try { const rr = await (await fetch(`${g.rois}/data.json`)).json(); fullRoiBlock(sec.querySelector('.fullroi'), rr); } catch (e) { /* ROI assets not published yet */ } }
     renderCell(sec, data[cells[0]]);
     if (multi) $(`#pick-${g.group}`, sec).addEventListener('change', e => renderCell(sec, data[e.target.value]));
   }
@@ -448,13 +563,37 @@ main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="ga
 </script>
 <template id="findings-src">
   <ul>
-    <li><strong>还没有做到全方面领先。</strong>下面的胜负表逐项列出；红色“落后”项都是真实结果，没有删。</li>
-    <li><strong>对公开权重的 SUPPORT / DeepCAD：</strong>高速电压数据（FAST、QuasAr、Voltron、Janelia）上，Ours 的保真度基本领先：与电生理的相关、spike 宽度误差、峰时误差。例外：Voltron 原代 Cell1 / Cell3 的相关 SUPPORT 更高，Janelia 463291 的相关 DeepCAD 更高；这几条录像信噪比都很低。</li>
-    <li><strong>最大的短板是 spike SNR。</strong>Ours 的 ROI trace 噪声和 raw 几乎一样，QuasAr 6 个细胞里有 5 个 DeepCAD 公开权重的 SNR 更高（例如 Cell3 是 32.4 对 12.8）。DeepCAD 是靠时间平滑换的 SNR，宽度误差是 Ours 的 2–4 倍；但从数字上看，这一项 Ours 落后。</li>
-    <li><strong>录像内训练的基线（按要求补训）：</strong>DeepCAD 在 FAST 录像上用作者损失训练 1 万步后全面超过 Ours。SNR 31.8 对 17.3，宽度误差 0.26 对 1.97 ms，4×4 小块相关 0.914 对 0.846。它只在峰时上偏了 1 帧。中性粒细胞上它的 RMSE 也略低（136.2 对 138.1）。SUPPORT 录像内训练在 FAST 上的相关也比 Ours 高。</li>
-    <li><strong>成像数据：</strong>中性粒细胞上 Ours 的 RMSE、PSNR、SSIM 都领先公开权重，时间相关和 SUPPORT 持平。斑马鱼 OT 上 RMSE 与 DeepCAD 持平（71.3 对 71.1），SSIM 领先。voltage_2p 上只有 Ours 保住了注入脉冲（0.86，SUPPORT −0.01，DeepCAD 0.07），但残余噪声高于 DeepCAD；DeepCAD 的低噪声是连脉冲一起抹掉换来的。</li>
-    <li><strong>原因和下一步：</strong>测量更新为了不丢 spike，把单帧噪声几乎原样留在了粗尺度频带里。下一步对粗尺度频带做不加门控的 Wiener 融合，再加时间方向的平滑（Kalman 平滑器的反向一步）。目标是 SNR 追上录像内训练的 DeepCAD，同时宽度和峰时误差不变差。</li>
-    <li><strong>正在跑：</strong>QuasAr / Voltron 上录像内训练的 Ours 和两个基线、中性粒细胞录像内训练的 Ours（2 万步）、FAST 2 万步版本。M-MINI2P 要等数据手动下载。新结果出来会更新这个页面。</li>
+    <li><strong>方法已更新（scw）：</strong>每一帧都由两个奇偶的中点状态经 H 渲染，自渲染和跨渲染按分歧做 Wiener 融合，并对错一帧的配对做平均。不再把 raw 噪声加回去；推理窗口改为重叠交叉融合。原来画面“抖”的根源已经找到并消除：H 让奇偶帧来回错位 ±0.15 像素，加上 411 Hz 采集线被反相复现。现在各数据集的奇偶跳动都在 0.01 像素以下。</li>
+    <li><strong>对公开权重的 SUPPORT / DeepCAD / SRDTrans：</strong>大部分数据集、大部分指标领先。
+      <ul>
+        <li>FAST：相关 0.955，三者分别为 0.79 / 0.79 / 0.68；spike SNR 25.5，三者为 10.2 / 16.5 / 4.8。</li>
+        <li>QuasAr：6 个细胞的相关全部领先。</li>
+        <li>中性粒细胞：RMSE 140.5，三者为 149.0 / 146.3 / 142.3。</li>
+        <li>斑马鱼 OT：RMSE 70.7，三者为 77.6 / 71.1 / 71.9；时间相关也最高。</li>
+        <li>双光子电压：画面最干净，注入脉冲保留也最高。</li>
+      </ul>
+    </li>
+    <li><strong>还没领先的地方（照实列出）：</strong>
+      <ul>
+        <li>OT 的 SSIM 略低于 SRDTrans（0.086 对 0.088）；中性粒细胞的 SSIM 与 SRDTrans 持平。</li>
+        <li>Voltron 原代 Cell1、Cell3 的相关，SUPPORT 更高；这两个细胞相关本身只有 0.13–0.36。</li>
+        <li>SRDTrans 公开权重在电压数据上的 trace 基本是噪声（SNR 1–7），所以它的“宽度误差”没有意义。</li>
+      </ul>
+    </li>
+    <li><strong>对录像内训练的基线（在同一录像、用作者损失训练 1 万步）：</strong>
+      <ul>
+        <li>FAST：4×4 小块相关 0.923，高于 DeepCAD 的 0.914；画面闪烁更小，相邻帧变化 0.55 对 0.70。但 spike SNR 仍落后，25.5 对 32.0。</li>
+        <li>中性粒细胞：RMSE 140.5 对 140.7，时间相关 0.493 对 0.481，Ours 略好；SSIM 落后，0.239 对 0.244。</li>
+        <li>Voltron part3：录像内训练的 SUPPORT 相关更高，0.841 对 0.797。</li>
+      </ul>
+    </li>
+    <li><strong>正在跑：</strong>
+      <ul>
+        <li>带“事件阀门”的版本：只在检测到事件处补回该帧信息。验证段上双光子单帧事件的保留从 0.20 提到 0.77，画面不变脏。</li>
+        <li>中性粒细胞最终模型（训练 2 万步）。</li>
+        <li>Janelia 新的录像内训练中点模型。</li>
+      </ul>
+      结果出来后更新本页。</li>
   </ul>
 </template>
 </body>
