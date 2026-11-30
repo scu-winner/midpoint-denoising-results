@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中点去噪结果总览</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Layout: a lab notebook of instrument readouts. One column of dataset sections; each section = protocol line,
+   metric table, synchronized movie, per-method stills, then trace curves against the reference signal. */
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #171a1f;
+  --ink-2: #545c68;
+  --ink-3: #7d8591;
+  --rule: #dce1e7;
+  --rule-2: #eceff3;
+  --film: #0b0c0e;
+  --s1: #257de0;          /* Ours */
+  --s2: #f47230;          /* SUPPORT */
+  --s3: #00b894;          /* DeepCAD */
+  --raw: #9aa3ae;
+  --good: #0a7d1e;
+  --good-bg: #e3f4e6;
+  --tie: #8a6100;
+  --tie-bg: #fbf1d9;
+  --bad: #c42e2f;
+  --bad-bg: #fbe5e5;
+  --ours-row: #eaf2fc;
+  --best: #171a1f;
+  --font-text: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-head: "Noto Sans SC", "IBM Plex Sans", "PingFang SC", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
+    --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --raw: #7c8590;
+    --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
+    --ours-row: #162638; --best: #ffffff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
+  --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --raw: #7c8590;
+  --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
+  --ours-row: #162638; --best: #ffffff; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-text);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 600; color: var(--ink-2); }
+p { margin: 0; max-width: 72ch; }
+.num, td.v, .mono { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.eyebrow { font: 500 .72rem/1.2 var(--font-num); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+header.top { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
+.lede { color: var(--ink-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink-2); }
+.key { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; vertical-align: middle; }
+.key.dash { border-top-style: dashed; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.findings { display: grid; gap: 10px; }
+.findings li { margin: 0; }
+.findings ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
+.scroll { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .86rem; }
+th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
+th { font-weight: 500; color: var(--ink-3); font-size: .76rem; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; }
+tr.ours td { background: var(--ours-row); }
+tr.raw td { color: var(--ink-3); }
+td.best { font-weight: 600; color: var(--best); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--s1); }
+.mname { display: inline-flex; align-items: center; gap: 8px; }
+.verdict { display: inline-flex; align-items: center; gap: 4px; font-size: .76rem; padding: 1px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+.verdict.lead { background: var(--good-bg); color: var(--good); }
+.verdict.tie { background: var(--tie-bg); color: var(--tie); }
+.verdict.behind { background: var(--bad-bg); color: var(--bad); }
+.verdict.na { background: var(--rule-2); color: var(--ink-3); }
+.score td { vertical-align: top; }
+.score .list { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 380px; margin-left: auto; white-space: normal; }
+nav.jump { display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--rule); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav.jump a { font-size: .82rem; padding: 4px 10px; border-radius: 6px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); background: var(--panel); }
+nav.jump a:hover, nav.jump a:focus-visible { color: var(--ink); border-color: var(--s1); outline: none; }
+section.ds { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 64px; }
+.ds-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.ds-meta { color: var(--ink-2); font-size: .9rem; }
+.ds-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: .74rem; padding: 2px 8px; border-radius: 4px; background: var(--rule-2); color: var(--ink-2); }
+.tag.fast { background: var(--ours-row); color: var(--s1); font-weight: 600; }
+.cellpick { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--ink-2); }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); }
+select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.film { background: var(--film); border-radius: 8px; padding: 8px; display: flex; justify-content: center; }
+.film video { max-width: 100%; height: auto; display: block; }
+.caption { font-size: .8rem; color: var(--ink-3); max-width: 90ch; }
+.stills { display: grid; grid-template-columns: 112px repeat(var(--cols), minmax(118px, 1fr)); gap: 6px; background: var(--film); padding: 8px; border-radius: 8px; min-width: calc(112px + var(--cols) * 124px); }
+.stills .lab { color: #c9ced6; font-size: .74rem; display: flex; align-items: center; line-height: 1.3; }
+.stills .hd { color: #e9ebee; font-size: .76rem; text-align: center; padding-bottom: 2px; display: flex; align-items: end; justify-content: center; gap: 6px; }
+.stills img { width: 100%; height: auto; display: block; image-rendering: pixelated; background: #000; }
+.stills img.kymo { aspect-ratio: auto; }
+.charts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+@media (max-width: 860px) { .charts { grid-template-columns: minmax(0, 1fr); } }
+.chart { position: relative; min-width: 0; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--ink-3); font: 11px var(--font-num); }
+.chart text.rowlab { fill: var(--ink-2); font: 500 11px var(--font-text); }
+.chart .grid { stroke: var(--rule-2); stroke-width: 1; }
+.chart .axis { stroke: var(--rule); stroke-width: 1; }
+.chart .ref { stroke: var(--ink); stroke-width: 1.1; fill: none; opacity: .55; }
+.chart .ser { fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.chart .spk { stroke: var(--ink-3); stroke-width: 1; }
+.chart .cross { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 2; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 6px 8px; font: 11px/1.45 var(--font-num); color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.12); min-width: 150px; z-index: 3; }
+.tip .r { display: flex; justify-content: space-between; gap: 10px; }
+.tip .sw { display: inline-block; width: 10px; height: 0; border-top: 2px solid; margin-right: 6px; vertical-align: middle; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .78rem; color: var(--ink-2); }
+.roi-pick { display: flex; gap: 6px; flex-wrap: wrap; }
+.roi-pick button { font: inherit; font-size: .8rem; padding: 3px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink-2); cursor: pointer; }
+.roi-pick button[aria-pressed="true"] { border-color: var(--s1); color: var(--ink); background: var(--ours-row); }
+.gaps { border-left: 3px solid var(--bad); padding: 6px 12px; background: var(--bad-bg); border-radius: 0 6px 6px 0; font-size: .86rem; color: var(--ink); }
+.gaps.ok { border-left-color: var(--good); background: var(--good-bg); }
+.pending { color: var(--ink-2); }
+.foot { color: var(--ink-3); font-size: .8rem; border-top: 1px solid var(--rule); padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-11-30</span></div>
+    <h1>中点去噪结果总览</h1>
+    <p class="lede">Ours（带显式中点状态的自监督去噪 + 无训练测量更新）与 SUPPORT、DeepCAD 在每个数据集上的同段对比。基线默认用作者公开权重；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的 SUPPORT / DeepCAD（标注“录像内训练”，虚线）。</p>
+    <div class="chips">
+      <span class="chip"><span class="key" style="color:var(--s1)"></span>Ours</span>
+      <span class="chip"><span class="key" style="color:var(--s2)"></span>SUPPORT 公开权重</span>
+      <span class="chip"><span class="key" style="color:var(--s3)"></span>DeepCAD 公开权重</span>
+      <span class="chip"><span class="key dash" style="color:var(--s2)"></span>SUPPORT 录像内训练</span>
+      <span class="chip"><span class="key dash" style="color:var(--s3)"></span>DeepCAD 录像内训练</span>
+      <span class="chip"><span class="key" style="color:var(--raw)"></span>raw</span>
+      <span class="chip"><span class="key" style="color:var(--ink)"></span>参考（电生理 / HIGH）</span>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="h-find">
+    <h2 id="h-find">现在的结论</h2>
+    <div class="findings" id="findings"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-score">
+    <div class="ds-head"><h2 id="h-score">逐数据集胜负表</h2><span class="caption">每个指标：Ours 与同组最好基线比较。容差内记“持平”。多细胞数据集为各细胞平均。</span></div>
+    <div class="scroll"><table class="score" id="scoreboard"></table></div>
+  </section>
+
+  <nav class="jump" id="jump" aria-label="数据集"></nav>
+
+  <div id="sections" style="display:flex;flex-direction:column;gap:34px"></div>
+
+  <p class="foot">亮度：视频和静帧里每个方法按它自己在该片段的 0.5–99.8 百分位单独映射，任何方法都不会因为别人的亮度范围而显得过暗或过曝；指标在原始强度上计算，与显示映射无关。电压数据：极性与时间偏移只用 raw trace 拟合，所有方法共用；trace 去掉 25 帧慢漂移后以各方法自身的基线噪声 sd 为单位。成像数据：ROI 只从 HIGH 参考里挑选。</p>
+</div>
+
+<script>
+const DS = [
+  {group:'fast', name:'FAST 单细胞电压', kind:'voltage', speed:'高速 ~1 kHz',
+   meta:'Zenodo 15872025 · 3-Voltage_Single_Cell · dat.tif 4982×144×184 · 膜片钳 amp_data.mat 作参考。Ours 在本录像上自监督训练（不用电生理），训练基线用同样帧。'},
+  {group:'quasar', name:'QuasAr6a 电压', kind:'voltage', speed:'高速 ~971 Hz',
+   meta:'6 个细胞，硬件触发同步电生理。Ours 目前是迁移模型（voltage_2p 上训练）+ 测量更新；本录像训练版与训练基线正在训练。'},
+  {group:'voltron_part3', name:'Voltron2 part3', kind:'voltage', speed:'高速 ~971 Hz',
+   meta:'Voltron2 长录像，同步电生理。Ours 目前是迁移模型；录像内训练版本训练中。'},
+  {group:'voltron_primary', name:'Voltron2 原代细胞', kind:'voltage', speed:'高速 ~971 Hz',
+   meta:'3 个细胞，同步电生理，spike 很少（8–14 个）。Ours 目前是迁移模型。'},
+  {group:'janelia', name:'Janelia 在体电压', kind:'voltage', speed:'高速',
+   meta:'6 只动物的在体电压成像 + 电生理。Ours 是在 Janelia 数据上盲训练的模型（RealRows）。'},
+  {group:'neutrophil', name:'中性粒细胞（运动）', kind:'imaging', speed:'10 Hz · 快速运动',
+   meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考（验证段）。Ours 目前是斑马鱼训练的迁移模型；本录像训练版训练中。', um:0.349},
+  {group:'ot', name:'斑马鱼 OT 钙成像', kind:'imaging', speed:'钙成像',
+   meta:'LOW/HIGH 配对测试段，HIGH 已标定到 LOW 强度。'},
+  {group:'v2p', name:'voltage_2p（SUPPORT 数据）', kind:'nref', speed:'双光子电压',
+   meta:'SUPPORT 论文的双光子电压录像测试段，没有真值；保真度用已知注入脉冲测（null-injected、固定帧），噪声用时间残差。'},
+  {group:'mini2p', name:'M-MINI2P 视觉皮层钙成像', kind:'pending', speed:'高速钙成像',
+   meta:'深度 110 µm FOV1（FOV1_110um.tif，8950×112×224）。Dryad 拒绝脚本下载（403），需要手动下载 TM_MINI2P_Calcium_Cranial_VisualCortex.zip 放到服务器后才能跑。'}
+];
+const M = {
+  raw: {n:'raw', c:'var(--raw)', d:''},
+  ours: {n:'Ours', c:'var(--s1)', d:''},
+  ours_ns: {n:'Ours 无结构项（消融）', c:'var(--s1)', d:'2 3'},
+  support: {n:'SUPPORT', c:'var(--s2)', d:''},
+  deepcad: {n:'DeepCAD', c:'var(--s3)', d:''},
+  support_t: {n:'SUPPORT 录像内训练', c:'var(--s2)', d:'6 3'},
+  deepcad_t: {n:'DeepCAD 录像内训练', c:'var(--s3)', d:'6 3'},
+  high: {n:'HIGH 参考', c:'var(--ink)', d:''}
+};
+const ROWS = ['raw','ours','ours_ns','support','deepcad','support_t','deepcad_t'];
+const PUB = ['support','deepcad'], TRN = ['support_t','deepcad_t'];
+const MET = {
+  voltage: [
+    {k:'corr', n:'与电生理相关', d:1, f:3, tol:.005},
+    {k:'spike_snr', n:'Spike SNR', d:1, f:1, rel:.02},
+    {k:'fwhm_err_ms', n:'宽度误差 ms', d:-1, f:2, tol:.05},
+    {k:'peak_lag_ms', n:'峰时误差 ms', d:-1, f:2, tol:.1},
+    {k:'recall_at_fp1', n:'召回 @1 FP/s', d:1, f:3, tol:.005},
+    {k:'shape_err', n:'波形形状误差（对 raw）', d:-1, f:3, tol:.005}],
+  imaging: [
+    {k:'rmse', n:'RMSE vs HIGH', d:-1, f:1, rel:.005},
+    {k:'psnr', n:'PSNR dB', d:1, f:2, tol:.05},
+    {k:'ssim', n:'SSIM', d:1, f:3, tol:.002},
+    {k:'temporal_corr', n:'时间相关 vs HIGH', d:1, f:3, tol:.005}],
+  nref: [
+    {k:'pulse_fixed', n:'注入脉冲保留（1 最好）', d:'to1', f:3, tol:.02},
+    {k:'pulse_null', n:'空注入 max 统计（0 最好，受噪声偏高）', d:'to0', f:3, tol:.01},
+    {k:'temporal_noise', n:'时间残余噪声', d:-1, f:1, rel:.02}]
+};
+const VLAB = {lead:'领先', tie:'持平', behind:'落后'};
+const VICON = {lead:'▲', tie:'＝', behind:'▼'};
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, f) => v == null || Number.isNaN(v) ? '—' : Number(v).toFixed(f);
+function sc(m, v) { if (v == null || Number.isNaN(v)) return null; if (m.d === 'to1') return -Math.abs(1 - v); if (m.d === 'to0') return -Math.abs(v); return m.d * v; }
+function verdict(m, o, bs) {
+  const so = sc(m, o), sb = bs.map(v => sc(m, v)).filter(v => v != null);
+  if (so == null || !sb.length) return null;
+  const best = Math.max(...sb), tol = m.tol ?? Math.abs(best) * m.rel;
+  return so > best + tol ? 'lead' : so >= best - tol ? 'tie' : 'behind';
+}
+function pill(v, extra = '') { return v ? `<span class="verdict ${v}" title="${VLAB[v]}"><span aria-hidden="true">${VICON[v]}</span>${VLAB[v]}${extra}</span>` : '<span class="verdict na">无数据</span>'; }
+function mean(a) { return a.reduce((x, y) => x + y, 0) / a.length; }
+function aggregate(datas) {
+  const acc = {};
+  for (const d of datas) for (const [meth, vals] of Object.entries(d.metrics || {})) {
+    acc[meth] ??= {};
+    for (const [k, v] of Object.entries(vals)) if (v != null && !Number.isNaN(v)) (acc[meth][k] ??= []).push(v);
+  }
+  const out = {};
+  for (const [meth, ks] of Object.entries(acc)) { out[meth] = {}; for (const [k, a] of Object.entries(ks)) out[meth][k] = mean(a); }
+  return out;
+}
+
+// ------------------------------------------------------------------ charts
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (parent) parent.appendChild(e); return e; }
+function path(xs, ys, sx, sy) { let d = ''; for (let i = 0; i < ys.length; i++) { if (ys[i] == null || Number.isNaN(ys[i])) continue; d += (d ? 'L' : 'M') + sx(xs[i]).toFixed(1) + ' ' + sy(ys[i]).toFixed(1); } return d; }
+function niceTicks(lo, hi, n = 5) { const span = hi - lo, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0)); const step = [1, 2, 2.5, 5, 10].map(s => s * mag).find(s => span / s <= n) || mag * 10; const t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(10)); return t; }
+function pct(a, q) { const s = a.filter(v => v != null && !Number.isNaN(v)).sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.max(0, Math.round(q * (s.length - 1))))]; }
+
+/* Small multiples on one shared y-scale: one row per method, reference drawn in ink behind each row. */
+function multiples(host, o) {
+  host.innerHTML = '';
+  const W = 900, L = 150, R = 12, rowH = o.rowH || 62, gap = 8, top = 8, bottom = 30;
+  const H = top + o.rows.length * (rowH + gap) - gap + bottom;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'traces'}, host);
+  const all = []; for (const r of o.rows) { all.push(...r.y); if (r.ref) all.push(...r.ref); }
+  let lo = pct(all, .002), hi = pct(all, .998); const pad = (hi - lo) * .06; lo -= pad; hi += pad;
+  const x0 = o.x[0], x1 = o.x[o.x.length - 1];
+  const sx = v => L + (v - x0) / (x1 - x0) * (W - L - R);
+  o.rows.forEach((r, i) => {
+    const y0 = top + i * (rowH + gap);
+    const sy = v => y0 + rowH - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * rowH;
+    el('rect', {x: L, y: y0, width: W - L - R, height: rowH, fill: 'none', class: 'axis'}, svg);
+    if (lo < 0 && hi > 0) el('line', {x1: L, x2: W - R, y1: sy(0), y2: sy(0), class: 'grid'}, svg);
+    for (const m of o.markers || []) el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
+    if (r.ref) el('path', {d: path(o.x, r.ref, sx, sy), class: 'ref'}, svg);
+    el('path', {d: path(o.x, r.y, sx, sy), class: 'ser', stroke: M[r.k].c, 'stroke-dasharray': M[r.k].d || 'none'}, svg);
+    const t = el('text', {x: 0, y: y0 + 15, class: 'rowlab'}, svg); t.textContent = M[r.k].n;
+    if (r.note) { const t2 = el('text', {x: 0, y: y0 + 31}, svg); t2.textContent = r.note; }
+    r._sy = sy;
+  });
+  const yb = top + o.rows.length * (rowH + gap) - gap;
+  for (const v of niceTicks(x0, x1, 8)) { el('line', {x1: sx(v), x2: sx(v), y1: yb, y2: yb + 4, class: 'axis'}, svg); const t = el('text', {x: sx(v), y: yb + 16, 'text-anchor': 'middle'}, svg); t.textContent = v; }
+  const xl = el('text', {x: W - R, y: yb + 28, 'text-anchor': 'end'}, svg); xl.textContent = o.xLabel;
+  const yl = el('text', {x: 0, y: yb + 16}, svg); yl.textContent = o.yLabel || '';
+  hover(host, svg, o, sx, W, H, L, R, (i) => o.rows.map(r => [r.k, r.y[i], r.ref ? r.ref[i] : null]));
+}
+/* Overlay line chart (e.g. spike-triggered average shape). */
+function overlay(host, o) {
+  host.innerHTML = '';
+  const W = 420, L = 44, R = 10, T = 10, B = 34, H = 260;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'overlay'}, host);
+  const all = []; o.series.forEach(s => all.push(...s.y));
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * .08; lo -= pad; hi += pad;
+  const x0 = o.x[0], x1 = o.x[o.x.length - 1];
+  const sx = v => L + (v - x0) / (x1 - x0) * (W - L - R), sy = v => T + (hi - v) / (hi - lo) * (H - T - B);
+  for (const v of niceTicks(lo, hi, 5)) { el('line', {x1: L, x2: W - R, y1: sy(v), y2: sy(v), class: 'grid'}, svg); const t = el('text', {x: L - 6, y: sy(v) + 4, 'text-anchor': 'end'}, svg); t.textContent = v; }
+  for (const v of niceTicks(x0, x1, 6)) { const t = el('text', {x: sx(v), y: H - B + 16, 'text-anchor': 'middle'}, svg); t.textContent = v; }
+  const xl = el('text', {x: W - R, y: H - 4, 'text-anchor': 'end'}, svg); xl.textContent = o.xLabel;
+  for (const s of o.series) {
+    if (s.k === 'ref') el('path', {d: path(o.x, s.y, sx, sy), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2.4, opacity: .35}, svg);
+    else el('path', {d: path(o.x, s.y, sx, sy), class: 'ser', stroke: M[s.k].c, 'stroke-dasharray': M[s.k].d || 'none', 'stroke-width': s.k === 'ours' ? 2.2 : 1.4}, svg);
+  }
+  hover(host, svg, {x: o.x, xLabel: o.xLabel}, sx, W, H, L, R, (i) => o.series.map(s => [s.k, s.y[i], null]), T, H - B);
+}
+function hover(host, svg, o, sx, W, H, L, R, valuesAt, yTop = 0, yBot = H - 30) {
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; host.appendChild(tip);
+  const line = el('line', {y1: yTop, y2: yBot, class: 'cross', visibility: 'hidden'}, svg);
+  const hit = el('rect', {x: L, y: 0, width: W - L - R, height: H, fill: 'transparent'}, svg);
+  const move = (ev) => {
+    const box = svg.getBoundingClientRect(), px = (ev.clientX - box.left) / box.width * W;
+    const x0 = o.x[0], x1 = o.x[o.x.length - 1];
+    let i = Math.round((px - L) / (W - L - R) * (o.x.length - 1)); i = Math.max(0, Math.min(o.x.length - 1, i));
+    line.setAttribute('x1', sx(o.x[i])); line.setAttribute('x2', sx(o.x[i])); line.setAttribute('visibility', 'visible');
+    const rows = valuesAt(i).map(([k, v, r]) => `<div class="r"><span>${k === 'ref' ? '<span class="sw" style="border-color:var(--ink)"></span>参考' : `<span class="sw" style="border-color:${M[k].c};border-top-style:${M[k].d ? 'dashed' : 'solid'}"></span>${esc(M[k].n)}`}</span><span>${fmt(v, 2)}${r != null ? ' / ' + fmt(r, 2) : ''}</span></div>`).join('');
+    tip.innerHTML = `<div style="color:var(--ink-3);margin-bottom:3px">${esc(o.xLabel)}: ${fmt(o.x[i], 2)}${o.refName ? ' · 值 / ' + esc(o.refName) : ''}</div>` + rows;
+    tip.hidden = false;
+    const hb = host.getBoundingClientRect(); let left = ev.clientX - hb.left + 14; if (left + 220 > hb.width) left = ev.clientX - hb.left - 230;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, ev.clientY - hb.top - 20) + 'px';
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+  hit.addEventListener('pointerleave', () => { tip.hidden = true; line.setAttribute('visibility', 'hidden'); });
+}
+
+// ------------------------------------------------------------------ sections
+function metricTable(kind, metrics, note) {
+  const ms = MET[kind];
+  const rows = ROWS.filter(k => metrics[k]);
+  const best = {};
+  for (const m of ms) { let b = null, bk = null; for (const k of rows) { if (k === 'raw') continue; const s = sc(m, metrics[k][m.k]); if (s != null && (b == null || s > b)) { b = s; bk = k; } } best[m.k] = bk; }
+  let h = `<thead><tr><th>方法</th>${ms.map(m => `<th>${esc(m.n)}</th>`).join('')}</tr></thead><tbody>`;
+  for (const k of rows) {
+    h += `<tr class="${k === 'ours' ? 'ours' : k === 'raw' ? 'raw' : ''}"><td><span class="mname"><span class="key${M[k].d ? ' dash' : ''}" style="color:${M[k].c}"></span>${esc(M[k].n)}</span></td>`;
+    for (const m of ms) h += `<td class="v${best[m.k] === k ? ' best' : ''}">${fmt(metrics[k][m.k], m.f)}</td>`;
+    h += '</tr>';
+  }
+  return `<div class="scroll"><table>${h}</tbody></table></div>${note ? `<p class="caption">${note}</p>` : ''}`;
+}
+function gapsLine(kind, metrics) {
+  const ms = MET[kind], out = [];
+  for (const [set, lab] of [[PUB, '公开权重'], [TRN, '录像内训练']]) {
+    const have = set.filter(k => metrics[k]); if (!have.length || !metrics.ours) continue;
+    for (const m of ms) { const v = verdict(m, metrics.ours[m.k], have.map(k => metrics[k][m.k])); if (v === 'behind') out.push(`${m.n}（对${lab}）`); }
+  }
+  return out.length ? `<div class="gaps"><strong>Ours 尚未领先：</strong>${out.map(esc).join('、')}</div>` : `<div class="gaps ok"><strong>Ours 在本数据集所有指标上领先或持平。</strong></div>`;
+}
+function stillsGrid(d, base) {
+  const keys = d.panels;
+  const rowsDef = d.kind === 'voltage'
+    ? [['frame', `最大 spike 那一帧（第 ${d.segment[0] + d.big_frame} 帧）`], ['spike', '片段内 spike 平均图'], ['mean', '时间平均']]
+    : [['frame', `单帧（第 ${d.shown_frame} 帧）`], ['zoom', '局部放大'], ['kymo', 'x–t 轨迹图（纵向为时间）'], ['mean', '时间平均']];
+  let h = `<div class="scroll"><div class="stills" style="--cols:${keys.length}"><div></div>`;
+  for (const k of keys) h += `<div class="hd"><span class="key${M[k].d ? ' dash' : ''}" style="color:${M[k].c}"></span>${esc(M[k].n)}</div>`;
+  for (const [suffix, lab] of rowsDef) {
+    if (!keys.some(k => (d.images[k] || []).includes(`${k}_${suffix}.png`))) continue;
+    h += `<div class="lab">${esc(lab)}</div>`;
+    for (const k of keys) h += (d.images[k] || []).includes(`${k}_${suffix}.png`) ? `<img loading="lazy" src="${base}/${k}_${suffix}.png" alt="${esc(M[k].n)} ${esc(lab)}" class="${suffix}">` : '<div></div>';
+  }
+  return h + '</div></div>';
+}
+function voltageCharts(host, d) {
+  const n = d.trace.ephys.length, x = Array.from({length: n}, (_, i) => +(i * d.dt_ms).toFixed(3));
+  const keys = ROWS.filter(k => d.trace[k]);
+  const rows = keys.map(k => ({k, y: d.trace[k], ref: d.trace.ephys.map(v => v * d.ephys_gain[k]), note: `SNR ${fmt(d.metrics[k].spike_snr, 1)} · r ${fmt(d.metrics[k].corr, 3)}`}));
+  const a = host.querySelector('.c-tr'), b = host.querySelector('.c-sta');
+  multiples(a, {x, rows, xLabel: '时间 ms（片段起点 = 第 ' + d.segment[0] + ' 帧）', yLabel: '单位：各自噪声 sd', markers: d.segment_spikes.map(i => i * d.dt_ms), refName: '电生理', aria: '各方法 ROI trace 与电生理'});
+  const sx = d.sta.t_ms;
+  overlay(b, {x: sx, xLabel: '相对 spike 时间 ms', series: [{k: 'ref', y: d.sta.ephys}, ...keys.map(k => ({k, y: d.sta[k]}))], aria: 'spike 平均波形'});
+}
+function imagingCharts(host, d, roi) {
+  const keys = d.panels.filter(k => k !== 'high');
+  const tr = d.trace[`roi${roi}`];
+  const n = tr[keys[0]].length, rate = d.rate_hz;
+  const x = Array.from({length: n}, (_, i) => rate ? +(i / rate).toFixed(2) : i);
+  const rows = keys.map(k => ({k, y: tr[k], ref: tr.high || null, note: tr.corr ? `与 HIGH 相关 ${fmt(tr.corr[k], 3)}` : ''}));
+  multiples(host.querySelector('.c-tr'), {x, rows, xLabel: rate ? '时间 s' : '帧', yLabel: '原始强度单位', refName: 'HIGH', rowH: 56, aria: 'ROI 强度曲线'});
+  const pr = d.profile, m = pr[keys[0]].length, um = DS.find(g => g.group === d.group).um;
+  const px = Array.from({length: m}, (_, i) => um ? +(i * um).toFixed(1) : i);
+  const prow = keys.map(k => ({k, y: pr[k], ref: pr.high || null}));
+  multiples(host.querySelector('.c-pr'), {x: px, rows: prow, xLabel: um ? '位置 µm（第 ' + d.profile_row + ' 行）' : '像素（第 ' + d.profile_row + ' 行）', refName: 'HIGH', rowH: 40, aria: '线剖面'});
+}
+function renderCell(sec, d) {
+  const g = DS.find(x => x.group === d.group), base = d.id;
+  const body = sec.querySelector('.cellbody');
+  const vid = d.video ? `<div class="film"><video controls loop muted playsinline autoplay preload="metadata" width="${d.video.width}" height="${d.video.height}" src="${base}/video.mp4"></video></div>
+    <p class="caption">${d.video.frames} 帧，${d.video.fps} fps 播放。每个面板独立亮度映射。${d.kind === 'voltage' ? '电压片段选在电生理 spike 最多的 400 帧（只看电生理选，不看任何方法输出）。' : ''}</p>` : '';
+  let charts = '';
+  if (d.kind === 'voltage') charts = `<div class="charts"><div><h3>ROI trace 与电生理（灰色）</h3><div class="chart c-tr"></div></div><div><h3>spike 平均波形（峰值归一）</h3><div class="chart c-sta"></div><p class="caption">灰色粗线是电生理。越贴合越说明时间分辨率没被抹掉。</p></div></div>`;
+  else charts = `<div><div class="ds-head"><h3>ROI 强度曲线${d.reference === 'high' ? ' 与 HIGH（灰色）' : ''}</h3><div class="roi-pick">${d.rois.map((r, i) => `<button type="button" aria-pressed="${i === 0}" data-roi="${i}">ROI ${i + 1}（y${r.y}, x${r.x}）</button>`).join('')}</div></div><div class="chart c-tr"></div></div>
+     <div><h3>线剖面（显示帧，ROI 1 所在行）${d.reference === 'high' ? ' 与 HIGH（灰色）' : ''}</h3><div class="chart c-pr"></div></div>`;
+  body.innerHTML = `${d.kind !== 'voltage' || sec.dataset.multi !== '1' ? '' : `<h3>${esc(d.cell)} 的指标</h3>` + metricTable(d.kind, d.metrics)}
+    ${vid}
+    <h3>静帧对比</h3>${stillsGrid(d, base)}
+    ${charts}`;
+  if (d.kind === 'voltage') voltageCharts(body, d);
+  else {
+    imagingCharts(body, d, 0);
+    body.querySelectorAll('.roi-pick button').forEach(b => b.addEventListener('click', () => {
+      body.querySelectorAll('.roi-pick button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      imagingCharts(body, d, +b.dataset.roi);
+    }));
+  }
+}
+async function main() {
+  const sum = await (await fetch('summary.json')).json();
+  const ids = Object.keys(sum);
+  const data = {};
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch (e) { /* missing asset */ } }));
+  const host = $('#sections'), jump = $('#jump');
+  let score = `<thead><tr><th>数据集</th><th>类型</th><th>对公开权重 SUPPORT / DeepCAD</th><th>对录像内训练 SUPPORT / DeepCAD</th></tr></thead><tbody>`;
+  for (const g of DS) {
+    const cells = ids.filter(id => sum[id].group === g.group && data[id]);
+    jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.name)}</a>`);
+    const sec = document.createElement('section'); sec.className = 'ds panel'; sec.id = g.group; host.appendChild(sec);
+    const tags = `<div class="ds-tags"><span class="tag${/高速/.test(g.speed) ? ' fast' : ''}">${esc(g.speed)}</span></div>`;
+    if (!cells.length) {
+      sec.innerHTML = `<div class="ds-head"><h2>${esc(g.name)}</h2>${tags}</div><p class="ds-meta">${esc(g.meta)}</p><p class="pending">${g.kind === 'pending' ? '等待数据。' : '结果还在生成。'}</p>`;
+      score += `<tr><td>${esc(g.name)}</td><td>${esc(g.speed)}</td><td>${pill(null)}</td><td>${pill(null)}</td></tr>`;
+      continue;
+    }
+    const agg = cells.length > 1 ? aggregate(cells.map(id => data[id])) : data[cells[0]].metrics;
+    const kind = data[cells[0]].kind === 'voltage' ? 'voltage' : g.kind;
+    const cols = [PUB, TRN].map(set => {
+      const have = set.filter(k => agg[k]);
+      if (!have.length || !agg.ours) return '<span class="verdict na">暂无（训练中）</span>';
+      return '<div class="list">' + MET[kind].map(m => { const v = verdict(m, agg.ours[m.k], have.map(k => agg[k][m.k])); return v ? `<span class="verdict ${v}" title="${esc(m.n)}：${VLAB[v]}"><span aria-hidden="true">${VICON[v]}</span>${esc(m.n)}</span>` : ''; }).join('') + '</div>';
+    });
+    score += `<tr><td><a href="#${g.group}">${esc(g.name)}</a>${cells.length > 1 ? `<div class="caption">${cells.length} 个</div>` : ''}</td><td>${esc(g.speed)}</td><td>${cols[0]}</td><td>${cols[1]}</td></tr>`;
+    const multi = cells.length > 1;
+    sec.dataset.multi = multi ? '1' : '0';
+    const ours = data[cells[0]].ours_method;
+    sec.innerHTML = `<div class="ds-head"><h2>${esc(g.name)}</h2>${tags}</div>
+      <p class="ds-meta">${esc(g.meta)}</p>
+      <p class="caption mono">Ours = ${esc(ours || '')}</p>
+      ${multi ? `<h3>${cells.length} 个${g.group === 'janelia' ? '动物' : '细胞'}平均</h3>` : ''}
+      ${metricTable(kind, agg, kind === 'voltage' ? '相关、SNR、宽度误差、峰时误差在整条录像上算（spike 由电生理定）；召回为严格匹配下误报 ≤1 次/秒时的召回。波形形状误差：spike 平均波形（峰值归一，−8 到 +12 帧）与 raw 平均波形的 RMS 差；raw 的平均波形是无偏的光学真值，去噪不应改变它（光学 spike 因指示剂动力学本来就比电极宽）。' : kind === 'imaging' ? '在下方显示的片段上、去掉 8 px 边界计算；时间相关为 HIGH 时间平均前 25% 亮像素（3×3 平滑）的中位数。' : '注入脉冲在测试集 tile 上测；噪声在显示片段上测。')}
+      ${gapsLine(kind, agg)}
+      ${multi ? `<label class="cellpick">查看：<select id="pick-${g.group}">${cells.map(id => `<option value="${id}">${esc(data[id].cell)}</option>`).join('')}</select></label>` : ''}
+      <div class="cellbody" style="display:flex;flex-direction:column;gap:14px"></div>`;
+    renderCell(sec, data[cells[0]]);
+    if (multi) $(`#pick-${g.group}`, sec).addEventListener('change', e => renderCell(sec, data[e.target.value]));
+  }
+  $('#scoreboard').innerHTML = score + '</tbody>';
+  renderFindings(sum, data);
+}
+function renderFindings() {
+  $('#findings').innerHTML = document.getElementById('findings-src').innerHTML;
+}
+main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="gaps">页面数据加载失败：${esc(e.message)}。刷新一次；若仍失败，说明数据文件未随页面发布。</p>`); });
+</script>
+<template id="findings-src">
+  <ul>
+    <li><strong>还没有做到全方面领先。</strong>下面的胜负表逐项列出；红色“落后”项都是真实结果，没有删。</li>
+    <li><strong>对公开权重的 SUPPORT / DeepCAD：</strong>高速电压数据（FAST、QuasAr、Voltron、Janelia）上，Ours 的保真度基本领先：与电生理的相关、spike 宽度误差、峰时误差。例外：Voltron 原代 Cell1 / Cell3 的相关 SUPPORT 更高，Janelia 463291 的相关 DeepCAD 更高；这几条录像信噪比都很低。</li>
+    <li><strong>最大的短板是 spike SNR。</strong>Ours 的 ROI trace 噪声和 raw 几乎一样，QuasAr 6 个细胞里有 5 个 DeepCAD 公开权重的 SNR 更高（例如 Cell3 是 32.4 对 12.8）。DeepCAD 是靠时间平滑换的 SNR，宽度误差是 Ours 的 2–4 倍；但从数字上看，这一项 Ours 落后。</li>
+    <li><strong>录像内训练的基线（按要求补训）：</strong>DeepCAD 在 FAST 录像上用作者损失训练 1 万步后全面超过 Ours。SNR 31.8 对 17.3，宽度误差 0.26 对 1.97 ms，4×4 小块相关 0.914 对 0.846。它只在峰时上偏了 1 帧。中性粒细胞上它的 RMSE 也略低（136.2 对 138.1）。SUPPORT 录像内训练在 FAST 上的相关也比 Ours 高。</li>
+    <li><strong>成像数据：</strong>中性粒细胞上 Ours 的 RMSE、PSNR、SSIM 都领先公开权重，时间相关和 SUPPORT 持平。斑马鱼 OT 上 RMSE 与 DeepCAD 持平（71.3 对 71.1），SSIM 领先。voltage_2p 上只有 Ours 保住了注入脉冲（0.86，SUPPORT −0.01，DeepCAD 0.07），但残余噪声高于 DeepCAD；DeepCAD 的低噪声是连脉冲一起抹掉换来的。</li>
+    <li><strong>原因和下一步：</strong>测量更新为了不丢 spike，把单帧噪声几乎原样留在了粗尺度频带里。下一步对粗尺度频带做不加门控的 Wiener 融合，再加时间方向的平滑（Kalman 平滑器的反向一步）。目标是 SNR 追上录像内训练的 DeepCAD，同时宽度和峰时误差不变差。</li>
+    <li><strong>正在跑：</strong>QuasAr / Voltron 上录像内训练的 Ours 和两个基线、中性粒细胞录像内训练的 Ours（2 万步）、FAST 2 万步版本。M-MINI2P 要等数据手动下载。新结果出来会更新这个页面。</li>
+  </ul>
+</template>
+</body>
+</html>
