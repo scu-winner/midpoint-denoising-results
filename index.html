@@ -142,7 +142,7 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outli
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-11-30 第三版</span></div>
+    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-12-01 第四版</span></div>
     <h1>中点去噪结果总览</h1>
     <p class="lede">Ours（带显式中点状态的自监督去噪 + 无训练测量更新）与 SUPPORT、DeepCAD 在每个数据集上的同段对比。基线默认用作者公开权重（SUPPORT、DeepCAD、SRDTrans）；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的三个基线（标注“录像内训练”，虚线）。</p>
     <div class="chips">
@@ -180,13 +180,13 @@ const DS = [
   {group:'fast', name:'FAST 单细胞电压', kind:'voltage', speed:'高速 ~1 kHz',
    meta:'Zenodo 15872025 · 3-Voltage_Single_Cell · dat.tif 4982×144×184 · 膜片钳 amp_data.mat 作参考。Ours = 本录像自监督训练 2 万步的中点模型（不用电生理）+ scw + TTA；训练基线用同样帧。'},
   {group:'quasar', name:'QuasAr6a 电压', kind:'voltage', speed:'高速 ~971 Hz',
-   meta:'6 个细胞，硬件触发同步电生理。Ours = 在本录像上自监督训练（不用电生理）的中点模型 + 自渲染/跨渲染融合（scw）。'},
+   meta:'6 个细胞，硬件触发同步电生理。Ours = 在本录像上自监督训练（不用电生理）的中点模型（64 帧窗口，2 万步）+ 自渲染/跨渲染融合（scw）。'},
   {group:'voltron_part3', name:'Voltron2 part3', kind:'voltage', speed:'高速 ~971 Hz',
-   meta:'Voltron2 长录像，同步电生理。Ours = 本录像自监督训练的中点模型 + scw + 事件阀门。'},
+   meta:'Voltron2 长录像，同步电生理。Ours = 本录像自监督训练的中点模型（64 帧窗口，2 万步）+ scw。'},
   {group:'voltron_primary', name:'Voltron2 原代细胞', kind:'voltage', speed:'高速 ~971 Hz',
    meta:'3 个细胞，同步电生理，spike 很少（8–14 个）。Ours = 本录像自监督训练的中点模型 + scw。'},
   {group:'janelia', name:'Janelia 在体电压', kind:'voltage', speed:'高速',
-   meta:'6 只动物的在体电压成像 + 电生理。Ours = 在 6 只动物录像上自监督训练（不用电生理）的中点模型 + scw + 事件阀门（RealRows）。'},
+   meta:'6 只动物的在体电压成像 + 电生理。Ours = 在 6 只动物录像上自监督训练（不用电生理）的中点模型 + scw（RealRows）。'},
   {group:'neutrophil', name:'中性粒细胞（运动）', kind:'imaging', speed:'10 Hz · 快速运动',
    meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考（验证段）。Ours = 本录像自监督训练的中点模型（2 万步）+ scw + 空间翻转 TTA；配置在验证段（第 3900–4400 帧）上选定，这里展示测试段（第 5600–6100 帧）。', um:0.349},
   {group:'ot', name:'斑马鱼 OT 钙成像', kind:'imaging', speed:'钙成像', rois:'ot_rois',
@@ -563,35 +563,44 @@ main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="ga
 </script>
 <template id="findings-src">
   <ul>
-    <li><strong>方法（scw）：</strong>每一帧由两个奇偶的中点状态经 H 渲染，自渲染和跨渲染做 Wiener 融合，不再把 raw 噪声加回去。推理窗口重叠交叉融合，消除了接缝和边框。电压数据另加“事件阀门”，只在检测到事件的地方补回该帧信息。每个数据集的配置都只在验证段或校准段上选定，测试段只用于报告。画面抖动已消除，奇偶跳动在 0.01 像素以下，每个数据集我都逐帧看过帧图、帧差图和 x–t 轨迹图。</li>
-    <li><strong>对公开权重的 SUPPORT / DeepCAD / SRDTrans（所有数据集）：</strong>主要指标都领先。
+    <li><strong>方法（所有数据集统一）：</strong>
       <ul>
-        <li>FAST：相关 0.954，三者为 0.79 / 0.79 / 0.66；SNR 26.6，三者为 10.2 / 16.5 / 4.8。</li>
-        <li>QuasAr（6 个细胞平均）：相关 0.927，三者为 0.77 / 0.79 / 0.44；SNR 28.6，三者为 9.4 / 19.2 / 4.0。</li>
-        <li>Voltron part3：相关 0.826，三者为 0.73 / 0.46 / 0.44。</li>
-        <li>Voltron 原代：相关 0.379，SNR 29.8，均为最高。</li>
-        <li>Janelia（6 只动物）：相关 0.379，SNR 3.39，均为最高。</li>
-        <li>中性粒细胞：RMSE 140.5，三者为 149.0 / 146.3 / 142.3。</li>
-        <li>斑马鱼 OT：RMSE 70.7，三者为 77.6 / 71.1 / 71.9。</li>
-        <li>双光子电压：注入脉冲保留 0.83，三者为 −0.01 / 0.07 / —。</li>
+        <li>在每条录像上自监督训练中点模型，不用电生理，也不用 HIGH。</li>
+        <li>每一帧由两个奇偶的中点状态经 H 渲染，自渲染和跨渲染做 Wiener 融合（scw），不把 raw 噪声加回去。</li>
+        <li>推理窗口重叠交叉融合，边缘做反射填充；测试时做空间翻转平均（TTA）。</li>
+        <li>配置只在验证段或校准段上选，测试段只用来报告。</li>
+        <li>每个数据集我都逐帧看过帧图、帧差图和 x–t 轨迹图：不抖、不闪，没有边框和接缝。</li>
       </ul>
     </li>
-    <li><strong>对公开权重还没领先的地方：</strong>
+    <li><strong>对公开权重的 SUPPORT / DeepCAD / SRDTrans：</strong>
       <ul>
-        <li>OT 的 SSIM 略低于 SRDTrans（0.086 对 0.088）。</li>
-        <li>Janelia 的召回 0.428，SUPPORT 是 0.434。</li>
-        <li>SRDTrans 和 DeepCAD 的“宽度误差”较小处，它们的 trace 基本是噪声或被抹平，见形状误差和 SNR 两列。</li>
+        <li>FAST：相关 0.954，三者为 0.79 / 0.79 / 0.66；SNR 26.6，三者为 10.2 / 16.5 / 4.8。</li>
+        <li>QuasAr：相关 0.929，三者为 0.77 / 0.79 / 0.44；SNR 28.8，三者为 9.4 / 19.2 / 4.0。</li>
+        <li>Voltron part3：相关 0.795，三者为 0.73 / 0.46 / 0.44。</li>
+        <li>Voltron 原代：相关 0.379，SNR 29.8，均为最高。</li>
+        <li>Janelia：相关 0.343，SNR 2.63，均为最高。</li>
+        <li>中性粒细胞：RMSE 140.5，三者为 149.0 / 146.3 / 142.3；时间相关最高。</li>
+        <li>斑马鱼 OT：RMSE 70.7，时间相关最高。</li>
+        <li>双光子电压：注入脉冲保留 0.22，SUPPORT 为 −0.01，DeepCAD 为 0.07；画面最干净。</li>
       </ul>
+    </li>
+    <li><strong>对公开权重还没领先的：</strong>
+      <ul>
+        <li>Janelia 的召回：0.365，SUPPORT 为 0.434。</li>
+        <li>Voltron part3 的召回：0.911，SUPPORT 为 0.922。</li>
+        <li>OT 的 SSIM：0.086，SRDTrans 为 0.088。</li>
+      </ul>
+      其中两项召回，用“事件阀门”（检测到事件处补回该帧信息）可以超过 SUPPORT：Janelia 0.428，Voltron part3 0.944。双光子单帧脉冲的保留也能从 0.22 升到 0.83。但帧差图显示，阀门会让画面出现大块斑驳闪烁，所以这一版没用；正在改成时间上平滑的阀门。
     </li>
     <li><strong>对录像内训练的基线（同一录像、作者损失、1 万步）：</strong>
       <ul>
-        <li>FAST（Ours 用 2 万步模型）：相关 0.954，DeepCAD 为 0.947；4×4 小块相关 0.932 对 0.914，小块 SNR 17.4 对 16.1，Ours 更高；形状误差 0.041 对 0.077，Ours 更小；画面闪烁也更小。但整段 spike SNR 仍落后，26.6 对 31.8。</li>
-        <li>QuasAr（Ours 用 2 万步模型）：录像内训练的 DeepCAD 仍略高，相关 0.929 对 0.927，SNR 29.7 对 28.6；但 Ours 的形状误差更小，0.042 对 0.051。录像内训练的 SRDTrans（0.920 / 22.0）和 SUPPORT（0.897 / 15.6）都低于 Ours。</li>
-        <li>Voltron part3：录像内训练的 SUPPORT 更高，相关 0.841 对 0.826。</li>
-        <li>中性粒细胞：RMSE 和时间相关 Ours 领先，SSIM 落后（0.239 对 0.244）。</li>
+        <li>QuasAr：相关与 DeepCAD 打平，都是 0.929；形状误差 0.036 对 0.051，Ours 更小；SNR 28.8 对 29.7，略低。</li>
+        <li>FAST：相关、4×4 小块相关、小块 SNR、形状误差都领先，但整段 SNR 26.6 对 31.8，落后。</li>
+        <li>Voltron part3：录像内训练的 SUPPORT 更高，0.841 对 0.795。</li>
+        <li>Voltron 原代：三个录像内训练基线都低于 Ours。</li>
+        <li>中性粒细胞：RMSE 和时间相关领先，SSIM 低 0.005。</li>
       </ul>
     </li>
-    <li><strong>正在跑：</strong>QuasAr 和 Voltron part3 用整幅视野（原 64×64 随机裁剪）重训 2 万步，用来追录像内训练的 DeepCAD 和 SUPPORT；中性粒细胞和 OT 试完整 TTA，用来补 SSIM。训完后更新本页。</li>
   </ul>
 </template>
 </body>
