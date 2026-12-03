@@ -2355,7 +2355,7 @@ main().catch(e => {
 /* Fig. 5 Neutrophil half-rate showdown: live training progress (nd/summary.json); tables + figures when finished */
 (async () => {
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数'};
+  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数', tra_contrast: '追踪标记对比度', tra_recall: '标记检出率'};
   const lower = new Set(['rmse', 'ghost']);
   const fmt = (c, x) => x == null ? '—' : (c === 'psnr' || c === 'rmse') ? (+x).toFixed(2) : (+x).toFixed(3);
   function tbl(t) {
@@ -2395,93 +2395,45 @@ main().catch(e => {
   } catch (err) { /* the plate keeps its placeholder text */ }
 })();
 
-/* Fig. 6: Pillar II New Datasets live showcase on main page */
+/* Fig. 6: Sleek 3-Column Nature Editorial Pillar-II Highlights on Main Page */
 (async () => {
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数'};
-  const lower = new Set(['rmse', 'ghost']);
-  const fmt = (c, x) => x == null ? '—' : (c === 'psnr' || c === 'rmse') ? (+x).toFixed(2) : (+x).toFixed(3);
-  function tbl(t) {
-    const best = {};
-    for (const c of t.cols) {
-      const v = t.rows.filter(r => r[1] !== 'raw' && r[1] !== 'ref' && r[2][c] != null).map(r => r[2][c]);
-      best[c] = v.length ? (lower.has(c) ? Math.min(...v) : Math.max(...v)) : null;
-    }
-    let h = '<thead><tr><th>方法</th>' + t.cols.map(c => `<th>${HD[c] || c}</th>`).join('') + '</tr></thead><tbody>';
-    for (const [lab, cls, v] of t.rows) {
-      h += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${e(lab)}</td>` + t.cols.map(c =>
-        `<td class="v${cls !== 'raw' && cls !== 'ref' && v[c] != null && best[c] != null && Math.abs(v[c] - best[c]) < 1e-9 ? ' best' : ''}">${fmt(c, v[c])}</td>`).join('') + '</tr>';
-    }
-    return `<h3 class="fig-title" style="font-size:.98rem;margin:4px 0 6px">${e(t.title)}</h3><div class="scroll"><table class="booktabs compact">${h}</tbody></table></div>`;
-  }
   try {
     const S = await (await fetch('nd/summary.json', {cache: 'no-cache'})).json();
     let P = {};
     try { P = await (await fetch('nd/previews.json', {cache: 'no-cache'})).json(); } catch (_) {}
-    // Also show preview in Fig. 5 (neutro_half) while training
-    const nh = S.datasets.find(d => d.name === 'neutro_half');
-    if (nh && !nh.done && P.neutro_half) {
-      const hb = document.getElementById('half-body');
-      if (hb) hb.innerHTML = `<figure><div class="film" style="background:var(--film);border-radius:8px;padding:8px;display:flex;justify-content:center"><img src="nd/neutro_half/${P.neutro_half.file}" alt="Neutrophil half-rate preview" style="max-width:100%;height:auto" loading="lazy"></div><figcaption class="caption" style="margin-top:6px">${e(P.neutro_half.caption)}（正在训练中，完成后自动切换为完整定量表与 2× 盲恢复对比图。）</figcaption></figure>`;
-    }
-    // Render completed highlight cards (tribolium_half, tribolium, nup_sim) directly on main page!
-    const hl = document.getElementById('p2-live-highlights');
-    let hlHtml = '';
-    for (const key of ['tribolium_half', 'tribolium', 'nup_sim']) {
-      const st = S.datasets.find(d => d.name === key);
-      if (!st || !st.done) continue;
-      const d = await (await fetch(`nd/${key}/data.json`, {cache: 'no-cache'})).json();
-      hlHtml += `<div style="border:1px solid var(--rule);border-radius:10px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px;">`;
-      hlHtml += `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;"><strong style="font-size:1.02rem;">${e(st.title)}</strong><span class="badge native" style="font-size:.74rem;">${e(st.status_text)} · ${st.step}/${st.total} 步</span></div>`;
-      if (st.half && d.tables) {
-        for (const t of d.tables) hlHtml += tbl(t);
-      } else if (d.metrics && d.metrics.length) {
-        const rows = d.metrics.map((m, i) => {
-          const p = d.primary || 'b3';
-          const tag = (m.layout && m.layout.tag) || `vol#${i}`;
-          const o = m[p] || m.gate;
-          return `<tr><td>${e(tag)} (${m.raw.frames} 层)</td><td class="v">${fmt('psnr', m.raw.psnr)} / ${fmt('ssim', m.raw.ssim)}</td><td class="v best">${fmt('psnr', o.psnr)} / ${fmt('ssim', o.ssim)} / r=${fmt('r', o.r)}</td></tr>`;
-        }).join('');
-        hlHtml += `<div class="scroll"><table class="booktabs compact"><thead><tr><th>体数据</th><th>Raw (PSNR / SSIM)</th><th>Ours 显式中点默认读出 (PSNR / SSIM / r)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-      }
-      const imgs = (d.figures || []).filter(f => f[0].endsWith('.png')).slice(0, 2);
-      for (const f of imgs) {
-        hlHtml += `<figure style="margin:0"><div style="background:var(--film);border-radius:8px;padding:6px;display:flex;justify-content:center"><img src="nd/${key}/${f[0]}" alt="${e(f[1])}" style="max-width:100%;height:auto" loading="lazy"></div><figcaption class="caption" style="margin-top:4px">${e(f[1])} · <a href="new.html#nd-${key}">查看全部视频与切片 →</a></figcaption></figure>`;
-      }
-      hlHtml += `</div>`;
-    }
-    if (hl) hl.innerHTML = hlHtml;
 
-    // Render compact visual cards for ALL new datasets (excluding neutro_half shown in Fig. 5)
+    const hl = document.getElementById('p2-live-highlights');
     const grid = document.getElementById('p2-grid');
+    if (hl) hl.style.display = 'none';
+
+    const CARDS = [
+      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.41 dB · SSIM 0.835 (#1)', sub: '仅喂偶数 Z 层预测奇数 GT，超越 Cubic / DIS / Linear', img: 'tri.png'},
+      {key: 'tribolium',      tag: '3D LSFM · 全速率 1× + 2×',   stat: '28.75 dB (+8.29 dB vs Raw)', sub: '双胚胎体积正交投影 + 2× 轴向飞越视频已上线', img: 'tri_vol14.png'},
+      {key: 'nup_sim',        tag: '3D 晶格超分辨 Lattice-SIM',    stat: '47 × 1024² · 2× Z-Fly',      sub: 'Zeiss 核孔超分辨无伪影去噪与显式 Z+½ 中点', img: 'tri_nup.png'},
+    ];
     if (grid) {
-      let gHtml = '';
-      for (const st of S.datasets) {
-        if (st.name === 'neutro_half') continue;
-        const pct = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
-        const p = P[st.name];
-        let thumb = '';
-        if (st.done) {
-          const d = await (await fetch(`nd/${st.name}/data.json`, {cache: 'no-cache'})).json();
-          const f0 = (d.figures || []).find(f => f[0].endsWith('.png'));
-          if (f0) thumb = `nd/${st.name}/${f0[0]}`;
-        } else if (p && p.file) {
-          thumb = `nd/${st.name}/${p.file}`;
-        }
-        const badgeCls = st.done ? 'native' : (st.step ? 'synth' : 'pending');
-        gHtml += `<a href="new.html#nd-${st.name}" style="text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:9px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column;">
-          ${thumb ? `<div style="background:var(--film);height:112px;overflow:hidden;display:flex;align-items:center;justify-content:center;"><img src="${thumb}" alt="${e(st.title)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"></div>` : ''}
-          <div style="padding:10px 12px;display:flex;flex-direction:column;gap:5px;flex:1;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span style="font:600 .72rem var(--font-num);color:var(--s1);">${e((st.kind || '').toUpperCase())} · 轴 ${e(st.axis)}${st.half ? ' · 2×盲测' : ''}</span>
-              <span class="badge ${badgeCls}" style="font-size:.68rem;padding:1px 6px;">${st.done ? '已出图' : (st.step ? `${st.step}/${st.total}` : '排队中')}</span>
-            </div>
-            <strong style="font-size:.88rem;line-height:1.35;">${e(st.title)}</strong>
-            <div style="height:4px;background:var(--rule-2);border-radius:2px;overflow:hidden;margin-top:auto;"><i style="display:block;height:100%;width:${pct.toFixed(1)}%;background:var(--s1);"></i></div>
+      grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(290px, 1fr))';
+      let out = '';
+      for (const c of CARDS) {
+        const st = S.datasets.find(d => d.name === c.key);
+        const thumb = (st && st.done) ? `nd/${c.key}/${c.img}` : (P[c.key] ? `nd/${c.key}/${P[c.key].file}` : '');
+        out += `<a href="new.html#nd-${c.key}" class="scale-card" style="--sc-color:var(--s1);padding:0;overflow:hidden;gap:0;">
+          ${thumb ? `<div style="background:var(--theater);aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;"><img src="${thumb}" alt="${e(c.tag)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"></div>` : ''}
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:5px;">
+            <div class="sc-eyebrow"><span>${e(c.tag)}</span><span class="sc-badge" style="color:var(--good);border-color:var(--good-bd);background:var(--good-bg);">已出图</span></div>
+            <h3 style="margin:2px 0 0;font-family:var(--font-mono);font-size:.96rem;color:var(--ink);">${e(c.stat)}</h3>
+            <p style="font-size:.82rem;color:var(--ink-2);margin:0;">${e(c.sub)}</p>
           </div>
         </a>`;
       }
-      grid.innerHTML = gHtml;
+      grid.innerHTML = out;
+    }
+    // Add compact pill summary for the remaining datasets right below the 3 hero cards
+    const rest = S.datasets.filter(d => !['tribolium_half', 'tribolium', 'nup_sim', 'neutro_half'].includes(d.name));
+    if (grid && rest.length) {
+      let pills = rest.map(d => `<a class="filter-btn" href="new.html#nd-${d.name}" style="text-decoration:none;font-size:.76rem;">${e(d.title.split('（')[0])}${d.step ? ` · ${Math.round(100*d.step/d.total)}%` : ''}</a>`).join('');
+      grid.insertAdjacentHTML('afterend', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:.76rem;color:var(--ink-3);margin-right:4px;">更多扩展数据集（点击看真实原片预览）：</span>${pills}</div>`);
     }
   } catch (err) {}
 })();

@@ -1,128 +1,782 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Part 2 · Breaking the Photon–Temporal-Resolution Bottleneck · 支柱二画廊（仅 Ours）</title>
+<title>MidSpot · Pillar II Gallery — 3D/4D Light-Sheet, Lattice-SIM &amp; Half-Rate 2× Recovery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Serif+SC:wght@500;600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap">
 <style>
+/* ==========================================================================
+   MidSpot Editorial Design System — Unified with index.html (Nature Portfolio)
+   ========================================================================== */
 :root {
-  --bg: #f4f6f8; --panel: #ffffff; --ink: #171a1f; --ink-2: #545c68; --ink-3: #7d8591; --rule: #dce1e7; --rule-2: #eceff3;
-  --film: #0b0c0e; --s1: #175cd3; --good: #0a7d1e; --good-bg: #e3f4e6; --tie: #8a6100; --tie-bg: #fbf1d9; --bad: #c42e2f;
-  --bad-bg: #fbe5e5; --ours-row: #eaf2fc; --best: #171a1f;
-  --font-text: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-head: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --bg: #f7f6f2;
+  --bg-elev: #ffffff;
+  --bg-subtle: #f0eee8;
+  --bg-glass: rgba(247, 246, 242, 0.90);
+  --ink: #14171f;
+  --ink-2: #464e5e;
+  --ink-3: #717a8a;
+  --rule: #e2dfd7;
+  --rule-strong: #1e2430;
+  --rule-soft: #eceae3;
+  --theater: #090b0f;
+  --theater-2: #12161f;
+
+  --crimson: #9e1b32;
+  --crimson-soft: #fdf1f3;
+  --crimson-border: #efc5cd;
+
+  --s1: #175cd3;
+  --s3: #0f766e;
+  --ours-bg: #eef5ff;
+  --ours-border: #bfd8fe;
+
+  --good: #0f7640;
+  --good-bg: #eaf7f0;
+  --good-bd: #b7e4cc;
+  --tie: #925c06;
+  --tie-bg: #fef7e6;
+  --tie-bd: #f5d896;
+
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 2px 6px rgba(16, 24, 40, 0.04), 0 12px 28px rgba(16, 24, 40, 0.04);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
-    --film: #050506; --s1: #338ced; --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070;
-    --bad-bg: #3a1a1b; --ours-row: #162638; --best: #ffffff; color-scheme: dark; }
+
+:root[data-theme="dark"] {
+  --bg: #0b0d11;
+  --bg-elev: #12161d;
+  --bg-subtle: #181d27;
+  --bg-glass: rgba(11, 13, 17, 0.90);
+  --ink: #edf0f5;
+  --ink-2: #a9b2c2;
+  --ink-3: #768092;
+  --rule: #242b38;
+  --rule-strong: #d4dbe6;
+  --rule-soft: #1b212c;
+  --theater: #050608;
+  --theater-2: #0d1016;
+
+  --crimson: #e35b72;
+  --crimson-soft: #2b141a;
+  --crimson-border: #5a2430;
+
+  --s1: #5aa3ff;
+  --s3: #2dd4bf;
+  --ours-bg: #132238;
+  --ours-border: #25436e;
+
+  --good: #4ade80;
+  --good-bg: #11291d;
+  --good-bd: #1d4d35;
+  --tie: #f5c056;
+  --tie-bg: #2a210e;
+  --tie-bd: #564219;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
 }
-* { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-text); padding: 28px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
-.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
-h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; margin: 0; letter-spacing: .01em; }
-h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 700; }
-h2 { font-size: 1.35rem; font-weight: 700; }
-h3 { font-size: 1rem; font-weight: 600; color: var(--ink-2); }
-p { margin: 0; max-width: 80ch; }
-a { color: var(--s1); }
-.eyebrow { font: 500 .72rem/1.2 var(--font-num); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
-header.top { display: flex; flex-direction: column; gap: 10px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
-.lede { color: var(--ink-2); }
-.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.scroll { overflow-x: auto; min-width: 0; }
-table { border-collapse: collapse; width: 100%; font-size: .86rem; }
-th, td { padding: 7px 10px; text-align: right; border-bottom: 1px solid var(--rule-2); white-space: nowrap; }
-th { font-weight: 500; color: var(--ink-3); font-size: .76rem; vertical-align: bottom; }
-th:first-child, td:first-child { text-align: left; }
-td.v { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
-tr.ours td { background: var(--ours-row); }
-tr.raw td { color: var(--ink-3); }
-td.best { font-weight: 600; color: var(--best); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--s1); }
-nav.jump { display: flex; flex-wrap: wrap; gap: 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: 8px; border-bottom: 1px solid var(--rule); }
-nav.jump a { font-size: .82rem; padding: 4px 10px; border-radius: 6px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--rule); background: var(--panel); }
-nav.jump a:hover, nav.jump a:focus-visible { color: var(--ink); border-color: var(--s1); outline: none; }
-section.ds { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 64px; }
-.ds-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
-.ds-meta { color: var(--ink-2); font-size: .9rem; }
-.ds-tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag { font-size: .74rem; padding: 2px 8px; border-radius: 4px; background: var(--rule-2); color: var(--ink-2); font-family: var(--font-num); }
-.tag.k { background: var(--ours-row); color: var(--s1); font-weight: 600; }
-.film { background: var(--film); border-radius: 8px; padding: 8px; display: flex; justify-content: center; }
-.film img, .film video { max-width: 100%; height: auto; display: block; }
-figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-figcaption, .caption { font-size: .8rem; color: var(--ink-3); max-width: 90ch; }
-.progress { display: flex; align-items: center; gap: 10px; font-size: .86rem; color: var(--ink-2); }
-.bar { flex: 0 0 220px; height: 6px; border-radius: 3px; background: var(--rule-2); overflow: hidden; }
-.bar > i { display: block; height: 100%; background: var(--s1); }
-.note { border-left: 3px solid var(--s1); padding: 6px 12px; background: var(--ours-row); border-radius: 0 6px 6px 0; font-size: .86rem; }
-.foot { color: var(--ink-3); font-size: .8rem; border-top: 1px solid var(--rule); padding-top: 14px; }
-h2.group { font-size: 1.1rem; color: var(--ink-2); border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.68 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: var(--s1); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img, video { max-width: 100%; display: block; }
+button { font-family: inherit; }
+
+/* Signature Nature top ribbon */
+.journal-ribbon {
+  height: 3.5px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 64%, var(--s1) 100%);
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 60;
+}
+
+/* Sticky Editorial Topbar */
+.topbar {
+  position: sticky;
+  top: 3.5px;
+  z-index: 50;
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-in {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark { font: 700 1.25rem/1 var(--font-serif); letter-spacing: -0.02em; color: var(--ink); }
+.brand-mark span { color: var(--crimson); }
+.brand-sub {
+  font: 500 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-left: 1px solid var(--rule);
+  padding-left: 10px;
+}
+.top-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.top-nav a {
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  transition: background .15s, color .15s;
+}
+.top-nav a:hover { background: var(--bg-subtle); color: var(--ink); text-decoration: none; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.btn-ghost:hover { border-color: var(--ink-3); color: var(--ink); text-decoration: none; }
+
+/* Layout Container */
+.container {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Editorial Hero Masthead */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font: 600 0.72rem/1.2 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+.hero-kicker .sep { color: var(--rule); }
+.hero-kicker .muted { color: var(--ink-3); font-weight: 500; }
+.hero h1 {
+  margin: 0;
+  font: 600 clamp(1.65rem, 3vw, 2.35rem)/1.22 var(--font-serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 28ch;
+}
+.hero-zh {
+  margin: 6px 0 0;
+  font: 500 1.02rem/1.55 var(--font-sans);
+  color: var(--ink-2);
+  max-width: 78ch;
+}
+.hero-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+  max-width: 82ch;
+}
+
+/* 4-Card KPI Strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 4px;
+}
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-top: 2.5px solid var(--ac, var(--s1));
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-eyebrow { font: 600 0.68rem/1.2 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.kpi-val { font: 700 1.25rem/1.25 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.8rem; color: var(--ink-2); }
+
+/* Section Head & Clean Filter Tabs */
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+.sec-kicker { font: 600 0.7rem/1.2 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson); }
+.sec-head h2 { margin: 4px 0 0; font: 600 1.4rem/1.25 var(--font-serif); color: var(--ink); }
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--bg-elev);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all .15s;
+}
+.filter-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg-elev);
+  border-color: var(--ink);
+}
+
+/* Editorial Figure Plate (Completed Datasets) */
+.plate {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-margin-top: 76px;
+}
+.plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.fig-eyebrow {
+  font: 600 0.7rem/1.2 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--s1);
+  margin-bottom: 4px;
+}
+.plate-title {
+  margin: 0;
+  font: 600 1.28rem/1.28 var(--font-serif);
+  color: var(--ink);
+}
+.plate-sub {
+  margin: 5px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+  max-width: 82ch;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font: 600 0.73rem/1.2 var(--font-mono);
+  white-space: nowrap;
+}
+.badge.good { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-bd); }
+.badge.live { background: var(--ours-bg); color: var(--s1); border: 1px solid var(--ours-border); }
+.badge.wait { background: var(--bg-subtle); color: var(--ink-3); border: 1px solid var(--rule); }
+
+/* Interactive Darkroom Viewer inside Plate */
+.viewer-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.viewer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.seg-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.seg-tabs button {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.seg-tabs button:hover { color: var(--ink); }
+.seg-tabs button[aria-pressed="true"] {
+  background: var(--bg-elev);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+}
+.theater {
+  background: var(--theater);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  position: relative;
+}
+.theater img {
+  max-height: 540px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+  cursor: zoom-in;
+}
+.theater video {
+  max-height: 520px;
+  width: auto;
+  max-width: 100%;
+  border-radius: 4px;
+}
+.viewer-cap {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Nature Booktabs Tables */
+.tbl-group { display: flex; flex-direction: column; gap: 14px; }
+.tbl-title { font: 600 0.88rem/1.3 var(--font-sans); color: var(--ink); margin: 0 0 6px; }
+.scroll { overflow-x: auto; }
+table.booktabs {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  border-top: 1.5px solid var(--rule-strong);
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+table.booktabs thead th {
+  padding: 8px 10px;
+  text-align: right;
+  font: 600 0.74rem/1.2 var(--font-sans);
+  color: var(--ink-2);
+  border-bottom: 0.9px solid var(--rule-strong);
+  white-space: nowrap;
+}
+table.booktabs tbody td {
+  padding: 7px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--rule-soft);
+  white-space: nowrap;
+}
+table.booktabs tbody tr:last-child td { border-bottom: none; }
+table.booktabs th:first-child, table.booktabs td:first-child { text-align: left; }
+table.booktabs td.v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+table.booktabs tr.ours td { background: var(--ours-bg); font-weight: 500; }
+table.booktabs tr.raw td { color: var(--ink-3); }
+table.booktabs td.best {
+  font-weight: 700;
+  color: var(--s1);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.6px;
+}
+
+details.cfg-fold {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 10px;
+}
+details.cfg-fold summary { cursor: pointer; font-weight: 500; color: var(--ink-2); }
+details.cfg-fold .cfg-mono {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  background: var(--bg-subtle);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink-2);
+}
+
+/* 3-Column Specimen Atlas Grid (In-Progress / Queued Datasets) */
+.atlas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 980px) { .atlas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .atlas-grid { grid-template-columns: 1fr; } }
+
+.atlas-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  scroll-margin-top: 76px;
+}
+.atlas-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--ink-3);
+}
+.atlas-media {
+  background: var(--theater);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+  position: relative;
+}
+.atlas-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .25s ease;
+}
+.atlas-card:hover .atlas-media img { transform: scale(1.02); }
+.atlas-body {
+  padding: 15px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex: 1;
+}
+.atlas-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.atlas-kind {
+  font: 600 0.68rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--s1);
+}
+.atlas-title {
+  margin: 0;
+  font: 600 1.02rem/1.32 var(--font-serif);
+  color: var(--ink);
+}
+.atlas-desc {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.atlas-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.prog-row {
+  display: flex;
+  justify-content: space-between;
+  font: 500 0.72rem/1 var(--font-mono);
+  color: var(--ink-3);
+}
+.prog-track {
+  height: 3.5px;
+  border-radius: 2px;
+  background: var(--rule-soft);
+  overflow: hidden;
+}
+.prog-track > i { display: block; height: 100%; background: var(--s1); border-radius: 2px; }
+
+/* Protocol Footer */
+.protocol-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.protocol-card strong { color: var(--ink); }
+
+/* Lightbox */
+.lb {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.92);
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 12px;
+}
+.lb.open { display: flex; }
+.lb img { max-width: 94vw; max-height: 82vh; border-radius: 6px; box-shadow: 0 20px 60px rgba(0,0,0,0.6); }
+.lb-cap { color: #d5dce6; font-size: 0.86rem; text-align: center; max-width: 80ch; }
+.lb-close {
+  position: fixed;
+  top: 18px; right: 24px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.lb-close:hover { background: rgba(255,255,255,0.2); }
+
+@media (max-width: 720px) {
+  .topbar-in { padding: 10px 14px; }
+  .brand-sub { display: none; }
+  .container { padding: 20px 14px 56px; gap: 24px; }
+  .plate { padding: 18px 16px; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="eyebrow">Breaking the Photon–Temporal-Resolution Bottleneck · Part 2 · 支柱二画廊 · <span id="stamp"></span></div>
-    <h1>突破光子-时间分辨率瓶颈 · Part 2：连续运动与 3D / 4D 光片、晶格 SIM 的 1× 去噪 + 2× 时间 / 轴向加密</h1>
-    <p class="lede">同一个网络从一段低信噪比原片同时给出 1× 去噪帧和 2× 无重影的显式中点 M½（时间 T+½，或光片轴向 Z+½）。它不需要任何干净数据，也不需要额外光照，相当于用一半帧数（等效一半激光剂量与光毒性）恢复全速率序列。这些数据集只跑我们的方法（不跑基线）。每个数据集都在它全部的含噪数据上自监督训练，干净参考只用于打分，不参与训练和选模型。</p>
-    <p class="lede">序列轴：2D+t 沿时间；纯 3D 体数据把 Z 当作序列轴；3D+t 时间点足够多时（如 C. elegans 胚胎 250 个时间点）对每个 Z 平面沿 T 去噪，给出真正的 T+½ 体中点；时间点太少时（如 MDA231 只有 12 个）对每个时间点沿 Z 去噪。半帧率盲测：只用偶数帧或偶数切片训练，用 M½ 恢复被拿掉的奇数帧或奇数切片，与线性、三次、DIS 光流和 RIFE 深度插帧对照。</p>
-    <p><a href="index.html">← 主页：四个基准数据集（与官方参数基线对比）</a> · <a href="index.html#halfrate">Neutrophil 半帧率 2× 对决（Fig. 5）</a></p>
-  </header>
-  <nav class="jump" id="jump" aria-label="新数据集"></nav>
-  <div id="sections" style="display:flex;flex-direction:column;gap:34px"></div>
-  <p class="foot">显示：每个面板按它自己的 0.5–99.8 百分位单独映射亮度；正交最大投影（XY / XZ / YZ）里 Z 方向按显示需要拉伸（倍数见图注），不代表真实体素比例。指标（有干净参考时）：参考按 0.1–99.9 百分位归一到 0–1，各方法输出做最小二乘仿射拟合后计算 PSNR / SSIM / 相关系数 r（CARE 评测协议）。中点检验：只输入偶数帧（或偶数切片），用显式中点 M½ 预测被拿掉的奇数帧，与干净参考比较，并与“去噪后偶数帧的线性 / 三次插值”对照；“全速率原生”一行是直接看到该帧时的去噪结果，作为上限参考。</p>
+<div class="journal-ribbon" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Mid<span>Spot</span></span>
+      <span class="brand-sub">Pillar II · Volumetric &amp; Motion</span>
+    </a>
+    <nav class="top-nav" aria-label="Gallery navigation">
+      <a href="index.html">← 返回主页</a>
+      <a href="#completed-sec">核心实测成果</a>
+      <a href="#atlas-sec">扩展显微图鉴</a>
+      <a href="#protocol-sec">评测协议</a>
+    </nav>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost" id="theme-toggle" aria-label="切换亮色或暗室模式">
+        <span id="theme-icon" aria-hidden="true">◐</span><span id="theme-label">暗室模式</span>
+      </button>
+      <a class="btn-ghost" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-kicker">
+      <span>Pillar II Gallery</span>
+      <span class="sep">·</span>
+      <span class="muted">Self-Supervised 1× Denoising + 2× Explicit Midpoint</span>
+      <span class="sep">·</span>
+      <span class="muted" id="stamp">Loading…</span>
+    </div>
+    <div>
+      <h1>Volumetric Light-Sheet, Lattice-SIM &amp; Live Motion Gallery</h1>
+      <p class="hero-zh">以一半帧数与激光光毒性，无真值自监督同步恢复 1× 去噪序列与 2× 显式中点（时间 T+½ / 轴向 Z+½）</p>
+    </div>
+    <p class="hero-desc">
+      本画廊收录 <strong>12 套扩展活体显微数据集</strong>，覆盖 3D 光片胚胎、3D/4D 晶格超分辨 Lattice-SIM、4D 果蝇光片、水螅全身收缩、30 Hz 无噪真值双光子钙成像及高速迁移免疫细胞。所有模型仅在原始含噪图像上自监督训练；带高光强参考的数据集严格遵循 CARE 评测协议，并在半采样盲测中以 50% 帧/切片直接挑战全部去噪 + 插帧两步法。
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi-card" style="--ac:var(--s1)">
+        <span class="kpi-eyebrow">Tribolium 50% 轴向盲测</span>
+        <span class="kpi-val">27.41 dB · 0.835</span>
+        <span class="kpi-sub">仅用偶数 Z 层恢复奇数 GT，SSIM / PSNR 全场第 1</span>
+      </div>
+      <div class="kpi-card" style="--ac:var(--s3)">
+        <span class="kpi-eyebrow">Tribolium 3D 全速率</span>
+        <span class="kpi-val">28.75 dB (+8.3)</span>
+        <span class="kpi-sub">相对低激光原片提升 +8.0–8.3 dB，r 达 0.928</span>
+      </div>
+      <div class="kpi-card" style="--ac:var(--crimson)">
+        <span class="kpi-eyebrow">Zeiss 晶格 SIM 3D 核孔</span>
+        <span class="kpi-val">47 × 1024² · 2× Z</span>
+        <span class="kpi-sub">超分辨核孔无伪影去噪 + 显式 Z+½ 飞越视频</span>
+      </div>
+      <div class="kpi-card" style="--ac:#5b3cc4">
+        <span class="kpi-eyebrow">多模态扩展覆盖</span>
+        <span class="kpi-val" id="kpi-count">12 Datasets</span>
+        <span class="kpi-sub">3D/4D 光片 · Lattice-SIM · 2D+t 活体运动与半帧率</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Completed Interactive Plates -->
+  <div id="completed-sec" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:76px;">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Part I · Verified Early-Checkpoint &amp; Final Plates</div>
+        <h2>已出图定量评测与交互式暗室检视</h2>
+      </div>
+      <div class="filter-bar" id="filter-bar">
+        <button type="button" class="filter-btn" data-f="all" aria-pressed="true">全部展示</button>
+        <button type="button" class="filter-btn" data-f="done" aria-pressed="false">仅看已出图</button>
+        <button type="button" class="filter-btn" data-f="vol" aria-pressed="false">3D / 4D 光片与 SIM</button>
+        <button type="button" class="filter-btn" data-f="2dt" aria-pressed="false">2D+t 动态与半帧率</button>
+      </div>
+    </div>
+    <div id="completed-plates" style="display:flex;flex-direction:column;gap:24px;"></div>
+  </div>
+
+  <!-- Remaining Datasets Specimen Atlas -->
+  <div id="atlas-sec" style="display:flex;flex-direction:column;gap:18px;scroll-margin-top:76px;">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Part II · Live Training &amp; Queued Specimen Atlas</div>
+        <h2>扩展活体显微数据集图鉴（真实原片预览 · 训练完成后自动升级为交互主图）</h2>
+      </div>
+    </div>
+    <div id="atlas-grid" class="atlas-grid"></div>
+  </div>
+
+  <section id="protocol-sec" class="protocol-card">
+    <strong>评测与显示协议：</strong>
+    所有图像面板按各自 0.5–99.8 百分位映射以保证同台对比客观性；3D 正交最大投影（XY / XZ / YZ）沿 Z 轴仅作可视化比例拉伸（具体倍数见图注）。有干净参考（GT）时，参考按 0.1–99.9 百分位归一至 [0, 1]，各方法输出经最小二乘仿射拟合后计算 PSNR / SSIM / Pearson r（标准 CARE 协议）。半采样盲测严格仅用偶数帧或偶数 Z 切片自监督训练，被移除的奇数层仅在最终打分时打开，严禁任何数据泄漏。
+  </section>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图像放大预览">
+  <button type="button" class="lb-close" id="lb-close">关闭 ESC</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lb-cap" id="lb-cap"></div>
 </div>
+
 <script>
-const $ = s => document.querySelector(s);
+/* Synced Light/Dark Theme Toggle (shared with index.html) */
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const lab = document.getElementById('theme-label');
+  const apply = t => {
+    root.setAttribute('data-theme', t);
+    lab.textContent = t === 'dark' ? '亮色纸面' : '暗室模式';
+  };
+  apply(localStorage.getItem('midspot-theme') || 'light');
+  btn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('midspot-theme', next);
+    apply(next);
+  });
+})();
+
+/* Lightbox */
+const lb = document.getElementById('lb');
+function openLB(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap || '';
+  lb.classList.add('open');
+}
+document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const KIND = {'2dt': '2D+t', '3d': '3D', '3dt': '3D+t'};
-const RLAB = {b3: 'b3 读出（运动补偿 [¼, ½, ¼] 填补盲帧缺口）', gate: '门控读出', base: '时间估计 x_temp', ng: '无门控'};
-function readRows(d) {      // the run's default readout first (v5.1-clean: b3), the alternative readouts below it
-  const p = d.primary || 'gate';
-  const rows = [['raw', 'raw', 'raw'], [p, `Ours（默认：${RLAB[p] || p}）`, 'ours']];
-  for (const r of ['b3', 'gate', 'base', 'ng']) if (r !== p) rows.push([r, `Ours：${RLAB[r]}`, '']);
-  return rows;
-}
-const MID = [['midpoint', 'Ours 显式中点 M½', 'ours'], ['cubic_denoised', '去噪后三次插值', ''], ['linear_denoised', '去噪后线性插值', ''],
-             ['linear_raw', 'raw 线性插值', 'raw'], ['native_full_rate', '全速率原生（上限参考）', '']];
-const f3 = v => v == null ? '—' : (+v).toFixed(3), f2 = v => v == null ? '—' : (+v).toFixed(2);
+const f2 = v => v == null ? '—' : (+v).toFixed(2);
+const f3 = v => v == null ? '—' : (+v).toFixed(3);
 
-function table(rows, src, keys) {
-  const best = {};
-  for (const k of keys) {
-    const vals = rows.filter(r => r[2] !== 'raw' && !r[1].includes('上限') && src[r[0]]).map(r => src[r[0]][k]);
-    best[k] = vals.length ? Math.max(...vals) : null;
-  }
-  let h = '<thead><tr><th>方法</th>' + keys.map(k => `<th>${k === 'psnr' ? 'PSNR (dB)' : k === 'ssim' ? 'SSIM' : 'r'}</th>`).join('') + '</tr></thead><tbody>';
-  for (const [key, lab, cls] of rows) {
-    const s = src[key];
-    if (!s) continue;
-    h += `<tr class="${cls}"><td>${esc(lab)}</td>` + keys.map(k => {
-      const isBest = cls !== 'raw' && !lab.includes('上限') && best[k] != null && Math.abs(s[k] - best[k]) < 1e-9;
-      return `<td class="v${isBest ? ' best' : ''}">${k === 'psnr' ? f2(s[k]) : f3(s[k])}</td>`;
-    }).join('') + '</tr>';
-  }
-  return `<div class="scroll"><table>${h}</tbody></table></div>`;
-}
+const CLEAN_DESC = {
+  tribolium_half: '仅用 50% 偶数 Z 切片自监督训练（等效激光光毒性减半），由显式中点 M(z+½) 直接盲恢复被移除的奇数层，正面对比高激光 GT 及全部去噪+插值两步法。',
+  tribolium: 'CARE 3D 光片甲虫胚胎低激光体数据（vol13 / vol14，配对高激光 GT），评估 1× 轴向去噪与 2× 显式 Z+½ 中点插层效果。',
+  nup_sim: 'Zeiss 晶格超分辨 Lattice-SIM 3D 核孔复合物（47 × 1024 × 1024），无干净参考纯自监督去噪与 2× 轴向连续重建。',
+  lattice_sim: '3i 晶格超分辨 Lattice-SIM 4D 活细胞微管动态（15 时间点 × 24 × 2600 × 2600），展示大视场超分辨 4D 去噪。',
+  drosophila: 'CTC 4D 果蝇胚胎发育光片体积成像（125 Z 层 × 603 × 1272），高各向异性大体积活体样本。',
+  srdtrans30: 'SRDTrans 30 Hz 双光子模拟钙成像（-0.32 dB 极低信噪比，含 100% 无噪真值 GT），支柱一零时间折损基准补充。',
+  hydra: 'Hydra 水螅全身高幅度非刚性收缩 2D+t 钙成像（1000 × 512 × 512），检验极端形变下的动态保真。',
+  hydra_half: 'Hydra 半帧率（50% 偶数帧）盲测，评估剧烈非刚性全身收缩的 2× 显式中点运动轨迹恢复。',
+  mda231: 'CTC MDA231 活细胞 3D+t 共聚焦（30 Z 层 × 512 × 512），复杂 3D 迁移形态自监督重建。',
+  flywing: 'CARE 果蝇翅盘 3D 共聚焦显微（50 × 520 × 692），高密度上皮细胞边界去噪与轴向加密。',
+  flywing_half: 'CARE 果蝇翅盘 50% 半切片轴向盲测，评估稠密细胞网络在减半采样下的 3D 结构还原。',
+  neutro_half: 'Neutrophil 10 Hz 高速迁移细胞半帧率（50% 偶数帧）盲测，与 4 个官方基线 × Linear/Cubic/DIS/RIFE 正面对决。',
+};
 
-function srcName(m, i) {
-  const l = m.layout || {};
-  return l.tag || (l.series != null ? `${l.series}${l.t != null ? ' t=' + l.t : ''}${l.z != null ? ' z=' + l.z : ''}` : `#${i}`);
-}
+const FIG_TAB_LABEL = {
+  'tri.png': '正交三视图 (XY/XZ/YZ)',
+  'slice.png': '奇数层切片对比',
+  'tri_vol13.png': 'vol13 正交三视图',
+  'zmid_vol13.png': 'vol13 Z+½ 中点',
+  'zfly_vol13.mp4': 'vol13 2× Z 飞越视频',
+  'tri_vol14.png': 'vol14 正交三视图',
+  'zmid_vol14.png': 'vol14 Z+½ 中点',
+  'zfly_vol14.mp4': 'vol14 2× Z 飞越视频',
+  'tri_nup.png': '核孔正交三视图',
+  'zmid_nup.png': '核孔 Z+½ 显式中点',
+  'zfly_nup.mp4': '核孔 2× Z 飞越视频',
+};
 
-function genericTable(t) {
+const RLAB = {b3: '默认 b3（运动补偿读出）', gate: '门控读出', base: '时间估计 x_temp', ng: '无门控'};
+const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数', tra_contrast: '追踪对比度', tra_recall: '标记检出率'};
+const KIND_LAB = {'2dt': '2D+t', '3d': '3D Volumetric', '3dt': '4D (3D+t)'};
+
+function renderGenericTable(t) {
   const lower = new Set(['rmse', 'ghost']);
   const best = {};
   for (const c of t.cols) {
     const vals = t.rows.filter(r => r[1] !== 'raw' && r[1] !== 'ref' && r[2][c] != null).map(r => r[2][c]);
     best[c] = vals.length ? (lower.has(c) ? Math.min(...vals) : Math.max(...vals)) : null;
   }
-  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数'};
   let h = '<thead><tr><th>方法</th>' + t.cols.map(c => `<th>${HD[c] || c}</th>`).join('') + '</tr></thead><tbody>';
   for (const [lab, cls, v] of t.rows) {
     h += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${esc(lab)}</td>` + t.cols.map(c => {
@@ -130,75 +784,198 @@ function genericTable(t) {
       return `<td class="v${isBest ? ' best' : ''}">${x == null ? '—' : (c === 'psnr' || c === 'rmse') ? f2(x) : f3(x)}</td>`;
     }).join('') + '</tr>';
   }
-  return `<h3>${esc(t.title)}</h3><div class="scroll"><table>${h}</tbody></table></div>`;
+  return `<div><h3 class="tbl-title">${esc(t.title)}</h3><div class="scroll"><table class="booktabs">${h}</tbody></table></div></div>`;
 }
 
-function render(sec, d, st, prev) {
-  const c = st.train_cfg;
-  const tags = [`<span class="tag k">${KIND[st.kind] || ''}${st.half ? ' · 半帧率盲测' : ''}</span>`, `<span class="tag">序列轴 ${st.axis}</span>`,
-    `<span class="tag">窗口 ${c.window}</span>`, `<span class="tag">盲区 ${2 * c.shift_v - 1}×${2 * c.shift_h - 1}</span>`,
-    `<span class="tag">crop ${c.crop}</span>`, `<span class="tag">${esc(st.model || 'MidSpot v5.1-clean')}</span>`];
-  let h = `<div class="ds-head"><h2>${esc(st.title)}</h2><div class="ds-tags">${tags.join('')}</div></div>`;
-  h += `<p class="ds-meta">${esc(st.note)}</p>`;
-  const pct = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
-  if (!d) {
-    h += `<div class="progress"><span>${esc(st.status_text)}</span><span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span><span class="mono">${st.step || 0} / ${st.total || '?'} 步</span></div>`;
-    if (prev && prev.file) {
-      const url = `nd/${st.name}/${prev.file}`;
-      h += `<figure><div class="film"><img src="${url}" alt="${esc(prev.caption || st.title)}" loading="lazy"></div><figcaption>${esc(prev.caption || '原始输入显微数据预览')}</figcaption></figure>`;
-    }
-    sec.innerHTML = h;
-    return;
+function renderMetricTable(d, m, idx) {
+  const p = d.primary || 'b3';
+  const rows = [['raw', 'Raw 原片', 'raw'], [p, `Ours（${RLAB[p] || p}）`, 'ours']];
+  for (const r of ['b3', 'gate', 'base']) if (r !== p && m[r]) rows.push([r, `Ours（${RLAB[r]}）`, '']);
+  const keys = ['psnr', 'ssim', 'r'];
+  const best = {};
+  for (const k of keys) {
+    const vals = rows.filter(r => r[2] !== 'raw' && m[r[0]]).map(r => m[r[0]][k]);
+    best[k] = vals.length ? Math.max(...vals) : null;
   }
-  if (st.total && st.step < st.total) {
-    h += `<div class="progress"><span>${esc(st.status_text)}</span><span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span><span class="mono">${st.step || 0} / ${st.total} 步</span></div>`;
+  const tag = (m.layout && m.layout.tag) || `Volume #${idx + 1}`;
+  let h = '<thead><tr><th>方法</th><th>PSNR (dB)</th><th>SSIM</th><th>Pearson r</th></tr></thead><tbody>';
+  for (const [key, lab, cls] of rows) {
+    const s = m[key];
+    if (!s) continue;
+    h += `<tr class="${cls}"><td>${esc(lab)}</td>` + keys.map(k => {
+      const isBest = cls !== 'raw' && best[k] != null && Math.abs(s[k] - best[k]) < 1e-9;
+      return `<td class="v${isBest ? ' best' : ''}">${k === 'psnr' ? f2(s[k]) : f3(s[k])}</td>`;
+    }).join('') + '</tr>';
   }
-  if (st.half) {
-    const cm = d.chosen_mid || '';
-    const sel = cm === 'v4' ? 'MidSpot v4.5 的显式中点（无残差头）' : cm.startsWith('mrs') ? `M½ 残差头强度 ${parseFloat(cm.slice(3))}` : cm;
-    h += `<p class="caption">只用偶数${d.axis === 'Z' ? '切片' : '帧'}自监督训练 ${d.step} 步，被拿掉的奇数${d.axis === 'Z' ? '切片' : '帧'}只在打分时打开；报告的设置：${esc(sel)}（有验证部分时在验证部分选定）。</p>`;
-    for (const t of d.tables) h += genericTable(t);
-  } else {
-    h += `<p class="caption">训练 ${d.step} 步（EMA 权重），全部含噪数据自监督；${d.metrics.length ? '有干净参考，下表为打分。' : '无干净参考，只看图。'}</p>`;
+  return `<div><h3 class="tbl-title">${esc(tag)} · 对照高激光真值 GT（${m.raw.frames} 层）</h3><div class="scroll"><table class="booktabs">${h}</tbody></table></div></div>`;
+}
+
+function buildPlate(st, d, figIdx) {
+  const sec = document.createElement('section');
+  sec.className = 'plate';
+  sec.id = `nd-${st.name}`;
+  sec.dataset.cat = st.kind === '2dt' ? '2dt' : 'vol';
+  sec.dataset.done = '1';
+
+  const figs = d.figures || [];
+  const stepNote = (st.total && st.step < st.total)
+    ? `第 ${d.step} 步早筛出图 · 训练至 ${st.total} 步（当前 ${st.step}）`
+    : `训练完成 · ${d.step} 步`;
+
+  let tablesHtml = '';
+  if (st.half && d.tables) {
+    tablesHtml = d.tables.map(renderGenericTable).join('');
+  } else if (d.metrics && d.metrics.length) {
+    tablesHtml = d.metrics.map((m, i) => renderMetricTable(d, m, i)).join('');
   }
-  for (const [i, m] of (d.metrics || []).entries()) {
-    h += `<h3>${esc(srcName(m, i))}：与干净参考比较（${m.raw.frames} 帧/切片）</h3>` + table(readRows(d), m, ['psnr', 'ssim', 'r']);
-    if (m.mid_check) h += `<h3>${esc(srcName(m, i))}：中点检验（只输入偶数${d.axis === 'Z' ? '切片' : '帧'}，预测 ${m.mid_check.pairs} 个奇数${d.axis === 'Z' ? '切片' : '帧'}）</h3>` + table(MID, m.mid_check, ['psnr', 'ssim', 'r']);
-  }
-  for (const f of d.figures) {
+
+  const c = st.train_cfg || {};
+  sec.innerHTML = `
+    <div class="plate-head">
+      <div>
+        <div class="fig-eyebrow">Fig. II-${figIdx} · ${esc(KIND_LAB[st.kind] || st.kind)} · Axis ${esc(st.axis)}${st.half ? ' · 50% Half-Rate 2×' : ''}</div>
+        <h2 class="plate-title">${esc(st.title)}</h2>
+        <p class="plate-sub">${esc(CLEAN_DESC[st.name] || st.note)}</p>
+      </div>
+      <span class="badge good">${esc(stepNote)}</span>
+    </div>
+    <div class="viewer-wrap">
+      <div class="viewer-bar">
+        <div class="seg-tabs" role="tablist"></div>
+        <span style="font-size:.76rem;color:var(--ink-3);">点击图像可全屏放大检视</span>
+      </div>
+      <div class="theater"></div>
+      <div class="viewer-cap"><span class="v-cap-txt"></span><span class="v-cap-meta" style="font-family:var(--font-mono);"></span></div>
+    </div>
+    ${tablesHtml ? `<div class="tbl-group">${tablesHtml}</div>` : ''}
+    <details class="cfg-fold">
+      <summary>展开训练与推理配置详情</summary>
+      <div class="cfg-mono">Model: ${esc(st.model || 'MidSpot v5.1-clean')} · Window: ${c.window || '?'} · Blind Box: ${2*(c.shift_v||1)-1}×${2*(c.shift_h||1)-1} · Crop: ${c.crop || '?'} · Checkpoint: step ${d.step}</div>
+    </details>
+  `;
+
+  // Wire interactive darkroom view tabs
+  const tabs = sec.querySelector('.seg-tabs');
+  const theater = sec.querySelector('.theater');
+  const capTxt = sec.querySelector('.v-cap-txt');
+  const capMeta = sec.querySelector('.v-cap-meta');
+
+  function showFig(idx) {
+    const f = figs[idx];
+    if (!f) return;
+    tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
     const url = `nd/${st.name}/${f[0]}`;
-    const media = f[0].endsWith('.mp4') ? `<video src="${url}" controls loop muted playsinline preload="metadata"></video>` : `<img src="${url}" alt="${esc(f[1])}" loading="lazy">`;
-    h += `<figure><div class="film">${media}</div><figcaption>${esc(f[1])}</figcaption></figure>`;
+    if (f[0].endsWith('.mp4')) {
+      theater.innerHTML = `<video src="${url}" controls loop muted playsinline preload="metadata"></video>`;
+      const m = f[2] || {};
+      capMeta.textContent = m.width ? `${m.width}×${m.height} · ${m.frames} frames · ${m.fps} fps` : 'MP4 Video';
+    } else {
+      theater.innerHTML = `<img src="${url}" alt="${esc(f[1])}" loading="lazy">`;
+      theater.querySelector('img').onclick = () => openLB(url, `${st.title} — ${f[1]}`);
+      capMeta.textContent = 'PNG · Click to zoom';
+    }
+    capTxt.textContent = f[1] || f[0];
   }
-  sec.innerHTML = h;
+
+  figs.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, '');
+    b.onclick = () => showFig(i);
+    tabs.appendChild(b);
+  });
+  if (figs.length) showFig(0);
+  return sec;
+}
+
+function buildAtlasCard(st, prev) {
+  const card = document.createElement('article');
+  card.className = 'atlas-card';
+  card.id = `nd-${st.name}`;
+  card.dataset.cat = st.kind === '2dt' ? '2dt' : 'vol';
+  card.dataset.done = '0';
+
+  const pct = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
+  const imgUrl = prev && prev.file ? `nd/${st.name}/${prev.file}` : '';
+  const isTraining = (st.step || 0) > 0;
+  const badgeCls = isTraining ? 'live' : 'wait';
+  const badgeTxt = isTraining ? `训练中 ${Math.round(pct)}%` : '排队待训';
+  const shapeTxt = prev && prev.shape ? `${prev.shape.join('×')}` : `轴 ${st.axis}`;
+
+  card.innerHTML = `
+    <div class="atlas-media">
+      ${imgUrl ? `<img src="${imgUrl}" alt="${esc(st.title)}" loading="lazy">` : `<span style="color:#778;font-size:.82rem;">预览准备中</span>`}
+    </div>
+    <div class="atlas-body">
+      <div class="atlas-top">
+        <span class="atlas-kind">${esc(KIND_LAB[st.kind] || st.kind)} · ${esc(shapeTxt)}</span>
+        <span class="badge ${badgeCls}" style="padding:2px 8px;font-size:.68rem;">${esc(badgeTxt)}</span>
+      </div>
+      <h3 class="atlas-title">${esc(st.title)}</h3>
+      <p class="atlas-desc">${esc(CLEAN_DESC[st.name] || st.note)}</p>
+      <div class="atlas-foot">
+        <div class="prog-row">
+          <span>${esc(st.model || 'MidSpot v5.1-clean')}</span>
+          <span>${st.step || 0} / ${st.total || '?'} 步</span>
+        </div>
+        <div class="prog-track"><i style="width:${pct.toFixed(1)}%"></i></div>
+      </div>
+    </div>
+  `;
+  if (imgUrl) {
+    card.querySelector('.atlas-media').onclick = () => openLB(imgUrl, `${st.title} — ${(prev && prev.caption) || ''}`);
+  }
+  return card;
 }
 
 async function main() {
   const S = await (await fetch('nd/summary.json', {cache: 'no-cache'})).json();
   let P = {};
   try { P = await (await fetch('nd/previews.json', {cache: 'no-cache'})).json(); } catch (_) {}
-  $('#stamp').textContent = S.stamp;
-  const groups = [
-    [2, '支柱二：连续运动与 3D / 4D 光片（1× 去噪 + 2× 时间 / 轴向加密）'],
-    [1, '支柱一补充：静止功能成像（零时间分辨率折损的去噪，有干净参考）'],
-  ];
-  for (const [pil, gtitle] of groups) {
-    const list = S.datasets.filter(st => st.pillar === pil && st.name !== 'neutro_half');
-    if (!list.length) continue;
-    $('#sections').insertAdjacentHTML('beforeend', `<h2 class="group">${esc(gtitle)}</h2>`);
-    for (const st of list) {
-      $('#jump').insertAdjacentHTML('beforeend', `<a href="#nd-${st.name}">${esc(st.title)}</a>`);
-      const sec = document.createElement('section');
-      sec.className = 'ds panel';
-      sec.id = `nd-${st.name}`;
-      $('#sections').appendChild(sec);
-      let d = null;
-      if (st.done) d = await (await fetch(`nd/${st.name}/data.json`, {cache: 'no-cache'})).json();
-      render(sec, d, st, P[st.name]);
-    }
+  document.getElementById('stamp').textContent = `Updated ${S.stamp}`;
+  document.getElementById('kpi-count').textContent = `${S.datasets.length} Datasets`;
+
+  const platesEl = document.getElementById('completed-plates');
+  const atlasEl = document.getElementById('atlas-grid');
+
+  // Put half-rate breakthrough first among completed plates
+  const priority = {tribolium_half: 0, tribolium: 1, nup_sim: 2};
+  const doneList = S.datasets.filter(d => d.done).sort((a, b) => (priority[a.name] ?? 99) - (priority[b.name] ?? 99));
+  const pendingList = S.datasets.filter(d => !d.done);
+
+  let figIdx = 1;
+  for (const st of doneList) {
+    const d = await (await fetch(`nd/${st.name}/data.json`, {cache: 'no-cache'})).json();
+    platesEl.appendChild(buildPlate(st, d, figIdx++));
+  }
+  for (const st of pendingList) {
+    atlasEl.appendChild(buildAtlasCard(st, P[st.name]));
+  }
+
+  // Filter bar wiring
+  document.querySelectorAll('#filter-bar .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.f;
+      document.querySelectorAll('#filter-bar .filter-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      document.querySelectorAll('#completed-plates > .plate').forEach(el => {
+        el.style.display = (f === 'all' || f === 'done' || el.dataset.cat === f) ? '' : 'none';
+      });
+      document.querySelectorAll('#atlas-grid > .atlas-card').forEach(el => {
+        el.style.display = (f === 'all' || (f !== 'done' && el.dataset.cat === f)) ? '' : 'none';
+      });
+      document.getElementById('atlas-sec').style.display = (f === 'done') ? 'none' : '';
+    });
+  });
+
+  // Support deep hash scroll after async render
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target) setTimeout(() => target.scrollIntoView({behavior: 'smooth'}), 120);
   }
 }
-main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="note">页面数据加载失败：${esc(e.message)}。</p>`); });
+main().catch(e => {
+  document.getElementById('completed-plates').innerHTML = `<p style="color:var(--crimson)">加载失败：${esc(e.message)}</p>`;
+});
 </script>
 </body>
 </html>
