@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 16:05 UTC",
+ "stamp": "2026-12-03 18:35 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -197,7 +197,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 1000,
+   "step": 8300,
    "total": 16000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -270,15 +270,16 @@
     "shift_v": 1,
     "shift_h": 1,
     "keep_artifacts": true,
-    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
    },
-   "step": 0,
+   "step": 7900,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
-   "status_text": "排队中（等 GPU 0-3 显存余量）"
+   "status_text": "训练中"
   },
   {
    "name": "celegans",
@@ -292,18 +293,21 @@
     "crop": 96,
     "batch": 2,
     "updates": 16000,
-    "shift_v": 5,
+    "shift_v": 9,
     "shift_h": 1,
     "keep_artifacts": true,
-    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "shift_v_note": "9 (Director 2026-12-03, landslide campaign): background noise of consecutive-frame differences is vertically correlated to lag 7 (r = 0.90/0.69/0.46/0.26/0.12/0.04/0.01 at lags 1-7, ~0 from lag 8); the measured-threshold value 5 leaked lags 6-7",
+    "shift_h_note": "2 (Director v6 table; measured dark-50% R(0,+-1) = +0.005, R(1..3,+-1) up to +0.009: shift_h 1 leaked)",
+    "arch": "clean"
    },
-   "step": 0,
+   "step": 5700,
    "total": 16000,
    "done": false,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "排队中（等 GPU 0-3 显存余量）"
+   "status_text": "训练中"
   },
   {
    "name": "neutro_half",
@@ -323,7 +327,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "v4.5"
    },
-   "step": 5100,
+   "step": 8200,
    "total": 16000,
    "done": false,
    "model": "MidSpot v4.5",
