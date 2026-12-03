@@ -17,7 +17,7 @@
    "Z fly-through at 2x axial sampling",
    {
     "crf": 22,
-    "bytes": 2658709,
+    "bytes": 2678313,
     "width": 670,
     "height": 412,
     "fps": 8,
@@ -37,7 +37,7 @@
    "Z fly-through at 2x axial sampling",
    {
     "crf": 22,
-    "bytes": 7233394,
+    "bytes": 7316733,
     "width": 978,
     "height": 980,
     "fps": 8,
@@ -58,7 +58,7 @@
   "keep_artifacts": true,
   "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
  },
- "step": 5000,
+ "step": 12000,
  "metrics": [
   {
    "k": 0,
@@ -78,27 +78,27 @@
     "frames": 48
    },
    "b3": {
-    "psnr": 28.752,
-    "ssim": 0.7292,
-    "r": 0.9283,
+    "psnr": 29.301,
+    "ssim": 0.7741,
+    "r": 0.9371,
     "frames": 48
    },
    "gate": {
-    "psnr": 28.147,
-    "ssim": 0.7615,
-    "r": 0.9171,
+    "psnr": 28.741,
+    "ssim": 0.7888,
+    "r": 0.9282,
     "frames": 48
    },
    "base": {
-    "psnr": 28.147,
-    "ssim": 0.7615,
-    "r": 0.9171,
+    "psnr": 28.741,
+    "ssim": 0.7888,
+    "r": 0.9282,
     "frames": 48
    },
    "ng": {
-    "psnr": 21.644,
-    "ssim": 0.2301,
-    "r": 0.5385,
+    "psnr": 21.657,
+    "ssim": 0.2285,
+    "r": 0.5405,
     "frames": 48
    }
   },
@@ -120,26 +120,26 @@
     "frames": 45
    },
    "b3": {
-    "psnr": 28.687,
-    "ssim": 0.7582,
-    "r": 0.9219,
+    "psnr": 29.039,
+    "ssim": 0.8215,
+    "r": 0.9282,
     "frames": 45
    },
    "gate": {
-    "psnr": 28.051,
-    "ssim": 0.7456,
-    "r": 0.909,
+    "psnr": 28.462,
+    "ssim": 0.8249,
+    "r": 0.9176,
     "frames": 45
    },
    "base": {
-    "psnr": 28.051,
-    "ssim": 0.7456,
-    "r": 0.909,
+    "psnr": 28.462,
+    "ssim": 0.8249,
+    "r": 0.9176,
     "frames": 45
    },
    "ng": {
     "psnr": 21.781,
-    "ssim": 0.2348,
+    "ssim": 0.2354,
     "r": 0.5137,
     "frames": 45
    }
