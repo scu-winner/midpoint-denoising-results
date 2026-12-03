@@ -1,0 +1,43 @@
+{
+ "name": "nup_sim",
+ "kind": "3d",
+ "axis": "Z",
+ "note": "Zeiss lattice-SIM nuclear pores (561 nm), one 3D SIM volume, denoised along Z | noisy frames only for training",
+ "figures": [
+  [
+   "tri_nup.png",
+   "orthogonal MIPs, Z x5 (display)"
+  ],
+  [
+   "zmid_nup.png",
+   "explicit Z+1/2 axial midpoint"
+  ],
+  [
+   "zfly_nup.mp4",
+   "Z fly-through at 2x axial sampling",
+   {
+    "crf": 22,
+    "bytes": 1381144,
+    "width": 1030,
+    "height": 538,
+    "fps": 8,
+    "frames": 93
+   }
+  ]
+ ],
+ "primary": "b3",
+ "arch": "clean",
+ "train_cfg": {
+  "window": 16,
+  "time_margin": 1,
+  "crop": 128,
+  "batch": 4,
+  "updates": 12000,
+  "shift_v": 3,
+  "shift_h": 3,
+  "keep_artifacts": true,
+  "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+ },
+ "step": 5000,
+ "metrics": []
+}
