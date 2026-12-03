@@ -271,7 +271,7 @@ button, select { font-family: inherit; }
   text-wrap: balance;
 }
 .hero-zh {
-  margin: -6px 0 0;
+  margin: 10px 0 0;
   font: 600 clamp(1.05rem, 1.8vw, 1.3rem)/1.45 var(--font-serif);
   color: var(--ink-2);
 }
@@ -588,10 +588,6 @@ table.booktabs td.v, .num, .mono {
 table.booktabs td.best {
   font-weight: 700;
   color: var(--s1);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--s1);
 }
 .mname { display: inline-flex; align-items: center; gap: 8px; }
 .verdict {
@@ -1230,7 +1226,7 @@ select.ui-select {
     <div class="hero-links">
       <a class="pill-btn primary" href="#microscopy">↓ 微观显微定量评测（4 项）</a>
       <a class="pill-btn cobalt" href="#cross-scale">✦ 跨尺度动态噪声图鉴（6 项）</a>
-      <a class="pill-btn cobalt" href="new.html">◆ 支柱二：12 套新显微数据集画廊（Tribolium / Lattice-SIM 等已上线）</a>
+      <a class="pill-btn cobalt" href="new.html">◆ 支柱二画廊：12 套 3D / 4D 新数据集</a>
       <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">源代码仓库 GitHub ↗</a>
       <a class="pill-btn" href="#citation">❝ BibTeX 引用</a>
     </div>
@@ -1238,7 +1234,7 @@ select.ui-select {
     <!-- 4-Scale Panorama Cards -->
     <div class="scale-grid" aria-label="Cross-scale benchmark panorama">
       <a class="scale-card" href="#microscopy" style="--sc-color:var(--sc-micro)">
-        <div class="sc-eyebrow"><span>Scale I · Microscopy</span><span class="sc-badge">4 基准 + 12 新数据集</span></div>
+        <div class="sc-eyebrow"><span>Scale I · Microscopy</span><span class="sc-badge">4 基准 · 12 新集</span></div>
         <h3>微观 · 活体显微成像</h3>
         <p>斑马鱼 OT 钙成像 · 双光子电压 <code>v2p</code> · FAST 1 kHz 单细胞电压 · 10 Hz 中性粒细胞快速迁移</p>
       </a>
@@ -1355,12 +1351,14 @@ select.ui-select {
       <p>包含双光子/宽场钙成像、千赫兹级单细胞与双光子电压成像及高速运动中性粒细胞。每个数据集提供交互式卷帘对比、同步倍速视频、静帧与 x–t 轨迹矩阵及可悬停读数的 SVG 曲线。</p>
     </div>
 
-    <nav class="subnav" aria-label="Microscopy datasets">
-      <div class="subnav-links" id="jump"></div>
-      <a class="filter-btn" href="#cross-scale">跳至跨尺度图鉴（6 项）↓</a>
-    </nav>
+    <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
+      <nav class="subnav" aria-label="Microscopy datasets">
+        <div class="subnav-links" id="jump"></div>
+        <a class="filter-btn" href="#cross-scale">跳至跨尺度图鉴（6 项）↓</a>
+      </nav>
 
-    <div id="sections" style="display:flex; flex-direction:column; gap:30px;"></div>
+      <div id="sections" style="display:flex; flex-direction:column; gap:30px;"></div>
+    </div>
 
     <!-- Fig. 5: Neutrophil half-rate blind recovery (pillar II flagship) -->
     <section class="plate" id="halfrate" aria-labelledby="h-half">
@@ -2429,6 +2427,22 @@ main().catch(e => {
       }
       grid.innerHTML = out;
     }
+    // If Fig. 5 (neutro_half) is still training, show its real specimen preview in a darkroom frame
+    const nh = S.datasets.find(d => d.name === 'neutro_half');
+    const hb = document.getElementById('half-body');
+    const hst = document.getElementById('half-status');
+    if (nh && !nh.done && hb && !hb.querySelector('img, table') && P.neutro_half && P.neutro_half.file) {
+      const pct = nh.total ? Math.round(100 * (nh.step || 0) / nh.total) : 0;
+      if (hst && nh.step) hst.textContent = `训练中 ${nh.step} / ${nh.total} 步 (${pct}%)`;
+      hb.innerHTML = `<div style="background:var(--theater);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;">
+          <img src="nd/neutro_half/${e(P.neutro_half.file)}" alt="Neutrophil half-rate specimen preview" style="max-height:280px;width:auto;max-width:100%;object-fit:contain;border-radius:4px;" loading="lazy">
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.82rem;color:var(--ink-2);">
+          <span>当前预览：10 Hz 迁移中性粒细胞原片与时空轨迹（仅用偶数帧 raw[0::2] 训练中，完成后自动替换为 4 基线 × Linear/Cubic/DIS/RIFE 全量对决表与局部放大图）</span>
+          <a href="new.html#nd-neutro_half" style="font-weight:500;white-space:nowrap;">在画廊中查看进度 →</a>
+        </div>`;
+    }
+
     // Add compact pill summary for the remaining datasets right below the 3 hero cards
     const rest = S.datasets.filter(d => !['tribolium_half', 'tribolium', 'nup_sim', 'neutro_half'].includes(d.name));
     if (grid && rest.length) {

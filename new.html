@@ -436,9 +436,6 @@ table.booktabs tr.raw td { color: var(--ink-3); }
 table.booktabs td.best {
   font-weight: 700;
   color: var(--s1);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1.6px;
 }
 
 details.cfg-fold {
@@ -496,7 +493,8 @@ details.cfg-fold .cfg-mono {
 .atlas-media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 6px;
   transition: transform .25s ease;
 }
 .atlas-card:hover .atlas-media img { transform: scale(1.02); }
@@ -654,7 +652,7 @@ details.cfg-fold .cfg-mono {
       <div class="kpi-card" style="--ac:var(--crimson)">
         <span class="kpi-eyebrow">Zeiss 晶格 SIM 3D 核孔</span>
         <span class="kpi-val">47 × 1024² · 2× Z</span>
-        <span class="kpi-sub">超分辨核孔无伪影去噪 + 显式 Z+½ 飞越视频</span>
+        <span class="kpi-sub">超分辨核孔无伪影去噪与 2× Z+½ 飞越重建</span>
       </div>
       <div class="kpi-card" style="--ac:#5b3cc4">
         <span class="kpi-eyebrow">多模态扩展覆盖</span>
@@ -664,18 +662,23 @@ details.cfg-fold .cfg-mono {
     </div>
   </section>
 
+  <!-- Global Gallery Filter Bar -->
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+    <span style="font:600 .74rem/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);">Filter Gallery · 按模态与进展筛选</span>
+    <div class="filter-bar" id="filter-bar">
+      <button type="button" class="filter-btn" data-f="all" aria-pressed="true">全部展示</button>
+      <button type="button" class="filter-btn" data-f="done" aria-pressed="false">仅看已出图</button>
+      <button type="button" class="filter-btn" data-f="vol" aria-pressed="false">3D / 4D 光片与 SIM</button>
+      <button type="button" class="filter-btn" data-f="2dt" aria-pressed="false">2D+t 动态与半帧率</button>
+    </div>
+  </div>
+
   <!-- Completed Interactive Plates -->
   <div id="completed-sec" style="display:flex;flex-direction:column;gap:22px;scroll-margin-top:76px;">
     <div class="sec-head">
       <div>
         <div class="sec-kicker">Part I · Verified Early-Checkpoint &amp; Final Plates</div>
         <h2>已出图定量评测与交互式暗室检视</h2>
-      </div>
-      <div class="filter-bar" id="filter-bar">
-        <button type="button" class="filter-btn" data-f="all" aria-pressed="true">全部展示</button>
-        <button type="button" class="filter-btn" data-f="done" aria-pressed="false">仅看已出图</button>
-        <button type="button" class="filter-btn" data-f="vol" aria-pressed="false">3D / 4D 光片与 SIM</button>
-        <button type="button" class="filter-btn" data-f="2dt" aria-pressed="false">2D+t 动态与半帧率</button>
       </div>
     </div>
     <div id="completed-plates" style="display:flex;flex-direction:column;gap:24px;"></div>
@@ -766,7 +769,7 @@ const FIG_TAB_LABEL = {
   'zfly_nup.mp4': '核孔 2× Z 飞越视频',
 };
 
-const RLAB = {b3: '默认 b3（运动补偿读出）', gate: '门控读出', base: '时间估计 x_temp', ng: '无门控'};
+const RLAB = {b3: '运动补偿读出 b3', gate: '门控读出', base: '时域主干估计', ng: '无门控读出'};
 const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数', tra_contrast: '追踪对比度', tra_recall: '标记检出率'};
 const KIND_LAB = {'2dt': '2D+t', '3d': '3D Volumetric', '3dt': '4D (3D+t)'};
 
@@ -790,7 +793,15 @@ function renderGenericTable(t) {
 function renderMetricTable(d, m, idx) {
   const p = d.primary || 'b3';
   const rows = [['raw', 'Raw 原片', 'raw'], [p, `Ours（${RLAB[p] || p}）`, 'ours']];
-  for (const r of ['b3', 'gate', 'base']) if (r !== p && m[r]) rows.push([r, `Ours（${RLAB[r]}）`, '']);
+  const seen = [];
+  if (m[p]) seen.push(m[p]);
+  for (const r of ['b3', 'gate', 'base']) {
+    if (r === p || !m[r]) continue;
+    const dup = seen.some(s => Math.abs((s.psnr ?? 0) - (m[r].psnr ?? 0)) < 1e-4 && Math.abs((s.ssim ?? 0) - (m[r].ssim ?? 0)) < 1e-4);
+    if (dup) continue;
+    seen.push(m[r]);
+    rows.push([r, `Ours（${RLAB[r]}）`, '']);
+  }
   const keys = ['psnr', 'ssim', 'r'];
   const best = {};
   for (const k of keys) {
@@ -866,7 +877,10 @@ function buildPlate(st, d, figIdx) {
     tabs.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-pressed', i === idx ? 'true' : 'false'));
     const url = `nd/${st.name}/${f[0]}`;
     if (f[0].endsWith('.mp4')) {
-      theater.innerHTML = `<video src="${url}" controls loop muted playsinline preload="metadata"></video>`;
+      const wantPoster = f[0].replace(/^zfly_/, 'tri_').replace(/\.mp4$/, '.png');
+      const posterFig = figs.find(x => x[0] === wantPoster) || figs.find(x => x[0].endsWith('.png'));
+      const posterAttr = posterFig ? ` poster="nd/${st.name}/${posterFig[0]}"` : '';
+      theater.innerHTML = `<video src="${url}"${posterAttr} controls loop muted playsinline preload="metadata"></video>`;
       const m = f[2] || {};
       capMeta.textContent = m.width ? `${m.width}×${m.height} · ${m.frames} frames · ${m.fps} fps` : 'MP4 Video';
     } else {
@@ -957,13 +971,19 @@ async function main() {
     btn.addEventListener('click', () => {
       const f = btn.dataset.f;
       document.querySelectorAll('#filter-bar .filter-btn').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      let visPlates = 0, visAtlas = 0;
       document.querySelectorAll('#completed-plates > .plate').forEach(el => {
-        el.style.display = (f === 'all' || f === 'done' || el.dataset.cat === f) ? '' : 'none';
+        const show = (f === 'all' || f === 'done' || el.dataset.cat === f);
+        el.style.display = show ? '' : 'none';
+        if (show) visPlates++;
       });
       document.querySelectorAll('#atlas-grid > .atlas-card').forEach(el => {
-        el.style.display = (f === 'all' || (f !== 'done' && el.dataset.cat === f)) ? '' : 'none';
+        const show = (f === 'all' || (f !== 'done' && el.dataset.cat === f));
+        el.style.display = show ? '' : 'none';
+        if (show) visAtlas++;
       });
-      document.getElementById('atlas-sec').style.display = (f === 'done') ? 'none' : '';
+      document.getElementById('completed-sec').style.display = visPlates ? '' : 'none';
+      document.getElementById('atlas-sec').style.display = visAtlas ? '' : 'none';
     });
   });
 
