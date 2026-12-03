@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Part 2 · 支柱二画廊 · MidSpot v5（仅 Ours）</title>
+<title>Part 2 · Breaking the Photon–Temporal-Resolution Bottleneck · 支柱二画廊（仅 Ours）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Serif+SC:wght@500;600&display=swap" media="print" onload="this.media='all'">
@@ -67,10 +67,10 @@ h2.group { font-size: 1.1rem; color: var(--ink-2); border-bottom: 1px solid var(
 <body>
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">midpoint 去噪 · Part 2 · 支柱二画廊 · <span id="stamp"></span></div>
-    <h1>Part 2 · 连续运动与 3D / 4D 光片：1× 去噪 + 2× 时间 / 轴向加密</h1>
-    <p class="lede">同一个网络从一段低信噪比原片同时给出 1× 去噪帧和 2× 显式中点 M½（时间 T+½，或光片轴向 Z+½），不需要任何干净数据，也不需要额外光照，相当于把所需激光剂量减半。这些数据集只跑我们的方法（不跑基线）。每个数据集都在它全部的含噪数据上自监督训练，干净参考只用于打分，不参与训练和选模型。</p>
-    <p class="lede">序列轴：2D+t 沿时间；纯 3D 体数据把 Z 当作序列轴；3D+t 时间点足够多时对每个 Z 平面沿 T 去噪（T+½ 体中点），时间点太少时（如 MDA231 只有 12 个）对每个时间点沿 Z 去噪。半帧率盲测：只用偶数帧或偶数切片训练，用 M½ 恢复被拿掉的奇数帧或奇数切片，与线性、三次、DIS 光流插值对照。</p>
+    <div class="eyebrow">Breaking the Photon–Temporal-Resolution Bottleneck · Part 2 · 支柱二画廊 · <span id="stamp"></span></div>
+    <h1>突破光子-时间分辨率瓶颈 · Part 2：连续运动与 3D / 4D 光片、晶格 SIM 的 1× 去噪 + 2× 时间 / 轴向加密</h1>
+    <p class="lede">同一个网络从一段低信噪比原片同时给出 1× 去噪帧和 2× 无重影的显式中点 M½（时间 T+½，或光片轴向 Z+½）。它不需要任何干净数据，也不需要额外光照，相当于用一半帧数（等效一半激光剂量与光毒性）恢复全速率序列。这些数据集只跑我们的方法（不跑基线）。每个数据集都在它全部的含噪数据上自监督训练，干净参考只用于打分，不参与训练和选模型。</p>
+    <p class="lede">序列轴：2D+t 沿时间；纯 3D 体数据把 Z 当作序列轴；3D+t 时间点足够多时（如 C. elegans 胚胎 250 个时间点）对每个 Z 平面沿 T 去噪，给出真正的 T+½ 体中点；时间点太少时（如 MDA231 只有 12 个）对每个时间点沿 Z 去噪。半帧率盲测：只用偶数帧或偶数切片训练，用 M½ 恢复被拿掉的奇数帧或奇数切片，与线性、三次、DIS 光流和 RIFE 深度插帧对照。</p>
     <p><a href="index.html">← 主页：四个基准数据集（与官方参数基线对比）</a> · <a href="index.html#halfrate">Neutrophil 半帧率 2× 对决（Fig. 5）</a></p>
   </header>
   <nav class="jump" id="jump" aria-label="新数据集"></nav>
@@ -81,7 +81,13 @@ h2.group { font-size: 1.1rem; color: var(--ink-2); border-bottom: 1px solid var(
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const KIND = {'2dt': '2D+t', '3d': '3D', '3dt': '3D+t'};
-const READ = [['raw', 'raw', 'raw'], ['gate', 'Ours（默认读出）', 'ours'], ['base', 'Ours：时间估计 x_temp', ''], ['ng', 'Ours：无门控', '']];
+const RLAB = {b3: 'b3 读出（运动补偿 [¼, ½, ¼] 填补盲帧缺口）', gate: '门控读出', base: '时间估计 x_temp', ng: '无门控'};
+function readRows(d) {      // the run's default readout first (v5.1-clean: b3), the alternative readouts below it
+  const p = d.primary || 'gate';
+  const rows = [['raw', 'raw', 'raw'], [p, `Ours（默认：${RLAB[p] || p}）`, 'ours']];
+  for (const r of ['b3', 'gate', 'base', 'ng']) if (r !== p) rows.push([r, `Ours：${RLAB[r]}`, '']);
+  return rows;
+}
 const MID = [['midpoint', 'Ours 显式中点 M½', 'ours'], ['cubic_denoised', '去噪后三次插值', ''], ['linear_denoised', '去噪后线性插值', ''],
              ['linear_raw', 'raw 线性插值', 'raw'], ['native_full_rate', '全速率原生（上限参考）', '']];
 const f3 = v => v == null ? '—' : (+v).toFixed(3), f2 = v => v == null ? '—' : (+v).toFixed(2);
@@ -131,7 +137,7 @@ function render(sec, d, st) {
   const c = st.train_cfg;
   const tags = [`<span class="tag k">${KIND[st.kind] || ''}${st.half ? ' · 半帧率盲测' : ''}</span>`, `<span class="tag">序列轴 ${st.axis}</span>`,
     `<span class="tag">窗口 ${c.window}</span>`, `<span class="tag">盲区 ${2 * c.shift_v - 1}×${2 * c.shift_h - 1}</span>`,
-    `<span class="tag">crop ${c.crop}</span>`];
+    `<span class="tag">crop ${c.crop}</span>`, `<span class="tag">${esc(st.model || 'MidSpot v5.1-clean')}</span>`];
   let h = `<div class="ds-head"><h2>${esc(st.title)}</h2><div class="ds-tags">${tags.join('')}</div></div>`;
   h += `<p class="ds-meta">${esc(st.note)}</p>`;
   if (!d) {
@@ -141,13 +147,15 @@ function render(sec, d, st) {
     return;
   }
   if (st.half) {
-    h += `<p class="caption">只用偶数${d.axis === 'Z' ? '切片' : '帧'}自监督训练 ${d.step} 步，被拿掉的奇数${d.axis === 'Z' ? '切片' : '帧'}只在打分时打开；M½ 的残差头强度 ${d.chosen_mrs} 在验证部分选定。</p>`;
+    const cm = d.chosen_mid || '';
+    const sel = cm === 'v4' ? 'MidSpot v4.5 的显式中点（无残差头）' : cm.startsWith('mrs') ? `M½ 残差头强度 ${parseFloat(cm.slice(3))}` : cm;
+    h += `<p class="caption">只用偶数${d.axis === 'Z' ? '切片' : '帧'}自监督训练 ${d.step} 步，被拿掉的奇数${d.axis === 'Z' ? '切片' : '帧'}只在打分时打开；报告的设置：${esc(sel)}（有验证部分时在验证部分选定）。</p>`;
     for (const t of d.tables) h += genericTable(t);
   } else {
     h += `<p class="caption">训练 ${d.step} 步（EMA 权重），全部含噪数据自监督；${d.metrics.length ? '有干净参考，下表为打分。' : '无干净参考，只看图。'}</p>`;
   }
   for (const [i, m] of (d.metrics || []).entries()) {
-    h += `<h3>${esc(srcName(m, i))}：与干净参考比较（${m.raw.frames} 帧/切片）</h3>` + table(READ, m, ['psnr', 'ssim', 'r']);
+    h += `<h3>${esc(srcName(m, i))}：与干净参考比较（${m.raw.frames} 帧/切片）</h3>` + table(readRows(d), m, ['psnr', 'ssim', 'r']);
     if (m.mid_check) h += `<h3>${esc(srcName(m, i))}：中点检验（只输入偶数${d.axis === 'Z' ? '切片' : '帧'}，预测 ${m.mid_check.pairs} 个奇数${d.axis === 'Z' ? '切片' : '帧'}）</h3>` + table(MID, m.mid_check, ['psnr', 'ssim', 'r']);
   }
   for (const f of d.figures) {

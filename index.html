@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MidSpot — Cross-Scale Explicit Midpoint-Aligned Self-Supervised Denoising</title>
+<title>MidSpot — Breaking the Photon–Temporal-Resolution Bottleneck in Live Microscopy</title>
 <meta name="description" content="Open-source project page and cross-scale benchmark for MidSpot: explicit midpoint-aligned self-supervised dynamic denoising across microscopy, macro video/remote sensing, medical 3D imaging, and astronomy/physics.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1213,18 +1213,18 @@ select.ui-select {
     <div class="hero-kicker">
       <span>Open-Source Project Page</span>
       <span class="sep">·</span>
-      <span class="muted">Self-Supervised Dynamic Denoising Benchmark</span>
+      <span class="muted">Photon–Temporal-Resolution Bottleneck in Live Microscopy</span>
       <span class="sep">·</span>
-      <span class="muted" id="stamp">MidSpot v4 · 2026</span>
+      <span class="muted" id="stamp">MidSpot v4 / v4.5 / v5.1 · 2026</span>
     </div>
 
     <div>
-      <h1>MidSpot: Explicit Midpoint-Aligned Self-Supervised Denoising Across Biological and Physical Scales</h1>
-      <p class="hero-zh">显式中点对齐的跨尺度自监督动态去噪 · 统一架构开源评测主页</p>
+      <h1>Breaking the Photon–Temporal-Resolution Bottleneck in Live Microscopy via Self-Supervised Explicit-Midpoint Recovery</h1>
+      <p class="hero-zh">突破活体显微成像的光子-时间分辨率瓶颈：无真值自监督去噪 × 2× 显式运动时间 / 轴向加密（等效激光光毒性减半）</p>
     </div>
 
     <p class="hero-abstract">
-      面向活体高速显微成像与多模态时空带噪数据，MidSpot 通过时间对称的奇偶双路 3D 特征网络、可训练的由粗到细中点对齐算子 <em>H</em> 以及噪声相关感知的盲点单帧读出，在仅使用原始带噪序列的全程自监督条件下，同时兼顾<strong>空间清晰度</strong>、<strong>毫秒级瞬态保真</strong>与<strong>运动中点重建</strong>。本页面同步公开活体显微 4 大基准与官方参数基线（SUPPORT、DeepCAD-RT、SRDTrans、FAST）的逐帧对比，以及涵盖<strong>宏观、中观与科学尺度</strong>的 6 套跨模态动态噪声数据图鉴。
+      MidSpot 只用原始带噪序列训练，不需要任何干净参考。时间对称的 3D 特征网络、可训练的由粗到细对齐算子 <em>H</em> 和噪声相关感知的盲点读出，让同一个网络同时给出两类结果。<strong>支柱一，静止的高速功能信号</strong>（FAST 1 kHz 电压、双光子电压、斑马鱼 OT 钙成像）：去噪时保住原生时间带宽，不展宽毫秒级尖峰、不引入相位滞后，也不在静止闪烁的细胞上“插出”帧间尖峰。<strong>支柱二，连续空间运动与 3D / 4D 光片、晶格 SIM</strong>：在 1× 去噪的同时给出 2× 无重影的显式中点 M<sub>t+½</sub> / M<sub>z+½</sub>，也就是用一半帧数（等效一半激光剂量）恢复全速率序列。支柱二的证据是半帧率盲测：模型只用偶数帧训练，与 (DeepCAD-RT / SRDTrans / SUPPORT / FAST) × (线性 / 三次 / DIS 光流 / RIFE 深度插帧) 的两步法逐帧比较。本页同步公开四个活体显微基准与官方参数基线的逐帧对比、支柱二画廊，以及 6 套跨尺度动态噪声数据图鉴。
     </p>
 
     <div class="hero-links">

@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 11:05 UTC",
+ "stamp": "2026-12-03 13:41 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -16,14 +16,16 @@
     "shift_v": 3,
     "shift_h": 3,
     "keep_artifacts": true,
-    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
    },
-   "step": 0,
+   "step": 5600,
    "total": 12000,
    "done": false,
+   "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "排队中（等 GPU 0-3 显存余量）"
+   "status_text": "训练中"
   },
   {
    "name": "tribolium_half",
@@ -40,14 +42,93 @@
     "shift_v": 3,
     "shift_h": 3,
     "keep_artifacts": true,
-    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
    },
-   "step": 100,
+   "step": 6200,
    "total": 12000,
-   "done": false,
+   "done": true,
+   "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
+   "status_text": "完成"
+  },
+  {
+   "name": "lattice_sim",
+   "title": "3i 晶格 SIM 活细胞微管（4D：15 个时间点 × 3D 体）",
+   "kind": "3dt",
+   "axis": "Z",
+   "note": "3i lattice-SIM live-cell microtubules (EMTB-mBaojin, 488 nm), 15 time points x 24 z x 2600 x 2600 (SIM reconstructions); 15 time points are too few for the T axis: each time point is denoised along Z (Z+1/2 axial midpoints) | noisy frames only for training",
+   "train_cfg": {
+    "window": 8,
+    "time_margin": 0,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 3,
+    "shift_h": 3,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
+   },
+   "step": 1400,
+   "total": 12000,
+   "done": false,
+   "model": "MidSpot v5.1-clean",
+   "half": false,
+   "pillar": 2,
    "status_text": "训练中"
+  },
+  {
+   "name": "nup_sim",
+   "title": "Zeiss 晶格 SIM 核孔（3D）",
+   "kind": "3d",
+   "axis": "Z",
+   "note": "Zeiss lattice-SIM nuclear pores (561 nm), one 3D SIM volume, denoised along Z | noisy frames only for training",
+   "train_cfg": {
+    "window": 16,
+    "time_margin": 1,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 3,
+    "shift_h": 3,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
+   },
+   "step": 4700,
+   "total": 12000,
+   "done": false,
+   "model": "MidSpot v5.1-clean",
+   "half": false,
+   "pillar": 2,
+   "status_text": "训练中"
+  },
+  {
+   "name": "drosophila",
+   "title": "CTC 果蝇胚胎光片（4D）",
+   "kind": "3dt",
+   "axis": "Z",
+   "note": "CTC Fluo-N3DL-DRO whole Drosophila embryo light-sheet, 3D+t | noisy frames only for training",
+   "train_cfg": {
+    "window": 56,
+    "time_margin": 3,
+    "crop": 96,
+    "batch": 2,
+    "updates": 12000,
+    "shift_v": 2,
+    "shift_h": 2,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 12000,
+   "done": false,
+   "model": "MidSpot v5.1-clean",
+   "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
   },
   {
    "name": "srdtrans30",
@@ -68,6 +149,7 @@
    "step": 0,
    "total": 16000,
    "done": false,
+   "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 1,
    "status_text": "排队中（等 GPU 0-3 显存余量）"
@@ -92,6 +174,7 @@
    "step": 0,
    "total": 16000,
    "done": false,
+   "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
    "status_text": "排队中（等 GPU 0-3 显存余量）"
@@ -116,6 +199,7 @@
    "step": 0,
    "total": 16000,
    "done": false,
+   "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
    "status_text": "排队中（等 GPU 0-3 显存余量）"
@@ -140,7 +224,58 @@
    "step": 0,
    "total": 12000,
    "done": false,
+   "model": "MidSpot v5.1-clean",
    "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "flywing",
+   "title": "CARE Flywing（3D）",
+   "kind": "3d",
+   "axis": "Z",
+   "note": "CARE Flywing low-SNR 3D stacks (condition C0, 24 stacks x 50 slices); the CARE GT is a 2D surface projection, so no 3D clean reference: half-rate scores use the withheld noisy slices (ranking only) | noisy frames only for training",
+   "train_cfg": {
+    "window": 24,
+    "time_margin": 1,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 1,
+    "shift_h": 1,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 12000,
+   "done": false,
+   "model": "MidSpot v5.1-clean",
+   "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "flywing_half",
+   "title": "Flywing 半切片轴向盲测（只用偶数 Z 层训练）",
+   "kind": "3d",
+   "axis": "Z",
+   "note": "CARE Flywing low-SNR 3D stacks (condition C0, 24 stacks x 50 slices); the CARE GT is a 2D surface projection, so no 3D clean reference: half-rate scores use the withheld noisy slices (ranking only) | even frames/slices only (50 %); odd ones withheld for scoring",
+   "train_cfg": {
+    "window": 8,
+    "time_margin": 0,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 1,
+    "shift_h": 1,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 12000,
+   "done": false,
+   "model": "MidSpot v5.1-clean",
+   "half": true,
    "pillar": 2,
    "status_text": "排队中（等 GPU 0-3 显存余量）"
   },
@@ -151,7 +286,7 @@
    "axis": "T",
    "note": "DeepCAD-RT neutrophils 01 LOW, even frames only (half frame rate / half dose); odd frames and HIGH withheld (scoring only)",
    "train_cfg": {
-    "window": 64,
+    "window": 128,
     "time_margin": 4,
     "crop": 96,
     "batch": 2,
@@ -159,11 +294,13 @@
     "shift_v": 1,
     "shift_h": 2,
     "keep_artifacts": false,
-    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "v4.5"
    },
-   "step": 100,
+   "step": 2000,
    "total": 16000,
    "done": false,
+   "model": "MidSpot v4.5",
    "half": true,
    "pillar": 2,
    "status_text": "训练中"
