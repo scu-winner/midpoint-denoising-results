@@ -1,0 +1,172 @@
+{
+ "stamp": "2026-12-03 11:05 UTC",
+ "datasets": [
+  {
+   "name": "tribolium",
+   "title": "CARE Tribolium 光片（3D · 有高光强 GT）",
+   "kind": "3d",
+   "axis": "Z",
+   "note": "CARE Tribolium LSFM low-laser stacks (self-supervised on both noisy stacks; GT for scoring) | noisy frames only for training",
+   "train_cfg": {
+    "window": 16,
+    "time_margin": 1,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 3,
+    "shift_h": 3,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 12000,
+   "done": false,
+   "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "tribolium_half",
+   "title": "Tribolium 半切片轴向盲测（只用偶数 Z 层训练）",
+   "kind": "3d",
+   "axis": "Z",
+   "note": "CARE Tribolium LSFM low-laser stacks (self-supervised on both noisy stacks; GT for scoring) | even frames/slices only (50 %); odd ones withheld for scoring",
+   "train_cfg": {
+    "window": 8,
+    "time_margin": 0,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 3,
+    "shift_h": 3,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 100,
+   "total": 12000,
+   "done": false,
+   "half": true,
+   "pillar": 2,
+   "status_text": "训练中"
+  },
+  {
+   "name": "srdtrans30",
+   "title": "SRDTrans 模拟双光子钙成像（30 Hz · 2D+t · 有干净参考）",
+   "kind": "2dt",
+   "axis": "T",
+   "note": "SRDTrans simulated two-photon calcium imaging, 30 Hz, -0.32 dB SNR; clean reference for scoring | noisy frames only for training",
+   "train_cfg": {
+    "window": 64,
+    "time_margin": 4,
+    "crop": 96,
+    "batch": 2,
+    "updates": 16000,
+    "shift_v": 1,
+    "shift_h": 1,
+    "keep_artifacts": false
+   },
+   "step": 0,
+   "total": 16000,
+   "done": false,
+   "half": false,
+   "pillar": 1,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "hydra",
+   "title": "Hydra 全身钙成像（2D+t）",
+   "kind": "2dt",
+   "axis": "T",
+   "note": "Hydra whole-animal calcium imaging (Animal3 sub1); no clean reference | noisy frames only for training",
+   "train_cfg": {
+    "window": 64,
+    "time_margin": 4,
+    "crop": 96,
+    "batch": 2,
+    "updates": 16000,
+    "shift_v": 1,
+    "shift_h": 1,
+    "keep_artifacts": false,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 16000,
+   "done": false,
+   "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "hydra_half",
+   "title": "Hydra 半帧率盲测（只用偶数帧训练）",
+   "kind": "2dt",
+   "axis": "T",
+   "note": "Hydra whole-animal calcium imaging (Animal3 sub1); no clean reference | even frames/slices only (50 %); odd ones withheld for scoring",
+   "train_cfg": {
+    "window": 64,
+    "time_margin": 4,
+    "crop": 96,
+    "batch": 2,
+    "updates": 16000,
+    "shift_v": 1,
+    "shift_h": 1,
+    "keep_artifacts": false,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 16000,
+   "done": false,
+   "half": true,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "mda231",
+   "title": "CTC MDA231 共聚焦（3D+t）",
+   "kind": "3dt",
+   "axis": "Z",
+   "note": "CTC Fluo-C3DL-MDA231 confocal 3D+t (12 time points / sequence); no clean reference | noisy frames only for training",
+   "train_cfg": {
+    "window": 8,
+    "time_margin": 0,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 1,
+    "shift_h": 2,
+    "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 0,
+   "total": 12000,
+   "done": false,
+   "half": false,
+   "pillar": 2,
+   "status_text": "排队中（等 GPU 0-3 显存余量）"
+  },
+  {
+   "name": "neutro_half",
+   "title": "Neutrophil 半帧率盲测（只用偶数帧训练）",
+   "kind": "2dt",
+   "axis": "T",
+   "note": "DeepCAD-RT neutrophils 01 LOW, even frames only (half frame rate / half dose); odd frames and HIGH withheld (scoring only)",
+   "train_cfg": {
+    "window": 64,
+    "time_margin": 4,
+    "crop": 96,
+    "batch": 2,
+    "updates": 16000,
+    "shift_v": 1,
+    "shift_h": 2,
+    "keep_artifacts": false,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+   },
+   "step": 100,
+   "total": 16000,
+   "done": false,
+   "half": true,
+   "pillar": 2,
+   "status_text": "训练中"
+  }
+ ]
+}

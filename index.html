@@ -472,6 +472,14 @@ button, select { font-family: inherit; }
 }
 @media (max-width: 980px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } }
+.pillars.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 760px) { .pillars.two { grid-template-columns: 1fr; } }
+.hprog { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; color: var(--ink-2); }
+.hprog .bar { width: 160px; height: 6px; border-radius: 3px; background: var(--rule-soft); overflow: hidden; display: inline-block; }
+.hprog .bar > i { display: block; height: 100%; background: var(--s1); }
+#half-body figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+#half-body figcaption { font-size: .8rem; color: var(--ink-3); }
+#half-body img, #half-body video { max-width: 100%; height: auto; display: block; border-radius: 6px; background: #000; }
 .pillar {
   background: var(--bg);
   border: 1px solid var(--rule);
@@ -1182,8 +1190,11 @@ select.ui-select {
     </a>
     <nav class="top-nav" aria-label="Primary navigation">
       <a href="#overview">方法与结论</a>
+      <a href="#pillars-sec">双支柱</a>
       <a href="#scoreboard-sec">汇总表</a>
       <a href="#microscopy">微观显微</a>
+      <a href="#halfrate">半帧率 2×</a>
+      <a href="new.html">支柱二画廊</a>
       <a href="#cross-scale">跨尺度图鉴</a>
       <a href="#citation">协议与引用</a>
     </nav>
@@ -1219,6 +1230,7 @@ select.ui-select {
     <div class="hero-links">
       <a class="pill-btn primary" href="#microscopy">↓ 微观显微定量评测（4 项）</a>
       <a class="pill-btn cobalt" href="#cross-scale">✦ 跨尺度动态噪声图鉴（6 项）</a>
+      <a class="pill-btn cobalt" href="new.html">◆ 支柱二：3D / 4D 光片 2× 时间 / 轴向加密画廊</a>
       <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">源代码仓库 GitHub ↗</a>
       <a class="pill-btn" href="#citation">❝ BibTeX 引用</a>
     </div>
@@ -1298,6 +1310,29 @@ select.ui-select {
     <div class="highlights-2col" id="findings"></div>
   </section>
 
+  <!-- ================= DUAL-PILLAR POSITIONING ================= -->
+  <section class="plate" id="pillars-sec" aria-labelledby="h-pillars">
+    <div class="fig-head">
+      <div>
+        <div class="fig-eyebrow">Dual-Pillar Positioning</div>
+        <h2 class="fig-title" id="h-pillars">两条主线：零时间折损的去噪 × 2× 时间 / 轴向加密</h2>
+      </div>
+      <span class="badge synth">同一网络 · 全程自监督</span>
+    </div>
+    <div class="pillars two">
+      <div class="pillar">
+        <span class="p-num">PILLAR I / STATIONARY ULTRAFAST FUNCTIONAL IMAGING</span>
+        <h4>零时间分辨率折损的自监督去噪</h4>
+        <p>FAST 1 kHz 单细胞电压、双光子电压 <code>v2p</code>、斑马鱼 OT 钙成像（另有带干净参考的 SRDTrans 30 Hz 模拟数据，见支柱二画廊页）。目标：1 ms 尖峰不展宽、零相位滞后，背景比空间 / Transformer 方法干净数倍。静止的闪烁细胞上不声称“插出”帧间尖峰。</p>
+      </div>
+      <div class="pillar">
+        <span class="p-num">PILLAR II / MOTION · 3D / 4D LIGHT-SHEET</span>
+        <h4>自监督去噪 + 2× 时间 / 轴向加密（激光剂量减半）</h4>
+        <p>Neutrophil（见下方 Fig. 5 半帧率对决）、Hydra、CARE Tribolium 光片、CTC 3D+t 等：同一个网络从一段低信噪比原片同时给出 1× 去噪帧和 2× 显式中点 M½（时间 T+½ 或光片轴向 Z+½）。<a href="new.html">支柱二画廊 →</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= TABLE 1: MICROSCOPY SCOREBOARD ================= -->
   <section class="plate" id="scoreboard-sec" aria-labelledby="h-score">
     <div class="fig-head">
@@ -1326,6 +1361,19 @@ select.ui-select {
     </nav>
 
     <div id="sections" style="display:flex; flex-direction:column; gap:30px;"></div>
+
+    <!-- Fig. 5: Neutrophil half-rate blind recovery (pillar II flagship) -->
+    <section class="plate" id="halfrate" aria-labelledby="h-half">
+      <div class="fig-head">
+        <div>
+          <div class="fig-eyebrow">Fig. 5 · Pillar II · Half-Rate Blind Recovery</div>
+          <h2 class="fig-title" id="h-half">Neutrophil 半帧率 2× 盲测对决</h2>
+        </div>
+        <span class="badge pending" id="half-status">训练中</span>
+      </div>
+      <p class="caption">只用偶数帧 raw[0::2] 自监督训练（模拟帧率或激光剂量减半，帧间位移翻倍；奇数帧和 HIGH 都不看），用显式中点 M½ 直接恢复被拿掉的奇数帧，再与 HIGH 的奇数帧比较。对手为两步法：raw 和四个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）的偶数帧，各配线性、三次（Catmull-Rom）和 DIS 光流对称插帧。四个基线在全部帧上训练过，占先。指标分全视野和高运动细胞 ROI 两组：RMSE、PSNR、SSIM、梯度相关和重影指数（0 = 运动完全补偿，1 = 前后两帧的简单叠加）。M½ 的设置在验证段 3900–4400 选定，结果在测试段 5600–6100 报告。</p>
+      <div id="half-body"><p class="caption">训练完成后这里给出量化表、局部放大和 x–t 轨迹对比。</p></div>
+    </section>
   </div>
 
   <!-- ================= PART II: CROSS-SCALE NOISY ATLAS ================= -->
@@ -2288,6 +2336,50 @@ async function main() {
 main().catch(e => {
   $('#sections').insertAdjacentHTML('beforeend', `<div class="status-banner">页面数据加载失败：${esc(e.message)}。请刷新重试。</div>`);
 });
+</script>
+<script>
+/* Fig. 5 Neutrophil half-rate showdown: live training progress (nd/summary.json); tables + figures when finished */
+(async () => {
+  const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数'};
+  const lower = new Set(['rmse', 'ghost']);
+  const fmt = (c, x) => x == null ? '—' : (c === 'psnr' || c === 'rmse') ? (+x).toFixed(2) : (+x).toFixed(3);
+  function tbl(t) {
+    const best = {};
+    for (const c of t.cols) {
+      const v = t.rows.filter(r => r[1] !== 'raw' && r[2][c] != null).map(r => r[2][c]);
+      best[c] = v.length ? (lower.has(c) ? Math.min(...v) : Math.max(...v)) : null;
+    }
+    let h = '<thead><tr><th>方法</th>' + t.cols.map(c => `<th>${HD[c] || c}</th>`).join('') + '</tr></thead><tbody>';
+    for (const [lab, cls, v] of t.rows) {
+      h += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${e(lab)}</td>` + t.cols.map(c =>
+        `<td class="v${cls !== 'raw' && v[c] != null && best[c] != null && Math.abs(v[c] - best[c]) < 1e-9 ? ' best' : ''}">${fmt(c, v[c])}</td>`).join('') + '</tr>';
+    }
+    return `<h3 class="fig-title" style="font-size:1.02rem">${e(t.title)}</h3><div class="scroll"><table class="booktabs compact">${h}</tbody></table></div>`;
+  }
+  try {
+    const S = await (await fetch('nd/summary.json', {cache: 'no-cache'})).json();
+    const st = S.datasets.find(d => d.name === 'neutro_half');
+    if (!st) return;
+    const p = st.total ? Math.min(100, 100 * st.step / st.total) : 0;
+    const badge = document.getElementById('half-status');
+    if (!st.done) {
+      badge.outerHTML = `<span class="hprog">${e(st.status_text)} <span class="bar"><i style="width:${p.toFixed(1)}%"></i></span> ${st.step} / ${st.total} 步 · ${e(S.stamp)}</span>`;
+      return;
+    }
+    badge.textContent = `更新于 ${S.stamp}`;
+    badge.className = 'badge native';
+    const d = await (await fetch('nd/neutro_half/data.json', {cache: 'no-cache'})).json();
+    let h = d.summary ? `<p class="caption">${e(d.summary)}</p>` : '';
+    for (const t of d.tables) h += tbl(t);
+    for (const f of d.figures) {
+      const url = `nd/neutro_half/${f[0]}`;
+      const m = f[0].endsWith('.mp4') ? `<video src="${url}" controls loop muted playsinline preload="metadata"></video>` : `<img src="${url}" alt="${e(f[1])}" loading="lazy">`;
+      h += `<figure>${m}<figcaption>${e(f[1])}</figcaption></figure>`;
+    }
+    document.getElementById('half-body').innerHTML = h;
+  } catch (err) { /* the plate keeps its placeholder text */ }
+})();
 </script>
 </body>
 </html>
