@@ -264,10 +264,10 @@ button, select { font-family: inherit; }
 .hero-kicker .muted { color: var(--ink-3); font-weight: 500; }
 .hero h1 {
   margin: 0;
-  font: 600 clamp(1.9rem, 3.4vw, 2.7rem)/1.18 var(--font-serif);
+  font: 600 clamp(1.85rem, 3.2vw, 2.55rem)/1.2 var(--font-serif);
   letter-spacing: -0.02em;
   color: var(--ink);
-  max-width: 34ch;
+  max-width: 44ch;
   text-wrap: balance;
 }
 .hero-zh {
@@ -350,18 +350,22 @@ button, select { font-family: inherit; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 0.68rem/1 var(--font-mono);
-  letter-spacing: 0.09em;
+  gap: 6px;
+  font: 600 0.67rem/1 var(--font-mono);
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--sc-color);
+  white-space: nowrap;
 }
 .scale-card .sc-badge {
-  font-size: 0.66rem;
-  padding: 2px 6px;
+  font-size: 0.65rem;
+  padding: 2px 7px;
   border-radius: 999px;
   background: var(--bg-elev);
   border: 1px solid var(--rule);
   color: var(--ink-2);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .scale-card h3 {
   margin: 0;
@@ -456,7 +460,7 @@ button, select { font-family: inherit; }
   flex-direction: column;
   gap: 20px;
   min-width: 0;
-  scroll-margin-top: 116px;
+  scroll-margin-top: 132px;
 }
 .plate[hidden], .cs-card[hidden] { display: none !important; }
 
@@ -563,6 +567,10 @@ table.booktabs th:first-child,
 table.booktabs td:first-child { text-align: left; }
 table.booktabs th.tl, table.booktabs td.tl { text-align: left; }
 table.booktabs th.tc, table.booktabs td.tc { text-align: center; }
+table.booktabs.compact { font-size: 0.81rem; }
+table.booktabs.compact thead th { padding: 8px 8px; font-size: 0.72rem; }
+table.booktabs.compact tbody td { padding: 7px 8px; }
+table.booktabs.compact td.wrap { white-space: normal; line-height: 1.38; min-width: 185px; max-width: 265px; }
 table.booktabs tr.ours td { background: var(--ours-bg); font-weight: 500; }
 table.booktabs tr.raw td { color: var(--ink-3); }
 table.booktabs td.v, .num, .mono {
@@ -746,9 +754,14 @@ table.booktabs td.best {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
-@media (max-width: 960px) { .visual-stage { grid-template-columns: 1fr; } }
+.visual-stage.cs-stage {
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.48fr);
+}
+@media (max-width: 960px) {
+  .visual-stage, .visual-stage.cs-stage { grid-template-columns: 1fr; }
+}
 
 .stage-box {
   background: var(--theater);
@@ -797,22 +810,30 @@ table.booktabs td.best {
 }
 
 /* Interactive Before/After Curtain Slider */
+.curtain-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  background: #000;
+  border-radius: 6px;
+  overflow: hidden;
+}
 .curtain-wrap {
   position: relative;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #000;
   user-select: none;
   touch-action: none;
   cursor: ew-resize;
-  display: grid;
-  place-items: center;
 }
 .curtain-wrap img.c-base {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 290px;
+  object-fit: contain;
   pointer-events: none;
 }
 .curtain-wrap img.c-top {
@@ -868,10 +889,12 @@ table.booktabs td.best {
 
 /* Video Theater */
 .film-inner {
+  flex: 1;
   background: #000;
   border-radius: 6px;
   overflow: hidden;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 .film-inner video {
@@ -883,12 +906,12 @@ table.booktabs td.best {
 /* Stills Matrix */
 .stills {
   display: grid;
-  grid-template-columns: 120px repeat(var(--cols), minmax(112px, 1fr));
+  grid-template-columns: 144px repeat(var(--cols), minmax(112px, 1fr));
   gap: 7px;
   background: var(--theater);
   padding: 12px;
   border-radius: var(--radius-md);
-  min-width: calc(120px + var(--cols) * 118px);
+  min-width: calc(144px + var(--cols) * 118px);
 }
 .stills .lab {
   color: #c2cad6;
@@ -945,7 +968,7 @@ table.booktabs td.best {
 }
 .cs-tile img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: contain;
   background: #000;
   border-radius: 4px;
@@ -970,9 +993,8 @@ table.booktabs td.best {
   padding: 9px 12px;
 }
 .kpi .k-lab {
-  font: 500 0.68rem/1.2 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 0.7rem/1.25 var(--font-mono);
+  letter-spacing: 0.03em;
   color: var(--ink-3);
 }
 .kpi .k-val {
@@ -1214,7 +1236,7 @@ select.ui-select {
         <p><code>DAVIS2017</code> 高动态自然视频（泊松-高斯低光噪）· <code>PROBA-V_SR</code> 卫星多时相原生噪</p>
       </a>
       <a class="scale-card" href="#cross-scale" data-jump-scale="meso" style="--sc-color:var(--sc-meso)">
-        <div class="sc-eyebrow"><span>Scale III · Medical 3D</span><span class="sc-badge">2 项噪声图鉴</span></div>
+        <div class="sc-eyebrow"><span>Scale III · Meso</span><span class="sc-badge">2 项噪声图鉴</span></div>
         <h3>中观 · 临床医学 3D 成像</h3>
         <p><code>DUKE OCT</code> 视网膜 61 层原生相干散斑 · <code>Mayo_AAPM</code> 10% 低剂量 3D 腹部 CT 条纹噪</p>
       </a>
@@ -1330,7 +1352,7 @@ select.ui-select {
         </div>
         <span class="badge pending">原始噪声分布检视 · MidSpot 跨尺度评测待接入</span>
       </div>
-      <div class="scroll"><table class="booktabs" id="cs-table"></table></div>
+      <div class="scroll"><table class="booktabs compact" id="cs-table"></table></div>
     </section>
 
     <div id="cs-sections" style="display:flex; flex-direction:column; gap:30px;"></div>
@@ -1672,8 +1694,8 @@ function histChart(host, h) {
 
 function roiGrid(host, o) {
   host.innerHTML = '';
-  const n = o.methods.length, L = 104, R = 8, top = 22, rowH = o.rowH || 70, gap = 10, colGap = 8;
-  const W = Math.max(920, L + n * 150), cw = (W - L - R - (n - 1) * colGap) / n;
+  const n = o.methods.length, L = 128, R = 8, top = 22, rowH = o.rowH || 70, gap = 10, colGap = 8;
+  const W = Math.max(940, L + n * 150), cw = (W - L - R - (n - 1) * colGap) / n;
   const H = top + o.rois.length * (rowH + gap) + 18;
   const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'ROI traces'}, host);
   const i0 = o.win ? o.win[0] : 0, i1 = o.win ? o.win[1] : o.x.length;
@@ -1699,7 +1721,12 @@ function roiGrid(host, o) {
       for (const m of o.markers || []) if (m >= x0 && m <= x1) el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
       if (o.ref && o.tr[r][o.ref] && k !== o.ref) el('path', {d: path(xs, o.tr[r][o.ref].slice(i0, i1), sx, sy), class: 'ref'}, svg);
       el('path', {d: path(xs, o.tr[r][k].slice(i0, i1), sx, sy), class: 'ser', stroke: M[k].c, 'stroke-dasharray': M[k].d || 'none', 'stroke-width': 1.15}, svg);
-      if (o.cellNote) { const t3 = el('text', {x: cx + cw - 4, y: y0 + rowH - 4, 'text-anchor': 'end'}, svg); t3.textContent = o.cellNote(r, k); }
+      if (o.cellNote) {
+        const txt = String(o.cellNote(r, k));
+        const bw = Math.max(30, txt.length * 6.5 + 8);
+        el('rect', {x: cx + cw - bw - 3, y: y0 + 3, width: bw, height: 15, rx: 3, fill: 'var(--bg-elev)', opacity: 0.86}, svg);
+        const t3 = el('text', {x: cx + cw - 6, y: y0 + 14, 'text-anchor': 'end'}, svg); t3.textContent = txt;
+      }
     });
   });
   const yb = H - 4, t0 = el('text', {x: L, y: yb}, svg); t0.textContent = `${o.xLabel}: ${fmt(x0, 0)} – ${fmt(x1, 0)}`;
@@ -1771,7 +1798,7 @@ function stillsGrid(d, base) {
   const keys = d.panels;
   const rowsDef = d.kind === 'voltage'
     ? [['frame', `最大 spike 帧（第 ${d.segment[0] + d.big_frame} 帧）`], ['spike', '片段内 spike 平均图'], ['mean', '时间平均']]
-    : [['frame', `单帧（第 ${d.shown_frame} 帧）`], ['zoom', '局部放大'], ['kymo', 'x–t 轨迹图（纵轴时间）'], ['mean', '时间平均']];
+    : [['frame', `单帧（第 ${d.shown_frame} 帧）`], ['zoom', '局部放大'], ['kymo', 'x–t 轨迹图 (纵轴=时间)'], ['mean', '时间平均']];
   let h = `<div class="scroll"><div class="stills" style="--cols:${keys.length}"><div></div>`;
   for (const k of keys) h += `<div class="hd"><span class="swatch-line${M[k].d ? ' dash' : ''}" style="color:${M[k].c}"></span>${esc(M[k].n)}</div>`;
   for (const [suffix, lab] of rowsDef) {
@@ -1845,7 +1872,7 @@ function fullRoiBlock(host, r) {
   tbl += '</tbody>';
   let zoom = `<div class="scroll"><div class="stills" style="--cols:${r.labels.length}"><div></div>${r.labels.map(k => `<div class="hd">${esc(M[k].n)}</div>`).join('')}`;
   r.rois.forEach((b, k) => {
-    zoom += `<div class="lab">${k + 1} ${esc(b.name)}（第 ${r.frames[0] + r.zoom_frame[String(k)]} 帧）</div>` +
+    zoom += `<div class="lab">${k + 1} ${esc(b.name)}<br><span style="color:#8b95a6">第 ${r.frames[0] + r.zoom_frame[String(k)]} 帧</span></div>` +
       r.labels.map(lab => `<img loading="lazy" src="${r.id}/roi${k}_${lab}.png" data-lb="${esc(`ROI ${k + 1} ${b.name} · ${M[lab].n}`)}" alt="${esc(M[lab].n)} ROI ${k + 1}">`).join('');
   });
   zoom += '</div></div>';
@@ -1883,14 +1910,14 @@ function renderCell(sec, d) {
         ${hasZoom ? `<button type="button" class="c-mode-btn" data-mode="frame" aria-pressed="true">全帧</button><button type="button" class="c-mode-btn" data-mode="zoom" aria-pressed="false">放大</button>` : ''}
       </div>
     </div>
-    <div class="curtain-wrap pixelated">
+    <div class="curtain-stage"><div class="curtain-wrap pixelated">
       <img class="c-base" src="${base}/${defaultRight}_frame.png" alt="Right comparison">
       <img class="c-top" src="${base}/raw_frame.png" alt="Left comparison">
       <div class="curtain-divider"></div>
       <div class="curtain-knob">↔</div>
       <span class="curtain-tag left">${esc(M.raw.n)}</span>
       <span class="curtain-tag right">${esc(M[defaultRight].n)}</span>
-    </div>
+    </div></div>
     <p class="caption" style="color:#9aa4b6">按住滑块左右拖动，像素级对比原始噪声与去噪结果；可切换任意基线或局部放大视图。</p>
   </div>`;
 
@@ -1975,16 +2002,17 @@ const SCALE_COLOR = {macro: 'var(--sc-macro)', meso: 'var(--sc-meso)', science: 
 function renderCrossScale(items) {
   // Summary Table 2
   let t = `<thead><tr>
-    <th class="tl">数据集 Dataset</th><th class="tl">尺度 Scale</th><th class="tc">噪声来源</th><th>维度 (T×H×W)</th>
+    <th class="tl">数据集 Dataset</th><th class="tl">尺度</th><th class="tc">噪声来源</th><th>维度 (T×H×W)</th>
     <th>残差 σ</th><th>估算 SNR</th><th>原始 PSNR / SSIM</th><th class="tc">状态</th>
   </tr></thead><tbody>`;
   items.forEach((it, idx) => {
     const sh = `${it.shape[0]}×${it.shape[1]}×${it.shape[2]}${it.channels === 3 ? '×3' : ''}`;
     const ps = it.stats.raw_psnr_db != null ? `${fmt(it.stats.raw_psnr_db, 1)} dB / ${fmt(it.stats.raw_ssim, 3)}` : '无无噪真值';
+    const shortBadge = it.noise_mode === 'native' ? '原生真实噪' : '物理校准加噪';
     t += `<tr>
-      <td class="tl"><a href="#${it.key}" style="font-weight:600;color:var(--ink)">Fig. S${idx + 1} · ${esc(it.name)}</a></td>
+      <td class="tl wrap"><a href="#${it.key}" style="font-weight:600;color:var(--ink)">Fig. S${idx + 1} · ${esc(it.name)}</a></td>
       <td class="tl"><span style="color:${SCALE_COLOR[it.scale]};font-weight:600">${esc(it.scale_zh)}</span></td>
-      <td class="tc"><span class="badge ${it.noise_mode === 'native' ? 'native' : 'synth'}">${esc(it.noise_badge)}</span></td>
+      <td class="tc"><span class="badge ${it.noise_mode === 'native' ? 'native' : 'synth'}">${shortBadge}</span></td>
       <td class="v">${sh}</td>
       <td class="v">${fmtSig(it.stats.resid_sigma)}</td>
       <td class="v">${fmt(it.stats.approx_snr_db, 1)} dB</td>
@@ -2031,7 +2059,7 @@ function renderCrossScale(items) {
         <div class="cs-note"><strong>动态与连续演化特征：</strong>${esc(it.motion_desc)}</div>
       </div>
 
-      <div class="visual-stage">
+      <div class="visual-stage cs-stage">
         <div class="stage-box" data-cs-curtain>
           <div class="stage-bar">
             <span class="st-label">交互式卷帘 · 原始噪声 ↔ 参考</span>
@@ -2040,14 +2068,14 @@ function renderCrossScale(items) {
               <button type="button" data-cs-view="zoom" aria-pressed="false">3× 局部放大</button>
             </div>
           </div>
-          <div class="curtain-wrap${isPix ? ' pixelated' : ''}">
+          <div class="curtain-stage"><div class="curtain-wrap${isPix ? ' pixelated' : ''}">
             <img class="c-base" src="${base}/ref_frame.png" alt="Reference">
             <img class="c-top" src="${base}/noisy_frame.png" alt="Noisy Input">
             <div class="curtain-divider"></div>
             <div class="curtain-knob">↔</div>
             <span class="curtain-tag left">${esc(it.panel_labels[0])}</span>
             <span class="curtain-tag right">${esc(it.panel_labels[1])}</span>
-          </div>
+          </div></div>
           <p class="caption" style="color:#9aa4b6">拖动滑块直观对比原始噪声颗粒/条纹/散斑与参考结构（第 ${it.shown_frame} 帧）。</p>
         </div>
 
