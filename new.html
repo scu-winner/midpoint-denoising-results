@@ -133,18 +133,25 @@ function genericTable(t) {
   return `<h3>${esc(t.title)}</h3><div class="scroll"><table>${h}</tbody></table></div>`;
 }
 
-function render(sec, d, st) {
+function render(sec, d, st, prev) {
   const c = st.train_cfg;
   const tags = [`<span class="tag k">${KIND[st.kind] || ''}${st.half ? ' · 半帧率盲测' : ''}</span>`, `<span class="tag">序列轴 ${st.axis}</span>`,
     `<span class="tag">窗口 ${c.window}</span>`, `<span class="tag">盲区 ${2 * c.shift_v - 1}×${2 * c.shift_h - 1}</span>`,
     `<span class="tag">crop ${c.crop}</span>`, `<span class="tag">${esc(st.model || 'MidSpot v5.1-clean')}</span>`];
   let h = `<div class="ds-head"><h2>${esc(st.title)}</h2><div class="ds-tags">${tags.join('')}</div></div>`;
   h += `<p class="ds-meta">${esc(st.note)}</p>`;
+  const pct = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
   if (!d) {
-    const p = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
-    h += `<div class="progress"><span>${esc(st.status_text)}</span><span class="bar"><i style="width:${p.toFixed(1)}%"></i></span><span class="mono">${st.step || 0} / ${st.total || '?'} 步</span></div>`;
+    h += `<div class="progress"><span>${esc(st.status_text)}</span><span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span><span class="mono">${st.step || 0} / ${st.total || '?'} 步</span></div>`;
+    if (prev && prev.file) {
+      const url = `nd/${st.name}/${prev.file}`;
+      h += `<figure><div class="film"><img src="${url}" alt="${esc(prev.caption || st.title)}" loading="lazy"></div><figcaption>${esc(prev.caption || '原始输入显微数据预览')}</figcaption></figure>`;
+    }
     sec.innerHTML = h;
     return;
+  }
+  if (st.total && st.step < st.total) {
+    h += `<div class="progress"><span>${esc(st.status_text)}</span><span class="bar"><i style="width:${pct.toFixed(1)}%"></i></span><span class="mono">${st.step || 0} / ${st.total} 步</span></div>`;
   }
   if (st.half) {
     const cm = d.chosen_mid || '';
@@ -168,6 +175,8 @@ function render(sec, d, st) {
 
 async function main() {
   const S = await (await fetch('nd/summary.json', {cache: 'no-cache'})).json();
+  let P = {};
+  try { P = await (await fetch('nd/previews.json', {cache: 'no-cache'})).json(); } catch (_) {}
   $('#stamp').textContent = S.stamp;
   const groups = [
     [2, '支柱二：连续运动与 3D / 4D 光片（1× 去噪 + 2× 时间 / 轴向加密）'],
@@ -185,7 +194,7 @@ async function main() {
       $('#sections').appendChild(sec);
       let d = null;
       if (st.done) d = await (await fetch(`nd/${st.name}/data.json`, {cache: 'no-cache'})).json();
-      render(sec, d, st);
+      render(sec, d, st, P[st.name]);
     }
   }
 }

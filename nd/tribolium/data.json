@@ -1,0 +1,148 @@
+{
+ "name": "tribolium",
+ "kind": "3d",
+ "axis": "Z",
+ "note": "CARE Tribolium LSFM low-laser stacks (self-supervised on both noisy stacks; GT for scoring) | noisy frames only for training",
+ "figures": [
+  [
+   "tri_vol13.png",
+   "orthogonal MIPs, Z x4 (display)"
+  ],
+  [
+   "zmid_vol13.png",
+   "explicit Z+1/2 axial midpoint"
+  ],
+  [
+   "zfly_vol13.mp4",
+   "Z fly-through at 2x axial sampling",
+   {
+    "crf": 22,
+    "bytes": 2658709,
+    "width": 670,
+    "height": 412,
+    "fps": 8,
+    "frames": 95
+   }
+  ],
+  [
+   "tri_vol14.png",
+   "orthogonal MIPs, Z x5 (display)"
+  ],
+  [
+   "zmid_vol14.png",
+   "explicit Z+1/2 axial midpoint"
+  ],
+  [
+   "zfly_vol14.mp4",
+   "Z fly-through at 2x axial sampling",
+   {
+    "crf": 22,
+    "bytes": 7233394,
+    "width": 978,
+    "height": 980,
+    "fps": 8,
+    "frames": 89
+   }
+  ]
+ ],
+ "primary": "b3",
+ "arch": "clean",
+ "train_cfg": {
+  "window": 16,
+  "time_margin": 1,
+  "crop": 128,
+  "batch": 4,
+  "updates": 12000,
+  "shift_v": 3,
+  "shift_h": 3,
+  "keep_artifacts": true,
+  "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+ },
+ "step": 5000,
+ "metrics": [
+  {
+   "k": 0,
+   "shape": [
+    48,
+    773,
+    665
+   ],
+   "mid_range": [
+    0,
+    47
+   ],
+   "raw": {
+    "psnr": 20.463,
+    "ssim": 0.2664,
+    "r": 0.261,
+    "frames": 48
+   },
+   "b3": {
+    "psnr": 28.752,
+    "ssim": 0.7292,
+    "r": 0.9283,
+    "frames": 48
+   },
+   "gate": {
+    "psnr": 28.147,
+    "ssim": 0.7615,
+    "r": 0.9171,
+    "frames": 48
+   },
+   "base": {
+    "psnr": 28.147,
+    "ssim": 0.7615,
+    "r": 0.9171,
+    "frames": 48
+   },
+   "ng": {
+    "psnr": 21.644,
+    "ssim": 0.2301,
+    "r": 0.5385,
+    "frames": 48
+   }
+  },
+  {
+   "k": 1,
+   "shape": [
+    45,
+    954,
+    486
+   ],
+   "mid_range": [
+    0,
+    44
+   ],
+   "raw": {
+    "psnr": 20.729,
+    "ssim": 0.2764,
+    "r": 0.2494,
+    "frames": 45
+   },
+   "b3": {
+    "psnr": 28.687,
+    "ssim": 0.7582,
+    "r": 0.9219,
+    "frames": 45
+   },
+   "gate": {
+    "psnr": 28.051,
+    "ssim": 0.7456,
+    "r": 0.909,
+    "frames": 45
+   },
+   "base": {
+    "psnr": 28.051,
+    "ssim": 0.7456,
+    "r": 0.909,
+    "frames": 45
+   },
+   "ng": {
+    "psnr": 21.781,
+    "ssim": 0.2348,
+    "r": 0.5137,
+    "frames": 45
+   }
+  }
+ ]
+}
