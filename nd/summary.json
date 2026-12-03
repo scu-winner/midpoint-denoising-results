@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 13:41 UTC",
+ "stamp": "2026-12-03 13:43 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -19,7 +19,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 5600,
+   "step": 5700,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -45,13 +45,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 6200,
+   "step": 6300,
    "total": 12000,
    "done": true,
    "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
-   "status_text": "完成"
+   "status_text": "中间结果（第 5000 步检查点）· 训练继续"
   },
   {
    "name": "lattice_sim",
@@ -71,7 +71,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 1400,
+   "step": 1600,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -97,7 +97,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 4700,
+   "step": 4800,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -297,7 +297,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "v4.5"
    },
-   "step": 2000,
+   "step": 2100,
    "total": 16000,
    "done": false,
    "model": "MidSpot v4.5",
