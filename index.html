@@ -24,6 +24,7 @@
   --s2: #f47230;          /* SUPPORT */
   --s3: #00b894;          /* DeepCAD */
   --s4: #e24d8b;          /* SRDTrans */
+  --s5: #8a63d2;          /* FAST */
   --raw: #9aa3ae;
   --good: #0a7d1e;
   --good-bg: #e3f4e6;
@@ -40,14 +41,14 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
-    --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --raw: #7c8590;
+    --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --s5: #a585e6; --raw: #7c8590;
     --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
     --ours-row: #162638; --best: #ffffff; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #111316; --panel: #191c20; --ink: #e9ebee; --ink-2: #a9b0ba; --ink-3: #7f8792; --rule: #2c3138; --rule-2: #22262b;
-  --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --raw: #7c8590;
+  --film: #050506; --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #ee7fac; --s5: #a585e6; --raw: #7c8590;
   --good: #4cc760; --good-bg: #16301b; --tie: #e2b04a; --tie-bg: #33290f; --bad: #f07070; --bad-bg: #3a1a1b;
   --ours-row: #162638; --best: #ffffff; color-scheme: dark;
 }
@@ -71,6 +72,7 @@ header.top { display: flex; flex-direction: column; gap: 10px; padding-bottom: 1
 .chip { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink-2); }
 .key { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; vertical-align: middle; }
 .key.dash { border-top-style: dashed; }
+.key.dot { border-top-style: dotted; }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .findings { display: grid; gap: 10px; }
 .findings li { margin: 0; }
@@ -142,9 +144,9 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outli
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-12-03 第五版（MidSpot v4）</span></div>
+    <div class="eyebrow">midpoint 去噪 · 全数据集对比 · <span id="stamp">2026-12-03 第五版（MidSpot v4 · 官方复现基线）</span></div>
     <h1>中点去噪结果总览</h1>
-    <p class="lede">Ours（MidSpot v4：带显式中点状态和可训练对齐 H 的自监督去噪，全数据集统一架构与读出）与 SUPPORT、DeepCAD、SRDTrans 在每个数据集上的同段对比。基线默认用作者公开权重（SUPPORT、DeepCAD、SRDTrans）；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的三个基线（标注“录像内训练”，虚线）。</p>
+    <p class="lede">Ours（MidSpot v4：带显式中点状态和可训练对齐 H 的自监督去噪，全数据集统一架构与读出）与 SUPPORT、DeepCAD、SRDTrans 在每个数据集上的同段对比。基线默认用作者公开权重（SUPPORT、DeepCAD、SRDTrans）；在我们自己也在该录像上训练的数据集，另外给出用作者损失在同一录像、同样帧上训练 1 万步的三个基线（标注“录像内训练”，虚线）。FAST 单细胞、斑马鱼 OT、双光子电压、中性粒细胞四个数据集改用按官方参数在 5090 上复现的 SUPPORT / DeepCAD-RT / SRDTrans / FAST（标注“官方复现”，点线），取代我们自己跑的录像内训练版本；SUPPORT 的输出首尾各少 30 帧，所有指标只在各方法共同覆盖的帧上计算。</p>
     <div class="chips">
       <span class="chip"><span class="key" style="color:var(--s1)"></span>Ours</span>
       <span class="chip"><span class="key" style="color:var(--s2)"></span>SUPPORT 公开权重</span>
@@ -153,6 +155,8 @@ select:focus-visible, button:focus-visible { outline: 2px solid var(--s1); outli
       <span class="chip"><span class="key dash" style="color:var(--s3)"></span>DeepCAD 录像内训练</span>
       <span class="chip"><span class="key" style="color:var(--s4)"></span>SRDTrans 公开权重</span>
       <span class="chip"><span class="key dash" style="color:var(--s4)"></span>SRDTrans 录像内训练</span>
+      <span class="chip"><span class="key dot" style="color:var(--s2)"></span>SUPPORT / DeepCAD-RT / SRDTrans 官方参数复现（点线）</span>
+      <span class="chip"><span class="key" style="color:var(--s5)"></span>FAST 官方参数复现</span>
       <span class="chip"><span class="key" style="color:var(--raw)"></span>raw</span>
       <span class="chip"><span class="key" style="color:var(--ink)"></span>参考（电生理 / HIGH）</span>
     </div>
@@ -186,9 +190,9 @@ const DS = [
   {group:'voltron_primary', name:'Voltron2 原代细胞', kind:'voltage', speed:'高速 ~971 Hz',
    meta:'3 个细胞，同步电生理，spike 很少（8–14 个）。Ours = 本录像自监督训练的中点模型 + scw。'},
   {group:'janelia', name:'Janelia 在体电压', kind:'voltage', speed:'高速',
-   meta:'6 只动物的在体电压成像 + 电生理。Ours = 在 6 只动物录像上自监督训练（不用电生理）的中点模型 + scw（RealRows）。'},
+   meta:'6 只动物的在体电压成像 + 电生理。Ours = MidSpot v4，在 6 只动物录像的全部帧上自监督训练 2 万步（不用电生理，行盲区），统一读出。'},
   {group:'neutrophil', name:'中性粒细胞（运动）', kind:'imaging', speed:'10 Hz · 快速运动',
-   meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考（验证段）。Ours = 本录像自监督训练的中点模型（2 万步）+ scw + 空间翻转 TTA；配置在验证段（第 3900–4400 帧）上选定，这里展示测试段（第 5600–6100 帧）。', um:0.349},
+   meta:'DeepCAD-RT 小鼠脑中性粒细胞第 01 组，0.349 µm/px，LOW 6440×512×512，配套 HIGH 高 SNR 参考。Ours = MidSpot v4，在本录像全部帧上自监督训练 2 万步（不用 HIGH），统一读出；验证段为第 3900–4400 帧，这里展示测试段（第 5600–6100 帧）。基线为按官方参数在 5090 上复现的四个方法与公开权重。', um:0.349},
   {group:'ot', name:'斑马鱼 OT 钙成像', kind:'imaging', speed:'钙成像', rois:'ot_late_rois',
    meta:'测试段（第 6100–6600 帧），HIGH 已配准并标定到 LOW 强度。Ours = MidSpot v4（本录像全部帧自监督训练 2 万步，不用 HIGH），统一读出。上方 ROI 曲线覆盖后 1500 帧（第 5455–6955 帧），前 5 个红框是你指定的 ROI。'},
   {group:'v2p', name:'双光子电压 voltage_2p', kind:'nref', speed:'双光子电压', rois:'v2p_late_rois',
@@ -207,10 +211,14 @@ const M = {
   deepcad_t: {n:'DeepCAD 录像内训练', c:'var(--s3)', d:'6 3'},
   srdtrans: {n:'SRDTrans', c:'var(--s4)', d:''},
   srdtrans_t: {n:'SRDTrans 录像内训练', c:'var(--s4)', d:'6 3'},
+  support_o: {n:'SUPPORT 官方复现', c:'var(--s2)', d:'1 2'},
+  deepcad_o: {n:'DeepCAD-RT 官方复现', c:'var(--s3)', d:'1 2'},
+  srdtrans_o: {n:'SRDTrans 官方复现', c:'var(--s4)', d:'1 2'},
+  fast_den: {n:'FAST 官方复现', c:'var(--s5)', d:''},
   high: {n:'HIGH 参考', c:'var(--ink)', d:''}
 };
-const ROWS = ['raw','ours','ours_ns','support','deepcad','srdtrans','support_t','deepcad_t','srdtrans_t'];
-const PUB = ['support','deepcad','srdtrans'], TRN = ['support_t','deepcad_t','srdtrans_t'];
+const ROWS = ['raw','ours','ours_ns','support','deepcad','srdtrans','support_o','deepcad_o','srdtrans_o','fast_den','support_t','deepcad_t','srdtrans_t'];
+const PUB = ['support','deepcad','srdtrans'], TRN = ['support_t','deepcad_t','srdtrans_t','support_o','deepcad_o','srdtrans_o','fast_den'];
 const MET = {
   voltage: [
     {k:'corr', n:'与电生理相关', d:1, f:3, tol:.005},
@@ -342,7 +350,7 @@ function metricTable(kind, metrics, note) {
 }
 function gapsLine(kind, metrics) {
   const ms = MET[kind], out = [];
-  for (const [set, lab] of [[PUB, '公开权重'], [TRN, '录像内训练']]) {
+  for (const [set, lab] of [[PUB, '公开权重'], [TRN, '录像内训练 / 官方复现']]) {
     const have = set.filter(k => metrics[k]); if (!have.length || !metrics.ours) continue;
     for (const m of ms) { const v = verdict(m, metrics.ours[m.k], have.map(k => metrics[k][m.k])); if (v === 'behind') out.push(`${m.n}（对${lab}）`); }
   }
@@ -519,7 +527,7 @@ async function main() {
   const data = {};
   await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch (e) { /* missing asset */ } }));
   const host = $('#sections'), jump = $('#jump');
-  let score = `<thead><tr><th>数据集</th><th>类型</th><th>对公开权重 SUPPORT / DeepCAD / SRDTrans</th><th>对录像内训练 SUPPORT / DeepCAD / SRDTrans</th></tr></thead><tbody>`;
+  let score = `<thead><tr><th>数据集</th><th>类型</th><th>对公开权重 SUPPORT / DeepCAD / SRDTrans</th><th>对录像内训练 / 官方复现的 SUPPORT / DeepCAD / SRDTrans / FAST</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
     jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.name)}</a>`);
@@ -564,40 +572,34 @@ main().catch(e => { $('#sections').insertAdjacentHTML('beforeend', `<p class="ga
 </script>
 <template id="findings-src">
   <ul>
-    <li><strong>这一版（MidSpot v4）：</strong>FAST、QuasAr、Voltron part3、斑马鱼 OT、双光子电压五个数据集已换成 MidSpot v4。Voltron 原代、Janelia、中性粒细胞的 v4 最终评测还在跑，暂时显示上一版（scw），跑完后更新。</li>
+    <li><strong>这一版（MidSpot v4）：</strong>8 个数据集里已有 7 个换成 MidSpot v4（FAST、QuasAr、Voltron part3、Janelia、中性粒细胞、斑马鱼 OT、双光子电压）。Voltron 原代的 v4 最终评测还在跑，暂时显示上一版（scw）。</li>
     <li><strong>方法（MidSpot v4，所有数据集同一架构、同一读出）：</strong>
       <ul>
         <li>在每条录像的全部帧上自监督训练 2 万步，不用电生理，也不用 HIGH。</li>
         <li>奇偶两路时间对称的 3D 特征网络，加上可训练的对齐 H（由粗到细的光流），为每对相邻帧给出显式的中点状态；盲点网络只补空间上能由邻域预测的部分。</li>
-        <li>盲区大小按原始噪声的空间相关实测确定：OT 为 5 行，双光子电压为 5×7（运动配准插值让相邻像素的噪声相关），其他数据集为单像素或单行段。</li>
+        <li>盲区大小按原始噪声的空间相关实测确定：OT 为 5 行，双光子电压为 5×7（运动配准插值让相邻像素的噪声相关），Janelia 为整行，其他为单像素或单行段。</li>
         <li>统一读出：先得到时间估计，再按“读出跳变”的空间一致性决定该处补回多少单帧信息。单个像素的火花打不开门控，成片的真实事件可以。</li>
         <li>推理窗口重叠融合，首尾做时间镜像；配置只在验证段或校准段上选，测试段只用来报告。</li>
       </ul>
     </li>
-    <li><strong>对公开权重的 SUPPORT / DeepCAD / SRDTrans：</strong>
+    <li><strong>基线：</strong>公开权重的 SUPPORT / DeepCAD / SRDTrans；FAST 单细胞、斑马鱼 OT、双光子电压、中性粒细胞四个数据集另有按官方参数在 5090 上复现的 SUPPORT / DeepCAD-RT / SRDTrans / FAST（“官方复现”）。SUPPORT 输出首尾各少 30 帧，按 +30 帧对齐；所有指标只在各方法共同覆盖的帧上计算。其余四个电压数据集用我们按作者损失在同一录像上训练的基线（“录像内训练”）。</li>
+    <li><strong>领先的：</strong>
       <ul>
-        <li>FAST：相关 0.939，三者为 0.79 / 0.79 / 0.66；SNR 30.5，三者为 10.2 / 16.5 / 4.8。</li>
-        <li>QuasAr（6 个细胞平均）：相关 0.927，三者为 0.77 / 0.79 / 0.44；SNR 33.6，三者为 9.4 / 19.2 / 4.0。</li>
-        <li>Voltron part3：相关 0.834，三者为 0.73 / 0.46 / 0.44；SNR 28.5，三者为 19.3 / 5.9 / 3.9。</li>
-        <li>斑马鱼 OT：RMSE 70.8，三者为 77.6 / 71.1 / 71.9；时间相关 0.036，最高。</li>
-        <li>双光子电压：时间残差噪声 0.61，三者为 16.8 / 1.32 / 10.7，最干净。</li>
-        <li>上一版（scw）：Voltron 原代相关 0.379、Janelia 相关 0.343、中性粒细胞 RMSE 140.5，均为最高。</li>
+        <li>双光子电压：后 1500 帧 6 个 ROI 的 spike 峰值/噪声全部第一（红区 121，四个官方复现为 50 / 31 / 33 / 10）；时间残差噪声 0.61，最低（官方复现 2.1–22）。</li>
+        <li>Janelia（6 只动物）：相关 0.384、SNR 3.8，均为最高（公开权重 SUPPORT 0.302 / 2.2）。</li>
+        <li>中性粒细胞：与官方复现的 DeepCAD-RT 基本打平（RMSE 140.24 对 140.23），SSIM 0.241 对 0.240、时间相关 0.501 对 0.497 略高，画面噪声更低（时间残差 1.29 对 2.19）；明显好于 SRDTrans / FAST / SUPPORT（RMSE 144.8 / 145.7 / 190.2）。</li>
+        <li>QuasAr（6 个细胞）：SNR 33.6，最高；相关 0.927（录像内训练的 DeepCAD 0.929）。</li>
+        <li>Voltron part3：相关 0.834、SNR 28.5，高于公开权重的三个方法（0.73 / 0.46 / 0.44）。</li>
+        <li>FAST：SNR 30.5，最高；时间残差噪声 0.66，最低（官方复现 0.82–1.98）。</li>
       </ul>
     </li>
-    <li><strong>还没领先、或比上一版退步的（如实列出）：</strong>
+    <li><strong>没领先的（如实列出）：</strong>
       <ul>
-        <li>Voltron part3 的召回：0.911；公开权重 SUPPORT 为 0.922，录像内训练的 SUPPORT 为 0.989。</li>
-        <li>OT 的 SSIM：0.087，SRDTrans 为 0.088。</li>
-        <li>双光子电压的注入脉冲（σ = 2 px 的小光点）保留：−0.02，上一版为 0.22。v4 的 5×7 盲区比这个人工脉冲还大，所以这项测不出来；真实胞体（12–16 px）的 spike 见上方后 1500 帧的 ROI 曲线。</li>
-        <li>和上一版比：FAST 相关 0.954 → 0.939（SNR 26.6 → 30.5 提高），QuasAr 相关 0.929 → 0.927，OT 的 RMSE 70.7 → 70.8；Voltron part3 相关 0.795 → 0.834，明显提高。帧差图和 x–t 图上，v4 的画面更干净（没有单像素火花）。</li>
-      </ul>
-    </li>
-    <li><strong>对录像内训练的基线（同一录像、作者损失）：</strong>
-      <ul>
-        <li>FAST：DeepCAD 录像内训练更高，相关 0.947、SNR 31.8，Ours 为 0.939、30.5。</li>
-        <li>QuasAr：相关 0.927，DeepCAD 0.929、SRDTrans 0.920、SUPPORT 0.897；SNR 33.6 最高（DeepCAD 29.7）。</li>
-        <li>Voltron part3：录像内训练的 SUPPORT 相关 0.841、召回 0.989，高于 Ours 的 0.834、0.911；SNR 28.5 对 27.9，Ours 略高。</li>
-        <li>上一版：Voltron 原代三个录像内训练基线都低于 Ours；中性粒细胞 RMSE 和时间相关领先，SSIM 低 0.005。</li>
+        <li>斑马鱼 OT：官方复现的 DeepCAD-RT 略好，测试段 RMSE 70.68 对 70.80、SSIM 0.089 对 0.087、时间相关 0.041 对 0.036；官方复现的 SRDTrans SSIM 最高（0.095）。Ours 好于 FAST / SRDTrans / SUPPORT（RMSE 73.5 / 76.9 / 172.1）。</li>
+        <li>FAST：相关 0.939，官方复现的 DeepCAD-RT 0.956、SRDTrans 0.949 更高；宽度误差 1.22 ms，DeepCAD-RT 0.95 ms。</li>
+        <li>Janelia 的召回：0.404，公开权重 SUPPORT 为 0.434。</li>
+        <li>Voltron part3：录像内训练的 SUPPORT 相关 0.841、召回 0.989，高于 Ours 的 0.834、0.911。</li>
+        <li>双光子电压的注入脉冲（σ = 2 px 的小光点）：−0.02。v4 的 5×7 盲区比这个人工脉冲还大，所以测不出来；真实胞体（12–16 px）的 spike 见上方后 1500 帧的 ROI 曲线。</li>
       </ul>
     </li>
   </ul>
