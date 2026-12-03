@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 15:53 UTC",
+ "stamp": "2026-12-03 16:05 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -71,13 +71,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 11800,
+   "step": 12000,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "训练完成，正在评测和出图"
   },
   {
    "name": "nup_sim",
@@ -103,7 +103,7 @@
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "中间结果（第 5000 步检查点）· 训练继续"
+   "status_text": "完成"
   },
   {
    "name": "drosophila",
@@ -197,7 +197,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 300,
+   "step": 1000,
    "total": 16000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -323,7 +323,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "v4.5"
    },
-   "step": 4800,
+   "step": 5100,
    "total": 16000,
    "done": false,
    "model": "MidSpot v4.5",
