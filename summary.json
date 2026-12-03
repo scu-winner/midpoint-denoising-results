@@ -13,11 +13,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9536952731889576,
-    "spike_snr": 26.569427586993264,
-    "fwhm_err_ms": 1.504888358703032,
-    "peak_lag_ms": 1.0298874244778489,
-    "shape_err": 0.04098559020401654,
+    "corr": 0.9394589916070687,
+    "spike_snr": 30.485966811639447,
+    "fwhm_err_ms": 1.2173602323133963,
+    "peak_lag_ms": 0.0,
+    "shape_err": 0.06088726606494528,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -69,7 +69,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-fast_cell1L_branch_scw_tta@fastL",
+  "ours_method": "midspot4-fast",
   "n_spikes": 32
  },
  "janelia__Janelia_454597": {
@@ -435,10 +435,10 @@
     "temporal_corr": -0.007991714199333071
    },
    "ours": {
-    "rmse": 70.72907422850822,
-    "psnr": 17.14374590671278,
-    "ssim": 0.08571241118037716,
-    "temporal_corr": 0.04171815223832533
+    "rmse": 70.79788521133636,
+    "psnr": 17.135299676366362,
+    "ssim": 0.08730518420632133,
+    "temporal_corr": 0.03629467711704558
    },
    "support": {
     "rmse": 77.55477568687138,
@@ -459,7 +459,7 @@
     "temporal_corr": 0.02510241376020663
    }
   },
-  "ours_method": "c2mid20k_branch_scw_ttas",
+  "ours_method": "midspot4-ot",
   "n_spikes": null
  },
  "quasar__Q6a_Cell1": {
@@ -476,11 +476,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.8768758275902201,
-    "spike_snr": 36.37359492554133,
-    "fwhm_err_ms": 0.7427975657683366,
+    "corr": 0.8926991872846572,
+    "spike_snr": 40.253572996885964,
+    "fwhm_err_ms": 0.9063214485775362,
     "peak_lag_ms": 0.0,
-    "shape_err": 0.031463598422217805,
+    "shape_err": 0.03376862165140374,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -532,7 +532,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 10
  },
  "quasar__Q6a_Cell2": {
@@ -549,11 +549,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9353207853980273,
-    "spike_snr": 47.168066267530584,
-    "fwhm_err_ms": 1.771587099876982,
+    "corr": 0.9234380191509486,
+    "spike_snr": 55.321639524025564,
+    "fwhm_err_ms": 1.7300523138098378,
     "peak_lag_ms": 1.03,
-    "shape_err": 0.028044520741633137,
+    "shape_err": 0.05665309651614652,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -605,7 +605,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 39
  },
  "quasar__Q6a_Cell3": {
@@ -622,11 +622,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9489650557136193,
-    "spike_snr": 33.68856501631692,
-    "fwhm_err_ms": 1.0174965034915515,
-    "peak_lag_ms": 1.0399999999999998,
-    "shape_err": 0.038315342325925414,
+    "corr": 0.9456286011798486,
+    "spike_snr": 35.98070293247543,
+    "fwhm_err_ms": 1.1508817589799683,
+    "peak_lag_ms": 0.5199999999999999,
+    "shape_err": 0.05607436061971783,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -678,7 +678,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 39
  },
  "quasar__Q6a_Cell4": {
@@ -695,11 +695,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9599263018308204,
-    "spike_snr": 24.937321452771954,
-    "fwhm_err_ms": 1.5459663733479463,
+    "corr": 0.9593366461838022,
+    "spike_snr": 33.071421669993605,
+    "fwhm_err_ms": 1.279912055328877,
     "peak_lag_ms": 0.0,
-    "shape_err": 0.03484264306894907,
+    "shape_err": 0.04184490285110537,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -751,7 +751,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 32
  },
  "quasar__Q6a_Cell5": {
@@ -768,11 +768,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9120844487788763,
-    "spike_snr": 14.326075666430656,
-    "fwhm_err_ms": 1.3632810447873807,
+    "corr": 0.8971632870787424,
+    "spike_snr": 14.044514030147603,
+    "fwhm_err_ms": 1.6993043982293496,
     "peak_lag_ms": 0.0,
-    "shape_err": 0.051718747887669995,
+    "shape_err": 0.09486615603729473,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -824,7 +824,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 44
  },
  "quasar__Q6a_Cell6": {
@@ -841,11 +841,11 @@
     "recall_at_fp1": 1.0
    },
    "ours": {
-    "corr": 0.9420104167171819,
-    "spike_snr": 16.317777085071153,
-    "fwhm_err_ms": 1.5153328838245228,
+    "corr": 0.945826609651517,
+    "spike_snr": 23.136497111955354,
+    "fwhm_err_ms": 1.3549760646900175,
     "peak_lag_ms": 1.03,
-    "shape_err": 0.02890187008164822,
+    "shape_err": 0.044611848219898866,
     "recall_at_fp1": 1.0
    },
    "support": {
@@ -897,7 +897,7 @@
     "recall_at_fp1": 1.0
    }
   },
-  "ours_method": "c2mid20k-quasar6W_branch_scw",
+  "ours_method": "midspot4-quasar6",
   "n_spikes": 38
  },
  "v2p": {
@@ -909,9 +909,9 @@
     "temporal_noise": 142.00620226951875
    },
    "ours": {
-    "temporal_noise": 1.9802412835709218,
-    "pulse_fixed": 0.2238784831121326,
-    "pulse_null": 0.025441164686271937
+    "temporal_noise": 0.6076402890165234,
+    "pulse_fixed": -0.01664799150924225,
+    "pulse_null": 0.015892572293627085
    },
    "support": {
     "temporal_noise": 16.83657441631945,
@@ -933,7 +933,7 @@
     "temporal_noise": 1.7603949942130368
    }
   },
-  "ours_method": "c2mid20k_branch_scw",
+  "ours_method": "midspot4-v2p",
   "n_spikes": null
  },
  "voltron_part3__Voltron_part3_recording": {
@@ -950,11 +950,11 @@
     "recall_at_fp1": 0.9777777777777777
    },
    "ours": {
-    "corr": 0.7952771774473778,
-    "spike_snr": 22.473455952551532,
-    "fwhm_err_ms": 1.2787611076059406,
+    "corr": 0.8339380689051847,
+    "spike_snr": 28.525299130769973,
+    "fwhm_err_ms": 0.894340874086663,
     "peak_lag_ms": 0.0,
-    "shape_err": 0.09386049565650531,
+    "shape_err": 0.030602071885996535,
     "recall_at_fp1": 0.9111111111111111
    },
    "support": {
@@ -1006,7 +1006,7 @@
     "recall_at_fp1": 0.9555555555555556
    }
   },
-  "ours_method": "c2mid20k-voltron_part3W_branch_scw",
+  "ours_method": "midspot4-vp3",
   "n_spikes": 90
  },
  "voltron_primary__Voltron_Cell1": {
