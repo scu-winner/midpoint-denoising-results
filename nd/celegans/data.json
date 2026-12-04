@@ -1,0 +1,161 @@
+{
+ "name": "celegans",
+ "kind": "3dt",
+ "axis": "T",
+ "note": "CTC Fluo-N3DH-CE: C. elegans embryo nuclei, 3D+t, 250 time points (sequence 01; central 60 % of the Z planes): denoised ALONG TIME per Z plane -> true T+1/2 volume midpoints; CTC gold-standard tracking markers (01_GT/TRA) used for scoring only | noisy frames only for training",
+ "figures": [
+  [
+   "tra_eval.png",
+   "CTC 01_GT/TRA 4D Nuclear Detection & Tracking Benchmark (t=165 MIP + 4x Zoom + DET/TRA)"
+  ],
+  [
+   "tri_s01_t160.png",
+   "4D Orthogonal MIPs (t=160, Z x6): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "zoom_s01.png",
+   "4x Dividing-Nuclei Local Zoom ROI (t=160, z_idx=11)"
+  ],
+  [
+   "resid_s01.png",
+   "|Raw - MidSpot| Removed Noise Residual Map (t=160, Full + 4x ROI)"
+  ],
+  [
+   "tri_s01.mp4",
+   "4D Tri-View MIP Movie over 250 Time Points",
+   {
+    "crf": 37,
+    "bytes": 6855170,
+    "width": 2526,
+    "height": 668,
+    "fps": 8,
+    "frames": 250
+   }
+  ],
+  [
+   "tmid_s01.png",
+   "Explicit T+1/2 3D Volume Midpoint (Tri-View MIP)"
+  ]
+ ],
+ "primary": "b3",
+ "arch": "clean",
+ "train_cfg": {
+  "window": 64,
+  "time_margin": 4,
+  "crop": 96,
+  "batch": 2,
+  "updates": 16000,
+  "shift_v": 9,
+  "shift_h": 2,
+  "keep_artifacts": true,
+  "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+  "shift_v_note": "9 (Director 2026-12-03, landslide campaign): background noise of consecutive-frame differences is vertically correlated to lag 7 (r = 0.90/0.69/0.46/0.26/0.12/0.04/0.01 at lags 1-7, ~0 from lag 8); the measured-threshold value 5 leaked lags 6-7",
+  "shift_h_note": "2 (Director v6 table; measured dark-50% R(0,+-1) = +0.005, R(1..3,+-1) up to +0.009: shift_h 1 leaked)"
+ },
+ "step": 16000,
+ "metrics": [],
+ "tables": [
+  {
+   "title": "CTC 01_GT/TRA 下游 4D 核检测与谱系追踪金标准评测（t=0–194，各方法最优阈值无偏对照）",
+   "cols": [
+    "DET",
+    "TRA",
+    "det_f1",
+    "link_f1",
+    "tra_contrast",
+    "tra_recall",
+    "tra_recall_5s"
+   ],
+   "rows": [
+    [
+     "Raw (Noisy Input)",
+     "raw",
+     {
+      "DET": 0.7742,
+      "TRA": 0.7513,
+      "det_f1": 0.6506,
+      "link_f1": 0.5258,
+      "tra_contrast": 0.748,
+      "tra_recall": 0.0002,
+      "tra_recall_5s": 0.0
+     }
+    ],
+    [
+     "MidSpot Denoised",
+     "ours",
+     {
+      "DET": 0.8361,
+      "TRA": 0.8268,
+      "det_f1": 0.8015,
+      "link_f1": 0.7515,
+      "tra_contrast": 1.635,
+      "tra_recall": 0.0281,
+      "tra_recall_5s": 0.0006
+     }
+    ],
+    [
+     "DeepCAD-RT",
+     "",
+     {
+      "DET": 0.8652,
+      "TRA": 0.8547,
+      "det_f1": 0.8121,
+      "link_f1": 0.7467,
+      "tra_contrast": 1.565,
+      "tra_recall": 0.0142,
+      "tra_recall_5s": 0.0
+     }
+    ]
+   ]
+  },
+  {
+   "title": "CTC 01_GT/TRA 统一统计显著性阈值（4.5σ DoG）核检测与追踪对照",
+   "cols": [
+    "DET",
+    "TRA",
+    "det_f1",
+    "link_f1",
+    "tra_contrast",
+    "tra_recall"
+   ],
+   "rows": [
+    [
+     "Raw (Noisy Input)",
+     "raw",
+     {
+      "DET": 0.647,
+      "TRA": 0.6409,
+      "det_f1": 0.4344,
+      "link_f1": 0.4109,
+      "tra_contrast": 0.748,
+      "tra_recall": 0.0002
+     }
+    ],
+    [
+     "MidSpot Denoised",
+     "ours",
+     {
+      "DET": 0.8088,
+      "TRA": 0.803,
+      "det_f1": 0.7114,
+      "link_f1": 0.6791,
+      "tra_contrast": 1.635,
+      "tra_recall": 0.0281
+     }
+    ],
+    [
+     "DeepCAD-RT",
+     "",
+     {
+      "DET": 0.7977,
+      "TRA": 0.796,
+      "det_f1": 0.6219,
+      "link_f1": 0.596,
+      "tra_contrast": 1.565,
+      "tra_recall": 0.0142
+     }
+    ]
+   ]
+  }
+ ]
+}

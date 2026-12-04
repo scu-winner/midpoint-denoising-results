@@ -6,18 +6,26 @@
  "figures": [
   [
    "tri_vol13.png",
-   "orthogonal MIPs, Z x4 (display)"
+   "vol13 Orthogonal 3D MIPs (Z x4): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "zoom_vol13.png",
+   "vol13 Slice z=46 4x Local Zoom ROI: Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "resid_vol13.png",
+   "vol13 Slice z=46 |Raw - MidSpot| Removed Noise Residual Map (Full + 4x ROI)"
   ],
   [
    "zmid_vol13.png",
-   "explicit Z+1/2 axial midpoint"
+   "vol13 Explicit Z+1/2 Axial Midpoint & Single-Slice Comparison"
   ],
   [
    "zfly_vol13.mp4",
-   "Z fly-through at 2x axial sampling",
+   "vol13 Z Fly-Through at 2x Axial Sampling",
    {
     "crf": 22,
-    "bytes": 2678313,
+    "bytes": 2667500,
     "width": 670,
     "height": 412,
     "fps": 8,
@@ -26,18 +34,26 @@
   ],
   [
    "tri_vol14.png",
-   "orthogonal MIPs, Z x5 (display)"
+   "vol14 Orthogonal 3D MIPs (Z x5): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "zoom_vol14.png",
+   "vol14 Slice z=43 4x Local Zoom ROI: Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "resid_vol14.png",
+   "vol14 Slice z=43 |Raw - MidSpot| Removed Noise Residual Map (Full + 4x ROI)"
   ],
   [
    "zmid_vol14.png",
-   "explicit Z+1/2 axial midpoint"
+   "vol14 Explicit Z+1/2 Axial Midpoint & Single-Slice Comparison"
   ],
   [
    "zfly_vol14.mp4",
-   "Z fly-through at 2x axial sampling",
+   "vol14 Z Fly-Through at 2x Axial Sampling",
    {
     "crf": 22,
-    "bytes": 7316733,
+    "bytes": 7296668,
     "width": 978,
     "height": 980,
     "fps": 8,
@@ -78,9 +94,9 @@
     "frames": 48
    },
    "b3": {
-    "psnr": 29.301,
-    "ssim": 0.7741,
-    "r": 0.9371,
+    "psnr": 29.283,
+    "ssim": 0.8092,
+    "r": 0.9369,
     "frames": 48
    },
    "gate": {
@@ -100,7 +116,53 @@
     "ssim": 0.2285,
     "r": 0.5405,
     "frames": 48
-   }
+   },
+   "layout": {
+    "file": "/xndatac/midpoint/end_to_end_v1/phase2/newdata/raw/tribolium/tribolium/train/low/nGFP_0.1_0.2_0.5_20_13_late.tif",
+    "tag": "vol13"
+   },
+   "repro_baselines": {
+    "raw": {
+     "psnr": 19.912,
+     "ssim": 0.2386,
+     "r": 0.2761,
+     "frames": 34
+    },
+    "ours": {
+     "psnr": 29.068,
+     "ssim": 0.8683,
+     "r": 0.9422,
+     "frames": 34
+    },
+    "deepcad": {
+     "psnr": 27.992,
+     "ssim": 0.8062,
+     "r": 0.9253,
+     "frames": 34
+    },
+    "fast": {
+     "psnr": 23.583,
+     "ssim": 0.4177,
+     "r": 0.7767,
+     "frames": 34
+    },
+    "support": {
+     "psnr": 19.924,
+     "ssim": 0.2385,
+     "r": 0.2806,
+     "frames": 34
+    },
+    "srdtrans": {
+     "psnr": 20.047,
+     "ssim": 0.2346,
+     "r": 0.3232,
+     "frames": 34
+    }
+   },
+   "repro_frames": [
+    7,
+    41
+   ]
   },
   {
    "k": 1,
@@ -120,9 +182,9 @@
     "frames": 45
    },
    "b3": {
-    "psnr": 29.039,
-    "ssim": 0.8215,
-    "r": 0.9282,
+    "psnr": 29.016,
+    "ssim": 0.826,
+    "r": 0.9278,
     "frames": 45
    },
    "gate": {
@@ -142,7 +204,53 @@
     "ssim": 0.2354,
     "r": 0.5137,
     "frames": 45
-   }
+   },
+   "layout": {
+    "file": "/xndatac/midpoint/end_to_end_v1/phase2/newdata/raw/tribolium/tribolium/test/low/nGFP_0.1_0.2_0.5_20_14_late.tif",
+    "tag": "vol14"
+   },
+   "repro_baselines": {
+    "raw": {
+     "psnr": 20.215,
+     "ssim": 0.248,
+     "r": 0.2577,
+     "frames": 31
+    },
+    "ours": {
+     "psnr": 28.674,
+     "ssim": 0.8592,
+     "r": 0.9311,
+     "frames": 31
+    },
+    "deepcad": {
+     "psnr": 27.841,
+     "ssim": 0.8095,
+     "r": 0.9158,
+     "frames": 31
+    },
+    "fast": {
+     "psnr": 23.529,
+     "ssim": 0.4114,
+     "r": 0.7515,
+     "frames": 31
+    },
+    "support": {
+     "psnr": 20.235,
+     "ssim": 0.247,
+     "r": 0.2659,
+     "frames": 31
+    },
+    "srdtrans": {
+     "psnr": 20.335,
+     "ssim": 0.2404,
+     "r": 0.303,
+     "frames": 31
+    }
+   },
+   "repro_frames": [
+    7,
+    38
+   ]
   }
  ]
 }

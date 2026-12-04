@@ -1,0 +1,55 @@
+{
+ "name": "drosophila",
+ "kind": "3dt",
+ "axis": "Z",
+ "note": "CTC Fluo-N3DL-DRO whole Drosophila embryo light-sheet, 3D+t | noisy frames only for training",
+ "figures": [
+  [
+   "tri_s01_t0.png",
+   "4D Orthogonal MIPs (t=0, Z x1): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "slice_s01.png",
+   "Single Z-Slice z=67 (t=0): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "zoom_s01.png",
+   "4x High-Magnification Local Zoom ROI (t=0, z=67)"
+  ],
+  [
+   "resid_s01.png",
+   "|Raw - MidSpot| Removed Noise Residual Map (t=0, z=67, Full + 4x ROI)"
+  ],
+  [
+   "tri_s01.mp4",
+   "4D Tri-View MIP Movie (16 time points)",
+   {
+    "crf": 22,
+    "bytes": 4521999,
+    "width": 4216,
+    "height": 758,
+    "fps": 3,
+    "frames": 16
+   }
+  ],
+  [
+   "zmid_s01.png",
+   "Explicit Z+1/2 Axial Midpoint (t=0)"
+  ]
+ ],
+ "primary": "b3",
+ "arch": "clean",
+ "train_cfg": {
+  "window": 56,
+  "time_margin": 3,
+  "crop": 96,
+  "batch": 2,
+  "updates": 12000,
+  "shift_v": 2,
+  "shift_h": 2,
+  "keep_artifacts": true,
+  "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+ },
+ "step": 8000,
+ "metrics": []
+}

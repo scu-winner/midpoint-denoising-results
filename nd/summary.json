@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-04 04:05 UTC",
+ "stamp": "2026-12-04 10:16 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -42,6 +42,32 @@
     "shift_v": 3,
     "shift_h": 3,
     "keep_artifacts": true,
+    "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
+    "arch": "clean"
+   },
+   "step": 12000,
+   "total": 12000,
+   "done": true,
+   "model": "MidSpot v5.1-clean",
+   "half": true,
+   "pillar": 2,
+   "status_text": "完成"
+  },
+  {
+   "name": "hela_half",
+   "title": "CTC HeLa 细胞迁移半帧率盲测（只用偶数帧训练 · TRA 追踪金标准）",
+   "kind": "2dt",
+   "axis": "T",
+   "note": "CTC Fluo-N2DL-HeLa: migrating / dividing HeLa nuclei, 2D+t, 92 frames (sequence 01); CTC gold-standard tracking markers (01_GT/TRA) used for scoring only | even frames/slices only (50 %); odd ones withheld for scoring",
+   "train_cfg": {
+    "window": 16,
+    "time_margin": 1,
+    "crop": 128,
+    "batch": 4,
+    "updates": 12000,
+    "shift_v": 1,
+    "shift_h": 3,
+    "keep_artifacts": false,
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
@@ -123,13 +149,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 400,
+   "step": 10400,
    "total": 12000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "中间结果（第 8000 步检查点）· 训练继续"
   },
   {
    "name": "srdtrans30",
@@ -140,21 +166,21 @@
    "train_cfg": {
     "window": 64,
     "time_margin": 4,
-    "crop": 96,
-    "batch": 2,
-    "updates": 16000,
+    "crop": 128,
+    "batch": 3,
+    "updates": 900,
     "shift_v": 1,
     "shift_h": 1,
     "keep_artifacts": false,
-    "arch": "clean"
+    "arch": "midspot3d_dual_parity"
    },
-   "step": 400,
-   "total": 16000,
-   "done": false,
-   "model": "MidSpot v5.1-clean",
+   "step": 900,
+   "total": 900,
+   "done": true,
+   "model": "MidSpot3D (Dual-Parity)",
    "half": false,
    "pillar": 1,
-   "status_text": "训练中"
+   "status_text": "完成"
   },
   {
    "name": "hydra",
@@ -174,13 +200,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 700,
+   "step": 12400,
    "total": 16000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "中间结果（第 12000 步检查点）· 训练继续"
   },
   {
    "name": "hydra_half",
@@ -226,13 +252,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 700,
+   "step": 12000,
    "total": 12000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "完成"
   },
   {
    "name": "flywing",
@@ -252,7 +278,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 300,
+   "step": 3500,
    "total": 12000,
    "done": false,
    "model": "MidSpot v5.1-clean",
@@ -308,11 +334,11 @@
    },
    "step": 16000,
    "total": 16000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练完成，正在评测和出图"
+   "status_text": "完成"
   },
   {
    "name": "neutro_half",

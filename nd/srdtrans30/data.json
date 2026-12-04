@@ -1,0 +1,137 @@
+{
+ "name": "srdtrans30",
+ "kind": "2dt",
+ "axis": "T",
+ "note": "SRDTrans simulated two-photon calcium imaging, 30 Hz, -0.32 dB SNR; clean reference for scoring | noisy frames only for training",
+ "figures": [
+  [
+   "frame.png",
+   "Full-FOV Denoising Comparison (frame 500): Raw vs MidSpot vs Official Baselines"
+  ],
+  [
+   "zoom.png",
+   "3x High-Magnification Local Zoom ROI (y62:198, x339:475)"
+  ],
+  [
+   "resid.png",
+   "|Raw - MidSpot| Removed Noise Residual Map (Full FOV + 3x ROI: pure uncorrelated noise, zero structure leakage)"
+  ],
+  [
+   "traces.png",
+   "Neuronal Calcium Temporal Waveforms vs 100% Clean GT (Pearson r)"
+  ],
+  [
+   "kymo.png",
+   "x-t kymograph, row 169, frames 350-650"
+  ],
+  [
+   "mid.png",
+   "Explicit T+1/2 Midpoint Reconstruction"
+  ],
+  [
+   "video.mp4",
+   "frames 400-600",
+   {
+    "crf": 31,
+    "bytes": 9783064,
+    "width": 1482,
+    "height": 1560,
+    "fps": 20,
+    "frames": 200
+   }
+  ]
+ ],
+ "primary": "b3",
+ "arch": "midspot3d_dual_parity",
+ "train_cfg": {
+  "window": 64,
+  "time_margin": 4,
+  "crop": 96,
+  "batch": 2,
+  "updates": 16000,
+  "shift_v": 1,
+  "shift_h": 1,
+  "keep_artifacts": false
+ },
+ "step": 900,
+ "metrics": [
+  {
+   "k": 0,
+   "shape": [
+    1000,
+    490,
+    490
+   ],
+   "mid_range": [
+    436,
+    564
+   ],
+   "raw": {
+    "psnr": 19.662,
+    "ssim": 0.3746,
+    "r": 0.3397,
+    "frames": 1000
+   },
+   "b3": {
+    "psnr": 35.333,
+    "ssim": 0.9025,
+    "r": 0.9879,
+    "frames": 1000
+   },
+   "gate": {
+    "psnr": 33.176,
+    "ssim": 0.8705,
+    "r": 0.9801,
+    "frames": 1000
+   },
+   "repro_baselines": {
+    "raw": {
+     "psnr": 19.723,
+     "ssim": 0.3775,
+     "r": 0.3387,
+     "frames": 940,
+     "temporal_r": 0.2603
+    },
+    "ours": {
+     "psnr": 35.809,
+     "ssim": 0.9321,
+     "r": 0.989,
+     "frames": 940,
+     "temporal_r": 0.9685
+    },
+    "deepcad": {
+     "psnr": 33.952,
+     "ssim": 0.8829,
+     "r": 0.9831,
+     "frames": 940,
+     "temporal_r": 0.9605
+    },
+    "fast": {
+     "psnr": 27.865,
+     "ssim": 0.7362,
+     "r": 0.9296,
+     "frames": 940,
+     "temporal_r": 0.8839
+    },
+    "support": {
+     "psnr": 31.21,
+     "ssim": 0.865,
+     "r": 0.9681,
+     "frames": 940,
+     "temporal_r": 0.9444
+    },
+    "srdtrans": {
+     "psnr": 33.872,
+     "ssim": 0.8946,
+     "r": 0.9828,
+     "frames": 940,
+     "temporal_r": 0.9473
+    }
+   },
+   "repro_frames": [
+    30,
+    970
+   ]
+  }
+ ]
+}

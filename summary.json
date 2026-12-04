@@ -50,25 +50,25 @@
     "kind": "imaging",
     "metrics": {
       "raw": {
-        "temporal_noise": 138.30613546618986
+        "temporal_noise": 142.00620226951875
       },
       "ours": {
-        "temporal_noise": 0.6009920963732424
+        "temporal_noise": 2.7156669641561733
       },
       "support_o": {
-        "temporal_noise": 14.349024006970703
+        "temporal_noise": 22.12559103130697
       },
       "deepcad_o": {
-        "temporal_noise": 2.098245447305639
+        "temporal_noise": 2.1308797307450926
       },
       "srdtrans_o": {
-        "temporal_noise": 7.3513954694554755
+        "temporal_noise": 7.628998814714155
       },
       "fast_den": {
-        "temporal_noise": 15.57716803099797
+        "temporal_noise": 15.878174123066438
       }
     },
-    "ours_method": "midspot70_eye",
+    "ours_method": "midspot75_nextera",
     "n_spikes": null
   },
   "fast": {

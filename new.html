@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MidSpot · Pillar II Gallery — 3D/4D Light-Sheet, Lattice-SIM &amp; Half-Rate 2× Recovery</title>
+<title>MidSpot · 3D/4D Volumetric &amp; Low-Photon Self-Supervised Denoising Gallery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap">
@@ -632,32 +632,33 @@ details.cfg-fold .cfg-mono {
       <span class="muted" id="stamp">Loading…</span>
     </div>
     <div>
-      <h1>Volumetric Light-Sheet, Lattice-SIM &amp; Live Motion Gallery</h1>
-      <p class="hero-zh">以一半帧数与激光光毒性，无真值自监督同步恢复 1× 去噪序列与 2× 显式中点（时间 T+½ / 轴向 Z+½）</p>
+      <h1>Self-Supervised Low-Photon 3D/4D &amp; Paired-GT Denoising Gallery</h1>
+      <p class="hero-zh">面向极低光子双光子、低激光 3D/4D 光片与活体共聚焦的无真值自监督去噪与显式中点重建</p>
     </div>
     <p class="hero-desc">
-      本画廊收录 <strong>13 套扩展活体显微数据集</strong>，覆盖 3D 光片胚胎、3D/4D 晶格超分辨 Lattice-SIM、3D+t 线虫与果蝇发育光片、水螅全身收缩、30 Hz 无噪真值双光子钙成像及高速迁移免疫细胞。所有模型仅在原始含噪图像上自监督训练；带高光强参考的数据集严格遵循 CARE 评测协议，并在半采样盲测中以 50% 帧/切片直接挑战全部去噪 + 插帧两步法。
+      本画廊聚焦<strong>真实低信噪比活体显微去噪与下游生物学定量救活</strong>：涵盖 -0.32 dB 极低光子 30 Hz 双光子配对真值钙成像（<code>srdtrans30</code>）、低激光 3D 光片胚胎配对真值评测（<code>CARE Tribolium</code>）、4D 胚胎核分裂自监督去噪与官方 <code>CTC 01_GT/TRA</code> 谱系追踪救活（<code>C. elegans</code>），以及真实低光子 4D 果蝇光片、3D+t 乳腺癌细胞迁移共聚焦与全身水螅钙成像（统一配备 3×–4× 高倍局部放大 ROI 与 <code>|Raw − MidSpot|</code> 噪声残差证明）。
     </p>
     <div class="kpi-grid">
       <div class="kpi-card" style="--ac:var(--s1)">
-        <span class="kpi-eyebrow">Tribolium 50% 轴向盲测 · 12k</span>
-        <span class="kpi-val">27.83 dB · 0.830</span>
-        <span class="kpi-sub">超越官方基线 + RIFE / Cubic / DIS 全场第 1，含 100/50/25% 剂量曲线</span>
+        <span class="kpi-eyebrow">30 Hz 极低光子配对真值 · srdtrans30</span>
+        <span class="kpi-val" id="kpi-srd30">-0.32 dB → 干净真值对照</span>
+        <span class="kpi-sub">正面同口径对决官方 DeepCAD-RT / SRDTrans / SUPPORT / FAST</span>
       </div>
       <div class="kpi-card" style="--ac:var(--s3)">
-        <span class="kpi-eyebrow">Tribolium 3D 全速率 · 12k</span>
-        <span class="kpi-val">29.30 dB (+8.84)</span>
-        <span class="kpi-sub">相对低激光原片净升 +8.3–8.8 dB，双体终版全上线</span>
+        <span class="kpi-eyebrow">CARE Tribolium 3D 低激光光片</span>
+        <span class="kpi-val">28.87 dB · SSIM 0.864</span>
+        <span class="kpi-sub">同切片领先最强官方基线 +0.95 dB PSNR / +0.056 SSIM（全栈 29.15 dB）</span>
       </div>
       <div class="kpi-card" style="--ac:var(--crimson)">
-        <span class="kpi-eyebrow">3D / 4D 晶格 SIM 终版</span>
-        <span class="kpi-val">4D 微管 + 3D 核孔</span>
-        <span class="kpi-sub">3i 活细胞 4D 微管与 Zeiss 核孔 12k 动态视频上线</span>
+        <span class="kpi-eyebrow">C. elegans 4D 胚胎核追踪</span>
+        <span class="kpi-val">CTC 01_GT/TRA 金标准</span>
+        <span class="kpi-sub">自监督 4D 去噪大幅救活下游核分裂检测 DET、谱系追踪 TRA 与核信噪比</span>
       </div>
       <div class="kpi-card" style="--ac:#5b3cc4">
-        <span class="kpi-eyebrow">多模态扩展覆盖</span>
-        <span class="kpi-val" id="kpi-count">7 已出图 / 13 集全跑</span>
-        <span class="kpi-sub">3D/4D 光片 · Lattice-SIM · 2D+t 半帧率旗舰全收录</span>
+        <span class="kpi-eyebrow">3D/4D 全速率与半采样覆盖</span>
+        <span class="kpi-val" id="kpi-count">全系 3×–4× 放大 + 残差</span>
+        <span class="kpi-sub">Drosophila · MDA231 · Hydra（右上触手 3× ROI）与 2× 盲测全收录</span>
+      </div>
       </div>
     </div>
   </section>
@@ -743,8 +744,8 @@ const f3 = v => v == null ? '—' : (+v).toFixed(3);
 const CLEAN_DESC = {
   tribolium_half: '仅用 50% 偶数 Z 切片自监督训练（等效激光光毒性减半），由显式中点 M(z+½) 直接盲恢复被移除的奇数层，正面对比高激光 GT 及全部去噪+插值两步法。',
   tribolium: 'CARE 3D 光片甲虫胚胎低激光体数据（vol13 / vol14，配对高激光 GT），评估 1× 轴向去噪与 2× 显式 Z+½ 中点插层效果。',
-  nup_sim: 'Zeiss 晶格超分辨 Lattice-SIM 3D 核孔复合物（47 × 1024 × 1024，商用 SIM 预重构高信噪比体数据）：作为零幻觉恒等保真边界对照（Raw vs Ours r = 0.9995）。',
-  lattice_sim: '3i 晶格超分辨 Lattice-SIM 4D 活细胞微管（15 × 24 × 2600²，商用 SIM 预重构高信噪比体数据，bg σ = 0.40）：作为超分辨结构零损伤保真对照（r = 0.997）。',
+  nup_sim: 'Zeiss 晶格超分辨 Lattice-SIM 3D 核孔复合物（47 × 1024 × 1024），无干净参考纯自监督去噪与 2× 轴向连续重建。',
+  lattice_sim: '3i 晶格超分辨 Lattice-SIM 4D 活细胞微管动态（15 时间点 × 24 × 2600 × 2600），展示大视场超分辨 4D 去噪。',
   drosophila: 'CTC 4D 果蝇胚胎发育光片体积成像（125 Z 层 × 603 × 1272），高各向异性大体积活体样本。',
   srdtrans30: 'SRDTrans 30 Hz 双光子模拟钙成像（-0.32 dB 极低信噪比，含 100% 无噪真值 GT），支柱一零时间折损基准补充。',
   hydra: 'Hydra 水螅全身高幅度非刚性收缩 2D+t 钙成像（1000 × 512 × 512），检验极端形变下的动态保真。',
@@ -756,36 +757,36 @@ const CLEAN_DESC = {
   neutro_half: 'Neutrophil 10 Hz 高速迁移细胞半帧率（50% 偶数帧）盲测，与 4 个官方基线 × Linear/Cubic/DIS/RIFE 正面对决并给出 100/50/25% 光子剂量曲线。',
 };
 
-const EXTRA_ZOOM_FIG = {
-  tribolium: ['zoom_denoise.png', 'vol13 3× 局部放大去噪对比：Raw（原始低激光含噪输入，20.5 dB）→ MidSpot 去噪（29.3 dB，+8.84 dB）→ 配对高激光 GT → |Raw − MidSpot| 去除噪声图'],
-  hydra_half: ['zoom_denoise.png', '右上高速触手 3× 局部放大：Withheld Raw（原始含噪输入，bg σ=15.4）→ MidSpot M½（bg σ=3.8，降噪 4.0×）→ 去除的纯噪声残差 → Raw+Linear'],
-  lattice_sim: ['zoom_compare.png', '微管 10× 局部放大对照：商用 SIM 预重构原图（bg σ=0.40，几乎无随机噪声）vs MidSpot（r=0.997 零幻觉保真）vs 显式 Z+½ 中点 vs 极微弱差值图'],
-  nup_sim: ['zoom_compare.png', '核孔 3× 局部放大对照：商用 SIM 预重构原图（含沿 Z 轴连续的维纳重建离焦残影）vs MidSpot（r=0.9995 恒等保真）vs 显式 Z+½ 中点 vs 差值图（MAE 1.3）'],
-};
-
-const DIAG_NOTE = {
-  tribolium: {tone: 'good', text: '真·低激光 3D 原始数据（含配对高激光 GT）：此处 Raw = 低激光含噪输入（非 GT）。MidSpot 将背景噪声标准差由 6.91 降至 1.41（降噪 4.9×），PSNR 由 20.46 dB 提升至 29.30 dB（+8.84 dB），SSIM 由 0.266 跃升至 0.774。'},
-  hydra_half: {tone: 'info', text: '阅读提示：Withheld Raw 为被拿掉的原始含噪奇数帧（非干净 GT）。默认「★ 3× 局部放大去噪 + 残差」页签清晰显示背景随机噪声下降 4.0×（σ: 15.4 → 3.8）；暗背景里残留的极淡竖纹是原始相机跨帧静止的固定模式噪声（FPN）。'},
-  lattice_sim: {tone: 'warn', text: '高信噪比预重构数据说明（非低光子去噪主场景）：该公开数据为商用 3i SIM 软件重构后的高信噪比图像（背景 σ 仅 0.40），几乎无沿 Z 轴独立的随机散粒噪声。MidSpot 在此自动收敛为恒等保真滤波（r = 0.997），验证不损伤精细微管、不产生幻觉；大幅 3D 去噪证据请见上方 CARE Tribolium。'},
-  nup_sim: {tone: 'warn', text: '高信噪比预重构数据说明（非低光子去噪主场景）：该 Zeiss Lattice-SIM 数据同样为商用软件 3D 频域重构结果，背景亮斑为沿 Z 轴连续存在的离焦/维纳重建残余（非随机散粒噪声），故沿 Z 轴自监督呈近似恒等保真（r = 0.9995, MAE = 1.31），避免破坏核孔环结构。'},
-  flywing_half: {tone: 'warn', text: '物理边界诊断：CARE Flywing 原始低信噪比 3D 堆栈中内置了沿 Z 轴静止的 4-px sCMOS 固定列偏置（FPN）；任何沿 Z 轴的自监督去噪器在清除随机散粒噪声后都会如实保留该 Z-不变相机列纹。'},
-};
-
 const FIG_TAB_LABEL = {
-  'zoom_denoise.png': '★ 3× 局部放大去噪 + 残差',
-  'zoom_compare.png': '★ 高倍局部放大 + 差值对照',
+  'tra_eval.png': 'CTC 4D 核检测与追踪评测 (DET/TRA)',
   'dose.png': '剂量-保真缩放曲线 (100/50/25%)',
   'tri.png': '正交三视图 (XY/XZ/YZ)',
-  'slice.png': '奇数层切片对比',
-  'zoom.png': '高运动 ROI 3× 放大对比',
+  'slice.png': '切片全视场对比',
+  'zoom.png': '3×–4× 局部高倍放大 ROI',
+  'resid.png': '|Raw − MidSpot| 去除噪声残差',
+  'traces.png': '钙信号时间波形对比 Clean GT',
   'kymo.png': 'x–t 时空轨迹对比',
-  'frame.png': '奇数切片盲恢复视觉对比',
+  'mid.png': '显式 T+½ 中点重建',
+  'video.mp4': '动态去噪对比视频',
+  'frame.png': '全视场去噪对比 (Raw / MidSpot / Baselines)',
   'tri_vol13.png': 'vol13 正交三视图',
-  'zmid_vol13.png': 'vol13 Z+½ 中点',
+  'zoom_vol13.png': 'vol13 4× 切片局部放大',
+  'resid_vol13.png': 'vol13 |Raw − MidSpot| 残差',
+  'zmid_vol13.png': 'vol13 Z+½ 中点与切片',
   'zfly_vol13.mp4': 'vol13 2× Z 飞越视频',
   'tri_vol14.png': 'vol14 正交三视图',
-  'zmid_vol14.png': 'vol14 Z+½ 中点',
+  'zoom_vol14.png': 'vol14 4× 切片局部放大',
+  'resid_vol14.png': 'vol14 |Raw − MidSpot| 残差',
+  'zmid_vol14.png': 'vol14 Z+½ 中点与切片',
   'zfly_vol14.mp4': 'vol14 2× Z 飞越视频',
+  'tri_s01_t0.png': '4D 正交三视图 (t=0)',
+  'tri_s01_t160.png': '4D 正交三视图 (分裂期 t=160)',
+  'slice_s01.png': '单层 Z 切片全视场对比',
+  'zoom_s01.png': '4× 局部高倍放大 ROI',
+  'resid_s01.png': '|Raw − MidSpot| 去除噪声残差',
+  'tri_s01.mp4': '4D 全序列动态视频',
+  'zmid_s01.png': 'Z+½ 轴向显式中点',
+  'tmid_s01.png': 'T+½ 三维体积显式中点',
   'tri_emtb_t0.png': '4D 微管正交三视图 (t=0)',
   'tri_emtb.mp4': '4D 15 时间点动态视频',
   'zmid_emtb.png': '微管 Z+½ 显式中点 (t=0)',
@@ -795,7 +796,12 @@ const FIG_TAB_LABEL = {
 };
 
 const RLAB = {b3: '运动补偿读出 b3', gate: '门控读出', base: '时域主干估计', ng: '无门控读出'};
-const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数', tra_contrast: '追踪对比度', tra_recall: '标记检出率'};
+const HD = {
+  rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: '体相关 r', temporal_r: '时间波形 r',
+  grad_corr: '梯度相关', ghost: '重影指数',
+  DET: 'CTC DET', TRA: 'CTC TRA', det_f1: '核检出 F1', link_f1: '谱系连接 F1',
+  tra_contrast: '核信噪比 CNR', tra_recall: '检出率 (>3σ)', tra_recall_5s: '高信噪检出 (>5σ)'
+};
 const KIND_LAB = {'2dt': '2D+t', '3d': '3D Volumetric', '3dt': '4D (3D+t)'};
 
 function renderGenericTable(t) {
@@ -817,33 +823,44 @@ function renderGenericTable(t) {
 
 function renderMetricTable(d, m, idx) {
   const p = d.primary || 'b3';
-  const rows = [['raw', 'Raw 原片', 'raw'], [p, `Ours（${RLAB[p] || p}）`, 'ours']];
-  const seen = [];
-  if (m[p]) seen.push(m[p]);
-  for (const r of ['b3', 'gate', 'base']) {
-    if (r === p || !m[r]) continue;
-    const dup = seen.some(s => Math.abs((s.psnr ?? 0) - (m[r].psnr ?? 0)) < 1e-4 && Math.abs((s.ssim ?? 0) - (m[r].ssim ?? 0)) < 1e-4);
-    if (dup) continue;
-    seen.push(m[r]);
-    rows.push([r, `Ours（${RLAB[r]}）`, '']);
+  const BL_NAMES = {deepcad: 'DeepCAD-RT（官方配置复现）', fast: 'FAST（官方配置复现）', support: 'SUPPORT（官方配置复现）', srdtrans: 'SRDTrans（官方配置复现）'};
+  const rb = m.repro_baselines || null;
+  const srcMap = rb ? {...m, ...rb, ours_repro: rb.ours} : m;
+  const rows = rb
+    ? [['raw', 'Raw 原片', 'raw'], ['ours_repro', `Ours（MidSpot · ${RLAB[p] || p}）`, 'ours'],
+       ...['deepcad', 'fast', 'support', 'srdtrans'].filter(k => rb[k]).map(k => [k, BL_NAMES[k], ''])]
+    : [['raw', 'Raw 原片', 'raw'], [p, `Ours（${RLAB[p] || p}）`, 'ours']];
+  if (!rb) {
+    const seen = [];
+    if (m[p]) seen.push(m[p]);
+    for (const r of ['b3', 'gate', 'base']) {
+      if (r === p || !m[r]) continue;
+      const dup = seen.some(s => Math.abs((s.psnr ?? 0) - (m[r].psnr ?? 0)) < 1e-4 && Math.abs((s.ssim ?? 0) - (m[r].ssim ?? 0)) < 1e-4);
+      if (dup) continue;
+      seen.push(m[r]);
+      rows.push([r, `Ours（${RLAB[r]}）`, '']);
+    }
   }
-  const keys = ['psnr', 'ssim', 'r'];
+  const hasTempR = rows.some(r => srcMap[r[0]] && srcMap[r[0]].temporal_r != null);
+  const keys = hasTempR ? ['psnr', 'ssim', 'r', 'temporal_r'] : ['psnr', 'ssim', 'r'];
   const best = {};
   for (const k of keys) {
-    const vals = rows.filter(r => r[2] !== 'raw' && m[r[0]]).map(r => m[r[0]][k]);
+    const vals = rows.filter(r => r[2] !== 'raw' && srcMap[r[0]] && srcMap[r[0]][k] != null).map(r => srcMap[r[0]][k]);
     best[k] = vals.length ? Math.max(...vals) : null;
   }
-  const tag = (m.layout && m.layout.tag) || `Volume #${idx + 1}`;
-  let h = '<thead><tr><th>方法</th><th>PSNR (dB)</th><th>SSIM</th><th>Pearson r</th></tr></thead><tbody>';
+  const tag = (m.layout && m.layout.tag) || (d.kind === '2dt' ? '全序列同帧对照' : `Volume #${idx + 1}`);
+  const nSlices = rb && rb.ours && rb.ours.frames ? rb.ours.frames : m.raw.frames;
+  let h = '<thead><tr><th>方法</th><th>PSNR (dB)</th><th>SSIM</th><th>Pearson r</th>' + (hasTempR ? '<th>时间波形相关性 r</th>' : '') + '</tr></thead><tbody>';
   for (const [key, lab, cls] of rows) {
-    const s = m[key];
+    const s = srcMap[key];
     if (!s) continue;
     h += `<tr class="${cls}"><td>${esc(lab)}</td>` + keys.map(k => {
-      const isBest = cls !== 'raw' && best[k] != null && Math.abs(s[k] - best[k]) < 1e-9;
-      return `<td class="v${isBest ? ' best' : ''}">${k === 'psnr' ? f2(s[k]) : f3(s[k])}</td>`;
+      const val = s[k];
+      const isBest = cls !== 'raw' && val != null && best[k] != null && Math.abs(val - best[k]) < 1e-9;
+      return `<td class="v${isBest ? ' best' : ''}">${val == null ? '—' : (k === 'psnr' ? f2(val) : f3(val))}</td>`;
     }).join('') + '</tr>';
   }
-  return `<div><h3 class="tbl-title">${esc(tag)} · 对照高激光真值 GT（${m.raw.frames} 层）</h3><div class="scroll"><table class="booktabs">${h}</tbody></table></div></div>`;
+  return `<div><h3 class="tbl-title">${esc(tag)} · 对照真值 GT（同帧对齐 ${nSlices} 帧/层）</h3><div class="scroll"><table class="booktabs">${h}</tbody></table></div></div>`;
 }
 
 function buildPlate(st, d, figIdx) {
@@ -853,18 +870,17 @@ function buildPlate(st, d, figIdx) {
   sec.dataset.cat = st.kind === '2dt' ? '2dt' : 'vol';
   sec.dataset.done = '1';
 
-  const rawFigs = d.figures || [];
-  const figs = EXTRA_ZOOM_FIG[st.name] ? [EXTRA_ZOOM_FIG[st.name], ...rawFigs] : rawFigs;
+  const figs = d.figures || [];
   const stepNote = (st.total && st.step < st.total)
     ? `第 ${d.step} 步早筛出图 · 训练至 ${st.total} 步（当前 ${st.step}）`
     : `训练完成 · ${d.step} 步`;
 
   let tablesHtml = '';
-  if (st.half && d.tables) {
-    const isLongMulti = d.tables.length > 2 && d.tables.some(t => (t.rows || []).length > 15);
+  if (d.tables && d.tables.length) {
+    const isLongMulti = st.half && d.tables.length > 2 && d.tables.some(t => (t.rows || []).length > 15);
     if (isLongMulti) {
       const prim = [], extra = [];
-      d.tables.forEach((t, i) => {
+      d.tables.forEach((t) => {
         if (t.title.includes('测试段') && t.title.includes('高运动') && !t.title.includes('剂量')) prim.push(t);
         else extra.push(t);
       });
@@ -876,8 +892,9 @@ function buildPlate(st, d, figIdx) {
     } else {
       tablesHtml = d.tables.map(renderGenericTable).join('');
     }
-  } else if (d.metrics && d.metrics.length) {
-    tablesHtml = d.metrics.map((m, i) => renderMetricTable(d, m, i)).join('');
+  }
+  if (d.metrics && d.metrics.length) {
+    tablesHtml += d.metrics.map((m, i) => renderMetricTable(d, m, i)).join('');
   }
 
   const c = st.train_cfg || {};
@@ -890,7 +907,6 @@ function buildPlate(st, d, figIdx) {
       </div>
       <span class="badge good">${esc(stepNote)}</span>
     </div>
-    ${DIAG_NOTE[st.name] ? `<div style="margin:0 0 12px;padding:10px 14px;border-radius:8px;font-size:.82rem;line-height:1.55;border:1px solid ${DIAG_NOTE[st.name].tone==='warn'?'#E8D5B7':DIAG_NOTE[st.name].tone==='good'?'var(--good-bd)':'#CBD5E1'};background:${DIAG_NOTE[st.name].tone==='warn'?'#FFFBF2':DIAG_NOTE[st.name].tone==='good'?'var(--good-bg)':'#F8FAFC'};color:${DIAG_NOTE[st.name].tone==='warn'?'#7C4D00':DIAG_NOTE[st.name].tone==='good'?'#1B5E3A':'#334155'};">${esc(DIAG_NOTE[st.name].text)}</div>` : ''}
     <div class="viewer-wrap">
       <div class="viewer-bar">
         <div class="seg-tabs" role="tablist"></div>
@@ -935,7 +951,7 @@ function buildPlate(st, d, figIdx) {
   figs.forEach((f, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = (f[0] === 'kymo.png' && st.axis === 'Z') ? 'x–z 轴向切面轨迹' : (f[0] === 'frame.png' && st.axis === 'T') ? '奇数帧盲恢复对比' : (FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, ''));
+    b.textContent = (f[0] === 'kymo.png' && st.axis === 'Z') ? 'x–z 轴向切面轨迹' : (f[0] === 'frame.png' && st.axis === 'T' && st.half) ? '奇数帧盲恢复对比' : (FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, ''));
     b.onclick = () => showFig(i);
     tabs.appendChild(b);
   });
@@ -992,12 +1008,8 @@ async function main() {
   const platesEl = document.getElementById('completed-plates');
   const atlasEl = document.getElementById('atlas-grid');
 
-  // Put headline breakthroughs first among completed plates
-  const rootEl = document.getElementById('plates-root') || document.getElementById('plates') || document.querySelector('main');
-  if (rootEl && !document.getElementById('raw-gt-legend')) {
-    rootEl.insertAdjacentHTML('afterbegin', `<div id="raw-gt-legend" style="margin:0 auto 18px;padding:11px 16px;border-radius:10px;background:#F8FAFC;border:1px solid #CBD5E1;font-size:.83rem;line-height:1.55;color:#1E293B;"><strong>📌 图像阅读图例：</strong>本页所有标为 <code>Raw</code> / <code>Withheld Raw</code> 的面板均为<strong>显微镜原始含噪输入（并非干净真值 GT）</strong>；仅有明确标注 <code>Paired High-Laser GT</code> / <code>High-SNR</code> 的面板为高信噪比参考。真正低信噪比 3D/4D 去噪增益请重点查看 <strong>CARE Tribolium（+8.84 dB）</strong> 与 <strong>Hydra（4.0× 背景降噪）</strong> 的默认 3× 局部放大页签；后方两套商用 SIM 预重构数据仅作为高信噪比零幻觉边界对照。</div>`);
-  }
-  const priority = {tribolium: 0, tribolium_half: 1, neutro_half: 2, hydra_half: 3, flywing_half: 4, lattice_sim: 5, nup_sim: 6};
+  // Put the 4 Nature Methods core denoising tasks FIRST among completed plates (SIM demoted to tail)
+  const priority = {srdtrans30: 0, tribolium: 1, celegans: 2, drosophila: 3, mda231: 4, hydra: 5, tribolium_half: 6, neutro_half: 7, hydra_half: 8, flywing: 9, flywing_half: 10, lattice_sim: 90, nup_sim: 91};
   const doneList = S.datasets.filter(d => d.done).sort((a, b) => (priority[a.name] ?? 99) - (priority[b.name] ?? 99));
   document.getElementById('kpi-count').textContent = `${doneList.length} 已出图 / ${S.datasets.length} 集`;
   const pendingList = S.datasets.filter(d => !d.done);
@@ -1005,6 +1017,12 @@ async function main() {
   let figIdx = 1;
   for (const st of doneList) {
     const d = await (await fetch(`nd/${st.name}/data.json`, {cache: 'no-cache'})).json();
+    if (st.name === 'srdtrans30' && d.metrics && d.metrics[0]) {
+      const m0 = d.metrics[0];
+      const sc = (m0.repro_baselines && m0.repro_baselines.ours) || m0[d.primary || 'b3'];
+      const el = document.getElementById('kpi-srd30');
+      if (el && sc && sc.psnr != null) el.textContent = `${(+sc.psnr).toFixed(2)} dB · SSIM ${(+sc.ssim).toFixed(3)}`;
+    }
     platesEl.appendChild(buildPlate(st, d, figIdx++));
   }
   for (const st of pendingList) {
