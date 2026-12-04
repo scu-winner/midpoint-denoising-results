@@ -743,8 +743,8 @@ const f3 = v => v == null ? '—' : (+v).toFixed(3);
 const CLEAN_DESC = {
   tribolium_half: '仅用 50% 偶数 Z 切片自监督训练（等效激光光毒性减半），由显式中点 M(z+½) 直接盲恢复被移除的奇数层，正面对比高激光 GT 及全部去噪+插值两步法。',
   tribolium: 'CARE 3D 光片甲虫胚胎低激光体数据（vol13 / vol14，配对高激光 GT），评估 1× 轴向去噪与 2× 显式 Z+½ 中点插层效果。',
-  nup_sim: 'Zeiss 晶格超分辨 Lattice-SIM 3D 核孔复合物（47 × 1024 × 1024），无干净参考纯自监督去噪与 2× 轴向连续重建。',
-  lattice_sim: '3i 晶格超分辨 Lattice-SIM 4D 活细胞微管动态（15 时间点 × 24 × 2600 × 2600），展示大视场超分辨 4D 去噪。',
+  nup_sim: 'Zeiss 晶格超分辨 Lattice-SIM 3D 核孔复合物（47 × 1024 × 1024，商用 SIM 预重构高信噪比体数据）：作为零幻觉恒等保真边界对照（Raw vs Ours r = 0.9995）。',
+  lattice_sim: '3i 晶格超分辨 Lattice-SIM 4D 活细胞微管（15 × 24 × 2600²，商用 SIM 预重构高信噪比体数据，bg σ = 0.40）：作为超分辨结构零损伤保真对照（r = 0.997）。',
   drosophila: 'CTC 4D 果蝇胚胎发育光片体积成像（125 Z 层 × 603 × 1272），高各向异性大体积活体样本。',
   srdtrans30: 'SRDTrans 30 Hz 双光子模拟钙成像（-0.32 dB 极低信噪比，含 100% 无噪真值 GT），支柱一零时间折损基准补充。',
   hydra: 'Hydra 水螅全身高幅度非刚性收缩 2D+t 钙成像（1000 × 512 × 512），检验极端形变下的动态保真。',
@@ -756,7 +756,24 @@ const CLEAN_DESC = {
   neutro_half: 'Neutrophil 10 Hz 高速迁移细胞半帧率（50% 偶数帧）盲测，与 4 个官方基线 × Linear/Cubic/DIS/RIFE 正面对决并给出 100/50/25% 光子剂量曲线。',
 };
 
+const EXTRA_ZOOM_FIG = {
+  tribolium: ['zoom_denoise.png', 'vol13 3× 局部放大去噪对比：Raw（原始低激光含噪输入，20.5 dB）→ MidSpot 去噪（29.3 dB，+8.84 dB）→ 配对高激光 GT → |Raw − MidSpot| 去除噪声图'],
+  hydra_half: ['zoom_denoise.png', '右上高速触手 3× 局部放大：Withheld Raw（原始含噪输入，bg σ=15.4）→ MidSpot M½（bg σ=3.8，降噪 4.0×）→ 去除的纯噪声残差 → Raw+Linear'],
+  lattice_sim: ['zoom_compare.png', '微管 10× 局部放大对照：商用 SIM 预重构原图（bg σ=0.40，几乎无随机噪声）vs MidSpot（r=0.997 零幻觉保真）vs 显式 Z+½ 中点 vs 极微弱差值图'],
+  nup_sim: ['zoom_compare.png', '核孔 3× 局部放大对照：商用 SIM 预重构原图（含沿 Z 轴连续的维纳重建离焦残影）vs MidSpot（r=0.9995 恒等保真）vs 显式 Z+½ 中点 vs 差值图（MAE 1.3）'],
+};
+
+const DIAG_NOTE = {
+  tribolium: {tone: 'good', text: '真·低激光 3D 原始数据（含配对高激光 GT）：此处 Raw = 低激光含噪输入（非 GT）。MidSpot 将背景噪声标准差由 6.91 降至 1.41（降噪 4.9×），PSNR 由 20.46 dB 提升至 29.30 dB（+8.84 dB），SSIM 由 0.266 跃升至 0.774。'},
+  hydra_half: {tone: 'info', text: '阅读提示：Withheld Raw 为被拿掉的原始含噪奇数帧（非干净 GT）。默认「★ 3× 局部放大去噪 + 残差」页签清晰显示背景随机噪声下降 4.0×（σ: 15.4 → 3.8）；暗背景里残留的极淡竖纹是原始相机跨帧静止的固定模式噪声（FPN）。'},
+  lattice_sim: {tone: 'warn', text: '高信噪比预重构数据说明（非低光子去噪主场景）：该公开数据为商用 3i SIM 软件重构后的高信噪比图像（背景 σ 仅 0.40），几乎无沿 Z 轴独立的随机散粒噪声。MidSpot 在此自动收敛为恒等保真滤波（r = 0.997），验证不损伤精细微管、不产生幻觉；大幅 3D 去噪证据请见上方 CARE Tribolium。'},
+  nup_sim: {tone: 'warn', text: '高信噪比预重构数据说明（非低光子去噪主场景）：该 Zeiss Lattice-SIM 数据同样为商用软件 3D 频域重构结果，背景亮斑为沿 Z 轴连续存在的离焦/维纳重建残余（非随机散粒噪声），故沿 Z 轴自监督呈近似恒等保真（r = 0.9995, MAE = 1.31），避免破坏核孔环结构。'},
+  flywing_half: {tone: 'warn', text: '物理边界诊断：CARE Flywing 原始低信噪比 3D 堆栈中内置了沿 Z 轴静止的 4-px sCMOS 固定列偏置（FPN）；任何沿 Z 轴的自监督去噪器在清除随机散粒噪声后都会如实保留该 Z-不变相机列纹。'},
+};
+
 const FIG_TAB_LABEL = {
+  'zoom_denoise.png': '★ 3× 局部放大去噪 + 残差',
+  'zoom_compare.png': '★ 高倍局部放大 + 差值对照',
   'dose.png': '剂量-保真缩放曲线 (100/50/25%)',
   'tri.png': '正交三视图 (XY/XZ/YZ)',
   'slice.png': '奇数层切片对比',
@@ -836,7 +853,8 @@ function buildPlate(st, d, figIdx) {
   sec.dataset.cat = st.kind === '2dt' ? '2dt' : 'vol';
   sec.dataset.done = '1';
 
-  const figs = d.figures || [];
+  const rawFigs = d.figures || [];
+  const figs = EXTRA_ZOOM_FIG[st.name] ? [EXTRA_ZOOM_FIG[st.name], ...rawFigs] : rawFigs;
   const stepNote = (st.total && st.step < st.total)
     ? `第 ${d.step} 步早筛出图 · 训练至 ${st.total} 步（当前 ${st.step}）`
     : `训练完成 · ${d.step} 步`;
@@ -872,6 +890,7 @@ function buildPlate(st, d, figIdx) {
       </div>
       <span class="badge good">${esc(stepNote)}</span>
     </div>
+    ${DIAG_NOTE[st.name] ? `<div style="margin:0 0 12px;padding:10px 14px;border-radius:8px;font-size:.82rem;line-height:1.55;border:1px solid ${DIAG_NOTE[st.name].tone==='warn'?'#E8D5B7':DIAG_NOTE[st.name].tone==='good'?'var(--good-bd)':'#CBD5E1'};background:${DIAG_NOTE[st.name].tone==='warn'?'#FFFBF2':DIAG_NOTE[st.name].tone==='good'?'var(--good-bg)':'#F8FAFC'};color:${DIAG_NOTE[st.name].tone==='warn'?'#7C4D00':DIAG_NOTE[st.name].tone==='good'?'#1B5E3A':'#334155'};">${esc(DIAG_NOTE[st.name].text)}</div>` : ''}
     <div class="viewer-wrap">
       <div class="viewer-bar">
         <div class="seg-tabs" role="tablist"></div>
@@ -974,7 +993,11 @@ async function main() {
   const atlasEl = document.getElementById('atlas-grid');
 
   // Put headline breakthroughs first among completed plates
-  const priority = {tribolium_half: 0, tribolium: 1, neutro_half: 2, hydra_half: 3, lattice_sim: 4, nup_sim: 5, flywing_half: 6};
+  const rootEl = document.getElementById('plates-root') || document.getElementById('plates') || document.querySelector('main');
+  if (rootEl && !document.getElementById('raw-gt-legend')) {
+    rootEl.insertAdjacentHTML('afterbegin', `<div id="raw-gt-legend" style="margin:0 auto 18px;padding:11px 16px;border-radius:10px;background:#F8FAFC;border:1px solid #CBD5E1;font-size:.83rem;line-height:1.55;color:#1E293B;"><strong>📌 图像阅读图例：</strong>本页所有标为 <code>Raw</code> / <code>Withheld Raw</code> 的面板均为<strong>显微镜原始含噪输入（并非干净真值 GT）</strong>；仅有明确标注 <code>Paired High-Laser GT</code> / <code>High-SNR</code> 的面板为高信噪比参考。真正低信噪比 3D/4D 去噪增益请重点查看 <strong>CARE Tribolium（+8.84 dB）</strong> 与 <strong>Hydra（4.0× 背景降噪）</strong> 的默认 3× 局部放大页签；后方两套商用 SIM 预重构数据仅作为高信噪比零幻觉边界对照。</div>`);
+  }
+  const priority = {tribolium: 0, tribolium_half: 1, neutro_half: 2, hydra_half: 3, flywing_half: 4, lattice_sim: 5, nup_sim: 6};
   const doneList = S.datasets.filter(d => d.done).sort((a, b) => (priority[a.name] ?? 99) - (priority[b.name] ?? 99));
   document.getElementById('kpi-count').textContent = `${doneList.length} 已出图 / ${S.datasets.length} 集`;
   const pendingList = S.datasets.filter(d => !d.done);

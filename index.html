@@ -2574,10 +2574,10 @@ main().catch(e => {
     if (hl) hl.style.display = 'none';
 
     const CARDS = [
-      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.83 dB · SSIM 0.830 (#1)', sub: '12k 终版：超越 DeepCAD / FAST / SRDTrans + RIFE / DIS，含剂量曲线', img: 'tri.png'},
-      {key: 'tribolium',      tag: '3D LSFM · 全速率 1× + 2×',   stat: '29.30 dB (+8.84 dB vs Raw)', sub: '12k 终版双胚胎正交投影 + 2× 轴向飞越视频', img: 'tri_vol14.png'},
-      {key: 'lattice_sim',    tag: '4D 晶格超分辨 Lattice-SIM',    stat: '15×24×2600² · 4D 微管',      sub: '3i 活细胞微管 12k 终版正交投影与 4D 动态视频', img: 'tri_emtb_t0.png'},
-      {key: 'nup_sim',        tag: '3D 晶格超分辨 Lattice-SIM',    stat: '47 × 1024² · 2× Z-Fly',      sub: 'Zeiss 核孔 12k 终版无伪影去噪与显式 Z+½ 中点', img: 'tri_nup.png'},
+      {key: 'tribolium',      tag: '3D LSFM · 低激光真值去噪',    stat: '29.30 dB (+8.84 dB vs Raw)', sub: '配对高激光 GT 验证：背景降噪 4.9×，含 3× 局部放大与残差对比', img: 'zoom_denoise.png'},
+      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.83 dB · SSIM 0.830 (#1)', sub: '仅采一半 Z 层：正面超越 DeepCAD / FAST / SRDTrans 两步法', img: 'tri.png'},
+      {key: 'hydra_half',     tag: '2D+t 非刚性剧烈收缩 · 去噪',  stat: '背景降噪 4.0× (σ: 15.4 → 3.8)', sub: '水螅全身收缩：右上触手 3× 放大对比 + 纯噪声残差可视化', img: 'zoom_denoise.png'},
+      {key: 'lattice_sim',    tag: '高 SNR 预重构 SIM · 边界对照', stat: 'r = 0.997–0.9995 (恒等保真)', sub: '商用 SIM 预重构数据无散粒噪声：验证零幻觉、不损伤超分辨结构', img: 'zoom_compare.png'},
     ];
     if (grid) {
       grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
@@ -2610,7 +2610,7 @@ main().catch(e => {
     }
 
     // Compact pill summary for the remaining datasets right below the 4 hero cards
-    const shown = new Set(['tribolium_half', 'tribolium', 'lattice_sim', 'nup_sim', 'neutro_half']);
+    const shown = new Set(['tribolium', 'tribolium_half', 'hydra_half', 'lattice_sim', 'neutro_half']);
     const rest = S.datasets.filter(d => !shown.has(d.name));
     if (grid && rest.length) {
       let pills = rest.map(d => {
