@@ -1,176 +1,176 @@
 {
- "ot": {
-  "group": "ot",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "rmse": 284.6700943116745,
-    "psnr": 5.048868474912317,
-    "ssim": -0.017848847402648672,
-    "temporal_corr": -0.007991714199333071
-   },
-   "ours": {
-    "rmse": 70.79788521133636,
-    "psnr": 17.135299676366362,
-    "ssim": 0.08730518420632133,
-    "temporal_corr": 0.03629467711704558
-   },
-   "support_o": {
-    "rmse": 172.06052754707517,
-    "psnr": 9.422080376911637,
-    "ssim": 0.004679138735249972,
-    "temporal_corr": -0.006112691583898881
-   },
-   "deepcad_o": {
-    "rmse": 70.67587524349612,
-    "psnr": 17.150281470513033,
-    "ssim": 0.08934457753861193,
-    "temporal_corr": 0.040765232999916676
-   },
-   "srdtrans_o": {
-    "rmse": 76.93995466475903,
-    "psnr": 16.412666858222714,
-    "ssim": 0.09469849449275937,
-    "temporal_corr": 0.02439459038143442
-   },
-   "fast_den": {
-    "rmse": 73.50372170358982,
-    "psnr": 16.809518795418324,
-    "ssim": 0.06855928080122464,
-    "temporal_corr": 0.019996394321143814
-   }
+  "ot": {
+    "group": "ot",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "rmse": 284.6700943116745,
+        "psnr": 5.048868474912317,
+        "ssim": -0.017848847402648672,
+        "temporal_corr": -0.007991714199333071
+      },
+      "ours": {
+        "rmse": 70.59886538892651,
+        "psnr": 17.15975095049358,
+        "ssim": 0.08962659849236249,
+        "temporal_corr": 0.04312720642783251
+      },
+      "support_o": {
+        "rmse": 172.06052754707517,
+        "psnr": 9.422080376911637,
+        "ssim": 0.004679138735249972,
+        "temporal_corr": -0.006112691583898881
+      },
+      "deepcad_o": {
+        "rmse": 70.67587524349612,
+        "psnr": 17.150281470513033,
+        "ssim": 0.08934457753861193,
+        "temporal_corr": 0.040765232999916676
+      },
+      "srdtrans_o": {
+        "rmse": 76.93995466475903,
+        "psnr": 16.412666858222714,
+        "ssim": 0.09469849449275937,
+        "temporal_corr": 0.02439459038143442
+      },
+      "fast_den": {
+        "rmse": 73.50372170358982,
+        "psnr": 16.809518795418324,
+        "ssim": 0.06855928080122464,
+        "temporal_corr": 0.019996394321143814
+      }
+    },
+    "ours_method": "midspot70_eye",
+    "n_spikes": null
   },
-  "ours_method": "midspot70_eye",
-  "n_spikes": null
- },
- "v2p": {
-  "group": "v2p",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "temporal_noise": 138.30613546618986
-   },
-   "ours": {
-    "temporal_noise": 0.6009920963732424
-   },
-   "support_o": {
-    "temporal_noise": 14.349024006970703
-   },
-   "deepcad_o": {
-    "temporal_noise": 2.098245447305639
-   },
-   "srdtrans_o": {
-    "temporal_noise": 7.3513954694554755
-   },
-   "fast_den": {
-    "temporal_noise": 15.57716803099797
-   }
+  "v2p": {
+    "group": "v2p",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "temporal_noise": 138.30613546618986
+      },
+      "ours": {
+        "temporal_noise": 0.6009920963732424
+      },
+      "support_o": {
+        "temporal_noise": 14.349024006970703
+      },
+      "deepcad_o": {
+        "temporal_noise": 2.098245447305639
+      },
+      "srdtrans_o": {
+        "temporal_noise": 7.3513954694554755
+      },
+      "fast_den": {
+        "temporal_noise": 15.57716803099797
+      }
+    },
+    "ours_method": "midspot70_eye",
+    "n_spikes": null
   },
-  "ours_method": "midspot70_eye",
-  "n_spikes": null
- },
- "fast": {
-  "group": "fast",
-  "cell": "FAST_cell1",
-  "kind": "voltage",
-  "metrics": {
-   "raw": {
-    "corr": 0.9211099418474418,
-    "spike_snr": 13.879169116374381,
-    "fwhm_err_ms": 1.1631380316475886,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.0,
-    "recall_at_fp1": 1.0
-   },
-   "ours": {
-    "corr": 0.9630572645905374,
-    "spike_snr": 35.53653407662927,
-    "fwhm_err_ms": 0.735637427734769,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.051212006526097045,
-    "recall_at_fp1": 1.0
-   },
-   "support_o": {
-    "corr": 0.9270826991971179,
-    "spike_snr": 14.931861841753893,
-    "fwhm_err_ms": 1.111835440216911,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.004698996660304228,
-    "recall_at_fp1": 1.0
-   },
-   "deepcad_o": {
-    "corr": 0.9558950753481767,
-    "spike_snr": 28.5105433069046,
-    "fwhm_err_ms": 0.9499611004322226,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.02724913283215595,
-    "recall_at_fp1": 1.0
-   },
-   "srdtrans_o": {
-    "corr": 0.9484006252770059,
-    "spike_snr": 26.69336332055788,
-    "fwhm_err_ms": 1.167284840255462,
-    "peak_lag_ms": 1.0298874244778489,
-    "shape_err": 0.028624871075477697,
-    "recall_at_fp1": 1.0
-   },
-   "fast_den": {
-    "corr": 0.9099279577496593,
-    "spike_snr": 22.555984245306906,
-    "fwhm_err_ms": 2.568220545532739,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.13912178447831716,
-    "recall_at_fp1": 1.0
-   }
+  "fast": {
+    "group": "fast",
+    "cell": "FAST_cell1",
+    "kind": "voltage",
+    "metrics": {
+      "raw": {
+        "corr": 0.9211099418474418,
+        "spike_snr": 13.879169116374381,
+        "fwhm_err_ms": 1.1631380316475886,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.0,
+        "recall_at_fp1": 1.0
+      },
+      "ours": {
+        "corr": 0.9630572645905374,
+        "spike_snr": 35.53653407662927,
+        "fwhm_err_ms": 0.735637427734769,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.051212006526097045,
+        "recall_at_fp1": 1.0
+      },
+      "support_o": {
+        "corr": 0.9270826991971179,
+        "spike_snr": 14.931861841753893,
+        "fwhm_err_ms": 1.111835440216911,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.004698996660304228,
+        "recall_at_fp1": 1.0
+      },
+      "deepcad_o": {
+        "corr": 0.9558950753481767,
+        "spike_snr": 28.5105433069046,
+        "fwhm_err_ms": 0.9499611004322226,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.02724913283215595,
+        "recall_at_fp1": 1.0
+      },
+      "srdtrans_o": {
+        "corr": 0.9484006252770059,
+        "spike_snr": 26.69336332055788,
+        "fwhm_err_ms": 1.167284840255462,
+        "peak_lag_ms": 1.0298874244778489,
+        "shape_err": 0.028624871075477697,
+        "recall_at_fp1": 1.0
+      },
+      "fast_den": {
+        "corr": 0.9099279577496593,
+        "spike_snr": 22.555984245306906,
+        "fwhm_err_ms": 2.568220545532739,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.13912178447831716,
+        "recall_at_fp1": 1.0
+      }
+    },
+    "ours_method": "midspot68_eye",
+    "n_spikes": 32
   },
-  "ours_method": "midspot68_eye",
-  "n_spikes": 32
- },
- "neutrophil": {
-  "group": "neutrophil",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "rmse": 453.175660189897,
-    "psnr": 10.091222940773466,
-    "ssim": 0.02319261523797786,
-    "temporal_corr": 0.12850861344277836
-   },
-   "ours": {
-    "rmse": 140.24366790195916,
-    "psnr": 20.278889229348437,
-    "ssim": 0.2407775905326387,
-    "temporal_corr": 0.5008515166219156
-   },
-   "support_o": {
-    "rmse": 190.2247879164933,
-    "psnr": 17.631212291403322,
-    "ssim": 0.134250185587332,
-    "temporal_corr": 0.31607723192452086
-   },
-   "deepcad_o": {
-    "rmse": 140.23026371444678,
-    "psnr": 20.279719447635305,
-    "ssim": 0.24016668198698254,
-    "temporal_corr": 0.4974641999330913
-   },
-   "srdtrans_o": {
-    "rmse": 144.77874771737027,
-    "psnr": 20.0024581464357,
-    "ssim": 0.23350767603153377,
-    "temporal_corr": 0.4143794751391395
-   },
-   "fast_den": {
-    "rmse": 145.673413723213,
-    "psnr": 19.948948510093874,
-    "ssim": 0.22371251717943577,
-    "temporal_corr": 0.32161878253837506
-   }
-  },
-  "ours_method": "midspot70_eye",
-  "n_spikes": null
- }
+  "neutrophil": {
+    "group": "neutrophil",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "rmse": 453.175660189897,
+        "psnr": 10.091222940773466,
+        "ssim": 0.02319261523797786,
+        "temporal_corr": 0.12850861344277836
+      },
+      "ours": {
+        "rmse": 140.03477386023832,
+        "psnr": 20.29183657497368,
+        "ssim": 0.24731381078384523,
+        "temporal_corr": 0.5058994915355346
+      },
+      "support_o": {
+        "rmse": 190.2247879164933,
+        "psnr": 17.631212291403322,
+        "ssim": 0.134250185587332,
+        "temporal_corr": 0.31607723192452086
+      },
+      "deepcad_o": {
+        "rmse": 140.23026371444678,
+        "psnr": 20.279719447635305,
+        "ssim": 0.24016668198698254,
+        "temporal_corr": 0.4974641999330913
+      },
+      "srdtrans_o": {
+        "rmse": 144.77874771737027,
+        "psnr": 20.0024581464357,
+        "ssim": 0.23350767603153377,
+        "temporal_corr": 0.4143794751391395
+      },
+      "fast_den": {
+        "rmse": 145.673413723213,
+        "psnr": 19.948948510093874,
+        "ssim": 0.22371251717943577,
+        "temporal_corr": 0.32161878253837506
+      }
+    },
+    "ours_method": "midspot70_eye",
+    "n_spikes": null
+  }
 }
