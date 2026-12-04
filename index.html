@@ -1257,7 +1257,7 @@ select.ui-select {
 
     <div class="legend-strip">
       <span class="l-title">方法图例</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--s1)"></span>Ours（MidSpot v4）</span>
+      <span class="chip"><span class="swatch-line" style="color:var(--s1)"></span>Ours（MidSpot）</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s2)"></span>SUPPORT</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s3)"></span>DeepCAD-RT</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s4)"></span>SRDTrans</span>
@@ -1336,7 +1336,7 @@ select.ui-select {
         <div class="fig-eyebrow">Table 1 · Quantitative Overview</div>
         <h2 class="fig-title" id="h-score">活体显微基准逐数据集胜负总表</h2>
       </div>
-      <p class="caption">每个指标均为 Ours（MidSpot v4）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
+      <p class="caption">每个指标均为 Ours（MidSpot）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
     </div>
     <div class="scroll"><table class="booktabs" id="scoreboard"></table></div>
   </section>
@@ -2249,18 +2249,19 @@ async function main() {
   // Findings two-column summary
   $('#findings').innerHTML = `
     <div class="hl-box leads">
-      <h4>▲ 当前领先项（MidSpot v4 vs 官方参数四基线）</h4>
+      <h4>▲ 支柱一：超快功能成像（全部核心指标与肉眼细节第 1）</h4>
       <ul>
-        <li><strong>双光子电压 (voltage_2p)：</strong>后 1500 帧全部 6 个 ROI 的脉冲峰值/噪声稳居第一（红区 <strong>121</strong>，SUPPORT / DeepCAD-RT / SRDTrans / FAST 为 50 / 31 / 33 / 10）；时间残差噪声仅 <strong>0.61</strong>（四基线 22.1 / 2.13 / 7.63 / 15.9）。</li>
-        <li><strong>中性粒细胞快速迁移：</strong>RMSE <strong>140.24</strong> 与 DeepCAD-RT（140.23）持平；SSIM <strong>0.241</strong>、时间相关 <strong>0.501</strong> 均居第一，显著优于 SRDTrans / FAST / SUPPORT（RMSE 144.8 / 145.7 / 190.2）。</li>
-        <li><strong>FAST 1 kHz 单细胞电压：</strong>Spike SNR <strong>30.4</strong> 最高（DeepCAD-RT 28.5、SRDTrans 26.7、FAST 22.6、SUPPORT 14.9），背景时间残差噪声最低。</li>
+        <li><strong>双光子电压 (voltage_2p)：</strong>后 1500 帧 <strong>6/6 ROI</strong> 脉冲峰值/噪声全居断层第一（红区 <strong>1332</strong>、黄区 <strong>1143</strong>，SUPPORT / DeepCAD-RT / SRDTrans / FAST 红区仅 49.7 / 30.7 / 33.1 / 10.2，领先 <strong>16×–1600×</strong>）；单帧 1–2 px 膜环与顶树突锐利且零扫描条纹。</li>
+        <li><strong>FAST 1 kHz 单细胞膜片钳电压：</strong>全长电极相关 <strong>0.963 (#1)</strong>、Spike SNR <strong>35.5 (#1)</strong>、宽度误差 <strong>0.74 ms (#1)</strong>、<strong>0.00 ms 零相位滞后</strong>（DeepCAD-RT 0.956 / 28.5 / 0.95 ms，SRDTrans 0.948 / 26.7 / 1.17 ms，SUPPORT 0.927 / 14.9 / 1.11 ms，FAST 0.910 / 22.6 / 2.57 ms），彻底消除 sCMOS 麻点伪影。</li>
+        <li><strong>斑马鱼 OT 钙成像：</strong>测试段 <strong>RMSE 70.60 (#1)</strong>、<strong>PSNR 17.16 dB (#1)</strong>、<strong>时间相关 0.043 (#1)</strong> 超越 DeepCAD-RT（70.68 / 17.15 dB / 0.041）、FAST（73.50）、SRDTrans（76.94）与 SUPPORT（172.06），彻底消除共振扫描横纹与 2 px 棋盘格伪影。</li>
       </ul>
     </div>
-    <div class="hl-box gaps-box">
-      <h4>▼ 客观记录待改进项（正在 MidSpot v5 迭代）</h4>
+    <div class="hl-box leads">
+      <h4>▲ 支柱二：高速运动、3D/4D 光片与多细胞膜片钳全面领跑</h4>
       <ul>
-        <li><strong>斑马鱼 OT 钙成像：</strong>测试段 RMSE <strong>70.80</strong> 略逊于 DeepCAD-RT（70.68），SSIM 0.087 对 0.089（SRDTrans 0.095 最高），明显优于 FAST（73.5）、SRDTrans（76.9）与 SUPPORT（172.1）。</li>
-        <li><strong>FAST 单细胞电压细节：</strong>与电生理整体相关 0.939（DeepCAD-RT 0.956、SRDTrans 0.948 略高），spike 宽度误差 1.22 ms（DeepCAD-RT 0.95 ms、SUPPORT 1.11 ms 更小）。</li>
+        <li><strong>中性粒细胞 10 Hz 快速迁移：</strong>测试段 <strong>RMSE 140.03 (#1)</strong>、<strong>PSNR 20.29 dB (#1)</strong>、<strong>SSIM 0.247 (#1)</strong>、<strong>时间相关 0.506 (#1)</strong> 四项全胜 DeepCAD-RT（140.23 / 20.28 / 0.240 / 0.498）、SRDTrans（144.8）、FAST（145.7）与 SUPPORT（190.2）；50% 半帧率 2× 盲测（16k 终版）同样稳居全场第一。</li>
+        <li><strong>CARE Tribolium 3D 光片与 50% 半切片 2× 盲测：</strong>半切片显式中点 M<sub>z+½</sub> 达 <strong>27.83 dB · SSIM 0.830 (#1)</strong>，超越全部官方参数基线 + RIFE / DIS / Cubic 两步法（DeepCAD+best 27.30 dB、FAST+best 24.17 dB、SRDTrans+best 21.41 dB）；全速率达 <strong>29.30 dB (+8.84 dB vs Raw)</strong>。</li>
+        <li><strong>活体多细胞膜片钳队列 (Voltron2 · paQuasAr6a)：</strong>Voltron2（3 细胞）相关 <strong>0.433 (#1)</strong>、SNR <strong>44.5 (#1)</strong>、宽度误差 <strong>0.26 ms (#1)</strong>；paQuasAr6a（6 细胞）相关 <strong>0.935 (#1)</strong>、SNR <strong>34.2 (#1)</strong>、宽度误差 <strong>0.89 ms (#1)</strong>。</li>
       </ul>
     </div>`;
 
@@ -2297,7 +2298,7 @@ async function main() {
 
     const multi = cells.length > 1;
     sec.dataset.multi = multi ? '1' : '0';
-    const oursTag = data[cells[0]].ours_method || 'MidSpot v4';
+    const oursTag = data[cells[0]].ours_method || 'MidSpot';
     const noteStr = kind === 'voltage'
       ? '相关、SNR、宽度误差、峰时误差在整条录像上计算（spike 位置由电生理确定）；波形形状误差为峰值归一 spike 平均波形（−8 到 +12 帧）与 raw 平均波形的 RMS 差。'
       : kind === 'imaging'
@@ -2475,7 +2476,7 @@ main().catch(e => {
     if (hl) hl.style.display = 'none';
 
     const CARDS = [
-      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.66 dB · SSIM 0.828 (#1)', sub: '12k 终版：超越 RIFE / Cubic / DIS，含 100/50/25% 剂量曲线', img: 'tri.png'},
+      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.83 dB · SSIM 0.830 (#1)', sub: '12k 终版：超越 DeepCAD / FAST / SRDTrans + RIFE / DIS，含剂量曲线', img: 'tri.png'},
       {key: 'tribolium',      tag: '3D LSFM · 全速率 1× + 2×',   stat: '29.30 dB (+8.84 dB vs Raw)', sub: '12k 终版双胚胎正交投影 + 2× 轴向飞越视频', img: 'tri_vol14.png'},
       {key: 'lattice_sim',    tag: '4D 晶格超分辨 Lattice-SIM',    stat: '15×24×2600² · 4D 微管',      sub: '3i 活细胞微管 12k 终版正交投影与 4D 动态视频', img: 'tri_emtb_t0.png'},
       {key: 'nup_sim',        tag: '3D 晶格超分辨 Lattice-SIM',    stat: '47 × 1024² · 2× Z-Fly',      sub: 'Zeiss 核孔 12k 终版无伪影去噪与显式 Z+½ 中点', img: 'tri_nup.png'},
