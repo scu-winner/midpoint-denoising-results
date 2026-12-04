@@ -847,7 +847,7 @@ function buildPlate(st, d, figIdx) {
     if (isLongMulti) {
       const prim = [], extra = [];
       d.tables.forEach((t, i) => {
-        if (t.title.includes('测试段') && (t.title.includes('高运动') || t.title.includes('剂量'))) prim.push(t);
+        if (t.title.includes('测试段') && t.title.includes('高运动') && !t.title.includes('剂量')) prim.push(t);
         else extra.push(t);
       });
       if (!prim.length && d.tables.length) prim.push(extra.shift());
@@ -916,7 +916,7 @@ function buildPlate(st, d, figIdx) {
   figs.forEach((f, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, '');
+    b.textContent = (f[0] === 'kymo.png' && st.axis === 'Z') ? 'x–z 轴向切面轨迹' : (FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, ''));
     b.onclick = () => showFig(i);
     tabs.appendChild(b);
   });

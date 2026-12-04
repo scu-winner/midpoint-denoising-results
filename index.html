@@ -2409,7 +2409,7 @@ main().catch(e => {
     const primaryIdx = [];
     const extraIdx = [];
     tabs.forEach((t, i) => {
-      if ((t.title.includes('测试段') && (t.title.includes('高运动') || t.title.includes('剂量'))) || (tabs.length <= 1)) {
+      if ((t.title.includes('测试段') && t.title.includes('高运动') && !t.title.includes('剂量')) || (tabs.length <= 1)) {
         primaryIdx.push(i);
       } else {
         extraIdx.push(i);
