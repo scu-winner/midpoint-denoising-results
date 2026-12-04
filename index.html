@@ -1674,22 +1674,37 @@ function hover(host, svg, o, sx, W, H, L, R, valuesAt, yTop = 0, yBot = H - 30) 
 
 function multiples(host, o) {
   host.innerHTML = '';
-  const W = 900, L = 156, R = 12, rowH = o.rowH || 60, gap = 8, top = 8, bottom = 30;
+  const W = 900, L = 166, R = 12, rowH = o.rowH || 62, gap = 8, top = 8, bottom = 30;
   const H = top + o.rows.length * (rowH + gap) - gap + bottom;
   const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': o.aria || 'traces'}, host);
-  const all = []; for (const r of o.rows) { all.push(...r.y); if (r.ref) all.push(...r.ref); }
-  let lo = pct(all, .002), hi = pct(all, .998); const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
+  const scaleRows = o.independentRaw ? o.rows.filter(r => r.k !== 'raw') : o.rows;
+  const all = [];
+  for (const r of (scaleRows.length ? scaleRows : o.rows)) { all.push(...r.y); if (r.ref) all.push(...r.ref); }
+  let lo = o.independentRaw ? Math.min(...all) : pct(all, .002);
+  let hi = o.independentRaw ? Math.max(...all) : pct(all, .998);
+  const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
   const x0 = o.x[0], x1 = o.x[o.x.length - 1];
   const sx = v => L + (v - x0) / (x1 - x0 || 1) * (W - L - R);
   o.rows.forEach((r, i) => {
     const y0 = top + i * (rowH + gap);
-    const sy = v => y0 + rowH - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * rowH;
+    let rLo = lo, rHi = hi;
+    if (o.independentRaw && r.k === 'raw') {
+      const rv = r.ref ? [...r.y, ...r.ref] : r.y;
+      rLo = Math.min(...rv); rHi = Math.max(...rv);
+      const rp = (rHi - rLo) * .06 || 1; rLo -= rp; rHi += rp;
+    }
+    const sy = v => y0 + rowH - (Math.min(rHi, Math.max(rLo, v)) - rLo) / (rHi - rLo) * rowH;
     el('rect', {x: L, y: y0, width: W - L - R, height: rowH, fill: 'none', class: 'axis'}, svg);
-    if (lo < 0 && hi > 0) el('line', {x1: L, x2: W - R, y1: sy(0), y2: sy(0), class: 'grid'}, svg);
-    for (const m of o.markers || []) el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
+    if (rLo < 0 && rHi > 0) el('line', {x1: L, x2: W - R, y1: sy(0), y2: sy(0), class: 'grid'}, svg);
+    for (const m of o.markers || []) {
+      if (m < x0 || m > x1) continue;
+      el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + rowH, stroke: 'var(--crimson)', 'stroke-width': 0.85, opacity: 0.22, 'stroke-dasharray': '2 2'}, svg);
+      el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 6, class: 'spk'}, svg);
+    }
     if (r.ref) el('path', {d: path(o.x, r.ref, sx, sy), class: 'ref'}, svg);
-    el('path', {d: path(o.x, r.y, sx, sy), class: 'ser', stroke: M[r.k].c, 'stroke-dasharray': M[r.k].d || 'none'}, svg);
-    const t = el('text', {x: 0, y: y0 + 16, class: 'rowlab'}, svg); t.textContent = M[r.k].n;
+    el('path', {d: path(o.x, r.y, sx, sy), class: 'ser', stroke: M[r.k].c, 'stroke-dasharray': M[r.k].d || 'none', 'stroke-width': r.k === 'ours' ? 1.75 : 1.3}, svg);
+    const t = el('text', {x: 0, y: y0 + 16, class: 'rowlab'}, svg);
+    t.textContent = M[r.k].n + (o.independentRaw && r.k === 'raw' ? ' (自缩放)' : '');
     if (r.note) { const t2 = el('text', {x: 0, y: y0 + 32}, svg); t2.textContent = r.note; }
   });
   const yb = top + o.rows.length * (rowH + gap) - gap;
@@ -1761,26 +1776,41 @@ function roiGrid(host, o) {
   const i0 = o.win ? o.win[0] : 0, i1 = o.win ? o.win[1] : o.x.length;
   const xs = o.x.slice(i0, i1), x0 = xs[0], x1 = xs[xs.length - 1];
   o.methods.forEach((k, j) => {
-    const t = el('text', {x: L + j * (cw + colGap) + cw / 2, y: 14, 'text-anchor': 'middle', class: 'rowlab'}, svg); t.textContent = M[k].n;
+    const t = el('text', {x: L + j * (cw + colGap) + cw / 2, y: 14, 'text-anchor': 'middle', class: 'rowlab'}, svg);
+    t.textContent = M[k].n + (o.independentRaw && k === 'raw' ? ' (自缩放)' : '');
   });
   const sxs = [];
   o.rois.forEach((roi, r) => {
     const y0 = top + r * (rowH + gap);
+    const scaleM = o.independentRaw ? o.methods.filter(k => k !== 'raw') : o.methods;
     const vals = [];
-    for (const k of o.methods) vals.push(...o.tr[r][k].slice(i0, i1));
+    for (const k of (scaleM.length ? scaleM : o.methods)) vals.push(...o.tr[r][k].slice(i0, i1));
     if (o.ref && o.tr[r][o.ref]) vals.push(...o.tr[r][o.ref].slice(i0, i1));
-    let lo = pct(vals, .003), hi = pct(vals, .997); const pad = (hi - lo) * .06 || 1; lo -= pad; hi += pad;
-    const sy = v => y0 + rowH - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * rowH;
+    let lo = o.independentRaw ? Math.min(...vals) : pct(vals, .003);
+    let hi = o.independentRaw ? Math.max(...vals) : pct(vals, .997);
+    const pad = (hi - lo) * .08 || 1; lo -= pad; hi += pad;
     const lab = el('text', {x: 0, y: y0 + 14, class: 'rowlab'}, svg); lab.textContent = roi.name;
     if (roi.note) { const t2 = el('text', {x: 0, y: y0 + 29}, svg); t2.textContent = roi.note; }
+    const rMarks = (o.rowMarkers && o.rowMarkers[r]) ? o.rowMarkers[r] : (o.markers || []);
     o.methods.forEach((k, j) => {
       const cx = L + j * (cw + colGap);
       const sx = v => cx + (v - x0) / (x1 - x0 || 1) * cw;
       if (r === 0) sxs.push(sx);
+      let cLo = lo, cHi = hi;
+      if (o.independentRaw && k === 'raw') {
+        const rv = o.tr[r][k].slice(i0, i1);
+        cLo = Math.min(...rv); cHi = Math.max(...rv);
+        const cp = (cHi - cLo) * .06 || 1; cLo -= cp; cHi += cp;
+      }
+      const sy = v => y0 + rowH - (Math.min(cHi, Math.max(cLo, v)) - cLo) / (cHi - cLo) * rowH;
       el('rect', {x: cx, y: y0, width: cw, height: rowH, fill: 'none', class: 'axis'}, svg);
-      for (const m of o.markers || []) if (m >= x0 && m <= x1) el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
+      if (cLo < 0 && cHi > 0) el('line', {x1: cx, x2: cx + cw, y1: sy(0), y2: sy(0), class: 'grid'}, svg);
+      for (const m of rMarks) if (m >= x0 && m <= x1) {
+        el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + rowH, stroke: 'var(--crimson)', 'stroke-width': 0.75, opacity: 0.20, 'stroke-dasharray': '2 2'}, svg);
+        el('line', {x1: sx(m), x2: sx(m), y1: y0, y2: y0 + 5, class: 'spk'}, svg);
+      }
       if (o.ref && o.tr[r][o.ref] && k !== o.ref) el('path', {d: path(xs, o.tr[r][o.ref].slice(i0, i1), sx, sy), class: 'ref'}, svg);
-      el('path', {d: path(xs, o.tr[r][k].slice(i0, i1), sx, sy), class: 'ser', stroke: M[k].c, 'stroke-dasharray': M[k].d || 'none', 'stroke-width': 1.15}, svg);
+      el('path', {d: path(xs, o.tr[r][k].slice(i0, i1), sx, sy), class: 'ser', stroke: M[k].c, 'stroke-dasharray': M[k].d || 'none', 'stroke-width': k === 'ours' ? 1.45 : 1.15}, svg);
       if (o.cellNote) {
         const txt = String(o.cellNote(r, k));
         const bw = Math.max(30, txt.length * 6.5 + 8);
@@ -1881,17 +1911,33 @@ function voltageCharts(host, d) {
   overlay(host.querySelector('.c-sta'), {x: d.sta.t_ms, xLabel: '相对 spike 时间 ms', series: [{k: 'ref', y: d.sta.ephys}, ...keys.map(k => ({k, y: d.sta[k]}))], aria: 'spike 平均波形'});
 }
 
-function imagingCharts(host, d, roi) {
+function imagingCharts(host, d, roi, useHp) {
   const keys = d.panels.filter(k => k !== 'high');
-  const tr = d.trace[`roi${roi}`];
+  const rk = `roi${roi}`;
+  const hasHp = Boolean(d.hp_trace && d.hp_trace[rk]);
+  const hpOn = hasHp && useHp;
+  const tr = hpOn ? d.hp_trace[rk] : d.trace[rk];
+  const rawTr = d.trace[rk];
+  const snrs = (d.roi_snr && d.roi_snr[rk]) || {};
   const n = tr[keys[0]].length, rate = d.rate_hz;
   const x = Array.from({length: n}, (_, i) => rate ? +(i / rate).toFixed(2) : i);
-  const rows = keys.map(k => ({k, y: tr[k], ref: tr.high || null, note: tr.corr ? `r = ${fmt(tr.corr[k], 3)}` : ''}));
-  multiples(host.querySelector('.c-tr'), {x, rows, xLabel: rate ? '时间 s' : '帧', yLabel: '原始强度', refName: 'HIGH', rowH: 54, aria: 'ROI 强度曲线'});
+  const spks = ((d.spike_frames && d.spike_frames[rk]) || []).map(i => rate ? +(i / rate).toFixed(2) : i);
+  const rows = keys.map(k => {
+    const parts = [];
+    if (rawTr.corr && rawTr.corr[k] != null) parts.push(`r ${fmt(rawTr.corr[k], 3)}`);
+    if (snrs[k] != null) parts.push(`峰/噪 ${fmt(snrs[k], 1)}σ`);
+    return {k, y: tr[k], ref: tr.high || null, note: parts.join(' · ')};
+  });
+  multiples(host.querySelector('.c-tr'), {
+    x, rows, markers: spks, independentRaw: true,
+    xLabel: rate ? `时间 s（测试段第 ${d.frames[0]}–${d.frames[1]} 帧）` : `帧（第 ${d.frames[0]}–${d.frames[1]} 帧）`,
+    yLabel: hpOn ? '去慢漂移 ΔF（各去噪方法同纵轴）' : '原始强度（各去噪方法同纵轴）',
+    refName: 'HIGH', rowH: 60, aria: 'ROI 强度曲线'
+  });
   const pr = d.profile, m = pr[keys[0]].length, um = DS.find(g => g.group === d.group).um;
   const px = Array.from({length: m}, (_, i) => um ? +(i * um).toFixed(1) : i);
   const prow = keys.map(k => ({k, y: pr[k], ref: pr.high || null}));
-  multiples(host.querySelector('.c-pr'), {x: px, rows: prow, xLabel: um ? `位置 µm（第 ${d.profile_row} 行）` : `像素（第 ${d.profile_row} 行）`, refName: 'HIGH', rowH: 40, aria: '线剖面'});
+  multiples(host.querySelector('.c-pr'), {x: px, rows: prow, independentRaw: true, xLabel: um ? `位置 µm（第 ${d.profile_row} 行）` : `像素（第 ${d.profile_row} 行）`, refName: 'HIGH', rowH: 42, aria: '线剖面'});
 }
 
 function subRoiBlock(host, d) {
@@ -1936,9 +1982,26 @@ function fullRoiBlock(host, r) {
       r.labels.map(lab => `<img loading="lazy" src="${r.id}/roi${k}_${lab}.png" data-lb="${esc(`ROI ${k + 1} ${b.name} · ${M[lab].n}`)}" alt="${esc(M[lab].n)} ROI ${k + 1}">`).join('');
   });
   zoom += '</div></div>';
+  const bw = (r.best_window && r.best_window.length === 2) ? r.best_window : [0, Math.min(n, 250)];
+  const hasHp = Boolean(r.hp_trace);
+  const trHp = hasHp ? r.rois.map((_, k) => r.hp_trace[String(k)]) : tr;
+  const rowMarks = r.rois.map((_, k) => (r.spike_frames && r.spike_frames[String(k)]) || []);
+  let winOpts = `<option value="${bw[0]}:${bw[1]}">⭐ 最活跃 Spike 爆发窗（${bw[0]}–${bw[1]} 帧）</option>`;
+  winOpts += `<option value="0:${n}">全段（0–${n} 帧）</option>`;
+  r.rois.forEach((b, k) => {
+    const zf = r.zoom_frame[String(k)] || 0;
+    const a = Math.max(0, Math.min(n - 250, zf - 125)), bb = Math.min(n, a + 250);
+    winOpts += `<option value="${a}:${bb}">🎯 定位 ROI ${k + 1} ${esc(b.name)} 主峰（${a}–${bb} 帧）</option>`;
+  });
+  for (let a = 0; a < n; a += 250) { const bb = Math.min(n, a + 250); winOpts += `<option value="${a}:${bb}">窗口 ${a}–${bb} 帧</option>`; }
+  const modeBtns = hasHp ? `<div class="roi-pick full-mode"><button type="button" data-hp="1" aria-pressed="true">去漂移 ΔF（高亮 Spike）</button><button type="button" data-hp="0" aria-pressed="false">原始强度</button></div>` : '';
+
   host.innerHTML = `<div class="chart-card">
-    <div class="subhead-row"><h4 class="subhead">后 1500 帧多 ROI 评测（${r.rois.length} 个 ROI：红框指定，黄框自动补选）</h4>${windowPicker(n, 250)}</div>
-    <p class="caption">测试段第 ${r.frames[0]}–${r.frames[1]} 帧整帧推理；自动补选仅看 ${ref ? 'HIGH 参考' : 'raw'} 的鲁棒事件峰值。每行共享纵轴${ref ? '，灰线为 HIGH' : ''}。</p>
+    <div class="subhead-row">
+      <h4 class="subhead">后 1500 帧多 ROI 评测（${r.rois.length} 个 ROI：红框指定，黄框自动补选）</h4>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${modeBtns}<select class="winpick" aria-label="时间窗">${winOpts}</select></div>
+    </div>
+    <p class="caption">测试段第 ${r.frames[0]}–${r.frames[1]} 帧整帧推理；自动补选严格仅看 ${ref ? 'HIGH 参考' : 'raw'} 的 7×7 多脉冲事件 SNR。每行各去噪方法共享同一无截断纵轴，Raw 列独立缩放以免底噪压扁去噪曲线；红虚线为参考检出的 Spike 时刻${ref ? '，灰线为 HIGH' : ''}。</p>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
       <img src="${r.id}/overview.png" data-lb="ROI 空间分布总览" alt="ROI 位置" style="max-width:min(100%,460px);border-radius:6px;cursor:zoom-in;border:1px solid var(--rule)">
       <div class="scroll" style="flex:1;min-width:260px"><table class="booktabs">${tbl}</table><p class="caption" style="margin-top:6px">${metricName}（${ref ? '整段测试帧' : '高通后最大事件除以安静段噪声 sd'}）。</p></div>
@@ -1946,11 +2009,21 @@ function fullRoiBlock(host, r) {
     <div class="chart c-full"></div>
     <h4 class="subhead" style="margin-top:4px">各 ROI 最强事件帧局部放大（点击可全屏检视）</h4>${zoom}
   </div>`;
-  const draw = win => roiGrid(host.querySelector('.c-full'), {rois, methods: keys, x, tr, win, ref, xLabel: '帧', rowH: 68,
-    cellNote: (rr, k) => fmt((r.metrics[String(rr)][k] || {})[metricKey], 2), aria: '整帧 ROI trace'});
-  draw([0, Math.min(n, 250)]);
-  host.querySelector('.winpick').value = `0:${Math.min(n, 250)}`;
-  host.querySelector('.winpick').addEventListener('change', e => { const [a, b] = e.target.value.split(':').map(Number); draw([a, b]); });
+  let curWin = bw, curHp = hasHp;
+  const draw = () => roiGrid(host.querySelector('.c-full'), {
+    rois, methods: keys, x, tr: curHp ? trHp : tr, win: curWin, ref,
+    rowMarkers: rowMarks, independentRaw: true, xLabel: '帧', rowH: 72,
+    cellNote: (rr, k) => fmt((r.metrics[String(rr)][k] || {})[metricKey], 2), aria: '整帧 ROI trace'
+  });
+  draw();
+  const sel = host.querySelector('.winpick');
+  sel.value = `${bw[0]}:${bw[1]}`;
+  sel.addEventListener('change', e => { const [a, b] = e.target.value.split(':').map(Number); curWin = [a, b]; draw(); });
+  host.querySelectorAll('.full-mode button').forEach(b => b.addEventListener('click', () => {
+    curHp = b.dataset.hp === '1';
+    host.querySelectorAll('.full-mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  }));
 }
 
 function renderCell(sec, d) {
@@ -2000,12 +2073,29 @@ function renderCell(sec, d) {
          <div class="chart-card"><h4 class="subhead">ROI 荧光曲线 vs 电生理（灰线）</h4><div class="chart c-tr"></div></div>
          <div class="chart-card"><h4 class="subhead">Spike 平均波形（峰值归一）</h4><div class="chart c-sta"></div><p class="caption">灰色粗线为同步膜片钳电生理；曲线越贴合，表明瞬态峰形与时间分辨率保真度越高。</p></div>
        </div>`
-    : `<div class="chart-card">
-         <div class="subhead-row"><h4 class="subhead">ROI 强度时序曲线${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>
-           <div class="roi-pick">${d.rois.map((r, i) => `<button type="button" aria-pressed="${i === 0}" data-roi="${i}">ROI ${i + 1} (y${r.y}, x${r.x})</button>`).join('')}</div>
-         </div>
-         <div class="chart c-tr"></div>
-       </div>
+    : (() => {
+         const roiCols = ['#ef4444', '#f59e0b', '#10b981', '#38bdf8', '#c084fc', '#f472b6'];
+         const defHp = Boolean(d.hp_trace && d.mode !== 'motion');
+         const btns = d.rois.map((r, i) => {
+           const rk = `roi${i}`;
+           const sn = d.roi_snr && d.roi_snr[rk] ? d.roi_snr[rk].ours : null;
+           const tag = sn != null ? ` · ${fmt(sn, 1)}σ` : '';
+           return `<button type="button" aria-pressed="${i === 0}" data-roi="${i}"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${roiCols[i % roiCols.length]};margin-right:5px;vertical-align:middle"></span>ROI ${i + 1} (y${r.y}, x${r.x}${tag})</button>`;
+         }).join('');
+         const hpBtns = d.hp_trace ? `<div class="roi-pick tr-mode"><button type="button" data-hp="1" aria-pressed="${defHp}">去漂移 ΔF（高亮 Spike）</button><button type="button" data-hp="0" aria-pressed="${!defHp}">原始强度</button></div>` : '';
+         const mapImg = d.roi_rule ? `<div style="display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap;margin:2px 0 4px">
+           <img src="${base}/roi_map.png" data-lb="高 Spike SNR 活跃 ROI 空间分布图" alt="ROI 空间位置" style="max-width:230px;max-height:190px;border-radius:6px;cursor:zoom-in;border:1px solid var(--rule);image-rendering:pixelated">
+           <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px">
+             <p class="caption" style="margin:0"><strong>高 Spike 活跃区自动选点：</strong>严格仅从 ${d.reference === 'high' ? 'HIGH 参考' : 'Raw 原始视频'} 提取带通事件峰值 SNR 最高的 ${d.rois.length} 个独立细胞 ROI（颜色编号与左图一致）；红虚线为参考检出的 Spike 时刻。各去噪方法共享同一无截断纵轴，Raw 行独立缩放以免噪声压扁去噪曲线。</p>
+             <div class="roi-pick">${btns}</div>
+           </div>
+         </div>` : `<div class="roi-pick">${btns}</div>`;
+         return `<div class="chart-card">
+           <div class="subhead-row"><h4 class="subhead">活跃 ROI 时序 Spike 曲线${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>${hpBtns}</div>
+           ${mapImg}
+           <div class="chart c-tr"></div>
+         </div>`;
+       })()
        <div class="chart-card">
          <h4 class="subhead">空间线剖面（第 ${d.shown_frame} 帧 · ROI 1 所在行）${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>
          <div class="chart c-pr"></div>
@@ -2046,10 +2136,18 @@ function renderCell(sec, d) {
 
   if (d.kind === 'voltage') { voltageCharts(body, d); subRoiBlock(body.querySelector('.subroi'), d); }
   else {
-    imagingCharts(body, d, 0);
-    body.querySelectorAll('.roi-pick button').forEach(b => b.addEventListener('click', () => {
-      body.querySelectorAll('.roi-pick button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      imagingCharts(body, d, +b.dataset.roi);
+    let curRoi = 0, curHp = Boolean(d.hp_trace && d.mode !== 'motion');
+    const redraw = () => imagingCharts(body, d, curRoi, curHp);
+    redraw();
+    body.querySelectorAll('.roi-pick:not(.tr-mode) button').forEach(b => b.addEventListener('click', () => {
+      curRoi = +b.dataset.roi;
+      body.querySelectorAll('.roi-pick:not(.tr-mode) button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      redraw();
+    }));
+    body.querySelectorAll('.tr-mode button').forEach(b => b.addEventListener('click', () => {
+      curHp = b.dataset.hp === '1';
+      body.querySelectorAll('.tr-mode button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      redraw();
     }));
   }
 }

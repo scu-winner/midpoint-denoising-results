@@ -11,10 +11,10 @@
     "temporal_corr": -0.007991714199333071
    },
    "ours": {
-    "rmse": 70.59886538892651,
-    "psnr": 17.15975095049358,
-    "ssim": 0.08962659849236249,
-    "temporal_corr": 0.04312720642783251
+    "rmse": 70.79788521133636,
+    "psnr": 17.135299676366362,
+    "ssim": 0.08730518420632133,
+    "temporal_corr": 0.03629467711704558
    },
    "support_o": {
     "rmse": 172.06052754707517,
@@ -50,22 +50,22 @@
   "kind": "imaging",
   "metrics": {
    "raw": {
-    "temporal_noise": 142.00620226951875
+    "temporal_noise": 138.30613546618986
    },
    "ours": {
-    "temporal_noise": 0.0013152003218492609
+    "temporal_noise": 0.6009920963732424
    },
    "support_o": {
-    "temporal_noise": 22.12559103130697
+    "temporal_noise": 14.349024006970703
    },
    "deepcad_o": {
-    "temporal_noise": 2.1308797307450926
+    "temporal_noise": 2.098245447305639
    },
    "srdtrans_o": {
-    "temporal_noise": 7.628998814714155
+    "temporal_noise": 7.3513954694554755
    },
    "fast_den": {
-    "temporal_noise": 15.878174123066438
+    "temporal_noise": 15.57716803099797
    }
   },
   "ours_method": "midspot70_eye",
@@ -140,10 +140,10 @@
     "temporal_corr": 0.12850861344277836
    },
    "ours": {
-    "rmse": 140.03477386023832,
-    "psnr": 20.29183657497368,
-    "ssim": 0.24731381078384523,
-    "temporal_corr": 0.5058994915355346
+    "rmse": 140.24366790195916,
+    "psnr": 20.278889229348437,
+    "ssim": 0.2407775905326387,
+    "temporal_corr": 0.5008515166219156
    },
    "support_o": {
     "rmse": 190.2247879164933,
