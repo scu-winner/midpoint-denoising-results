@@ -916,7 +916,7 @@ function buildPlate(st, d, figIdx) {
   figs.forEach((f, i) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = (f[0] === 'kymo.png' && st.axis === 'Z') ? 'x–z 轴向切面轨迹' : (FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, ''));
+    b.textContent = (f[0] === 'kymo.png' && st.axis === 'Z') ? 'x–z 轴向切面轨迹' : (f[0] === 'frame.png' && st.axis === 'T') ? '奇数帧盲恢复对比' : (FIG_TAB_LABEL[f[0]] || f[0].replace(/\.(png|mp4)$/, ''));
     b.onclick = () => showFig(i);
     tabs.appendChild(b);
   });
@@ -974,7 +974,7 @@ async function main() {
   const atlasEl = document.getElementById('atlas-grid');
 
   // Put headline breakthroughs first among completed plates
-  const priority = {tribolium_half: 0, tribolium: 1, neutro_half: 2, lattice_sim: 3, nup_sim: 4, flywing_half: 5};
+  const priority = {tribolium_half: 0, tribolium: 1, neutro_half: 2, hydra_half: 3, lattice_sim: 4, nup_sim: 5, flywing_half: 6};
   const doneList = S.datasets.filter(d => d.done).sort((a, b) => (priority[a.name] ?? 99) - (priority[b.name] ?? 99));
   document.getElementById('kpi-count').textContent = `${doneList.length} 已出图 / ${S.datasets.length} 集`;
   const pendingList = S.datasets.filter(d => !d.done);

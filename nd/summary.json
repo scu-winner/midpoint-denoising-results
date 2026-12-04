@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 23:50 UTC",
+ "stamp": "2026-12-04 01:33 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -199,11 +199,11 @@
    },
    "step": 16000,
    "total": 16000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
-   "status_text": "训练完成，正在评测和出图"
+   "status_text": "完成"
   },
   {
    "name": "mda231",
@@ -327,7 +327,7 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "v4.5"
    },
-   "step": 14200,
+   "step": 15900,
    "total": 16000,
    "done": true,
    "model": "MidSpot v4.5",
