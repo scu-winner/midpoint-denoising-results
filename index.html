@@ -2094,12 +2094,12 @@ function renderCell(sec, d) {
            <div class="subhead-row"><h4 class="subhead">活跃 ROI 时序 Spike 曲线${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>${hpBtns}</div>
            ${mapImg}
            <div class="chart c-tr"></div>
+         </div>
+         <div class="chart-card">
+           <h4 class="subhead">空间线剖面（第 ${d.shown_frame} 帧 · ROI 1 所在行）${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>
+           <div class="chart c-pr"></div>
          </div>`;
-       })()
-       <div class="chart-card">
-         <h4 class="subhead">空间线剖面（第 ${d.shown_frame} 帧 · ROI 1 所在行）${d.reference === 'high' ? ' vs HIGH（灰线）' : ''}</h4>
-         <div class="chart c-pr"></div>
-       </div>`;
+       })();
 
   body.innerHTML = `${d.kind !== 'voltage' || sec.dataset.multi !== '1' ? '' : `<h4 class="subhead">${esc(d.cell)} 定量指标</h4>` + metricTable(d.kind, d.metrics)}
     <div class="visual-stage">${curtainHTML}${videoHTML}</div>
