@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-03 18:35 UTC",
+ "stamp": "2026-12-03 23:50 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -73,11 +73,11 @@
    },
    "step": 12000,
    "total": 12000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练完成，正在评测和出图"
+   "status_text": "完成"
   },
   {
    "name": "nup_sim",
@@ -197,13 +197,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 8300,
+   "step": 16000,
    "total": 16000,
    "done": false,
    "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "训练完成，正在评测和出图"
   },
   {
    "name": "mda231",
@@ -273,13 +273,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "clean"
    },
-   "step": 7900,
+   "step": 12000,
    "total": 12000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v5.1-clean",
    "half": true,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "完成"
   },
   {
    "name": "celegans",
@@ -301,13 +301,13 @@
     "shift_h_note": "2 (Director v6 table; measured dark-50% R(0,+-1) = +0.005, R(1..3,+-1) up to +0.009: shift_h 1 leaked)",
     "arch": "clean"
    },
-   "step": 5700,
+   "step": 16000,
    "total": 16000,
    "done": false,
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "训练完成，正在评测和出图"
   },
   {
    "name": "neutro_half",
@@ -327,13 +327,13 @@
     "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2",
     "arch": "v4.5"
    },
-   "step": 8200,
+   "step": 14200,
    "total": 16000,
-   "done": false,
+   "done": true,
    "model": "MidSpot v4.5",
    "half": true,
    "pillar": 2,
-   "status_text": "训练中"
+   "status_text": "中间结果（第 12000 步检查点）· 训练继续"
   }
  ]
 }

@@ -1226,7 +1226,7 @@ select.ui-select {
     <div class="hero-links">
       <a class="pill-btn primary" href="#microscopy">↓ 微观显微定量评测（4 项）</a>
       <a class="pill-btn cobalt" href="#cross-scale">✦ 跨尺度动态噪声图鉴（6 项）</a>
-      <a class="pill-btn cobalt" href="new.html">◆ 支柱二画廊：12 套 3D / 4D 新数据集</a>
+      <a class="pill-btn cobalt" href="new.html">◆ 支柱二画廊：13 套 3D / 4D 新数据集</a>
       <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">源代码仓库 GitHub ↗</a>
       <a class="pill-btn" href="#citation">❝ BibTeX 引用</a>
     </div>
@@ -1234,7 +1234,7 @@ select.ui-select {
     <!-- 4-Scale Panorama Cards -->
     <div class="scale-grid" aria-label="Cross-scale benchmark panorama">
       <a class="scale-card" href="#microscopy" style="--sc-color:var(--sc-micro)">
-        <div class="sc-eyebrow"><span>Scale I · Micro</span><span class="sc-badge">4 基准 · 12 新集</span></div>
+        <div class="sc-eyebrow"><span>Scale I · Micro</span><span class="sc-badge">4 基准 · 13 新集</span></div>
         <h3>微观 · 活体显微成像</h3>
         <p>斑马鱼 OT 钙成像 · 双光子电压 <code>v2p</code> · FAST 1 kHz 单细胞电压 · 10 Hz 中性粒细胞快速迁移</p>
       </a>
@@ -1380,7 +1380,7 @@ select.ui-select {
           <div class="fig-eyebrow">Fig. 6 · Pillar II · 3D / 4D Light-Sheet, Lattice-SIM &amp; Motion Gallery</div>
           <h2 class="fig-title" id="h-p2show">新扩展显微数据集：3D 光片半切片 2× 盲恢复与多模态实景画廊</h2>
         </div>
-        <a class="pill-btn cobalt" href="new.html" style="font-size:.82rem;padding:6px 12px;">打开完整 12 项新数据集画廊 →</a>
+        <a class="pill-btn cobalt" href="new.html" style="font-size:.82rem;padding:6px 12px;">打开完整 13 项新数据集画廊 →</a>
       </div>
       <p class="caption">涵盖 3D 光片胚胎（CARE Tribolium 全速率与 50% 半切片 2× 盲测）、Zeiss / 3i 晶格超分辨 Lattice-SIM（3D 核孔与 4D 活细胞微管）、CTC 4D 果蝇胚胎光片、Hydra 全身钙成像、SRDTrans 30 Hz 无噪 GT 钙成像、CARE Flywing 与 CTC MDA231。已达 5k 检查点的数据集直接展示定量对比表与正交投影/飞越视频；训练中与排队数据集同步展示真实显微输入预览与实时步数。</p>
       <div id="p2-live-highlights" style="display:flex;flex-direction:column;gap:18px;"></div>
@@ -2350,24 +2350,25 @@ main().catch(e => {
 });
 </script>
 <script>
-/* Fig. 5 Neutrophil half-rate showdown: live training progress (nd/summary.json); tables + figures when finished */
+/* Fig. 5 Neutrophil half-rate showdown: interactive darkroom viewer + clean tables */
 (async () => {
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const HD = {rmse: 'RMSE', psnr: 'PSNR (dB)', ssim: 'SSIM', r: 'r', grad_corr: '梯度相关', ghost: '重影指数', tra_contrast: '追踪标记对比度', tra_recall: '标记检出率'};
+  const HD = {rmse: 'RMSE ↓', psnr: 'PSNR (dB) ↑', ssim: 'SSIM ↑', r: 'r ↑', grad_corr: '梯度相关 ↑', ghost: '重影指数 ↓', tra_contrast: '追踪对比度 ↑', tra_recall: '标记检出率 ↑'};
+  const FIG_TAB = {'dose.png': '光子剂量-保真曲线 (100/50/25%)', 'zoom.png': '高运动细胞 ROI 3× 放大', 'kymo.png': 'x–t 时空轨迹对比'};
   const lower = new Set(['rmse', 'ghost']);
   const fmt = (c, x) => x == null ? '—' : (c === 'psnr' || c === 'rmse') ? (+x).toFixed(2) : (+x).toFixed(3);
   function tbl(t) {
     const best = {};
     for (const c of t.cols) {
-      const v = t.rows.filter(r => r[1] !== 'raw' && r[2][c] != null).map(r => r[2][c]);
+      const v = t.rows.filter(r => r[1] !== 'raw' && r[1] !== 'ref' && r[2][c] != null).map(r => r[2][c]);
       best[c] = v.length ? (lower.has(c) ? Math.min(...v) : Math.max(...v)) : null;
     }
-    let h = '<thead><tr><th>方法</th>' + t.cols.map(c => `<th>${HD[c] || c}</th>`).join('') + '</tr></thead><tbody>';
+    let out = '<thead><tr><th>方法</th>' + t.cols.map(c => `<th>${HD[c] || c}</th>`).join('') + '</tr></thead><tbody>';
     for (const [lab, cls, v] of t.rows) {
-      h += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${e(lab)}</td>` + t.cols.map(c =>
-        `<td class="v${cls !== 'raw' && v[c] != null && best[c] != null && Math.abs(v[c] - best[c]) < 1e-9 ? ' best' : ''}">${fmt(c, v[c])}</td>`).join('') + '</tr>';
+      out += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${e(lab)}</td>` + t.cols.map(c =>
+        `<td class="v${cls !== 'raw' && cls !== 'ref' && v[c] != null && best[c] != null && Math.abs(v[c] - best[c]) < 1e-9 ? ' best' : ''}">${fmt(c, v[c])}</td>`).join('') + '</tr>';
     }
-    return `<h3 class="fig-title" style="font-size:1.02rem">${e(t.title)}</h3><div class="scroll"><table class="booktabs compact">${h}</tbody></table></div>`;
+    return `<div style="margin-top:12px;"><h3 class="fig-title" style="font-size:.94rem;margin:0 0 6px;">${e(t.title)}</h3><div class="scroll"><table class="booktabs compact">${out}</tbody></table></div></div>`;
   }
   try {
     const S = await (await fetch('nd/summary.json', {cache: 'no-cache'})).json();
@@ -2379,21 +2380,89 @@ main().catch(e => {
       badge.outerHTML = `<span class="hprog">${e(st.status_text)} <span class="bar"><i style="width:${p.toFixed(1)}%"></i></span> ${st.step} / ${st.total} 步 · ${e(S.stamp)}</span>`;
       return;
     }
-    badge.textContent = `更新于 ${S.stamp}`;
-    badge.className = 'badge native';
     const d = await (await fetch('nd/neutro_half/data.json', {cache: 'no-cache'})).json();
-    let h = d.summary ? `<p class="caption">${e(d.summary)}</p>` : '';
-    for (const t of d.tables) h += tbl(t);
-    for (const f of d.figures) {
-      const url = `nd/neutro_half/${f[0]}`;
-      const m = f[0].endsWith('.mp4') ? `<video src="${url}" controls loop muted playsinline preload="metadata"></video>` : `<img src="${url}" alt="${e(f[1])}" loading="lazy">`;
-      h += `<figure>${m}<figcaption>${e(f[1])}</figcaption></figure>`;
+    badge.textContent = (st.total && st.step < st.total)
+      ? `第 ${d.step} 步早筛结果 · 训练至 ${st.total}（当前 ${st.step}）`
+      : `已完成 · ${d.step} 步`;
+    badge.className = 'badge native';
+
+    const hb = document.getElementById('half-body');
+    const figs = d.figures || [];
+    const tabs = d.tables || [];
+
+    let html = '';
+    if (d.summary) {
+      html += `<div style="background:var(--ours-bg);border:1px solid var(--ours-border);border-left:3.5px solid var(--s1);border-radius:8px;padding:11px 15px;font-size:.88rem;line-height:1.6;color:var(--ink);margin-bottom:14px;"><strong>核心实测结论：</strong>${e(d.summary)}</div>`;
     }
-    document.getElementById('half-body').innerHTML = h;
-  } catch (err) { /* the plate keeps its placeholder text */ }
+    if (figs.length) {
+      html += `<div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <div id="half-tabs" style="display:inline-flex;flex-wrap:wrap;gap:4px;padding:3px;background:var(--bg-subtle);border:1px solid var(--rule);border-radius:999px;"></div>
+          <a href="new.html#nd-neutro_half" style="font-size:.78rem;font-weight:500;">在支柱二画廊中全屏检视 →</a>
+        </div>
+        <div id="half-stage" style="background:var(--theater);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;min-height:220px;"></div>
+        <div id="half-cap" style="font-size:.81rem;color:var(--ink-3);line-height:1.55;"></div>
+      </div>`;
+    }
+
+    // Prioritize high-motion ROI test table & dose sweep directly; tuck long full-FOV / validation tables into clean fold
+    const primaryIdx = [];
+    const extraIdx = [];
+    tabs.forEach((t, i) => {
+      if ((t.title.includes('测试段') && (t.title.includes('高运动') || t.title.includes('剂量'))) || (tabs.length <= 1)) {
+        primaryIdx.push(i);
+      } else {
+        extraIdx.push(i);
+      }
+    });
+    if (!primaryIdx.length && tabs.length) {
+      primaryIdx.push(0);
+      extraIdx.splice(extraIdx.indexOf(0), 1);
+    }
+    for (const i of primaryIdx) html += tbl(tabs[i]);
+    if (extraIdx.length) {
+      html += `<details style="margin-top:14px;border-top:1px solid var(--rule);padding-top:10px;">
+        <summary style="cursor:pointer;font-size:.84rem;font-weight:600;color:var(--s1);">展开其余 ${extraIdx.length} 张完整对照表（测试段全视野与验证段 3900–4400 全量 25 方法对比）</summary>
+        ${extraIdx.map(i => tbl(tabs[i])).join('')}
+      </details>`;
+    }
+    hb.innerHTML = html;
+
+    if (figs.length) {
+      const tabBar = document.getElementById('half-tabs');
+      const stage = document.getElementById('half-stage');
+      const cap = document.getElementById('half-cap');
+      function showHalfFig(idx) {
+        const f = figs[idx];
+        if (!f) return;
+        tabBar.querySelectorAll('button').forEach((b, i) => {
+          const on = i === idx;
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          b.style.background = on ? 'var(--bg-elev)' : 'transparent';
+          b.style.color = on ? 'var(--ink)' : 'var(--ink-2)';
+          b.style.fontWeight = on ? '600' : '500';
+          b.style.boxShadow = on ? 'var(--shadow-sm)' : 'none';
+        });
+        const url = `nd/neutro_half/${f[0]}`;
+        stage.innerHTML = f[0].endsWith('.mp4')
+          ? `<video src="${url}" controls loop muted playsinline preload="metadata" style="max-height:460px;max-width:100%;border-radius:4px;"></video>`
+          : `<img src="${url}" alt="${e(f[1])}" style="max-height:480px;width:auto;max-width:100%;object-fit:contain;border-radius:4px;" loading="lazy">`;
+        cap.textContent = f[1] || f[0];
+      }
+      figs.forEach((f, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = FIG_TAB[f[0]] || f[0].replace(/\.(png|mp4)$/, '');
+        b.style.cssText = 'border:none;background:transparent;color:var(--ink-2);font-size:.78rem;padding:5px 12px;border-radius:999px;cursor:pointer;transition:all .15s;';
+        b.onclick = () => showHalfFig(i);
+        tabBar.appendChild(b);
+      });
+      showHalfFig(0);
+    }
+  } catch (err) { /* keep fallback */ }
 })();
 
-/* Fig. 6: Sleek 3-Column Nature Editorial Pillar-II Highlights on Main Page */
+/* Fig. 6: Sleek 4-Card Nature Editorial Pillar-II Highlights on Main Page (12k Finals) */
 (async () => {
   const e = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   try {
@@ -2406,28 +2475,30 @@ main().catch(e => {
     if (hl) hl.style.display = 'none';
 
     const CARDS = [
-      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.41 dB · SSIM 0.835 (#1)', sub: '仅喂偶数 Z 层预测奇数 GT，超越 Cubic / DIS / Linear', img: 'tri.png'},
-      {key: 'tribolium',      tag: '3D LSFM · 全速率 1× + 2×',   stat: '28.75 dB (+8.29 dB vs Raw)', sub: '双胚胎体积正交投影 + 2× 轴向飞越视频已上线', img: 'tri_vol14.png'},
-      {key: 'nup_sim',        tag: '3D 晶格超分辨 Lattice-SIM',    stat: '47 × 1024² · 2× Z-Fly',      sub: 'Zeiss 核孔超分辨无伪影去噪与显式 Z+½ 中点', img: 'tri_nup.png'},
+      {key: 'tribolium_half', tag: '3D LSFM · 50% 剂量 2× 盲测', stat: '27.66 dB · SSIM 0.828 (#1)', sub: '12k 终版：超越 RIFE / Cubic / DIS，含 100/50/25% 剂量曲线', img: 'tri.png'},
+      {key: 'tribolium',      tag: '3D LSFM · 全速率 1× + 2×',   stat: '29.30 dB (+8.84 dB vs Raw)', sub: '12k 终版双胚胎正交投影 + 2× 轴向飞越视频', img: 'tri_vol14.png'},
+      {key: 'lattice_sim',    tag: '4D 晶格超分辨 Lattice-SIM',    stat: '15×24×2600² · 4D 微管',      sub: '3i 活细胞微管 12k 终版正交投影与 4D 动态视频', img: 'tri_emtb_t0.png'},
+      {key: 'nup_sim',        tag: '3D 晶格超分辨 Lattice-SIM',    stat: '47 × 1024² · 2× Z-Fly',      sub: 'Zeiss 核孔 12k 终版无伪影去噪与显式 Z+½ 中点', img: 'tri_nup.png'},
     ];
     if (grid) {
-      grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(290px, 1fr))';
+      grid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
       let out = '';
       for (const c of CARDS) {
         const st = S.datasets.find(d => d.name === c.key);
         const thumb = (st && st.done) ? `nd/${c.key}/${c.img}` : (P[c.key] ? `nd/${c.key}/${P[c.key].file}` : '');
         out += `<a href="new.html#nd-${c.key}" class="scale-card" style="--sc-color:var(--s1);padding:0;overflow:hidden;gap:0;">
-          ${thumb ? `<div style="background:var(--theater);aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;"><img src="${thumb}" alt="${e(c.tag)}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"></div>` : ''}
+          ${thumb ? `<div style="background:var(--theater);aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:4px;"><img src="${thumb}" alt="${e(c.tag)}" style="width:100%;height:100%;object-fit:contain;" loading="lazy"></div>` : ''}
           <div style="padding:14px 16px;display:flex;flex-direction:column;gap:5px;">
-            <div class="sc-eyebrow"><span>${e(c.tag)}</span><span class="sc-badge" style="color:var(--good);border-color:var(--good-bd);background:var(--good-bg);">已出图</span></div>
-            <h3 style="margin:2px 0 0;font-family:var(--font-mono);font-size:.96rem;color:var(--ink);">${e(c.stat)}</h3>
-            <p style="font-size:.82rem;color:var(--ink-2);margin:0;">${e(c.sub)}</p>
+            <div class="sc-eyebrow"><span>${e(c.tag)}</span><span class="sc-badge" style="color:var(--good);border-color:var(--good-bd);background:var(--good-bg);">12k 终版</span></div>
+            <h3 style="margin:2px 0 0;font-family:var(--font-mono);font-size:.92rem;color:var(--ink);">${e(c.stat)}</h3>
+            <p style="font-size:.81rem;color:var(--ink-2);margin:0;">${e(c.sub)}</p>
           </div>
         </a>`;
       }
       grid.innerHTML = out;
     }
-    // If Fig. 5 (neutro_half) is still training, show its real specimen preview in a darkroom frame
+
+    // Fallback preview for Fig. 5 ONLY if neutro_half is not done
     const nh = S.datasets.find(d => d.name === 'neutro_half');
     const hb = document.getElementById('half-body');
     const hst = document.getElementById('half-status');
@@ -2436,18 +2507,29 @@ main().catch(e => {
       if (hst && nh.step) hst.textContent = `训练中 ${nh.step} / ${nh.total} 步 (${pct}%)`;
       hb.innerHTML = `<div style="background:var(--theater);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center;">
           <img src="nd/neutro_half/${e(P.neutro_half.file)}" alt="Neutrophil half-rate specimen preview" style="max-height:280px;width:auto;max-width:100%;object-fit:contain;border-radius:4px;" loading="lazy">
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:.82rem;color:var(--ink-2);">
-          <span>当前预览：10 Hz 迁移中性粒细胞原片与时空轨迹（仅用偶数帧 raw[0::2] 训练中，完成后自动替换为 4 基线 × Linear/Cubic/DIS/RIFE 全量对决表与局部放大图）</span>
-          <a href="new.html#nd-neutro_half" style="font-weight:500;white-space:nowrap;">在画廊中查看进度 →</a>
         </div>`;
     }
 
-    // Add compact pill summary for the remaining datasets right below the 3 hero cards
-    const rest = S.datasets.filter(d => !['tribolium_half', 'tribolium', 'nup_sim', 'neutro_half'].includes(d.name));
+    // Compact pill summary for the remaining datasets right below the 4 hero cards
+    const shown = new Set(['tribolium_half', 'tribolium', 'lattice_sim', 'nup_sim', 'neutro_half']);
+    const rest = S.datasets.filter(d => !shown.has(d.name));
     if (grid && rest.length) {
-      let pills = rest.map(d => `<a class="filter-btn" href="new.html#nd-${d.name}" style="text-decoration:none;font-size:.76rem;">${e(d.title.split('（')[0])}${d.step ? ` · ${Math.round(100*d.step/d.total)}%` : ''}</a>`).join('');
-      grid.insertAdjacentHTML('afterend', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px;"><span style="font-size:.76rem;color:var(--ink-3);margin-right:4px;">更多扩展数据集（点击看真实原片预览）：</span>${pills}</div>`);
+      let pills = rest.map(d => {
+        const name = d.title.split('（')[0];
+        let tag = '';
+        let style = 'text-decoration:none;font-size:.76rem;';
+        if (d.done) {
+          tag = ' · 已出图 ✓';
+          style += 'color:var(--good);border-color:var(--good-bd);background:var(--good-bg);';
+        } else if (d.step && d.total && d.step >= d.total) {
+          tag = ' · 评测出图中';
+          style += 'color:var(--s1);border-color:var(--ours-border);background:var(--ours-bg);';
+        } else if (d.step && d.total) {
+          tag = ` · ${Math.round(100*d.step/d.total)}%`;
+        }
+        return `<a class="filter-btn" href="new.html#nd-${d.name}" style="${style}">${e(name)}${tag}</a>`;
+      }).join('');
+      grid.insertAdjacentHTML('afterend', `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;"><span style="font-size:.76rem;color:var(--ink-3);margin-right:4px;">更多扩展数据集（点击直达画廊）：</span>${pills}</div>`);
     }
   } catch (err) {}
 })();

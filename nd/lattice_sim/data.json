@@ -1,0 +1,43 @@
+{
+ "name": "lattice_sim",
+ "kind": "3dt",
+ "axis": "Z",
+ "note": "3i lattice-SIM live-cell microtubules (EMTB-mBaojin, 488 nm), 15 time points x 24 z x 2600 x 2600 (SIM reconstructions); 15 time points are too few for the T axis: each time point is denoised along Z (Z+1/2 axial midpoints) | noisy frames only for training",
+ "figures": [
+  [
+   "tri_emtb_t0.png",
+   "orthogonal MIPs, Z x8 (display)"
+  ],
+  [
+   "tri_emtb.mp4",
+   "tri-view MIP over 15 time points",
+   {
+    "crf": 28,
+    "bytes": 9221271,
+    "width": 5598,
+    "height": 2822,
+    "fps": 3,
+    "frames": 15
+   }
+  ],
+  [
+   "zmid_emtb.png",
+   "explicit Z+1/2 axial midpoint (t=0)"
+  ]
+ ],
+ "primary": "b3",
+ "arch": "clean",
+ "train_cfg": {
+  "window": 8,
+  "time_margin": 0,
+  "crop": 128,
+  "batch": 4,
+  "updates": 12000,
+  "shift_v": 3,
+  "shift_h": 3,
+  "keep_artifacts": true,
+  "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
+ },
+ "step": 12000,
+ "metrics": []
+}

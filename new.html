@@ -636,28 +636,28 @@ details.cfg-fold .cfg-mono {
       <p class="hero-zh">以一半帧数与激光光毒性，无真值自监督同步恢复 1× 去噪序列与 2× 显式中点（时间 T+½ / 轴向 Z+½）</p>
     </div>
     <p class="hero-desc">
-      本画廊收录 <strong>12 套扩展活体显微数据集</strong>，覆盖 3D 光片胚胎、3D/4D 晶格超分辨 Lattice-SIM、4D 果蝇光片、水螅全身收缩、30 Hz 无噪真值双光子钙成像及高速迁移免疫细胞。所有模型仅在原始含噪图像上自监督训练；带高光强参考的数据集严格遵循 CARE 评测协议，并在半采样盲测中以 50% 帧/切片直接挑战全部去噪 + 插帧两步法。
+      本画廊收录 <strong>13 套扩展活体显微数据集</strong>，覆盖 3D 光片胚胎、3D/4D 晶格超分辨 Lattice-SIM、3D+t 线虫与果蝇发育光片、水螅全身收缩、30 Hz 无噪真值双光子钙成像及高速迁移免疫细胞。所有模型仅在原始含噪图像上自监督训练；带高光强参考的数据集严格遵循 CARE 评测协议，并在半采样盲测中以 50% 帧/切片直接挑战全部去噪 + 插帧两步法。
     </p>
     <div class="kpi-grid">
       <div class="kpi-card" style="--ac:var(--s1)">
-        <span class="kpi-eyebrow">Tribolium 50% 轴向盲测</span>
-        <span class="kpi-val">27.41 dB · 0.835</span>
-        <span class="kpi-sub">仅用偶数 Z 层恢复奇数 GT，SSIM / PSNR 全场第 1</span>
+        <span class="kpi-eyebrow">Tribolium 50% 轴向盲测 · 12k</span>
+        <span class="kpi-val">27.66 dB · 0.828</span>
+        <span class="kpi-sub">超越 RIFE / Cubic / DIS 全场第 1，含 100/50/25% 剂量曲线</span>
       </div>
       <div class="kpi-card" style="--ac:var(--s3)">
-        <span class="kpi-eyebrow">Tribolium 3D 全速率</span>
-        <span class="kpi-val">28.75 dB (+8.3)</span>
-        <span class="kpi-sub">相对低激光原片提升 +8.0–8.3 dB，r 达 0.928</span>
+        <span class="kpi-eyebrow">Tribolium 3D 全速率 · 12k</span>
+        <span class="kpi-val">29.30 dB (+8.84)</span>
+        <span class="kpi-sub">相对低激光原片净升 +8.3–8.8 dB，双体终版全上线</span>
       </div>
       <div class="kpi-card" style="--ac:var(--crimson)">
-        <span class="kpi-eyebrow">Zeiss 晶格 SIM 3D 核孔</span>
-        <span class="kpi-val">47 × 1024² · 2× Z</span>
-        <span class="kpi-sub">超分辨核孔无伪影去噪与 2× Z+½ 飞越重建</span>
+        <span class="kpi-eyebrow">3D / 4D 晶格 SIM 终版</span>
+        <span class="kpi-val">4D 微管 + 3D 核孔</span>
+        <span class="kpi-sub">3i 活细胞 4D 微管与 Zeiss 核孔 12k 动态视频上线</span>
       </div>
       <div class="kpi-card" style="--ac:#5b3cc4">
         <span class="kpi-eyebrow">多模态扩展覆盖</span>
-        <span class="kpi-val" id="kpi-count">12 Datasets</span>
-        <span class="kpi-sub">3D/4D 光片 · Lattice-SIM · 2D+t 活体运动与半帧率</span>
+        <span class="kpi-val" id="kpi-count">6 已出图 / 13 集</span>
+        <span class="kpi-sub">3D/4D 光片 · Lattice-SIM · 2D+t 半帧率旗舰全收录</span>
       </div>
     </div>
   </section>
@@ -752,18 +752,26 @@ const CLEAN_DESC = {
   mda231: 'CTC MDA231 活细胞 3D+t 共聚焦（30 Z 层 × 512 × 512），复杂 3D 迁移形态自监督重建。',
   flywing: 'CARE 果蝇翅盘 3D 共聚焦显微（50 × 520 × 692），高密度上皮细胞边界去噪与轴向加密。',
   flywing_half: 'CARE 果蝇翅盘 50% 半切片轴向盲测，评估稠密细胞网络在减半采样下的 3D 结构还原。',
-  neutro_half: 'Neutrophil 10 Hz 高速迁移细胞半帧率（50% 偶数帧）盲测，与 4 个官方基线 × Linear/Cubic/DIS/RIFE 正面对决。',
+  celegans: 'CTC 秀丽隐杆线虫 3D+t 胚胎发育（250 时间点 × 3D 体），沿时间轴逐层自监督去噪并重建真 T+½ 三维中点，以金标准追踪标记 TRA 客观验证。',
+  neutro_half: 'Neutrophil 10 Hz 高速迁移细胞半帧率（50% 偶数帧）盲测，与 4 个官方基线 × Linear/Cubic/DIS/RIFE 正面对决并给出 100/50/25% 光子剂量曲线。',
 };
 
 const FIG_TAB_LABEL = {
+  'dose.png': '剂量-保真缩放曲线 (100/50/25%)',
   'tri.png': '正交三视图 (XY/XZ/YZ)',
   'slice.png': '奇数层切片对比',
+  'zoom.png': '高运动 ROI 3× 放大对比',
+  'kymo.png': 'x–t 时空轨迹对比',
+  'frame.png': '奇数切片盲恢复视觉对比',
   'tri_vol13.png': 'vol13 正交三视图',
   'zmid_vol13.png': 'vol13 Z+½ 中点',
   'zfly_vol13.mp4': 'vol13 2× Z 飞越视频',
   'tri_vol14.png': 'vol14 正交三视图',
   'zmid_vol14.png': 'vol14 Z+½ 中点',
   'zfly_vol14.mp4': 'vol14 2× Z 飞越视频',
+  'tri_emtb_t0.png': '4D 微管正交三视图 (t=0)',
+  'tri_emtb.mp4': '4D 15 时间点动态视频',
+  'zmid_emtb.png': '微管 Z+½ 显式中点 (t=0)',
   'tri_nup.png': '核孔正交三视图',
   'zmid_nup.png': '核孔 Z+½ 显式中点',
   'zfly_nup.mp4': '核孔 2× Z 飞越视频',
@@ -835,7 +843,21 @@ function buildPlate(st, d, figIdx) {
 
   let tablesHtml = '';
   if (st.half && d.tables) {
-    tablesHtml = d.tables.map(renderGenericTable).join('');
+    const isLongMulti = d.tables.length > 2 && d.tables.some(t => (t.rows || []).length > 15);
+    if (isLongMulti) {
+      const prim = [], extra = [];
+      d.tables.forEach((t, i) => {
+        if (t.title.includes('测试段') && (t.title.includes('高运动') || t.title.includes('剂量'))) prim.push(t);
+        else extra.push(t);
+      });
+      if (!prim.length && d.tables.length) prim.push(extra.shift());
+      tablesHtml = prim.map(renderGenericTable).join('');
+      if (extra.length) {
+        tablesHtml += `<details class="cfg-fold" style="border-top:none;padding-top:4px;"><summary style="color:var(--s1);font-weight:600;">展开其余 ${extra.length} 张完整对照表（全视野与验证段全量方法）</summary><div class="tbl-group" style="margin-top:12px;">${extra.map(renderGenericTable).join('')}</div></details>`;
+      }
+    } else {
+      tablesHtml = d.tables.map(renderGenericTable).join('');
+    }
   } else if (d.metrics && d.metrics.length) {
     tablesHtml = d.metrics.map((m, i) => renderMetricTable(d, m, i)).join('');
   }
@@ -911,9 +933,10 @@ function buildAtlasCard(st, prev) {
 
   const pct = st.total ? Math.min(100, 100 * (st.step || 0) / st.total) : 0;
   const imgUrl = prev && prev.file ? `nd/${st.name}/${prev.file}` : '';
+  const isEval = st.total && (st.step || 0) >= st.total;
   const isTraining = (st.step || 0) > 0;
-  const badgeCls = isTraining ? 'live' : 'wait';
-  const badgeTxt = isTraining ? `训练中 ${Math.round(pct)}%` : '排队待训';
+  const badgeCls = isEval ? 'good' : isTraining ? 'live' : 'wait';
+  const badgeTxt = isEval ? '评测出图中' : isTraining ? `训练中 ${Math.round(pct)}%` : '排队待训';
   const shapeTxt = prev && prev.shape ? `${prev.shape.join('×')}` : `轴 ${st.axis}`;
 
   card.innerHTML = `
@@ -947,14 +970,13 @@ async function main() {
   let P = {};
   try { P = await (await fetch('nd/previews.json', {cache: 'no-cache'})).json(); } catch (_) {}
   document.getElementById('stamp').textContent = `Updated ${S.stamp}`;
-  document.getElementById('kpi-count').textContent = `${S.datasets.length} Datasets`;
-
   const platesEl = document.getElementById('completed-plates');
   const atlasEl = document.getElementById('atlas-grid');
 
-  // Put half-rate breakthrough first among completed plates
-  const priority = {tribolium_half: 0, tribolium: 1, nup_sim: 2};
+  // Put headline breakthroughs first among completed plates
+  const priority = {tribolium_half: 0, tribolium: 1, neutro_half: 2, lattice_sim: 3, nup_sim: 4, flywing_half: 5};
   const doneList = S.datasets.filter(d => d.done).sort((a, b) => (priority[a.name] ?? 99) - (priority[b.name] ?? 99));
+  document.getElementById('kpi-count').textContent = `${doneList.length} 已出图 / ${S.datasets.length} 集`;
   const pendingList = S.datasets.filter(d => !d.done);
 
   let figIdx = 1;

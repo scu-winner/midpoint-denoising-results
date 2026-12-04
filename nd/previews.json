@@ -98,5 +98,15 @@
    512
   ],
   "n_sources": 1
+ },
+ "celegans": {
+  "file": "preview.png",
+  "shape": [
+   250,
+   35,
+   512,
+   708
+  ],
+  "caption": "CTC C. elegans 3D+t embryo nuclei raw MIP, mid-Z slice & x-t kymograph"
  }
 }
