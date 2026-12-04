@@ -11,10 +11,10 @@
         "temporal_corr": -0.007991714199333071
       },
       "ours": {
-        "rmse": 70.59886538892651,
-        "psnr": 17.15975095049358,
-        "ssim": 0.08962659849236249,
-        "temporal_corr": 0.04312720642783251
+        "rmse": 70.62533928830517,
+        "psnr": 17.156494435485953,
+        "ssim": 0.09087613377641843,
+        "temporal_corr": 0.04306656354663776
       },
       "support_o": {
         "rmse": 172.06052754707517,
@@ -41,7 +41,7 @@
         "temporal_corr": 0.019996394321143814
       }
     },
-    "ours_method": "midspot70_eye",
+    "ours_method": "midspot76_razor",
     "n_spikes": null
   },
   "v2p": {
@@ -53,7 +53,7 @@
         "temporal_noise": 142.00620226951875
       },
       "ours": {
-        "temporal_noise": 2.7156669641561733
+        "temporal_noise": 1.529824187421923
       },
       "support_o": {
         "temporal_noise": 22.12559103130697
@@ -68,7 +68,7 @@
         "temporal_noise": 15.878174123066438
       }
     },
-    "ours_method": "midspot75_nextera",
+    "ours_method": "midspot76_razor",
     "n_spikes": null
   },
   "fast": {
@@ -85,11 +85,11 @@
         "recall_at_fp1": 1.0
       },
       "ours": {
-        "corr": 0.9630572645905374,
-        "spike_snr": 35.53653407662927,
-        "fwhm_err_ms": 0.735637427734769,
+        "corr": 0.9630387705167739,
+        "spike_snr": 35.4615703582635,
+        "fwhm_err_ms": 0.7365205182599333,
         "peak_lag_ms": 0.0,
-        "shape_err": 0.051212006526097045,
+        "shape_err": 0.05122317308598718,
         "recall_at_fp1": 1.0
       },
       "support_o": {
@@ -125,7 +125,7 @@
         "recall_at_fp1": 1.0
       }
     },
-    "ours_method": "midspot68_eye",
+    "ours_method": "midspot76_razor",
     "n_spikes": 32
   },
   "neutrophil": {
@@ -140,10 +140,10 @@
         "temporal_corr": 0.12850861344277836
       },
       "ours": {
-        "rmse": 140.03477386023832,
-        "psnr": 20.29183657497368,
-        "ssim": 0.24731381078384523,
-        "temporal_corr": 0.5058994915355346
+        "rmse": 140.13549631218737,
+        "psnr": 20.285591343180478,
+        "ssim": 0.24655015868979818,
+        "temporal_corr": 0.508575848108669
       },
       "support_o": {
         "rmse": 190.2247879164933,
@@ -170,7 +170,7 @@
         "temporal_corr": 0.32161878253837506
       }
     },
-    "ours_method": "midspot70_eye",
+    "ours_method": "midspot76_razor",
     "n_spikes": null
   }
 }

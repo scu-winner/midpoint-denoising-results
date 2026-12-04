@@ -1,0 +1,329 @@
+{
+ "name": "hela_half",
+ "axis": "T",
+ "step": 12000,
+ "chosen_mid": "mrs1.0",
+ "tables": [
+  {
+   "title": "#0 · 被拿掉的奇数帧（45 个）对照被拿掉的含噪原始帧（只用于排序）；CTC 金标准追踪标记处的对比度与检出率（z > 3）",
+   "cols": [
+    "psnr",
+    "ssim",
+    "r",
+    "tra_contrast",
+    "tra_recall"
+   ],
+   "rows": [
+    [
+     "Ours 显式中点 M½（残差头 1，验证选定）",
+     "ours",
+     {
+      "psnr": 28.662,
+      "ssim": 0.9407,
+      "r": 0.9194,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.39,
+      "tra_recall": 0.048
+     }
+    ],
+    [
+     "Ours 显式中点 M½（残差头 0）",
+     "",
+     {
+      "psnr": 27.914,
+      "ssim": 0.9326,
+      "r": 0.9034,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.575,
+      "tra_recall": 0.0944
+     }
+    ],
+    [
+     "Ours 显式中点 M½（残差头 0.25）",
+     "",
+     {
+      "psnr": 28.178,
+      "ssim": 0.9344,
+      "r": 0.9094,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.6,
+      "tra_recall": 0.097
+     }
+    ],
+    [
+     "Ours 去噪 偶数帧 + 三次插值",
+     "",
+     {
+      "psnr": 28.497,
+      "ssim": 0.9364,
+      "r": 0.9161,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.434,
+      "tra_recall": 0.0599
+     }
+    ],
+    [
+     "Ours 去噪 偶数帧 + DIS 光流插帧",
+     "",
+     {
+      "psnr": 28.428,
+      "ssim": 0.9412,
+      "r": 0.9147,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.387,
+      "tra_recall": 0.0447
+     }
+    ],
+    [
+     "Ours 去噪 偶数帧 + 线性插值",
+     "",
+     {
+      "psnr": 28.624,
+      "ssim": 0.9391,
+      "r": 0.9186,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.473,
+      "tra_recall": 0.064
+     }
+    ],
+    [
+     "Ours 去噪 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
+     "",
+     {
+      "psnr": 28.395,
+      "ssim": 0.94,
+      "r": 0.914,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.381,
+      "tra_recall": 0.0411
+     }
+    ],
+    [
+     "DeepCAD-RT（官方配置，仅 0::2 帧训练） 偶数帧 + 三次插值",
+     "",
+     {
+      "psnr": 28.595,
+      "ssim": 0.9366,
+      "r": 0.9181,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.655,
+      "tra_recall": 0.1118
+     }
+    ],
+    [
+     "DeepCAD-RT（官方配置，仅 0::2 帧训练） 偶数帧 + DIS 光流插帧",
+     "",
+     {
+      "psnr": 28.597,
+      "ssim": 0.9371,
+      "r": 0.9181,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.658,
+      "tra_recall": 0.1101
+     }
+    ],
+    [
+     "DeepCAD-RT（官方配置，仅 0::2 帧训练） 偶数帧 + 线性插值",
+     "",
+     {
+      "psnr": 28.517,
+      "ssim": 0.9356,
+      "r": 0.9165,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.664,
+      "tra_recall": 0.1108
+     }
+    ],
+    [
+     "DeepCAD-RT（官方配置，仅 0::2 帧训练） 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
+     "",
+     {
+      "psnr": 28.593,
+      "ssim": 0.9371,
+      "r": 0.918,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.656,
+      "tra_recall": 0.1092
+     }
+    ],
+    [
+     "FAST（官方配置，仅 0::2 帧训练） 偶数帧 + 三次插值",
+     "",
+     {
+      "psnr": 28.106,
+      "ssim": 0.9329,
+      "r": 0.9078,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.521,
+      "tra_recall": 0.0797
+     }
+    ],
+    [
+     "FAST（官方配置，仅 0::2 帧训练） 偶数帧 + DIS 光流插帧",
+     "",
+     {
+      "psnr": 28.144,
+      "ssim": 0.9334,
+      "r": 0.9087,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.528,
+      "tra_recall": 0.0828
+     }
+    ],
+    [
+     "FAST（官方配置，仅 0::2 帧训练） 偶数帧 + 线性插值",
+     "",
+     {
+      "psnr": 28.065,
+      "ssim": 0.9322,
+      "r": 0.9069,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.525,
+      "tra_recall": 0.0813
+     }
+    ],
+    [
+     "FAST（官方配置，仅 0::2 帧训练） 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
+     "",
+     {
+      "psnr": 28.141,
+      "ssim": 0.9333,
+      "r": 0.9086,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.519,
+      "tra_recall": 0.0806
+     }
+    ],
+    [
+     "SRDTrans（官方配置，仅 0::2 帧训练） 偶数帧 + 三次插值",
+     "",
+     {
+      "psnr": 28.023,
+      "ssim": 0.9349,
+      "r": 0.906,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.407,
+      "tra_recall": 0.0561
+     }
+    ],
+    [
+     "SRDTrans（官方配置，仅 0::2 帧训练） 偶数帧 + DIS 光流插帧",
+     "",
+     {
+      "psnr": 28.032,
+      "ssim": 0.9396,
+      "r": 0.9062,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.375,
+      "tra_recall": 0.0471
+     }
+    ],
+    [
+     "SRDTrans（官方配置，仅 0::2 帧训练） 偶数帧 + 线性插值",
+     "",
+     {
+      "psnr": 28.222,
+      "ssim": 0.9373,
+      "r": 0.9104,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.454,
+      "tra_recall": 0.0633
+     }
+    ],
+    [
+     "SRDTrans（官方配置，仅 0::2 帧训练） 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
+     "",
+     {
+      "psnr": 28.124,
+      "ssim": 0.9391,
+      "r": 0.9082,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.362,
+      "tra_recall": 0.0438
+     }
+    ],
+    [
+     "raw 偶数帧 + 三次插值",
+     "raw",
+     {
+      "psnr": 27.973,
+      "ssim": 0.9193,
+      "r": 0.9048,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.389,
+      "tra_recall": 0.0549
+     }
+    ],
+    [
+     "raw 偶数帧 + DIS 光流插帧",
+     "raw",
+     {
+      "psnr": 27.986,
+      "ssim": 0.9335,
+      "r": 0.9051,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.362,
+      "tra_recall": 0.0459
+     }
+    ],
+    [
+     "raw 偶数帧 + 线性插值",
+     "raw",
+     {
+      "psnr": 28.185,
+      "ssim": 0.9252,
+      "r": 0.9096,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.438,
+      "tra_recall": 0.0609
+     }
+    ],
+    [
+     "raw 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
+     "raw",
+     {
+      "psnr": 28.042,
+      "ssim": 0.9181,
+      "r": 0.9064,
+      "frames": 45,
+      "markers": 4205,
+      "tra_contrast": 1.35,
+      "tra_recall": 0.0421
+     }
+    ]
+   ]
+  }
+ ],
+ "figures": [
+  [
+   "frame.png",
+   "被拿掉的奇数帧：原始含噪帧、Ours M½ 与各官方参数基线的重建对比"
+  ],
+  [
+   "kymo.png",
+   "x–t 轨迹（第 174 行，被拿掉的奇数帧 1–89）"
+  ]
+ ]
+}

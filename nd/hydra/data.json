@@ -50,6 +50,6 @@
   "keep_artifacts": false,
   "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
  },
- "step": 12000,
+ "step": 16000,
  "metrics": []
 }

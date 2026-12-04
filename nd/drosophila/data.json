@@ -25,7 +25,7 @@
    "4D Tri-View MIP Movie (16 time points)",
    {
     "crf": 22,
-    "bytes": 4521999,
+    "bytes": 4698936,
     "width": 4216,
     "height": 758,
     "fps": 3,
@@ -50,6 +50,6 @@
   "keep_artifacts": true,
   "extra": "--v-grid 4 --lk-levels 8,4,2,1 --d-max 12.0 --strides 1,1,2"
  },
- "step": 8000,
+ "step": 12000,
  "metrics": []
 }
