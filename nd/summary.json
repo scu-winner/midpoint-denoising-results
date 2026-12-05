@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-05 06:11 UTC",
+ "stamp": "2026-12-05 07:01 UTC",
  "datasets": [
   {
    "name": "tribolium",
@@ -206,7 +206,7 @@
    "model": "MidSpot v5.1-clean",
    "half": false,
    "pillar": 2,
-   "status_text": "完成"
+   "status_text": "中间结果（第 12000 步检查点）· 训练继续"
   },
   {
    "name": "hydra_half",

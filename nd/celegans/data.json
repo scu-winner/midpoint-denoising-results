@@ -25,7 +25,7 @@
    "4D Tri-View MIP Movie over 250 Time Points",
    {
     "crf": 37,
-    "bytes": 6466140,
+    "bytes": 6388029,
     "width": 2526,
     "height": 668,
     "fps": 8,
@@ -334,8 +334,8 @@
     },
     "deepcad": {
      "markers": 1510,
-     "tra_contrast": 0.95,
-     "tra_recall": 0.0119
+     "tra_contrast": 1.242,
+     "tra_recall": 0.0344
     }
    },
    "repro_frames": [
@@ -623,8 +623,8 @@
     },
     "deepcad": {
      "markers": 2753,
-     "tra_contrast": 0.917,
-     "tra_recall": 0.0211
+     "tra_contrast": 1.247,
+     "tra_recall": 0.0461
     }
    },
    "repro_frames": [
@@ -912,8 +912,8 @@
     },
     "deepcad": {
      "markers": 3565,
-     "tra_contrast": 0.835,
-     "tra_recall": 0.0168
+     "tra_contrast": 1.122,
+     "tra_recall": 0.0337
     }
    },
    "repro_frames": [
@@ -1201,8 +1201,8 @@
     },
     "deepcad": {
      "markers": 3439,
-     "tra_contrast": 0.826,
-     "tra_recall": 0.0166
+     "tra_contrast": 1.124,
+     "tra_recall": 0.0259
     }
    },
    "repro_frames": [
@@ -1490,8 +1490,8 @@
     },
     "deepcad": {
      "markers": 3319,
-     "tra_contrast": 0.798,
-     "tra_recall": 0.0151
+     "tra_contrast": 1.101,
+     "tra_recall": 0.0307
     }
    },
    "repro_frames": [
@@ -1779,8 +1779,8 @@
     },
     "deepcad": {
      "markers": 3476,
-     "tra_contrast": 0.802,
-     "tra_recall": 0.0118
+     "tra_contrast": 1.048,
+     "tra_recall": 0.0259
     }
    },
    "repro_frames": [
@@ -2068,8 +2068,8 @@
     },
     "deepcad": {
      "markers": 3513,
-     "tra_contrast": 0.811,
-     "tra_recall": 0.0128
+     "tra_contrast": 1.073,
+     "tra_recall": 0.0327
     }
    },
    "repro_frames": [
@@ -2357,8 +2357,8 @@
     },
     "deepcad": {
      "markers": 3499,
-     "tra_contrast": 0.806,
-     "tra_recall": 0.0109
+     "tra_contrast": 1.052,
+     "tra_recall": 0.0254
     }
    },
    "repro_frames": [
@@ -2646,8 +2646,8 @@
     },
     "deepcad": {
      "markers": 3537,
-     "tra_contrast": 0.825,
-     "tra_recall": 0.0153
+     "tra_contrast": 1.06,
+     "tra_recall": 0.03
     }
    },
    "repro_frames": [
@@ -2935,8 +2935,8 @@
     },
     "deepcad": {
      "markers": 3629,
-     "tra_contrast": 0.802,
-     "tra_recall": 0.0149
+     "tra_contrast": 1.069,
+     "tra_recall": 0.0267
     }
    },
    "repro_frames": [
@@ -3224,8 +3224,8 @@
     },
     "deepcad": {
      "markers": 3852,
-     "tra_contrast": 0.792,
-     "tra_recall": 0.014
+     "tra_contrast": 1.062,
+     "tra_recall": 0.0286
     }
    },
    "repro_frames": [
@@ -3513,8 +3513,8 @@
     },
     "deepcad": {
      "markers": 3780,
-     "tra_contrast": 0.791,
-     "tra_recall": 0.0079
+     "tra_contrast": 1.042,
+     "tra_recall": 0.0235
     }
    },
    "repro_frames": [
@@ -3802,8 +3802,8 @@
     },
     "deepcad": {
      "markers": 3662,
-     "tra_contrast": 0.781,
-     "tra_recall": 0.0106
+     "tra_contrast": 1.064,
+     "tra_recall": 0.0221
     }
    },
    "repro_frames": [
@@ -4091,8 +4091,8 @@
     },
     "deepcad": {
      "markers": 3518,
-     "tra_contrast": 0.801,
-     "tra_recall": 0.0117
+     "tra_contrast": 1.069,
+     "tra_recall": 0.025
     }
    },
    "repro_frames": [
@@ -4380,8 +4380,8 @@
     },
     "deepcad": {
      "markers": 3545,
-     "tra_contrast": 0.78,
-     "tra_recall": 0.013
+     "tra_contrast": 1.054,
+     "tra_recall": 0.0228
     }
    },
    "repro_frames": [
@@ -4669,8 +4669,8 @@
     },
     "deepcad": {
      "markers": 3861,
-     "tra_contrast": 0.757,
-     "tra_recall": 0.0104
+     "tra_contrast": 1.021,
+     "tra_recall": 0.0215
     }
    },
    "repro_frames": [
@@ -4958,8 +4958,8 @@
     },
     "deepcad": {
      "markers": 4095,
-     "tra_contrast": 0.731,
-     "tra_recall": 0.0137
+     "tra_contrast": 1.016,
+     "tra_recall": 0.0205
     }
    },
    "repro_frames": [
@@ -5247,8 +5247,8 @@
     },
     "deepcad": {
      "markers": 4550,
-     "tra_contrast": 0.714,
-     "tra_recall": 0.0123
+     "tra_contrast": 1.006,
+     "tra_recall": 0.0193
     }
    },
    "repro_frames": [
@@ -5536,8 +5536,8 @@
     },
     "deepcad": {
      "markers": 4101,
-     "tra_contrast": 0.767,
-     "tra_recall": 0.0132
+     "tra_contrast": 1.098,
+     "tra_recall": 0.0227
     }
    },
    "repro_frames": [
@@ -5825,8 +5825,8 @@
     },
     "deepcad": {
      "markers": 2765,
-     "tra_contrast": 0.786,
-     "tra_recall": 0.0119
+     "tra_contrast": 1.104,
+     "tra_recall": 0.0369
     }
    },
    "repro_frames": [
@@ -6114,8 +6114,8 @@
     },
     "deepcad": {
      "markers": 1059,
-     "tra_contrast": 0.783,
-     "tra_recall": 0.0142
+     "tra_contrast": 1.128,
+     "tra_recall": 0.0387
     }
    },
    "repro_frames": [
@@ -6126,7 +6126,7 @@
  ],
  "tables": [
   {
-   "title": "CTC 01_GT/TRA 下游 4D 核检测与谱系追踪金标准评测（t=0–194，各方法最优阈值无偏对照）",
+   "title": "CTC 01_GT/TRA \u4e0b\u6e38 4D \u6838\u68c0\u6d4b\u4e0e\u8c31\u7cfb\u8ffd\u8e2a\u91d1\u6807\u51c6\u8bc4\u6d4b\uff08t=0\u2013194\uff0c\u5404\u65b9\u6cd5\u6700\u4f18\u9608\u503c\u65e0\u504f\u5bf9\u7167\uff09",
    "cols": [
     "DET",
     "TRA",
@@ -6179,7 +6179,7 @@
    ]
   },
   {
-   "title": "CTC 01_GT/TRA 统一统计显著性阈值（4.5σ DoG）核检测与追踪对照",
+   "title": "CTC 01_GT/TRA \u7edf\u4e00\u7edf\u8ba1\u663e\u8457\u6027\u9608\u503c\uff084.5\u03c3 DoG\uff09\u6838\u68c0\u6d4b\u4e0e\u8ffd\u8e2a\u5bf9\u7167",
    "cols": [
     "DET",
     "TRA",

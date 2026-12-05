@@ -33,7 +33,7 @@
    "frames 400-600",
    {
     "crf": 31,
-    "bytes": 9783064,
+    "bytes": 9793543,
     "width": 1482,
     "height": 1560,
     "fps": 20,
@@ -107,11 +107,11 @@
      "temporal_r": 0.9605
     },
     "fast": {
-     "psnr": 27.865,
-     "ssim": 0.7362,
-     "r": 0.9296,
+     "psnr": 28.774,
+     "ssim": 0.7097,
+     "r": 0.9433,
      "frames": 940,
-     "temporal_r": 0.8839
+     "temporal_r": 0.8686
     },
     "support": {
      "psnr": 31.21,
