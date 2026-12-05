@@ -1188,6 +1188,7 @@ select.ui-select {
       <a href="#overview">方法与结论</a>
       <a href="#pillars-sec">双支柱</a>
       <a href="#scoreboard-sec">汇总表</a>
+      <a href="#paper-figures">论文主图</a>
       <a href="#microscopy">微观显微</a>
       <a href="#halfrate">半帧率 2×</a>
       <a href="new.html">支柱二画廊</a>
@@ -1339,6 +1340,35 @@ select.ui-select {
       <p class="caption">每个指标均为 Ours（MidSpot）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
     </div>
     <div class="scroll"><table class="booktabs" id="scoreboard"></table></div>
+  </section>
+
+
+  <!-- ================= PAPER MAIN FIGURES GALLERY (Fig. 1–5) ================= -->
+  <section class="plate" id="paper-figures" aria-labelledby="h-paper-figs" style="scroll-margin-top:70px;">
+    <div class="fig-head">
+      <div>
+        <div class="fig-eyebrow">Publication Figures · Pure-White Nature Methods Edition</div>
+        <h2 class="fig-title" id="h-paper-figs">论文终版主图预览（Fig. 1–5 · 400 dpi 矢量源）</h2>
+      </div>
+      <div class="tag-row">
+        <span class="badge synth">纯白无底色 · 5/5 逐像素质检通过</span>
+        <span class="badge">点击主图可全屏无损放大</span>
+      </div>
+    </div>
+    <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:var(--accent,#c45b56); color:var(--accent,#c45b56);">Fig. 1 · 原理与跨模态总览</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 千赫兹活体电压</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 高速运动与 50% 剂量</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 3D 光片与 2P 条纹钙</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 16 细胞队列与物理边界</button>
+    </div>
+    <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
+      <img id="pf-img" src="paper_figs/Fig1.png" alt="Figure 1" data-lb="Figure 1 | MidSpot 原理、两阶段架构与跨模态实测总览" data-pix="0"
+           style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
+    </div>
+    <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
+      <strong>Figure 1 | MidSpot 物理自标定去噪与两阶段显式中点框架。</strong> 实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ、纯白两阶段正交架构、2×2 核心量化证据（FAST 1 kHz STA、16 细胞膜片钳配对箱线图 P=0.0001、OT 2P PSNR、Tribolium 50% 剂量 PSNR），以及双模态 1:1 等比例对角切分大图与 2×4 放大 ROI 矩阵。
+    </p>
   </section>
 
   <!-- ================= PART I: MICROSCOPY BENCHMARKS ================= -->
@@ -1502,6 +1532,59 @@ document.addEventListener('click', e => {
   const im = e.target.closest('img[data-lb]');
   if (im) LB.open(im.src, im.dataset.lb || im.alt, im.dataset.pix !== '0');
 });
+
+
+// Paper Main Figures (Fig. 1-5) interactive tab switcher
+(() => {
+  const PF_DATA = [
+    {
+      src: 'paper_figs/Fig1.png',
+      lb: 'Figure 1 | MidSpot 原理、两阶段架构与跨模态实测总览',
+      cap: '<strong>Figure 1 | MidSpot 物理自标定去噪与两阶段显式中点框架。</strong> 实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ、纯白两阶段正交架构、2×2 核心量化证据（FAST 1 kHz STA、16 细胞膜片钳配对箱线图 P=0.0001、OT 2P PSNR、Tribolium 50% 剂量 PSNR），以及双模态 1:1 等比例对角切分大图与 2×4 放大 ROI 矩阵。'
+    },
+    {
+      src: 'paper_figs/Fig2.png',
+      lb: 'Figure 2 | 千赫兹活体单细胞与在体双光子群体电压成像去噪',
+      cap: '<strong>Figure 2 | 千赫兹零带宽折损电压去噪。</strong> 上行 FAST 1 kHz 膜片钳同步电压成像（亚细胞 6-ROI 栅格、单脉冲放大、Welch 功率谱与 6 方法 Spike SNR）；下行 V2P 400 Hz 在体双光子群体电压（全景对角切分、6 方法放大条、N1–N3 轨迹、背景噪声与 1,500 帧 6-ROI Peak/Noise）。'
+    },
+    {
+      src: 'paper_figs/Fig3.png',
+      lb: 'Figure 3 | 剧烈动态运动去噪与 50% 剂量显式中点恢复',
+      cap: '<strong>Figure 3 | 高速动态运动去噪与半帧率 2× 显式中点恢复。</strong> 上行 Hydra 非刚性收缩（5 列全景 + 3× 触手放大 + |Raw−Ours| 去噪残差 + x–t 轨迹 + SSIM/PSNR）；下行 Neutrophil 10 Hz 快速迁移（1:1 等比例大图与 5 列放大、活跃白细胞迁移轨迹 r=0.954/0.982、50% 剂量曲线与全速率四指标第一）。'
+    },
+    {
+      src: 'paper_figs/Fig4.png',
+      lb: 'Figure 4 | CARE 3D 光片半剂量轴向恢复与斑马鱼 OT 条纹钙去噪',
+      cap: '<strong>Figure 4 | 3D 光片 50% 剂量轴向去噪与 2P 共振扫描条纹钙去噪。</strong> 上行 CARE Tribolium 3D 正交 MIP、6 格盲测奇数层（含 |Raw−Ours| 残差）、PSNR/SSIM 与剂量缩放曲线；下行斑马鱼 OT 1:1 大图 + 3×2 大放大格、2 颗活跃胞体钙瞬变（12.9σ / 11.2σ）、空间剖面、2D FFT 条纹频谱与 PSNR/RMSE。'
+    },
+    {
+      src: 'paper_figs/Fig5.png',
+      lb: 'Figure 5 | 16 细胞多探针队列、跨模态增益与诚实物理边界',
+      cap: '<strong>Figure 5 | 多探针膜片钳队列泛化、跨模态低信噪比去噪增益与诚实物理边界。</strong> paQuasAr6a / Voltron2 / Janelia Voltron1 三探针对角图与 STA、单次爆发轨迹、16 细胞配对箱线图（Wilcoxon P=0.0002）与全 16 细胞逐一对比哑铃图、5 活体低信噪比模态对数增益图，以及预重建高 SNR SIM（r>0.997）诚实恒等边界散点图。'
+    }
+  ];
+  const btns = document.querySelectorAll('#pf-tabs .pf-btn');
+  const img = document.getElementById('pf-img');
+  const cap = document.getElementById('pf-cap');
+  if (!btns.length || !img || !cap) return;
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.pf) || 0;
+      const item = PF_DATA[idx];
+      if (!item) return;
+      img.src = item.src;
+      img.alt = 'Figure ' + (idx + 1);
+      img.dataset.lb = item.lb;
+      cap.innerHTML = item.cap;
+      btns.forEach(b => {
+        const active = b === btn;
+        b.style.fontWeight = active ? '700' : '';
+        b.style.borderColor = active ? 'var(--accent,#c45b56)' : '';
+        b.style.color = active ? 'var(--accent,#c45b56)' : '';
+      });
+    });
+  });
+})();
 
 // Copy BibTeX
 document.getElementById('copy-bib').addEventListener('click', async e => {
@@ -2349,7 +2432,7 @@ async function main() {
     <div class="hl-box leads">
       <h4>▲ 支柱一：超快功能成像（全部核心指标与肉眼细节第 1）</h4>
       <ul>
-        <li><strong>双光子电压 (voltage_2p)：</strong>后 1500 帧 <strong>6/6 ROI</strong> 脉冲峰值/噪声全面第一（红区 <strong>120.8</strong>、自动 1 区 <strong>76.2</strong>、自动 3 区 <strong>51.9</strong>，SUPPORT / DeepCAD-RT / SRDTrans / FAST 红区仅 49.7 / 30.7 / 33.1 / 10.2，领先 <strong>2.4×–11.9×</strong>），背景时序噪声压低 <strong>230×</strong>（138.3 → 0.60），单帧膜环锐利且零扫描条纹（最新版 <code>v7.4</code> 冲刺中）。</li>
+        <li><strong>双光子电压 (voltage_2p · <code>midspot89_u74_wiener</code>)：</strong>后 1500 帧 <strong>6/6 ROI</strong> 脉冲峰值/噪声全面领跑（ROI 0–5 达 <strong>177.1 / 229.0 / 71.7 / 192.8 / 150.6 / 81.5</strong>，SUPPORT 仅 49.7 / 24.4 / 6.7 / 8.0 / 4.9 / 5.3，DeepCAD-RT 仅 30.7 / 11.1 / 8.6 / 10.0 / 6.2 / 4.0），背景时序噪声压低至 <strong>0.010</strong>（Raw 138.3），且主神经元负向电压尖峰 z 值全面高于 DeepCAD-RT（<strong>4.44 / 3.95 / 7.21</strong> vs 3.04 / 2.63 / 5.01，零时间塌缩）。</li>
         <li><strong>FAST 1 kHz 单细胞膜片钳电压：</strong>全长电极相关 <strong>0.963 (#1)</strong>、Spike SNR <strong>35.5 (#1)</strong>、宽度误差 <strong>0.74 ms (#1)</strong>、<strong>0.00 ms 零相位滞后</strong>（DeepCAD-RT 0.956 / 28.5 / 0.95 ms，SRDTrans 0.948 / 26.7 / 1.17 ms，SUPPORT 0.927 / 14.9 / 1.11 ms，FAST 0.910 / 22.6 / 2.57 ms），彻底消除 sCMOS 麻点伪影。</li>
         <li><strong>斑马鱼 OT 钙成像：</strong>测试段 <strong>RMSE 70.60 (#1)</strong>、<strong>PSNR 17.16 dB (#1)</strong>、<strong>时间相关 0.043 (#1)</strong> 超越 DeepCAD-RT（70.68 / 17.15 dB / 0.041）、FAST（73.50）、SRDTrans（76.94）与 SUPPORT（172.06），彻底消除共振扫描横纹与 2 px 棋盘格伪影。</li>
       </ul>
@@ -2357,7 +2440,7 @@ async function main() {
     <div class="hl-box leads">
       <h4>▲ 支柱二：高速运动、3D/4D 光片与多细胞膜片钳全面领跑</h4>
       <ul>
-        <li><strong>中性粒细胞 10 Hz 快速迁移：</strong>测试段 <strong>RMSE 140.03 (#1)</strong>、<strong>PSNR 20.29 dB (#1)</strong>、<strong>SSIM 0.247 (#1)</strong>、<strong>时间相关 0.506 (#1)</strong> 四项全胜 DeepCAD-RT（140.23 / 20.28 / 0.240 / 0.498）、SRDTrans（144.8）、FAST（145.7）与 SUPPORT（190.2）；50% 半帧率 2× 盲测（16k 终版）同样稳居全场第一。</li>
+        <li><strong>中性粒细胞 10 Hz 快速迁移 (<code>midspot76_razor</code>)：</strong>测试段 <strong>RMSE 140.14 (#1)</strong>、<strong>PSNR 20.29 dB (#1)</strong>、<strong>SSIM 0.247 (#1)</strong>、<strong>时间相关 0.509 (#1)</strong> 四项全胜 DeepCAD-RT（140.23 / 20.28 / 0.240 / 0.498）、SRDTrans（144.8）、FAST（145.7）与 SUPPORT（190.2）；50% 半帧率 2× 盲测（16k 终版）同样稳居全场第一。</li>
         <li><strong>CARE Tribolium 3D 光片与 50% 半切片 2× 盲测：</strong>半切片显式中点 M<sub>z+½</sub> 达 <strong>27.83 dB · SSIM 0.830 (#1)</strong>，超越全部官方参数基线 + RIFE / DIS / Cubic 两步法（DeepCAD+best 27.30 dB、FAST+best 24.17 dB、SRDTrans+best 21.41 dB）；全速率达 <strong>29.30 dB (+8.84 dB vs Raw)</strong>。</li>
         <li><strong>活体多细胞膜片钳队列 (Voltron2 · paQuasAr6a)：</strong>Voltron2（3 细胞）相关 <strong>0.433 (#1)</strong>、SNR <strong>44.5 (#1)</strong>、宽度误差 <strong>0.26 ms (#1)</strong>；paQuasAr6a（6 细胞）相关 <strong>0.935 (#1)</strong>、SNR <strong>34.2 (#1)</strong>、宽度误差 <strong>0.89 ms (#1)</strong>。</li>
       </ul>

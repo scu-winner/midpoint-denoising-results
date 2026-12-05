@@ -6126,7 +6126,7 @@
  ],
  "tables": [
   {
-   "title": "CTC 01_GT/TRA \u4e0b\u6e38 4D \u6838\u68c0\u6d4b\u4e0e\u8c31\u7cfb\u8ffd\u8e2a\u91d1\u6807\u51c6\u8bc4\u6d4b\uff08t=0\u2013194\uff0c\u5404\u65b9\u6cd5\u6700\u4f18\u9608\u503c\u65e0\u504f\u5bf9\u7167\uff09",
+   "title": "CTC 01_GT/TRA 下游 4D 核检测与谱系追踪金标准评测（t=0–194，各方法最优阈值无偏对照）",
    "cols": [
     "DET",
     "TRA",
@@ -6167,19 +6167,19 @@
      "DeepCAD-RT",
      "",
      {
-      "DET": 0.8655,
-      "TRA": 0.8548,
-      "det_f1": 0.8162,
-      "link_f1": 0.7488,
-      "tra_contrast": 1.565,
-      "tra_recall": 0.0142,
+      "DET": 0.8598,
+      "TRA": 0.8507,
+      "det_f1": 0.836,
+      "link_f1": 0.776,
+      "tra_contrast": 1.539,
+      "tra_recall": 0.0106,
       "tra_recall_5s": 0.0
      }
     ]
    ]
   },
   {
-   "title": "CTC 01_GT/TRA \u7edf\u4e00\u7edf\u8ba1\u663e\u8457\u6027\u9608\u503c\uff084.5\u03c3 DoG\uff09\u6838\u68c0\u6d4b\u4e0e\u8ffd\u8e2a\u5bf9\u7167",
+   "title": "CTC 01_GT/TRA 统一统计显著性阈值（4.5σ DoG）核检测与追踪对照",
    "cols": [
     "DET",
     "TRA",
@@ -6217,12 +6217,12 @@
      "DeepCAD-RT",
      "",
      {
-      "DET": 0.7977,
-      "TRA": 0.796,
-      "det_f1": 0.6219,
-      "link_f1": 0.596,
-      "tra_contrast": 1.565,
-      "tra_recall": 0.0142
+      "DET": 0.8311,
+      "TRA": 0.8258,
+      "det_f1": 0.7356,
+      "link_f1": 0.7026,
+      "tra_contrast": 1.539,
+      "tra_recall": 0.0106
      }
     ]
    ]

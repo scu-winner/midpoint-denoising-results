@@ -18,13 +18,13 @@
      "Ours 显式中点 M½（残差头 1，验证选定）",
      "ours",
      {
-      "psnr": 28.662,
-      "ssim": 0.9407,
-      "r": 0.9194,
+      "psnr": 28.793,
+      "ssim": 0.9385,
+      "r": 0.9219,
       "frames": 45,
       "markers": 4205,
-      "tra_contrast": 1.39,
-      "tra_recall": 0.048
+      "tra_contrast": 1.678,
+      "tra_recall": 0.1218
      }
     ],
     [
@@ -57,52 +57,52 @@
      "Ours 去噪 偶数帧 + 三次插值",
      "",
      {
-      "psnr": 28.497,
-      "ssim": 0.9364,
-      "r": 0.9161,
+      "psnr": 28.024,
+      "ssim": 0.9328,
+      "r": 0.906,
       "frames": 45,
       "markers": 4205,
-      "tra_contrast": 1.434,
-      "tra_recall": 0.0599
+      "tra_contrast": 1.522,
+      "tra_recall": 0.083
      }
     ],
     [
      "Ours 去噪 偶数帧 + DIS 光流插帧",
      "",
      {
-      "psnr": 28.428,
-      "ssim": 0.9412,
-      "r": 0.9147,
+      "psnr": 28.014,
+      "ssim": 0.9342,
+      "r": 0.9057,
       "frames": 45,
       "markers": 4205,
-      "tra_contrast": 1.387,
-      "tra_recall": 0.0447
+      "tra_contrast": 1.526,
+      "tra_recall": 0.0768
      }
     ],
     [
      "Ours 去噪 偶数帧 + 线性插值",
      "",
      {
-      "psnr": 28.624,
-      "ssim": 0.9391,
-      "r": 0.9186,
+      "psnr": 28.044,
+      "ssim": 0.9329,
+      "r": 0.9064,
       "frames": 45,
       "markers": 4205,
-      "tra_contrast": 1.473,
-      "tra_recall": 0.064
+      "tra_contrast": 1.54,
+      "tra_recall": 0.0839
      }
     ],
     [
      "Ours 去噪 偶数帧 + RIFE 深度插帧（预训练 v4.26）",
      "",
      {
-      "psnr": 28.395,
-      "ssim": 0.94,
-      "r": 0.914,
+      "psnr": 28.02,
+      "ssim": 0.9338,
+      "r": 0.9059,
       "frames": 45,
       "markers": 4205,
-      "tra_contrast": 1.381,
-      "tra_recall": 0.0411
+      "tra_contrast": 1.516,
+      "tra_recall": 0.0761
      }
     ],
     [

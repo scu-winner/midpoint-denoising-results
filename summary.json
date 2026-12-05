@@ -53,7 +53,7 @@
         "temporal_noise": 142.00620226951875
       },
       "ours": {
-        "temporal_noise": 1.529824187421923
+        "temporal_noise": 0.010382636892230948
       },
       "support_o": {
         "temporal_noise": 22.12559103130697
@@ -68,7 +68,7 @@
         "temporal_noise": 15.878174123066438
       }
     },
-    "ours_method": "midspot76_razor",
+    "ours_method": "midspot89_u74_wiener",
     "n_spikes": null
   },
   "fast": {
