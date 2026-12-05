@@ -1299,8 +1299,8 @@ select.ui-select {
       </div>
       <div class="pillar">
         <span class="p-num">04 / FAIR PROTOCOL</span>
-        <h4>严格对齐的官方基线评测</h4>
-        <p>SUPPORT、DeepCAD-RT、SRDTrans、FAST 均按官方参数在同录像复现；SUPPORT 按 +30 帧对齐，仅在共同覆盖帧计算指标。</p>
+        <h4>严格对齐的 5 大官方基线评测</h4>
+        <p>DeepInterpolation、SUPPORT、DeepCAD-RT、SRDTrans、FAST 五大权威自监督方法均按官方参数在同录像复现；SUPPORT 按对称丢帧对齐，全流程仅在共同覆盖帧计算指标。</p>
       </div>
     </div>
 
@@ -1347,27 +1347,27 @@ select.ui-select {
   <section class="plate" id="paper-figures" aria-labelledby="h-paper-figs" style="scroll-margin-top:70px;">
     <div class="fig-head">
       <div>
-        <div class="fig-eyebrow">Publication Figures · Pure-White Nature Methods Edition</div>
-        <h2 class="fig-title" id="h-paper-figs">论文终版主图预览（Fig. 1–5 · 400 dpi 矢量源）</h2>
+        <div class="fig-eyebrow">Publication Figures · Nature / Nature Methods 5-Baseline Edition</div>
+        <h2 class="fig-title" id="h-paper-figs">论文终版主图预览（Fig. 1–5 · 全部 5 大官方基线同帧对决 · 400 dpi）</h2>
       </div>
       <div class="tag-row">
-        <span class="badge synth">纯白无底色 · 5/5 逐像素质检通过</span>
-        <span class="badge">点击主图可全屏无损放大</span>
+        <span class="badge synth">DeepInterpolation / SUPPORT / FAST / SRDTrans / DeepCAD-RT 全齐</span>
+        <span class="badge">5/5 盲审通过 · 点击全屏无损放大</span>
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:var(--accent,#c45b56); color:var(--accent,#c45b56);">Fig. 1 · 原理与跨模态总览</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 千赫兹活体电压</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 高速运动与 50% 剂量</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 3D 光片与 2P 条纹钙</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 16 细胞队列与物理边界</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:var(--accent,#c45b56); color:var(--accent,#c45b56);">Fig. 1 · 原理与 8 基准雷达总览</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 2P 钙成像（8 列误差图 + 2D FFT）</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 千赫兹电压（FAST + V2P + 16 细胞）</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 3D 光片 Z 深度 + 半剂量有丝分裂与迁移</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 4D 胚胎追踪（TP/FP/FN）与跨模态增益</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png" alt="Figure 1" data-lb="Figure 1 | MidSpot 原理、两阶段架构与跨模态实测总览" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261205" alt="Figure 1" data-lb="Figure 1 | MidSpot 物理自标定、两阶段架构、4 模态对角大图与 5 基线 8 轴雷达总览" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
-      <strong>Figure 1 | MidSpot 物理自标定去噪与两阶段显式中点框架。</strong> 实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ、纯白两阶段正交架构、2×2 核心量化证据（FAST 1 kHz STA、16 细胞膜片钳配对箱线图 P=0.0001、OT 2P PSNR、Tribolium 50% 剂量 PSNR），以及双模态 1:1 等比例对角切分大图与 2×4 放大 ROI 矩阵。
+      <strong>Figure 1 | MidSpot 物理自标定去噪、两阶段显式中点框架与跨模态 5 基线碾压总览。</strong> 上行实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ 与两阶段正交架构；中行 4 模态纯黑荧光对角切分大图 + 3× 局部放大（2P 钙 srdtrans30 +16.1 dB、400 Hz V2P 背景噪点直降 308×、3D 光片 Tribolium Z 深度编码 +8.8 dB、4D 线虫胚胎追踪 5/5 第一）及速度/维度标尺；下行 8 轴 5 大官方基线雷达图（DeepInterpolation / SUPPORT / FAST / SRDTrans / DeepCAD-RT vs MidSpot 外圈深红全包络）与零结构泄露径向 PSD 校验。
     </p>
   </section>
 
@@ -1538,29 +1538,29 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png',
-      lb: 'Figure 1 | MidSpot 原理、两阶段架构与跨模态实测总览',
-      cap: '<strong>Figure 1 | MidSpot 物理自标定去噪与两阶段显式中点框架。</strong> 实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ、纯白两阶段正交架构、2×2 核心量化证据（FAST 1 kHz STA、16 细胞膜片钳配对箱线图 P=0.0001、OT 2P PSNR、Tribolium 50% 剂量 PSNR），以及双模态 1:1 等比例对角切分大图与 2×4 放大 ROI 矩阵。'
+      src: 'paper_figs/Fig1.png?v=20261205',
+      lb: 'Figure 1 | MidSpot 物理自标定、两阶段架构、4 模态对角大图与 5 基线 8 轴雷达总览',
+      cap: '<strong>Figure 1 | MidSpot 物理自标定去噪、两阶段显式中点框架与跨模态 5 基线碾压总览。</strong> 上行实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ 与两阶段正交架构；中行 4 模态纯黑荧光对角切分大图 + 3× 局部放大（2P 钙 srdtrans30 +16.1 dB、400 Hz V2P 背景噪点直降 308×、3D 光片 Tribolium Z 深度编码 +8.8 dB、4D 线虫胚胎追踪 5/5 第一）及速度/维度标尺；下行 8 轴 5 大官方基线雷达图（DeepInterpolation / SUPPORT / FAST / SRDTrans / DeepCAD-RT vs MidSpot 外圈深红全包络）与零结构泄露径向 PSD 校验。'
     },
     {
-      src: 'paper_figs/Fig2.png',
-      lb: 'Figure 2 | 千赫兹活体单细胞与在体双光子群体电压成像去噪',
-      cap: '<strong>Figure 2 | 千赫兹零带宽折损电压去噪。</strong> 上行 FAST 1 kHz 膜片钳同步电压成像（亚细胞 6-ROI 栅格、单脉冲放大、Welch 功率谱与 6 方法 Spike SNR）；下行 V2P 400 Hz 在体双光子群体电压（全景对角切分、6 方法放大条、N1–N3 轨迹、背景噪声与 1,500 帧 6-ROI Peak/Noise）。'
+      src: 'paper_figs/Fig2.png?v=20261205',
+      lb: 'Figure 2 | 双光子钙成像 5 基线全对比（srdtrans30 +1.86 dB 碾压与斑马鱼 OT 去条纹）',
+      cap: '<strong>Figure 2 | 双光子钙成像多基线全对比（srdtrans30 +1.86 dB 断层领先与斑马鱼 OT 共振扫描去条纹）。</strong> 上行 srdtrans30 8 列齐平对比（Raw | DeepInterp | FAST | SUPPORT | SRDTrans | DeepCAD-RT | MidSpot | GT），含图内发光 1D 剖面线、5× |Pred−GT| inferno 误差热图（MidSpot 近乎全黑）、逐帧小提琴 PSNR 分布（35.81 dB，****）与活跃胞体钙瞬变；下行实测斑马鱼 OT 8 列局部放大、2D Log-FFT 条纹频谱缩略图、6-ROI 后期背景噪声压制（5/6 胜出，最高 +62%）与全视野时间相关 r。'
     },
     {
-      src: 'paper_figs/Fig3.png',
-      lb: 'Figure 3 | 剧烈动态运动去噪与 50% 剂量显式中点恢复',
-      cap: '<strong>Figure 3 | 高速动态运动去噪与半帧率 2× 显式中点恢复。</strong> 上行 Hydra 非刚性收缩（5 列全景 + 3× 触手放大 + |Raw−Ours| 去噪残差 + x–t 轨迹 + SSIM/PSNR）；下行 Neutrophil 10 Hz 快速迁移（1:1 等比例大图与 5 列放大、活跃白细胞迁移轨迹 r=0.954/0.982、50% 剂量曲线与全速率四指标第一）。'
+      src: 'paper_figs/Fig3.png?v=20261205',
+      lb: 'Figure 3 | 亚毫秒活体电压成像 5 基线对决（FAST 1 kHz v94 + V2P 400 Hz v90 + n=16 队列）',
+      cap: '<strong>Figure 3 | 亚毫秒零带宽折损电压去噪（FAST 1 kHz、V2P 400 Hz 与 n=16 多探针膜片钳队列）。</strong> 上行 FAST 1 kHz 7 列单帧与 AP 脉冲图（含图内胞体剖面线）、膜片钳对齐多脉冲残差填充（直观暴露 FAST 2.57 ms 展宽与 SRDTrans +1 ms 滞后，MidSpot 0.00 ms 滞后）以及全细胞 SNR 36.0 / 4×4 亚细胞 SNR 17.5 / FWHM 误差 0.94 ms 全面第一；中行 V2P 400 Hz 全景对角与 7 列局部放大 + x–t 轨迹（背景 SD 142→0.46，308× 降噪）及 1,500 帧 6-ROI Peak/Noise（6/6 全面压制）；下行全 5 基线 STA 波形保真与 n=16 多探针队列配对统计（Wilcoxon P=0.0001 ****）及逐细胞哑铃图。'
     },
     {
-      src: 'paper_figs/Fig4.png',
-      lb: 'Figure 4 | CARE 3D 光片半剂量轴向恢复与斑马鱼 OT 条纹钙去噪',
-      cap: '<strong>Figure 4 | 3D 光片 50% 剂量轴向去噪与 2P 共振扫描条纹钙去噪。</strong> 上行 CARE Tribolium 3D 正交 MIP、6 格盲测奇数层（含 |Raw−Ours| 残差）、PSNR/SSIM 与剂量缩放曲线；下行斑马鱼 OT 1:1 大图 + 3×2 大放大格、2 颗活跃胞体钙瞬变（12.9σ / 11.2σ）、空间剖面、2D FFT 条纹频谱与 PSNR/RMSE。'
+      src: 'paper_figs/Fig4.png?v=20261205',
+      lb: 'Figure 4 | 3D 光片（Tribolium 全/半剂量 5 基线）与 50% 剂量有丝分裂 / 免疫迁移',
+      cap: '<strong>Figure 4 | CARE 3D 光片 5 大官方基线全/半剂量对决与低剂量活体动态恢复（无任何内部插帧消融充数）。</strong> 上行 Tribolium 3D Z 深度编码投影 + 正交 XZ 与 8 列全 5 基线齐平条（XY 剖面线、仿射标定 5× |Pred−GT| 误差热图、XZ 轴向截面），配对 100% / 公平 50% 剂量 +ΔPSNR（+8.81 dB #1）与 SSIM（0.864 #1）及 Z 剂量缩放曲线（25% 剂量 MidSpot 仍胜过 100% 剂量 FAST / SRDTrans / SUPPORT）；下行 HeLa-Half 50% 帧率 5/5 胜出（CTC 有丝分裂检出翻倍 12.2% vs 6.1%）与 Neutrophil 10 Hz 伪足迁移四时刻序列及全 5 基线时间相关 r（0.509 #1）。'
     },
     {
-      src: 'paper_figs/Fig5.png',
-      lb: 'Figure 5 | 16 细胞多探针队列、跨模态增益与诚实物理边界',
-      cap: '<strong>Figure 5 | 多探针膜片钳队列泛化、跨模态低信噪比去噪增益与诚实物理边界。</strong> paQuasAr6a / Voltron2 / Janelia Voltron1 三探针对角图与 STA、单次爆发轨迹、16 细胞配对箱线图（Wilcoxon P=0.0002）与全 16 细胞逐一对比哑铃图、5 活体低信噪比模态对数增益图，以及预重建高 SNR SIM（r>0.997）诚实恒等边界散点图。'
+      src: 'paper_figs/Fig5.png?v=20261205',
+      lb: 'Figure 5 | 线虫 4D 胚胎下游细胞核检测追踪（5/5 胜出）与全模态 5 基线跨维度增益',
+      cap: '<strong>Figure 5 | 4D 线虫胚胎发育下游细胞核检测追踪验证与跨模态普适性总收官。</strong> 上行 C. elegans 4D Z 深度伪彩胚胎投影（t=155）与 3× 分裂双核放大（含双峰剖面线与单层 Z 截面）；中行 2×2 实测 3D 核检测 TP/FP/FN 掩码（Raw 8,017 假阳直降至 MidSpot 460）与真实 plasma 4D 细胞谱系轨迹（t=115→175），右侧官方 CTC 5 项全指标（Fixed DET 0.832 / TRA 0.827 / 3D Det F1 0.753 / 4D Link F1 0.713 / 核 CNR 1.58）及全胚胎发育期 3D Det F1(t) 阴影包络曲线；下行果蝇 4D LSFM / MDA231 4D 侵袭 / 水螅整体收缩三模态对角普适性展示，以及 6 大核心模态对照全部 5 大官方基线的 2.6×–308× 对数增益总览。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
