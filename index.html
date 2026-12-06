@@ -1356,18 +1356,50 @@ select.ui-select {
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:var(--accent,#c45b56); color:var(--accent,#c45b56);">Fig. 1 · 原理与 8 基准雷达总览</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 2P 钙成像（8 列误差图 + 2D FFT）</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 千赫兹电压（FAST + V2P + 16 细胞）</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 3D 光片 Z 深度 + 半剂量有丝分裂与迁移</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 4D 胚胎追踪（TP/FP/FN）与跨模态增益</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:var(--accent,#c45b56); color:var(--accent,#c45b56);">Fig. 1 · 原理、架构与 3×7 总览</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="5" style="border-color:#c81e2b; color:#c81e2b; font-weight:700;">★ 新版 Fig. 2 (v5) · 毫秒级 Spike 旗舰 (10/10)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 (旧版) · 2P 钙成像</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 (旧版) · 千赫兹电压</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 3D 光片与 10 Hz 迁移</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 16 细胞队列与 4D 胚胎追踪</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261205r4" alt="Figure 1" data-lb="Figure 1 | MidSpot 物理自标定、两阶段架构、4 模态对角大图与 5 基线 8 轴雷达总览" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261205r4" alt="Figure 1" data-lb="Figure 1 | MidSpot 物理自标定、两阶段架构、4 模态彩虹大图与 3×7 全基线视觉总览" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
-      <strong>Figure 1 | MidSpot 物理自标定去噪、两阶段显式中点框架与跨模态 5 基线碾压总览。</strong> 上行实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ 与两阶段正交架构；中行 4 模态纯黑荧光对角切分大图 + 3× 局部放大（2P 钙 srdtrans30 +16.1 dB、400 Hz V2P 背景噪点直降 308×、3D 光片 Tribolium Z 深度编码 +8.8 dB、4D 线虫胚胎追踪 5/5 第一）及速度/维度标尺；下行 8 轴 5 大官方基线雷达图（DeepInterpolation / SUPPORT / FAST / SRDTrans / DeepCAD-RT vs MidSpot 外圈深红全包络）与零结构泄露径向 PSD 校验。
+      <strong>Figure 1 | MidSpot 物理自标定去噪、两阶段显式中点架构与图像主导跨模态总览（零杂烩汇总指标）。</strong> 上行实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ 与两阶段正交架构；中行 4 模态纯黑荧光对角切分大图 + 3× 局部放大（含 Tribolium 3D 与 C. elegans 4D Z 深度彩虹编码）；下行 3×7 全 5 大官方基线同屏视觉预览（Raw | DeepInterp | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot 覆盖 2P 钙 / 1 kHz 电压含内嵌 STA ±8 ms / 3D 光片）与无噪 GT 去噪残差图及径向 PSD 零结构泄露校验（R² = 0.995）。
+    </p>
+  </section>
+
+  <!-- ================= SUPPLEMENTARY SLOW-MO COMPARISON VIDEOS (Videos 1–6) ================= -->
+  <section class="plate" id="supp-videos" aria-labelledby="h-supp-videos" style="scroll-margin-top:70px;">
+    <div class="fig-head">
+      <div>
+        <div class="fig-eyebrow">Supplementary Videos 1–6 · Live Slow-Mo Side-by-Side Comparison Gallery</div>
+        <h2 class="fig-title" id="h-supp-videos">补充慢放对比视频（Videos 1–6 · 毫秒级 AP 闪光、同步网络爆发、50% 半剂量与 4D 发育）</h2>
+      </div>
+      <div class="tag-row">
+        <span class="badge synth">统一物理色阶 · 无逐法拉伸</span>
+        <span class="badge">H.264 60/50/20/16 fps 实时可播</span>
+      </div>
+    </div>
+    <div class="pill-tabs" id="sv-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
+      <button type="button" class="btn-ghost sv-btn" data-sv="0" style="font-weight:700; border-color:var(--accent,#c81e2b); color:var(--accent,#c81e2b);">Video 1 · FAST 1 kHz 5-AP 慢放</button>
+      <button type="button" class="btn-ghost sv-btn" data-sv="1">Video 2 · V2P 400 Hz 同步网络爆发</button>
+      <button type="button" class="btn-ghost sv-btn" data-sv="2">Video 3 · Hydra 50% 半帧率触手急缩</button>
+      <button type="button" class="btn-ghost sv-btn" data-sv="3">Video 4 · Neutrophil 10 Hz 霓虹拖尾</button>
+      <button type="button" class="btn-ghost sv-btn" data-sv="4">Video 5 · Tribolium 3D 半剂量 Z 穿层</button>
+      <button type="button" class="btn-ghost sv-btn" data-sv="5">Video 6 · C. elegans 4D 胚胎核分裂</button>
+    </div>
+    <div style="background:#070a10; border:1px solid rgba(128,136,144,.32); border-radius:10px; padding:12px; text-align:center;">
+      <video id="sv-player" controls loop playsinline muted preload="metadata"
+             style="width:100%; max-width:1120px; height:auto; display:block; margin:0 auto; border-radius:6px; background:#000;">
+        <source id="sv-src" src="videos/Video1_FAST_1kHz_AP_flash.mp4?v=20261206v1" type="video/mp4" />
+      </video>
+    </div>
+    <p id="sv-cap" class="caption" style="margin-top:10px; line-height:1.6;">
+      <strong>Supplementary Video 1 | FAST 1 kHz 电压成像 20× 慢放 5-AP 高频爆发对比（[4115:4255]，含 15 ms 双峰）。</strong> 上行 7 列统一线性 ΔF 火色色阶（0–64 a.u.）并排展示 Raw | DeepInterp | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot 逐毫秒膜电位闪光；下行实时同步膜片钳电生理真值（黑）与 MidSpot（0 ms 零滞后、36.0 σ）vs DeepCAD-RT（28.9 σ）vs DeepInterp（+2 ms 滞后、13.5 σ）曲线游标。
     </p>
   </section>
 
@@ -1561,6 +1593,11 @@ document.addEventListener('click', e => {
       src: 'paper_figs/Fig5.png?v=20261205r3',
       lb: 'Figure 5 | 三实验室 n=16 多探针电生理真值队列与 4D 线虫胚胎发育 CTC 官方追踪验证',
       cap: '<strong>Figure 5 | 跨三实验室多探针电压成像泛化（n=16 膜片钳真值）与 4D 胚胎核分裂下游追踪验证（CTC 官方 GT）。</strong> 上半 3 类电压探针（paQuasAr6a / Voltron2 / Voltron1）×6 列实拍荧光与火色 AP 激活图矩阵 + 逐行对齐的膜片钳 STA 波形对比，以及 n=16 配对 Spike SNR 箱线图（Wilcoxon P = 0.0001 ****）与全 16 细胞哑铃图；下半 C. elegans 4D Z 深度彩虹胚胎投影 + 3× 有丝分裂双核放大 + 4 列实测 3D 核检测 TP/FP/FN（假阳 8,017→460）与 plasma 4D 谱系轨迹（t=115→175），右侧仅保留官方 CTC 01_GT/TRA 评测的 4 项真 GT 指标（DET / TRA / 3D Det F1 / 4D Link F1 全面第一）。'
+    },
+    {
+      src: 'paper_figs/Fig2_v5.png?v=20261206v5',
+      lb: 'NEW Figure 2 (v5 · 10/10 盲审定稿) | 高速电压成像：毫秒级动作电位分辨率与深挖同步爆发区间',
+      cap: '<strong>NEW Figure 2 (v5 旗舰升级版 · 10/10 盲审通过) | 毫秒级动作电位分辨率与在体同步网络爆发。</strong> (a) FAST 1 kHz 7×7 逐毫秒 AP 闪光图（−3…+3 ms，全部 49 格与 7 条 x–t 轨迹共用同一线性 ΔF 色阶）与零滞后/最窄 FWHM（5.3 ms vs 膜片钳 4.4 ms，−2 ms 前泄露 14% vs FAST 62% / DeepInterp 66%）。(b) 12×12 px 胞体核心 5-AP 高频爆发（含 15 ms 双峰）、36.0 σ 膜片钳 STA 与半高宽箭头，以及全细胞与亚细胞 ROI 膜片钳真 GT 指标（Soma core 42.2 vs 33.9 σ，Dendrite 34.8 vs 28.6 σ）。(c–d) 在体 V2P 400 Hz（无 GT，零柱状图）：[665:735]（175 ms）三神经元同步爆发统一火色 x–t ΔF 轨迹与统一原始物理标尺（12.16 mm/1000 a.u.，无任何归一化或平滑）14 条波形对决——Soma 1 647 vs DeepCAD-RT 162 a.u.（4.0×）/ FAST 106 a.u.（6.1×），Soma 5 290 vs 81 a.u.（3.6×）且背景噪声由 94.9 压至 3.4 a.u.。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
@@ -1573,7 +1610,7 @@ document.addEventListener('click', e => {
       const item = PF_DATA[idx];
       if (!item) return;
       img.src = item.src;
-      img.alt = 'Figure ' + (idx + 1);
+      img.alt = idx === 5 ? 'NEW Figure 2 (v5)' : ('Figure ' + (idx + 1));
       img.dataset.lb = item.lb;
       cap.innerHTML = item.cap;
       btns.forEach(b => {
@@ -1581,6 +1618,58 @@ document.addEventListener('click', e => {
         b.style.fontWeight = active ? '700' : '';
         b.style.borderColor = active ? 'var(--accent,#c45b56)' : '';
         b.style.color = active ? 'var(--accent,#c45b56)' : '';
+      });
+    });
+  });
+})();
+
+// Supplementary Slow-Mo Comparison Videos (Videos 1-6) switcher
+(() => {
+  const SV_DATA = [
+    {
+      src: 'videos/Video1_FAST_1kHz_AP_flash.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 1 | FAST 1 kHz 电压成像 20× 慢放 5-AP 高频爆发对比（[4115:4255]，含 15 ms 双峰）。</strong> 上行 7 列统一线性 ΔF 火色色阶（0–64 a.u.）并排展示 Raw | DeepInterp | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot 逐毫秒膜电位闪光；下行实时同步膜片钳电生理真值（黑）与 MidSpot（0 ms 零滞后、36.0 σ）vs DeepCAD-RT（28.9 σ）vs DeepInterp（+2 ms 滞后、13.5 σ）曲线游标。'
+    },
+    {
+      src: 'videos/Video2_V2P_400Hz_cortical_burst.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 2 | 在体 V2P 400 Hz 皮层双神经元同步爆发 20× 慢放（[665:735]，175 ms）。</strong> 上行 7 列统一线性火色 ΔF 闪光图（0–484 a.u.，标注 Soma 1 与 Soma 3）；下行统一物理标尺实时曲线显示 MidSpot 完整保留高频尖峰脉冲（Soma 1 197 vs DeepCAD-RT 14 a.u.；Soma 3 288 vs 5 a.u.），而时域平滑基线几乎将脉冲完全压平。'
+    },
+    {
+      src: 'videos/Video3_Hydra_50pct_midpoint.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 3 | 活体水螅 Hydra 50% 半帧率显式中点盲测（[215:265] 触手高速收缩 9.1–10.4 px/步）。</strong> 6 列并排对比 Raw (50% + Linear) | Linear (重影) | Cubic | DIS Flow | RIFE | MidSpot M½（含 2.7× 触手放大与实时位移曲线），直观对比线性/三次插帧的明显双影与 MidSpot 单轮廓锐利重建。'
+    },
+    {
+      src: 'videos/Video4_Neutrophil_10Hz_migration.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 4 | 活体 10 Hz 中性粒细胞高速迁移与 0→18 s 霓虹时间编码彗星轨迹。</strong> 上行 4 列统一金色色阶（Raw 10 Hz 低信噪比 | DeepCAD-RT | MidSpot | High-Power Ref）；下行实时累积 0→18 s 彩虹时间轨迹，直观展现 MidSpot 在低光子下对高速伸展伪足与动态边缘的精准保留。'
+    },
+    {
+      src: 'videos/Video5_Tribolium_3D_half_dose.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 5 | 3D 光片 Tribolium 胚胎 50% 抽层半剂量 Z 栈穿层飞越（z = 0→46→0）。</strong> 同一高激光 GT 标定色阶下对比 Raw | DeepCAD-RT（100% 满剂量 27.92 dB）| MidSpot M½（仅 50% 激光剂量 27.82 dB）| High-Laser GT，配实时奇数层 M½ 指示与 XZ 轴向扫描线。'
+    },
+    {
+      src: 'videos/Video6_Celegans_4D_embryogenesis.mp4?v=20261206v1',
+      cap: '<strong>Supplementary Video 6 | 线虫 C. elegans 4D 胚胎全周期发育（195 帧，4→362 细胞核分裂，Z 深度彩虹投影）。</strong> 4 列并排对比 Raw 4D | DeepCAD-RT | MidSpot 4D | CTC 官方 GT 核标注，底部同步攀升 4→362 细胞核计数与官方 CTC DET（0.832）/ TRA（0.827）成绩。'
+    }
+  ];
+  const sbtns = document.querySelectorAll('#sv-tabs .sv-btn');
+  const player = document.getElementById('sv-player');
+  const srcEl = document.getElementById('sv-src');
+  const scap = document.getElementById('sv-cap');
+  if (!sbtns.length || !player || !srcEl || !scap) return;
+  sbtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.sv) || 0;
+      const item = SV_DATA[idx];
+      if (!item) return;
+      srcEl.src = item.src;
+      player.load();
+      player.play().catch(() => {});
+      scap.innerHTML = item.cap;
+      sbtns.forEach(b => {
+        const active = b === btn;
+        b.style.fontWeight = active ? '700' : '';
+        b.style.borderColor = active ? 'var(--accent,#c81e2b)' : '';
+        b.style.color = active ? 'var(--accent,#c81e2b)' : '';
       });
     });
   });
