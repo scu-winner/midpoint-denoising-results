@@ -1616,9 +1616,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 3 (v8 Nature Methods 正刊版) | 2× 显式中点时空超分辨与 50% 光剂量减半。</strong> (a–c) 3D 光片 Tribolium 胚胎（高激光真 GT）：大尺寸正交 Z 深度投影、标准竖向分组柱图（100% 满剂量 vs 50% 半剂量，MidSpot M½ 半剂量 27.1 dB / 0.844 超越 4/5 PSNR 与 5/5 SSIM 满剂量基线）及全 7 列多方法对比（Raw | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot | High-laser GT，覆盖 XY / XZ / 50% odd-Z）；(d–e) 活体 10 Hz 中性粒细胞（零柱状图）：5 列暗场灰度多方法对比 + A→B 前缘荧光截线剖面及同色系 0→18 s 时间编码迁移轨迹。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261206v8',
-      lb: 'Figure 4 (v8 Nature Methods 正刊版 · SOTA v2) | 双光子钙成像全 7 列多基线对比、真实多脉冲神经元与在体斑马鱼视顶盖',
-      cap: '<strong>Figure 4 (v8 Nature Methods 正刊版 · MidSpot3D-LongAttn v2 & Scan v2 · 全页零误差热图) | 双光子钙成像无噪真 GT 与在体斑马鱼视顶盖。</strong> 全页纯光学翡翠 GFP 色阶，彻底移除自造指标与误差热图。(a–b) srdtrans30 无噪真值大视野对角图、全 7 列多方法对比（Raw | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot | Clean GT）与 A→B 胞体环荧光截线剖面；(c) 纯标准指标逐帧箱线图（940 帧配对 Wilcoxon P = 2×10⁻¹⁵⁵，MidSpot <strong>36.32 dB / SSIM 0.936 / r 0.990</strong> 全面领先 20-epoch SRDTrans 35.79 / 0.924 与 DeepCAD-RT 33.59 / 0.892）+ 两个 31.3 s 真实多脉冲发放神经元及 2 s 叠加放大窗（Neuron 1 r=0.979 vs 0.970/0.969；Neuron 2 r=0.961 vs 0.945/0.894）；(d–e) 在体斑马鱼视顶盖（OT）全 7 列对比（配 340 帧去条纹干净 High-power mean）+ 竖向 C→D 胞体间隙 ΔF 剖面 + 7 方法竖向柱状图（<strong>26.92 dB / SSIM 0.835</strong> 领先 DeepCAD-RT 26.31 / 0.819 与 SRDTrans 24.79 / 0.765）+ 在体自发 5 脉冲神经元波形（<strong>r = 0.680</strong> 领先 DeepCAD-RT 0.645 / SRDTrans 0.518）与行均值 1D k_y 条纹频谱（高频条纹功率比 DeepCAD-RT 低 20×、比 SRDTrans 低 3,600×）。'
+      src: 'paper_figs/Fig4.png?v=20261206v9',
+      lb: 'Figure 4 (v9 真实单帧去噪正刊版) | 双光子钙成像极端 −5 dB 与在体单帧全 7 列真实去噪对比',
+      cap: '<strong>Figure 4 (v9 Nature Methods 真实单帧去噪版 · 零误差热图 · 去冗余装饰) | 双光子钙成像（srdtrans30 0 dB & −5 dB 极低光子 + 在体斑马鱼视顶盖真实单帧）。</strong> 全页砍掉多余装饰，聚焦大尺寸全宽 7 列真实单帧去噪对比。(a) srdtrans30 真实单帧 0 dB（t=376）与极端 −5 dB（0.27 ph/px，t=114）双行 7 列对比及 −5 dB 胞体环 A→B 剖面：−5 dB 局域 PSNR <strong>34.17 dB</strong> 肉眼碾压 DeepCAD-RT（32.08 dB，+2.09 dB）与满屏残噪的 SRDTrans（31.83 dB，+2.34 dB），剖面误差低 2.08×（76.7 vs 145.3/159.6）；(b) 纯标准指标逐帧箱线图（940 帧全胜，<strong>36.32 dB / SSIM 0.936 / r 0.990</strong>）与两个 31.3 s 真实多脉冲神经元及 2 s 放大窗（r = 0.979 / 0.961）；(c) 在体斑马鱼 OT <strong>真实单帧（t=375，非 340 帧均值！）</strong>全宽 7 列对比与单帧竖向 C→D 剖面（单帧误差 <strong>5.45</strong> vs DeepCAD-RT 9.99 / SRDTrans 45.57）；(d) 真实单帧全视野 7 方法柱图（<strong>26.63 dB / SSIM 0.797</strong> 领先 DeepCAD-RT 24.95 / 0.754 [+1.68 dB]、FAST 16.37、SRDTrans 12.56）+ 无毛刺 5 脉冲神经元（r = 0.680）+ 行均值 Row PSD（高频条纹比 DeepCAD-RT 低 20×、比 SRDTrans 低 3,600×）。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261206v8',
