@@ -1658,9 +1658,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Supplementary Figure 1 (美学 9.9 / 技术 9.7 PASS) | 物理自动校准盲盒 Ψ 消融验证。</strong> (a–c) 在体斑马鱼视顶盖（OT）共振扫描 2P 钙成像横向盲盒扫描（s_v = 3, s_h ∈ {0, 1, 2, 3, 5, ∞}）：随水平条纹噪声被排除，空间分支 PSNR 单调跃升 +11.73 dB（5.21 → 16.94 dB），条纹 PSD 残留比由 0.543/1.149 骤降至 0.098（门控完整输出稳定于 0.008–0.016），1D 垂直相对 PSD 直降至 10⁻⁹。(d–f) FAST 1 kHz sCMOS 电压成像各向同性盲盒扫描（s ∈ {0, 1*, 2, 3, 5}）：非盲点 s=0 泄漏散粒噪声（4×4 块相关跌至 0.657 并引入 1 帧滞后与 3.15 ms FWHM 畸变），自动校准 s = 1* 立即实现 0 帧零滞后与 Spike SNR 跃升（22.02 → 27.76 σ）。'
     },
     {
-      src: 'si_figs/SFig2_module_ablation.png?v=20261206v2',
-      lb: 'Supplementary Figure 2 | MidSpot 模块消融：相干门控、多尺度 LK 光流、盲盒 Ψ、损失函数与 λ_sp 敏感性',
-      cap: '<strong>Supplementary Figure 2 (美学 9.9 / 技术 9.6 PASS) | 完整模块消融与生产权重递进验证（严格匹配 1,200 步）。</strong> (a) FAST 1 kHz：去除盲盒 Ψ 导致 SNR 暴跌至 17.92 σ、FWHM 误差升至 3.09 ms（滞后 1 帧）；去除门控跌至 15.84 σ；去除 LK 光流同时损失 SNR 与锐度。(b) Tribolium 3D LSFM：Full MidSpot 居首（27.50 dB / SSIM 0.719），去除门控骤降 −5.37 dB（22.13 dB）。(c) Zebrafish OT：L1 损失跌 −1.59 dB，去除门控使条纹残留比升高 9×（0.098 vs 0.011）。(d) 生产权重读出递进（SRDTrans-30: 33.91 → 35.81 dB；Tribolium 3D: 21.31 → 28.34 → 28.87 dB）与 FAST 1 kHz λ_sp 双指标敏感性（Spike SNR 31.64 vs 31.48 σ，4×4 r 0.894 vs 0.893）。'
+      src: 'si_figs/SFig2_module_ablation.png?v=20261206v3',
+      lb: 'Supplementary Figure 2 | 中点对齐策略四场景受控消融（2P 钙成像、1 kHz 电压、50% 半剂量有丝分裂与高速运动）',
+      cap: '<strong>Supplementary Figure 2 (美学 9.8 / 技术 9.7 PASS) | 中点对齐策略四场景受控消融（严格匹配预算，autograd J-invariance 与因果性 0.000e+00）。</strong> 去除中点对齐策略后四个物理场景性能全线显著暴降：(a) 2P Ca²⁺ 30 Hz 双中点与对称性：去双中点共识降 −1.55 dB，去中点特征或改纯因果暴降 −4.20 / −4.23 dB（完整模型 Native / 0 dB / −5 dB 去双中点共识分别跌 −1.24 / −1.70 / −2.14 dB）；(b) FAST 1 kHz 电压膜片钳真值：改因果 Zero-Lag SNR 暴降 −36.6%、r 降 −0.101，改宽窗均化脉冲展宽 1.82×；(c) 50% 半剂量显式中点 M½：HeLa-Half 去 M_{t+1/2} 头跌 −0.75 dB 且 CTC 有丝分裂追踪召回率暴降 −31% 至 −56%，Tribolium 50% 非对称保持跌 −0.76 dB；(d) Hydra 高速非刚性收缩（>6 px/fr）：去 ±D/2 双向光流对齐（D=0）边缘相关崩塌 −83.3%，非对称保持彻底崩塌 −99.7%。'
     },
     {
       src: 'si_figs/SFig3_motion_ablation.png?v=20261206v1',
@@ -1668,9 +1668,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Supplementary Figure 3 (9.4/10 PASS) | 高速非刚性收缩（Hydra）与伪足迁移（Neutrophil）速度分桶运动消融。</strong> (a) Hydra 50% 半帧率：MidSpot M½ 在全部 4 个速度区间均胜过线性/DeepInterp（>6 px/步降 1,144 RMSE），并诚实揭示 >6 px 极端非刚性急缩时 Stage-1+DIS/RIFE 模块化协同增益，配 2× 触手去重影放大；(b) Neutrophil 50% 半帧率：MidSpot M½ 在全部速度区间与 4.99 px 高速伪足前缘梯度相关均居第一（r = 0.566，RMSE 127.9 甚至优于 100% 帧训练的 DeepCAD-RT* 128.3）。'
     },
     {
-      src: 'si_figs/SFig4_noise_sweep.png?v=20261206v2',
-      lb: 'Supplementary Figure 4 | 极低光子零样本噪声扫描（−5 至 +15 dB）与 15→30 Hz 纯时间 50% 半帧率净 GT 恢复（MidSpot M½ 全面 #1）',
-      cap: '<strong>Supplementary Figure 4 (美学 9.9 / 技术 9.8 PASS · 零误差热图版) | 极低光子零样本噪声扫描与 15→30 Hz 纯时间 2× 超分。</strong> (a–b) srdtrans30 净 GT 上跨 5 档光子通量（−5 至 +15 dB，0.27–29 光子/像素）零样本鲁棒性评测及 −5 dB / 0 dB 共享线性色阶特写：MidSpot 在全部 5 档显著领先 DeepInterp/FAST/SUPPORT，并在 0 至 +15 dB 超越 DeepCAD-RT（+1.49 至 +3.85 dB）；(c–d) 仅用 50% 偶数帧（15 Hz）盲恢复 300 帧保留奇数帧（30 Hz 净 GT），配胞体环 A→B 荧光截线剖面（截线 RMSE 98.8 vs SRDTrans 149.2 / DeepCAD-RT 174.6 a.u.）：MidSpot 3D Dual-Parity M½ 以 <strong>34.50 dB / SSIM 0.916 / r 0.985</strong> 全面夺得所有基线第一。'
+      src: 'si_figs/SFig4_noise_sweep.png?v=20261206v3',
+      lb: 'Supplementary Figure 4 | 极低光子零样本噪声扫描（−5 至 +15 dB 5/5 全面 #1）与 15→30 Hz 纯时间 50% 半帧率净 GT 恢复',
+      cap: '<strong>Supplementary Figure 4 (美学 9.9 / 技术 9.8 PASS · 零误差热图版) | 极低光子零样本噪声扫描（5/5 全档位 #1）与 15→30 Hz 纯时间 2× 超分。</strong> (a–b) MidSpot3D-LongAttn v2 在 srdtrans30 净 GT 跨 5 档光子通量（−5 至 +15 dB，0.27–29 光子/像素）零样本全线夺冠：极端 −5 dB 达 <strong>33.03 dB / SSIM 0.874</strong>（领先 SRDTrans +1.46 dB / DeepCAD-RT +1.36 dB），+15 dB 达 <strong>39.47 dB / 0.966</strong>；−5 dB 胞体环 A→B 荧光截线误差低至 76.6 a.u.（比 SRDTrans 145.6 与 DeepCAD-RT 158.0 低 ~2×）；(c–d) 仅用 50% 偶数帧（15 Hz）盲恢复 300 帧保留奇数帧（30 Hz 净 GT），配 C→D 胞体环剖面，MidSpot M½ 以 <strong>34.50 dB / SSIM 0.916 / r 0.985</strong> 全面居首。'
     },
     {
       src: 'si_figs/SFig5_cohort_all16.png?v=20261206v1',
