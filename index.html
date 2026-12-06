@@ -1358,7 +1358,7 @@ select.ui-select {
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
       <button type="button" class="btn-ghost pf-btn" data-pf="0">Fig. 1 · 原理架构与跨模态总览</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="1" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 2 · 毫秒级电压 Spike 旗舰</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量 (v9)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 2P 钙成像与在体去条纹</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v9)</button>
     </div>
@@ -1611,9 +1611,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 2 (v7 Nature Methods 正刊重塑版 · 对标 SUPPORT Figs. 2–3) | 高速电压成像：毫秒级动作电位分辨率与在体同步网络爆发。</strong> 彻底摒弃笨重灰柱与脏棕黄配色。(a) FAST 1 kHz 炽金火色 5 帧逐毫秒闪光（−2…+2 ms）与宽幅 1 kHz x–t 轨迹；(b) 舒展膜片钳 5-AP 波形堆栈、36.0 σ 零滞后 STA 及纤细 NPG 极简点图（Spike SNR 36.0 σ，−2 ms 前泄露仅 14%，Soma core 42.2 σ / Dendrite 34.8 σ）；(c–d) 清透光学冰青白在体 V2P 400 Hz 大视野与 2× 放大皮层环、宽幅锐利火色 x–t 脉冲条纹及同原始物理单位（a.u.）同步网络爆发对比（无 GT，零柱状图）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261206v8',
-      lb: 'Figure 3 (v8 Nature Methods 正刊版) | 3D 光片 Tribolium 全 7 列 100% vs 50% 半剂量与 Neutrophil 伪足前缘',
-      cap: '<strong>Figure 3 (v8 Nature Methods 正刊版；GPU 0 BlindStripe 新权重产出后将同步升级 v9) | 3D 时空显式中点去噪与 50% 光剂量减半。</strong> 全 7 列 3D 光片 Tribolium 对比（Raw | SUPPORT | FAST | SRDTrans | DeepCAD-RT | MidSpot | High-laser GT）：100% 全局 <strong>28.87 dB / SSIM 0.864</strong>，50% 半剂量显式中点 M½ <strong>27.12 dB / SSIM 0.844</strong> 超越 4/5 PSNR 与 5/5 SSIM 全剂量基线，配经典竖向分组柱图及 5 列暗场灰度 Neutrophil 伪足前缘剖面。'
+      src: 'paper_figs/Fig3.png?v=20261206v9b',
+      lb: 'Figure 3 (v9 SOTA v2 真实单层/单帧去噪正刊版) | 3D 光片 Tribolium 蜂窝胞核、50% 有丝分裂 HeLa 与 15→30 Hz 净 GT 全 7 列对决',
+      cap: '<strong>Figure 3 (v9 Nature 级真实单层/单帧去噪版 · GPU 0 SOTA v2 新权重 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 时间显式中点 M½（50% 光剂量 / 50% 帧率减半）。</strong> 全页砍掉冗余装饰，聚焦全宽 7 列真实图像对比与完整全 7 方法官方基线。(a) 3D 光片 Tribolium <strong>同一高密度蜂窝胞核区（z=35，160×160）</strong> 100% XY、100% XZ 与 50% 盲预测 odd-Z 全宽 7 列对比（统一物理激光增益，零压黑）：50% 半剂量下 DeepCAD-RT 明显将密集胞核糊成一片蓝雾，而 MidSpot M½ 仍逐颗清晰分离每个独立胞核，视觉锐度甚至超越 100% 全剂量 DeepCAD-RT；(b) 完整 7 方法（Raw / SUPPORT / SRDTrans / FAST / DeepInterp / DeepCAD-RT / MidSpot）竖向分组柱图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>（+1.18 dB / +0.070 vs DeepCAD-RT），50% 半剂量跃升至 <strong>27.59 dB / SSIM 0.859</strong>（SSIM 反向超越全部 6/6 个 100% 全剂量对比方法！），HeLa 50% CTC 有丝分裂追踪召回 <strong>12.2%</strong> #1；(c) 50% HeLa 有丝分裂盲测奇数帧（t=22）全 7 列对比：线性插值基线出现明显双影条纹，MidSpot M½ 精准还原单核（<strong>25.51 vs DeepCAD-RT+Lin 23.52 dB [+1.99 dB]</strong>，RMSE 降 35.8%）；(d) 15→30 Hz 纯时间 50% 盲恢复 2P Ca²⁺（净 30 Hz GT）全宽 7 列及 2× 胞体环放大：FAST 彻底抹除双胞体环，SUPPORT 满屏残噪，DeepCAD-RT 环壁发虚，MidSpot M½（<strong>34.50 dB / SSIM 0.916</strong> #1）清晰还原双中空胞体环与细树突。'
     },
     {
       src: 'paper_figs/Fig4.png?v=20261206v9',
