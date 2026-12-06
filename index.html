@@ -1597,7 +1597,7 @@ document.addEventListener('click', e => {
 });
 
 
-// Paper Main Figures (Fig. 1-5) interactive tab switcher (final unified v6b Nature Minimalist Luxury order)
+// Paper Main Figures (Fig. 1-5) interactive tab switcher (final unified v7 Nature Methods Redesign)
 (() => {
   const PF_DATA = [
     {
@@ -1611,9 +1611,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 2 (v7 Nature Methods 正刊重塑版 · 对标 SUPPORT Figs. 2–3) | 高速电压成像：毫秒级动作电位分辨率与在体同步网络爆发。</strong> 彻底摒弃笨重灰柱与脏棕黄配色。(a) FAST 1 kHz 炽金火色 5 帧逐毫秒闪光（−2…+2 ms）与宽幅 1 kHz x–t 轨迹；(b) 舒展膜片钳 5-AP 波形堆栈、36.0 σ 零滞后 STA 及纤细 NPG 极简点图（Spike SNR 36.0 σ，−2 ms 前泄露仅 14%，Soma core 42.2 σ / Dendrite 34.8 σ）；(c–d) 清透光学冰青白在体 V2P 400 Hz 大视野与 2× 放大皮层环、宽幅锐利火色 x–t 脉冲条纹及同原始物理单位（a.u.）同步网络爆发对比（无 GT，零柱状图）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261206v6b',
-      lb: 'Figure 3 (v6b 正刊极简重塑版) | 2× 显式中点超分辨与 50% 光毒性减半（Tribolium 3D 半剂量 + Neutrophil 10 Hz / 50% 半帧率）',
-      cap: '<strong>Figure 3 (v6b 正刊极简重塑版) | 2× 显式中点时空超分辨与 50% 光剂量减半。</strong> 彻底去除全部 48 个角标贴纸与大红横幅，55 幅高通透荧光图零遮挡呈现。(a–c) 3D 光片 Tribolium 胚胎（高激光真 GT）：双正交 Z 深度投影、宽幅 100%/50% 配对点图与 8 列无遮挡 XY/XZ/50% odd-Z 对比——MidSpot M½ 仅用 50% 激光剂量（27.12 dB / 0.844）即超越 4/5 PSNR 与 5/5 SSIM 满剂量（100%）基线；(d–f) 活体 10 Hz 中性粒细胞（零柱状图）：8 列伪足双 ROI 放大、对称 2×3 50% 半帧率高速伪足（4.99 px）恢复对比及 3 幅 0→18 s 霓虹时间编码彗星轨迹。'
+      src: 'paper_figs/Fig3.png?v=20261206v7',
+      lb: 'Figure 3 (v7 Nature Methods 正刊重塑版) | 2× 显式中点超分辨与 50% 光毒性减半（Tribolium 3D 半剂量 + Neutrophil 10 Hz）',
+      cap: '<strong>Figure 3 (v7 Nature Methods 正刊重塑版 · 对标 CARE & DeepCAD-RT Fig. 3) | 2× 显式中点时空超分辨与 50% 光剂量减半。</strong> 彻底摒弃脏棕黄配色与 6–8 列邮票小图，全页统一清透冰青→琥珀金与暗场灰度光学美学。(a–c) 3D 光片 Tribolium 胚胎（高激光真 GT）：大尺寸正交 Z 深度投影、配对 100%/50% GT 点图（MidSpot M½ 半剂量 27.12 dB / 0.844 超越 4/5 PSNR 与 5/5 SSIM 满剂量基线）及 4 列 2× 大幅 XY / XZ / 50% odd-Z 对比（白箭头直指分离核边界）；(d–e) 活体 10 Hz 中性粒细胞（零柱状图）：通透暗场灰度伪足特写 + A→B 前缘荧光截线剖面及同色系 0→18 s 时间编码迁移轨迹。'
     },
     {
       src: 'paper_figs/Fig4.png?v=20261206v7',
@@ -1621,9 +1621,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 4 (v7 Nature Methods 正刊重塑版 · 对标 DeepCAD-RT Fig. 2 · 全页零误差热图) | 双光子钙成像真 GT 尖锐上升沿与在体斑马鱼视顶盖。</strong> 全页统一纯光学暗场 GFP 绿，彻底删除 |Pred−GT| 误差热图与邮票式小图。(a–b) srdtrans30 无噪真值 56 mm 大视野对角图、4 列大尺寸荧光特写及 A→B 树突/胞体荧光截线剖面；(c) 极简箱线 PSNR（35.81 vs 33.94 dB）/ SSIM（0.932）及 3× 加宽的 Soma #111 急速 Ca²⁺ 爆发上升沿对比（Onset RMSE 30 vs FAST 66 / SRDTrans 73 / DeepCAD-RT 229）；(d–e) 在体斑马鱼 OT（零柱状图）大视野对角图、4 列高通透特写、未平滑钙波形及白底 1D k_y 空间频谱（直标曲线端名，彻底清除共振扫描条纹噪点）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261206v6b',
-      lb: 'Figure 5 (v6b 正刊极简重塑版) | 跨三实验室 n=16 多探针电生理真值队列（含盲选 8×8 亚细胞 ROI）与 4D 线虫胚胎追踪',
-      cap: '<strong>Figure 5 (v6b 正刊极简重塑版) | 跨三实验室多探针电压泛化（n=16 膜片钳真值）与 4D 胚胎发育追踪（CTC 官方 GT）。</strong> 彻底解决旧版 7 色大乱炖与扁平柱图问题。(a–b) 三大电压探针（paQuasAr6a / Voltron2 / Voltron1）统一暖金荧光 + 火色 8×8 px 膜片钳锁相空间 SNR 热图、同步多脉冲波形与 STA，配 n=16 全细胞配对坡度/散点图（14/16 领先 DeepCAD-RT，Wilcoxon P = 7.6×10⁻⁵）及盲选 8×8 px 亚细胞膜区配对增益（9/10，P = 0.002，最高 3.92×）；(c–e) C. elegans 4D Z 深度投影、3× 有丝分裂 TP/FP/FN 局部对比（TP 46 vs 36, FP 95 vs 116, FN 2 vs 8）与双阈值 3D Det F1（0.851 vs 0.836）/ 4D Link F1（0.790 vs 0.776）/ 假阳性直降 20%（较 Raw 降 76%）点线图。'
+      src: 'paper_figs/Fig5.png?v=20261206v7',
+      lb: 'Figure 5 (v7 Nature Methods 正刊重塑版) | 跨三实验室 n=16 多探针电生理真值队列（含盲选 8×8 亚细胞 ROI）与 4D 线虫胚胎追踪',
+      cap: '<strong>Figure 5 (v7 Nature Methods 正刊重塑版 · 对标 SUPPORT Fig. 3 & DeepCAD-RT Fig. 4) | 跨三实验室多探针电压泛化（n=16 膜片钳真值）与 4D 胚胎发育追踪（CTC 官方 GT）。</strong> 彻底删去底部挤塞纯文本表，统一暗场灰度峰值帧 + 火色 8×8 SNR 图 + 冰青白 4D 胚胎。(a–b) 三大电压探针（paQuasAr6a / Voltron2 / Voltron1）多脉冲实测波形、STA 及 n=16 全细胞配对统计（14/16 领先 DeepCAD-RT，P = 7.6×10⁻⁵）与盲选 8×8 px 亚细胞 ROI 增益（9/10，P = 0.002，最高 3.92×）；(c–e) C. elegans 4D 大幅胚胎与有丝分裂特写（TP 46 vs 36, FN 2 vs 8 漏检降 4×）及四列极简点线追踪指标（3D Det F1 0.851 vs 0.836，4D Link F1 0.790 vs 0.776，假阳性降 20% / 较 Raw 降 76%）。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
