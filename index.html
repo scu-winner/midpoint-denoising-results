@@ -1358,7 +1358,7 @@ select.ui-select {
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
       <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (v10 DeepPhD版)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲碾压 (v10 DeepPhD版)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量 (v9)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量 (v10 DeepPhD版)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 2P 钙成像与在体去条纹</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v10 DeepPhD版)</button>
     </div>
@@ -1611,9 +1611,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 2 (v10 DeepPhD 正刊风格版 · 仅保留 PSNR 与 Spike SNR · 75%+ 真实图像与尖锐 Spike 响应) | 毫秒级高速电压成像对全部官方基线的碾压式领先。</strong> (a) 真实 500 Hz 神经细胞（BeRST + 50 kHz 膜片钳 GT）全景 Raw / MidSpot 对比及全宽 7 列单帧与单 AP ΔF 闪光（同一物理计数色阶）：DeepInterp 彻底黑屏（SNR 0.2）、SRDTrans / FAST / DeepCAD-RT 仅剩微弱噪点残影（SNR 1.8–2.0），MidSpot 清晰点亮整个胞体与近端树突（<strong>SNR 16.0</strong>，领先 8×–84×）；(b) −4…+4 ms 逐 2 ms 单脉冲延时闪光：DeepCAD-RT 明显前后拖尾发虚，MidSpot 精准锁相于 0 ms 零拖尾；(c) 同一物理 ΔF 尺度下 4-AP 爆发响应（含 28 ms 高频双脉冲，品红箭头标出膜片钳真实 AP）：MidSpot 100%（<strong>75.4 σ</strong>）与仅用一半帧率的 MidSpot 50% M½（<strong>69.3 σ</strong>，含盲测奇数帧 AP）均还原高耸尖锐脉冲，而 DeepCAD-RT / SRDTrans / FAST 被严重压扁、DeepInterp 彻底拉成直线；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）5-AP 极速爆发与胞体单帧：DeepCAD-RT 与 FAST 彻底抹平爆发脉冲，MidSpot 逐一清晰分离；(e) 仅留两张极简 Morandi 柱图——50% 半帧率 PSNR（<strong>63.1 dB</strong> 领先全部基线 <strong>+13.5 至 +29.5 dB</strong>）与全/半帧率 Spike SNR（<strong>75.4 / 69.3 σ</strong>）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261206v9b',
-      lb: 'Figure 3 (v9 SOTA v2 真实单层/单帧去噪正刊版) | 3D 光片 Tribolium 蜂窝胞核、50% 有丝分裂 HeLa 与 15→30 Hz 净 GT 全 7 列对决',
-      cap: '<strong>Figure 3 (v9 Nature 级真实单层/单帧去噪版 · GPU 0 SOTA v2 新权重 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 时间显式中点 M½（50% 光剂量 / 50% 帧率减半）。</strong> 全页砍掉冗余装饰，聚焦全宽 7 列真实图像对比与完整全 7 方法官方基线。(a) 3D 光片 Tribolium <strong>同一高密度蜂窝胞核区（z=35，160×160）</strong> 100% XY、100% XZ 与 50% 盲预测 odd-Z 全宽 7 列对比（统一物理激光增益，零压黑）：50% 半剂量下 DeepCAD-RT 明显将密集胞核糊成一片蓝雾，而 MidSpot M½ 仍逐颗清晰分离每个独立胞核，视觉锐度甚至超越 100% 全剂量 DeepCAD-RT；(b) 完整 7 方法（Raw / SUPPORT / SRDTrans / FAST / DeepInterp / DeepCAD-RT / MidSpot）竖向分组柱图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>（+1.18 dB / +0.070 vs DeepCAD-RT），50% 半剂量跃升至 <strong>27.59 dB / SSIM 0.859</strong>（SSIM 反向超越全部 6/6 个 100% 全剂量对比方法！），HeLa 50% CTC 有丝分裂追踪召回 <strong>12.2%</strong> #1；(c) 50% HeLa 有丝分裂盲测奇数帧（t=22）全 7 列对比：线性插值基线出现明显双影条纹，MidSpot M½ 精准还原单核（<strong>25.51 vs DeepCAD-RT+Lin 23.52 dB [+1.99 dB]</strong>，RMSE 降 35.8%）；(d) 15→30 Hz 纯时间 50% 盲恢复 2P Ca²⁺（净 30 Hz GT）全宽 7 列及 2× 胞体环放大：FAST 彻底抹除双胞体环，SUPPORT 满屏残噪，DeepCAD-RT 环壁发虚，MidSpot M½（<strong>34.50 dB / SSIM 0.916</strong> #1）清晰还原双中空胞体环与细树突。'
+      src: 'paper_figs/Fig3.png?v=20261206v10',
+      lb: 'Figure 3 (v10 DeepPhD 正刊风格版) | 3D 光片 Tribolium 蜂窝胞核、50% 有丝分裂 HeLa 与 15→30 Hz 净 GT 全 7 列对决',
+      cap: '<strong>Figure 3 (v10 DeepPhD 正刊风格版 · 仅保留 PSNR 与 SSIM · ~82% 真实图像 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 时间显式中点 M½（50% 光剂量 / 50% 帧率减半）。</strong> 删除非标准 CTC TRA 指标，全页保留大尺寸全宽 7 列真实图像与极简 Morandi 双图。(a) 3D 光片 Tribolium 同一高密度蜂窝胞核区（z=35，160×160）100% XY、100% XZ 与 50% 盲预测 odd-Z 全宽 7 列对比（统一物理激光增益）：50% 半剂量下 DeepCAD-RT 将密集胞核糊成蓝雾，MidSpot M½ 仍逐颗清晰分离（品红箭头）；(b) 完整 7 方法（Raw / SUPPORT / SRDTrans / FAST / DeepInterp / DeepCAD-RT / MidSpot）宽敞 Morandi 双图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>（+1.18 dB / +0.070 vs DeepCAD-RT），50% 半剂量达 <strong>27.59 dB / SSIM 0.859</strong>（SSIM 反向超越全部 6/6 个 100% 全剂量对比方法！）；(c) 50% HeLa 有丝分裂盲测奇数帧（t=22）全 7 列对比：线性插值基线明显糊边，MidSpot M½ 精准还原单核（<strong>25.51 vs DeepCAD-RT+Lin 23.52 dB [+1.99 dB]</strong>）；(d) 15→30 Hz 纯时间 50% 盲恢复 2P Ca²⁺（净 30 Hz GT）全宽 7 列及 2× 胞体环放大：FAST 彻底抹除双胞体环，DeepCAD-RT 环壁发虚，MidSpot M½（<strong>34.50 dB / SSIM 0.916</strong> #1）清晰还原双中空胞体环。'
     },
     {
       src: 'paper_figs/Fig4.png?v=20261206v9',
