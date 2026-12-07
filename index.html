@@ -1360,7 +1360,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲 (v16 · 亚细胞3×3+爆发放大)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 真 3D 光片与 4D 胚胎发育 (v14 · 3D立方体+4D深度渲染)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动与30s脉冲 (v14 · 纯绿GT+全6基线)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v13 · 含超高速模态预留位)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v14 · 全7模态满血实测·含SPAD/Cryo-EM/7T fMRI)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
       <img id="pf-img" src="paper_figs/Fig1.png?v=20261206v10" alt="Figure 1" data-lb="Figure 1 (v10 DeepPhD 端到端正刊风格版) | 物理自标定盲盒 Ψ、统一端到端显式中点架构与零泄露校验" data-pix="0"
@@ -1621,9 +1621,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 4 (v14 纯净单色 GFP 绿正刊版 · Clean GT 对角 Hero + 仅 2 大行正方放大 + 全 6 子刊基线含短窗优化 SRDTrans + 完整 30 秒多脉冲钙轨迹 · 0 重叠 0 裁切 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 全图统一自然 2P GFP 绿单色荧光：左侧方形对角主图展示 <strong>Raw (v = 12 px/fr) vs Clean GT</strong>，右侧仅 <strong>2 大行 1:1 正方格 × 全 9 列</strong>（上行单帧 ROI，下行 2× 局部放大）：SN2N（25.0 dB）漂白成平顶圆斑并抹除周边胞体环，SRDTrans（短窗专训 24.2 dB）/ DeepCAD-RT（23.6 dB）/ FAST（24.3 dB）/ SUPPORT（22.1 dB）均拖出明显弧形串珠重影，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体与完整周边环；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 纯 GFP 绿 <strong>全 9 列 × 3 帧</strong>高速延时矩阵；(d) 完整 <strong>30.0 秒（900 帧 @ 30 Hz）</strong>运动神经元多脉冲钙轨迹（MidSpot <strong>r = 0.991 / 0.996</strong>）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261207v13',
-      lb: 'Figure 5 (v13 跨模态基础模型 MidSpot-FM · 4 大强视觉碾压模态 + 3 个超高速/强噪声模态预留位) | 独立全 6 子刊基线',
-      cap: '<strong>Figure 5 (v13 跨模态基础模型 MidSpot-FM · 4 大强视觉碾压模态 + 3 个超高速/极强噪声时序模态预留位 · 独立全 6 子刊基线) | 单一 23.40M 统一权重 MidSpot-FM 跨模态零样本泛化。</strong> (a) 上半区呈现 4 大强视觉碾压模态（CMOS RAW DRV/CRVD ISO 25600、3D 腹部 CT、3D 脑部 MRI、3D FIB-SEM 电镜）× <strong>全 9 列</strong>（Raw + 全部 6 个零样本子刊基线 + MidSpot-FM 0-shot + Reference）；下半区按 9 列网格精准留出 <strong>3 个待填预留槽位</strong>，用于接入即将评测完成的 <strong>SwissSPAD2（96.8 kHz 1-bit 单光子量子流）</strong>、<strong>EMPIAR-10025（~1 e⁻/帧 −10 dB 低温电镜电影）</strong> 与 <strong>OpenNeuro ds004928（7T 0.8 mm 4D BOLD fMRI）</strong>；(b) 逐一独立呈现全部 6 个子刊基线与 MidSpot-FM 的跨模态 PSNR / SSIM 双图（6 模态均值 <strong>31.4 dB / 0.85</strong>，全面大幅领先全部 6 个独立子刊基线）；(c) 未见在体小鼠皮层 Voltron1 5-AP 爆发完整 10 条轨迹对比（包含全部 6 个目标域训练子刊基线）。'
+      src: 'paper_figs/Fig5.png?v=20261207v14',
+      lb: 'Figure 5 (v14 满血实测版 · 全 7 大跨模态 × 全 9 列 · 含 SwissSPAD2 95.2 kHz / Cryo-EM −15.2 dB / 7T 0.8 mm 4D fMRI) | 独立全 6 子刊基线',
+      cap: '<strong>Figure 5 (v14 满血实测版 · 全 7 大跨模态 63 格 1:1 实拍对决 · 零预留占位 · 0 重叠 0 裁切 PASS) | 单一 23.40M 统一权重 MidSpot-FM 跨模态零样本泛化与极限低信噪比自监督（精确自梯度 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 上半区 5 大跨模态<strong>纯零样本</strong>对决（CMOS RAW CRVD ISO 25600、<strong>SwissSPAD2 95.2 kHz 1-bit 单光子流 0.86 ph/px 夜间高速移动汽车</strong>、3D 腹部 CT、3D 脑部 MRI、3D FIB-SEM）× 全 9 列（Raw + 全部 6 个零样本子刊基线 + MidSpot-FM 0-shot + Reference）：在未曾见过的 95.2 kHz 单光子 SPAD 相机上，SRDTrans / SUPPORT / DeepCAD-RT 均将高速汽车拖糊成水平重影，SN2N 化为灰雾，DeepInterp 死黑截断，唯独 <strong>MidSpot-FM (0-shot)</strong> 清晰定格车体、车轮与尾灯（汽车 ROI <strong>30.48 dB / 0.797</strong>，领先全部 6 个零样本基线 <strong>+1.86..+7.03 dB</strong>；on-target 显式中点 <strong>31.59 dB / 0.842</strong>）；下半区 2 大<strong>极限信噪比自监督</strong>对决：<strong>EMPIAR-10025 低温电镜电影（−15.2 dB，含 0.30 px/fr 束流漂移）</strong>无后处理直接清晰解析 20S 蛋白酶体颗粒群（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719</strong>，全面碾压全部 6 个 on-target 基线 −0.38..0.67）；<strong>OpenNeuro 7T 0.8 mm 4D BOLD fMRI（tSNR 5.8）</strong>完整保留亚毫米皮层沟回（tSNR 5.8→<strong>14.8</strong>、皮层边缘 <strong>r = 0.896</strong>、解剖 PSNR <strong>26.96 dB</strong>、激活体素 <strong>224</strong>，全指标领先全部 6 个 on-target 基线）；(b) 全 6 大跨模态（含 SPAD 95 kHz 与 Cryo-EM）独立全 6 子刊基线 PSNR / SSIM 双图，<strong>MidSpot-FM 零样本 6 模态均值 29.22 dB / 0.803（Adapt/Explicit 29.96 dB / 0.841）</strong>，全面领先全部 6 个零样本基线 <strong>+4.27..+10.50 dB</strong>；(c) 未见在体小鼠皮层 Voltron1 5-AP 爆发完整 10 条轨迹对比。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
