@@ -1356,18 +1356,18 @@ select.ui-select {
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0">Fig. 1 · 原理架构与跨模态总览</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 2 · 毫秒级电压脉冲碾压 (v10 DeepPhD版)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (v10 DeepPhD版)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲碾压 (v10 DeepPhD版)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量 (v9)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 2P 钙成像与在体去条纹</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v10 DeepPhD版)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig2.png?v=20261206v10" alt="Figure 2" data-lb="Figure 2 (v10 DeepPhD 正刊风格版) | 500 Hz 电压单脉冲 ΔF 闪光、4-AP 爆发与在体皮层 Voltron1 碾压对比" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261206v10" alt="Figure 1" data-lb="Figure 1 (v10 DeepPhD 端到端正刊风格版) | 物理自标定盲盒 Ψ、统一端到端显式中点架构与零泄露校验" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
-      <strong>Figure 2 (v10 DeepPhD 正刊风格版 · 仅保留 PSNR 与 Spike SNR · 75%+ 真实图像与尖锐 Spike 响应) | 毫秒级高速电压成像对全部官方基线的碾压式领先。</strong> (a) 真实 500 Hz 神经细胞（BeRST + 50 kHz 膜片钳 GT）全景 Raw / MidSpot 对比及全宽 7 列单帧与单 AP ΔF 闪光（同一物理计数色阶）：DeepInterp 彻底黑屏（SNR 0.2）、SRDTrans / FAST / DeepCAD-RT 仅剩微弱噪点残影（SNR 1.8–2.0），MidSpot 清晰点亮整个胞体与近端树突（<strong>SNR 16.0</strong>，领先 8×–84×）；(b) −4…+4 ms 逐 2 ms 单脉冲延时闪光：DeepCAD-RT 明显前后拖尾发虚，MidSpot 精准锁相于 0 ms 零拖尾；(c) 同一物理 ΔF 尺度下 4-AP 爆发响应（含 28 ms 高频双脉冲，品红箭头标出膜片钳真实 AP）：MidSpot 100%（<strong>75.4 σ</strong>）与仅用一半帧率的 MidSpot 50% M½（<strong>69.3 σ</strong>，含盲测奇数帧 AP）均还原高耸尖锐脉冲，而 DeepCAD-RT / SRDTrans / FAST 被严重压扁、DeepInterp 彻底拉成直线；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）5-AP 极速爆发与胞体单帧：DeepCAD-RT 与 FAST 彻底抹平爆发脉冲，MidSpot 逐一清晰分离；(e) 仅留两张极简 Morandi 柱图——50% 半帧率 PSNR（<strong>63.1 dB</strong> 领先全部基线 <strong>+13.5 至 +29.5 dB</strong>）与全/半帧率 Spike SNR（<strong>75.4 / 69.3 σ</strong>）。
+      <strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。
     </p>
   </section>
 
@@ -1601,9 +1601,9 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261206v6b',
-      lb: 'Figure 1 | MidSpot 物理自标定、两阶段显式中点架构、4 模态彩虹大图与 3×7 全基线视觉总览',
-      cap: '<strong>Figure 1 | MidSpot 物理自标定去噪、两阶段显式中点架构与跨模态 5 基线总览（零杂烩指标）。</strong> 上行实测 2D/1D 空间噪点自相关标定 3D 盲盒 Ψ 与两阶段正交架构；中行 4 模态纯黑荧光对角切分大图 + 3× 局部放大（含 Tribolium 3D 与 C. elegans 4D Z 深度彩虹编码）；下行 3×7 全 5 大官方基线同屏视觉预览（覆盖 2P 钙 / 1 kHz 电压含内嵌 STA ±8 ms / 3D 光片）与无噪 GT 去噪残差及径向 PSD 零结构泄露校验（R² = 0.995）。'
+      src: 'paper_figs/Fig1.png?v=20261206v10',
+      lb: 'Figure 1 (v10 DeepPhD 端到端正刊风格版) | 物理自标定盲盒 Ψ、统一端到端显式中点架构与零泄露校验',
+      cap: '<strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。'
     },
     {
       src: 'paper_figs/Fig2.png?v=20261206v10',
