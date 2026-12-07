@@ -1356,10 +1356,10 @@ select.ui-select {
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (v10 DeepPhD版)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲 (v13 · 全6子刊基线)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与半剂量 (v11 · GT Hero+全6基线)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动与30s脉冲 (v13 · GT Hero+全6基线)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (v10)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲 (v14 · 单色2行+全6基线)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与半剂量 (v12 · 单色GT+全6基线)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动与30s脉冲 (v14 · 纯绿GT+全6基线)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v11 · 独立全6基线)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
@@ -1606,19 +1606,19 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261206v13',
-      lb: 'Figure 2 (v13 DeepPhD 多通道正刊版 · 全 6 个 Nature 子刊基线无遗漏) | 500 Hz 电压全/半帧率与在体 Voltron1',
-      cap: '<strong>Figure 2 (v13 DeepPhD Fig. 2a 多通道正刊版 · 全部 6 个 Nature 子刊基线无遗漏 · 0 重叠 0 裁切 PASS) | 毫秒级高速电压成像对 SN2N (Nat. Methods 2024)、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST 全部 6 个子刊基线的碾压式领先。</strong> (a) 左侧 56.5×56.5 mm 三通道对角主图与右侧等高橙框/蓝框 <strong>全 8 列</strong>三通道放大条带：100% 帧率品红通道 SN2N（4.7）噪点斑驳、DeepInterp（0.2）/ SRDTrans（1.9）/ FAST（2.0）/ DeepCAD-RT（1.8）严重衰减，MidSpot 达 <strong>SNR 16.0</strong>；50% 半帧率天蓝通道下<strong>全部 6 个子刊基线（2.3–9.5 σ）全面塌缩</strong>，唯独 MidSpot M½ 达 <strong>69.3 σ</strong>；(b) 全 7 方法 Morandi 双图：50% PSNR（<strong>63.1 dB</strong>，领先 SN2N 31.4 dB 与其余基线 +13.5..+31.7 dB）与 50% Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）；(c) 完整 10 条 4-AP 爆发轨迹；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）对角主图 + <strong>3×3 全 6 基线单帧对比</strong>（SN2N 出现过曝白斑、FAST 彻底黑屏）+ 完整 9 条 5-AP 极速爆发轨迹。'
+      src: 'paper_figs/Fig2.png?v=20261206v14',
+      lb: 'Figure 2 (v14 极简单色自然荧光版 · 2 大行清晰对比 + 全 6 个 Nature 子刊基线) | 500 Hz 电压全/半帧率与在体 Voltron1',
+      cap: '<strong>Figure 2 (v14 极简克制单色荧光正刊版 · 全部 6 个 Nature 子刊基线无遗漏 · 0 重叠 0 裁切 PASS) | 毫秒级高速电压成像对 SN2N (Nat. Methods 2024)、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST 全部 6 个子刊基线的碾压式领先。</strong> (a) 左侧自然 GFP 绿单色方形对角主图（Raw 500 Hz vs MidSpot），右侧仅 <strong>2 大行等大方块 × 全 8 列</strong>统一暖色电压 ΔF 对比（上行 100% 500 Hz 单 AP ΔF，下行 50% 250 Hz M½ ΔF，虚线标出胞体轮廓）：100% 帧率 MidSpot 达 <strong>SNR 16.0</strong>，50% 半帧率下<strong>全部 6 个子刊基线（2.3–9.5 σ）全面塌缩</strong>，唯独 MidSpot M½ 明亮清晰（<strong>69.3 σ</strong>）；(b) 全 7 方法 Morandi 双柱图：50% PSNR（<strong>63.1 dB</strong>）与 50% Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）；(c) 完整 10 轨 4-AP 爆发；(d) 纯 GFP 绿在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）对角主图 + 3×3 全 6 基线单帧对比 + 9 轨 5-AP 爆发。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261206v11',
-      lb: 'Figure 3 (v11 DeepPhD Fig. 2a 风格 · High-laser GT Hero + 全 6 个 Nature 子刊基线) | 3D 光片 Tribolium、50% HeLa 与 15→30 Hz Ca²⁺',
-      cap: '<strong>Figure 3 (v11 DeepPhD 多通道正刊版 · High-laser GT 对角 Hero + 全部 6 个 Nature 子刊基线全覆盖 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 显式中点 M½（50% 光剂量/帧率减半）。</strong> (a) 左侧 55.5×55.5 mm 大尺寸方形对角主图展示 <strong>Raw (low laser) vs High-laser GT</strong> 深度三色蜂窝胞核，右侧等高橙框/蓝框 <strong>全 9 列</strong>（Raw + SN2N / SUPPORT / SRDTrans / FAST / DeepInterp / DeepCAD-RT 全部 6 个子刊基线 + MidSpot + High-laser GT）100% XY / 100% XZ / 50% odd-Z M½ 与 2× 放大对比；(b) 全 8 方法 Morandi 双图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>（领先 SN2N +7.66 dB / +0.525），50% 半剂量 <strong>27.59 dB / SSIM 0.859</strong> 反向超越全部 6 个 100% 全剂量基线；(c) 50% HeLa 有丝分裂盲测全 9 列对比；(d) 15→30 Hz 2P Ca²⁺ 50% 盲恢复全 9 列及 2× 胞体环放大（SN2N / DeepInterp / FAST 抹除胞体环，MidSpot M½ 精准还原双中空环）。'
+      src: 'paper_figs/Fig3.png?v=20261206v12',
+      lb: 'Figure 3 (v12 极简单色冰蓝版 · High-laser GT Hero + 2 大行正方 + 全 6 子刊基线) | 3D 光片 Tribolium、50% HeLa 与 15→30 Hz Ca²⁺',
+      cap: '<strong>Figure 3 (v12 极简克制单色科学正刊版 · High-laser GT 对角 Hero + 仅 2 大行正方对比 + 全部 6 个 Nature 子刊基线无遗漏 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 显式中点 M½（50% 光剂量/帧率减半）。</strong> (a) 全 panel 统一纯净冰蓝单色荧光：左侧方形对角主图展示 <strong>Raw (low laser) vs High-laser GT</strong>，右侧仅 <strong>2 大行 1:1 正方格 × 全 9 列</strong>（上行 100% XY，下行 50% odd-Z M½），逐颗清晰分离密集蜂窝胞核；(b) 全 8 方法 Morandi 双柱图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>，50% 半剂量 <strong>27.59 dB / SSIM 0.859</strong> 反向超越全部 6 个 100% 全剂量基线；(c) 50% HeLa 灰度全 9 列对比；(d) 纯 GFP 绿 15→30 Hz 2P Ca²⁺ 50% 全 9 列及 2× 胞体环放大。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261206v14',
-      lb: 'Figure 4 (v14 DeepPhD Fig. 2a & 4d 风格 · Clean GT Hero + 全 6 子刊基线含短窗 SRDTrans + 30 秒真实多脉冲) | 高速动态荧光运动全面碾压',
-      cap: '<strong>Figure 4 (v14 DeepPhD 正刊版 · Clean GT 对角 Hero + 全 6 子刊基线含短窗优化 SRDTrans + 完整 30 秒多脉冲 Spike 轨迹 · 0 重叠 0 裁切 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线（含单帧 SN2N Nat. Methods 2024 与运动数据短窗 img_time=16 专训 SRDTrans）的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 左侧 56×56 mm 方形时间三色对角主图展示 <strong>Raw (v = 12 px/fr) vs Clean GT</strong>（0 ms 品红 / +67 ms 翠绿 / +133 ms 天蓝），右侧橙框/蓝框 <strong>全 9 列</strong>对比：单帧 SN2N（25.0 dB）将胞体漂白成平顶塑料圆斑并抹除周围神经元环，短窗专训 SRDTrans（24.2 dB）虽强于 DeepCAD-RT（23.6 dB）/ SUPPORT（22.1 dB）/ DeepInterp（20.9 dB），仍与 FAST（24.3 dB）同样拖出明显弧形串珠重影，唯独 MidSpot（<strong>29.1 dB</strong>）精准定格锐利单胞体与完整周边结构；(b) 全 8 方法 PSNR / SSIM 速度曲线（v = 2…16 px/fr）：短窗 SRDTrans 在 v = 2/4 px/fr 达 29.0 / 26.2 dB（基线前列），而 MidSpot 全程稳居高位，v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>（领先 SN2N <strong>+4.7 dB / +0.111</strong>，领先 SRDTrans 与其余时序基线 +5.3 至 +8.5 dB）；(c) <strong>全 9 列 × 3 帧</strong>高速运动延时矩阵；(d) 仿 DeepPhD Fig. 4d 范式的完整 <strong>30.0 秒（900 帧 @ 30 Hz）</strong>运动神经元多脉冲钙轨迹（全 9 条曲线）：MidSpot 逐峰复现 Clean GT（<strong>r = 0.991 / 0.996</strong>），短窗 SRDTrans（r = 0.928 / 0.970）虽领先其余时序基线但幅值仍衰减 ~70%，SN2N 脉冲顶部平顶饱和。'
+      src: 'paper_figs/Fig4.png?v=20261206v14b',
+      lb: 'Figure 4 (v14 纯净 GFP 绿单色版 · Clean GT Hero + 2 大行正方 + 全 6 子刊基线 + 30 秒多脉冲) | 高速动态荧光运动全面碾压',
+      cap: '<strong>Figure 4 (v14 纯净单色 GFP 绿正刊版 · Clean GT 对角 Hero + 仅 2 大行正方放大 + 全 6 子刊基线含短窗优化 SRDTrans + 完整 30 秒多脉冲钙轨迹 · 0 重叠 0 裁切 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 全图统一自然 2P GFP 绿单色荧光：左侧方形对角主图展示 <strong>Raw (v = 12 px/fr) vs Clean GT</strong>，右侧仅 <strong>2 大行 1:1 正方格 × 全 9 列</strong>（上行单帧 ROI，下行 2× 局部放大）：SN2N（25.0 dB）漂白成平顶圆斑并抹除周边胞体环，SRDTrans（短窗专训 24.2 dB）/ DeepCAD-RT（23.6 dB）/ FAST（24.3 dB）/ SUPPORT（22.1 dB）均拖出明显弧形串珠重影，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体与完整周边环；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 纯 GFP 绿 <strong>全 9 列 × 3 帧</strong>高速延时矩阵；(d) 完整 <strong>30.0 秒（900 帧 @ 30 Hz）</strong>运动神经元多脉冲钙轨迹（MidSpot <strong>r = 0.991 / 0.996</strong>）。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261206v11',
