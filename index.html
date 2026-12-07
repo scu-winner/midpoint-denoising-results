@@ -1357,9 +1357,9 @@ select.ui-select {
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
       <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (v10 DeepPhD版)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲碾压 (v10 DeepPhD版)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲碾压 (v11 瑞士网格版)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 2× 显式中点与 50% 半剂量 (v10 DeepPhD版)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 2P 钙成像与在体去条纹</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动场景碾压对比 (v11 瑞士网格版)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (v10 DeepPhD版)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
@@ -1606,9 +1606,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261206v10',
-      lb: 'Figure 2 (v10 DeepPhD 正刊风格版) | 500 Hz 电压单脉冲 ΔF 闪光、4-AP 爆发与在体皮层 Voltron1 碾压对比',
-      cap: '<strong>Figure 2 (v10 DeepPhD 正刊风格版 · 仅保留 PSNR 与 Spike SNR · 75%+ 真实图像与尖锐 Spike 响应) | 毫秒级高速电压成像对全部官方基线的碾压式领先。</strong> (a) 真实 500 Hz 神经细胞（BeRST + 50 kHz 膜片钳 GT）全景 Raw / MidSpot 对比及全宽 7 列单帧与单 AP ΔF 闪光（同一物理计数色阶）：DeepInterp 彻底黑屏（SNR 0.2）、SRDTrans / FAST / DeepCAD-RT 仅剩微弱噪点残影（SNR 1.8–2.0），MidSpot 清晰点亮整个胞体与近端树突（<strong>SNR 16.0</strong>，领先 8×–84×）；(b) −4…+4 ms 逐 2 ms 单脉冲延时闪光：DeepCAD-RT 明显前后拖尾发虚，MidSpot 精准锁相于 0 ms 零拖尾；(c) 同一物理 ΔF 尺度下 4-AP 爆发响应（含 28 ms 高频双脉冲，品红箭头标出膜片钳真实 AP）：MidSpot 100%（<strong>75.4 σ</strong>）与仅用一半帧率的 MidSpot 50% M½（<strong>69.3 σ</strong>，含盲测奇数帧 AP）均还原高耸尖锐脉冲，而 DeepCAD-RT / SRDTrans / FAST 被严重压扁、DeepInterp 彻底拉成直线；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）5-AP 极速爆发与胞体单帧：DeepCAD-RT 与 FAST 彻底抹平爆发脉冲，MidSpot 逐一清晰分离；(e) 仅留两张极简 Morandi 柱图——50% 半帧率 PSNR（<strong>63.1 dB</strong> 领先全部基线 <strong>+13.5 至 +29.5 dB</strong>）与全/半帧率 Spike SNR（<strong>75.4 / 69.3 σ</strong>）。'
+      src: 'paper_figs/Fig2.png?v=20261206v11',
+      lb: 'Figure 2 (v11 Nature 瑞士网格正刊版) | 500 Hz 电压全/半帧率 AP 闪光、4-AP 爆发与在体皮层 Voltron1 碾压对比',
+      cap: '<strong>Figure 2 (v11 Nature 瑞士网格正刊版 · 统一双色荧光美学 · 仅留 PSNR 与 Spike SNR · 0 重叠 0 裁切 PASS) | 毫秒级高速电压成像全/半帧率对全部 5 个官方基线的碾压式领先。</strong> (a) 真实 500 Hz 神经细胞（BeRST + 50 kHz 膜片钳 GT）全景 Raw / MidSpot 对比及双行全宽 7 列单 AP ΔF 闪光（同一物理计数色阶 `[0, 175 a.u.]` + 虚线胞体轮廓）：100% 帧率下 DeepInterp 彻底黑屏（SNR 0.2）、SRDTrans / FAST / DeepCAD-RT 仅剩噪点残影（SNR 1.8–2.0），MidSpot 清晰点亮胞体（<strong>SNR 16.0</strong>）；50% 半帧率（250 Hz）下<strong>包括 SUPPORT 在内的全部 5 个官方基线彻底熄灭（2.3–9.5 σ）</strong>，唯独 MidSpot M½ 仍明亮如昼（<strong>69.3 σ</strong>，领先 7.3×–30×）；(b) −4…+4 ms 逐 2 ms 单脉冲延时闪光：MidSpot 精准锁相于 0 ms 零拖尾；(c) 同一物理 ΔF 尺度 4-AP 爆发（品红箭头标出膜片钳 AP）：MidSpot 100% 与 50% M½ 均精准还原高耸脉冲，而 SUPPORT 50% 与全部基线严重压扁或拉直；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）统一翠绿胞体单帧与 5-AP 极速爆发；(e) 两张宽敞水平标签 Morandi 柱图——50% 半帧率 PSNR（<strong>63.1 dB</strong>，领先 <strong>+13.5 至 +29.5 dB</strong>）与 50% Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）。'
     },
     {
       src: 'paper_figs/Fig3.png?v=20261206v10',
@@ -1616,9 +1616,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 3 (v10 DeepPhD 正刊风格版 · 仅保留 PSNR 与 SSIM · ~82% 真实图像 · 0 重叠 0 裁切 PASS) | 3D 轴向与 2D+t 时间显式中点 M½（50% 光剂量 / 50% 帧率减半）。</strong> 删除非标准 CTC TRA 指标，全页保留大尺寸全宽 7 列真实图像与极简 Morandi 双图。(a) 3D 光片 Tribolium 同一高密度蜂窝胞核区（z=35，160×160）100% XY、100% XZ 与 50% 盲预测 odd-Z 全宽 7 列对比（统一物理激光增益）：50% 半剂量下 DeepCAD-RT 将密集胞核糊成蓝雾，MidSpot M½ 仍逐颗清晰分离（品红箭头）；(b) 完整 7 方法（Raw / SUPPORT / SRDTrans / FAST / DeepInterp / DeepCAD-RT / MidSpot）宽敞 Morandi 双图：Tribolium 100% 达 <strong>29.10 dB / SSIM 0.878</strong>（+1.18 dB / +0.070 vs DeepCAD-RT），50% 半剂量达 <strong>27.59 dB / SSIM 0.859</strong>（SSIM 反向超越全部 6/6 个 100% 全剂量对比方法！）；(c) 50% HeLa 有丝分裂盲测奇数帧（t=22）全 7 列对比：线性插值基线明显糊边，MidSpot M½ 精准还原单核（<strong>25.51 vs DeepCAD-RT+Lin 23.52 dB [+1.99 dB]</strong>）；(d) 15→30 Hz 纯时间 50% 盲恢复 2P Ca²⁺（净 30 Hz GT）全宽 7 列及 2× 胞体环放大：FAST 彻底抹除双胞体环，DeepCAD-RT 环壁发虚，MidSpot M½（<strong>34.50 dB / SSIM 0.916</strong> #1）清晰还原双中空胞体环。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261206v9',
-      lb: 'Figure 4 (v9 真实单帧去噪正刊版) | 双光子钙成像极端 −5 dB 与在体单帧全 7 列真实去噪对比',
-      cap: '<strong>Figure 4 (v9 Nature Methods 真实单帧去噪版 · 零误差热图 · 去冗余装饰) | 双光子钙成像（srdtrans30 0 dB & −5 dB 极低光子 + 在体斑马鱼视顶盖真实单帧）。</strong> 全页砍掉多余装饰，聚焦大尺寸全宽 7 列真实单帧去噪对比。(a) srdtrans30 真实单帧 0 dB（t=376）与极端 −5 dB（0.27 ph/px，t=114）双行 7 列对比及 −5 dB 胞体环 A→B 剖面：−5 dB 局域 PSNR <strong>34.17 dB</strong> 肉眼碾压 DeepCAD-RT（32.08 dB，+2.09 dB）与满屏残噪的 SRDTrans（31.83 dB，+2.34 dB），剖面误差低 2.08×（76.7 vs 145.3/159.6）；(b) 纯标准指标逐帧箱线图（940 帧全胜，<strong>36.32 dB / SSIM 0.936 / r 0.990</strong>）与两个 31.3 s 真实多脉冲神经元及 2 s 放大窗（r = 0.979 / 0.961）；(c) 在体斑马鱼 OT <strong>真实单帧（t=375，非 340 帧均值！）</strong>全宽 7 列对比与单帧竖向 C→D 剖面（单帧误差 <strong>5.45</strong> vs DeepCAD-RT 9.99 / SRDTrans 45.57）；(d) 真实单帧全视野 7 方法柱图（<strong>26.63 dB / SSIM 0.797</strong> 领先 DeepCAD-RT 24.95 / 0.754 [+1.68 dB]、FAST 16.37、SRDTrans 12.56）+ 无毛刺 5 脉冲神经元（r = 0.680）+ 行均值 Row PSD（高频条纹比 DeepCAD-RT 低 20×、比 SRDTrans 低 3,600×）。'
+      src: 'paper_figs/Fig4.png?v=20261206v11',
+      lb: 'Figure 4 (v11 Nature 瑞士网格正刊版 · 高速动态荧光运动碾压) | v = 2..16 px/frame 速度曲线、5 帧极速延时与运动胞体钙脉冲还原',
+      cap: '<strong>Figure 4 (v11 Nature 瑞士网格正刊版 · 高速运动场景全面碾压 · 仅留 PSNR / SSIM 速度曲线与运动脉冲轨迹 · 0 重叠 0 裁切 PASS) | 高速动态活体荧光运动中对全部 5 个官方基线的压倒性领先（自梯度精确验证 ∂ŷ/∂Y(t,y,x) = 0.000e+00，纯自监督零 GT 训练）。</strong> (a) 高速运动（v = 12 px/frame）全景 Raw / MidSpot 对角切分与全宽 8 列单帧及 2× 放大对比（同一物理色阶）：DeepInterp 将运动胞体彻底抹成绿雾（20.9 dB），SUPPORT（22.1 dB）与 SRDTrans（22.2 dB）严重模糊消失，DeepCAD-RT（23.6 dB）产生多重虚影，FAST（24.3 dB）拖出明显五连串珠重影，唯独 MidSpot（<strong>29.1 dB</strong>，领先 +4.8 至 +8.2 dB）精准定格清晰单胞体，与 Clean GT 几乎无异；(b) 极简双曲线（仅保留 PSNR 与 SSIM 随运动速度 v = 2…16 px/frame 变化，± s.e.m.）：全部 5 个官方基线随速度暴跌，而 MidSpot 全程稳居高位（v = 16 px/frame 达 <strong>29.8 dB / SSIM 0.781</strong>，领先最优基线 <strong>+5.3 dB / +0.090</strong>，领先其余基线 +6.0 至 +8.5 dB）；(c) v = 12 px/frame 连续 5 帧高速运动延时（0…133 ms，品红箭头追踪实时胞体位置）：FAST 帧帧拖出串珠尾迹，DeepCAD-RT 模糊重影，MidSpot 逐帧锁定单一锐利胞体；(d) 两个全程视野内高速运动放电神经元的实时钙脉冲轨迹（3.3 s，同一物理 ΔF 尺度）：MidSpot 精准还原真实高耸脉冲（<strong>r = 0.994 / 0.953</strong>，峰值 4,734 vs GT 4,614 a.u.），而全部 5 个官方基线脉冲幅度暴跌 57%–100% 乃至彻底拉平。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261206v10',
