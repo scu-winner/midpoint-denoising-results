@@ -615,30 +615,8 @@ table.booktabs td.best {
   white-space: normal;
 }
 
-/* Sticky Dataset Jump Bar */
-.subnav {
-  position: sticky;
-  top: 56px;
-  z-index: 40;
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-md);
-  padding: 8px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  box-shadow: var(--shadow-sm);
-}
-.subnav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.subnav-links a, .filter-btn {
+/* Removed obstructive sticky .subnav jump bar per user request */
+.filter-btn {
   font-size: 0.8rem;
   font-weight: 500;
   padding: 5px 11px;
@@ -650,7 +628,7 @@ table.booktabs td.best {
   transition: all .15s;
   text-decoration: none;
 }
-.subnav-links a:hover, .filter-btn:hover {
+.filter-btn:hover {
   color: var(--ink);
   border-color: var(--ink-3);
   text-decoration: none;
@@ -1454,11 +1432,6 @@ select.ui-select {
     </div>
 
     <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
-      <nav class="subnav" aria-label="All completed datasets">
-        <div class="subnav-links" id="jump" style="flex-wrap:wrap; gap:6px;"></div>
-        <a class="filter-btn" href="#cross-scale">跳至跨尺度噪声图鉴 ↓</a>
-      </nav>
-
       <div id="sections" style="display:flex; flex-direction:column; gap:30px;"></div>
     </div>
 
@@ -1630,7 +1603,7 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 4 (Nature 180 mm Arial 终版 · 全 6 个子刊基线 + 4 组爆发同轴叠加与定量保真柱图 · 0 违例 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000）。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw v = 12 px/fr vs Clean GT），右侧 2×9 局部单帧与 2× 放大：所有时序基线均拖出弧形串珠重影，SN2N 漂白抹除周边环，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 全 9 列 × 3 帧高速延时矩阵；(d) <strong>4 组运动神经元爆发局部放大与 Clean GT 同轴直接叠加 + 全爆发峰值保真度（%）与波形误差（RMSE）定量柱图</strong>：所有时序基线在高速运动下峰值塌缩 <strong>65%–97%</strong>（SRDTrans 35%、FAST 28%、DeepCAD-RT 24%、SUPPORT 11%、DeepInterp 7%），唯独 MidSpot 几乎 <strong>100%</strong> 精准贴合 Clean GT（r = 0.991–0.997，误差低 <strong>2.5×–10×</strong>）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261208nat3',
+      src: 'paper_figs/Fig5.png?v=20261208v18',
       lb: 'Figure 5 (Nature 180 mm Arial 科学配色新版 · 全 7 模态 × 全 9 列 + 哑铃范围图) | 跨学科零样本与极限低信噪比通杀',
       cap: '<strong>Figure 5 (Nature 180 mm Arial 终版 · 统一 MidSpot 命名 · 全 7 大跨模态 63 格实拍对决 · 升级官方 FAST/SRDTrans · 0 违例 PASS) | 统一 MidSpot 跨学科零样本泛化与极限低信噪比自监督（精确自梯度 ∂ŷ/∂Y = 0.000）。</strong> (a) 上半区 5 大跨模态<strong>纯零样本</strong>对决（CMOS RAW ISO 25600、<strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速移动汽车 0.86 ph/px</strong>、3D 腹部 CT、3D 脑部 MRI、3D FIB-SEM）× 全 9 列：未见 95.2 kHz 单光子 SPAD 相机上 MidSpot（0-shot）清晰定格车体与车轮（汽车 ROI <strong>30.48 dB / 0.797</strong>，on-target <strong>31.59 dB / 0.842</strong>）；下半区 2 大<strong>极限信噪比自监督</strong>对决：<strong>EMPIAR-10025 低温电镜（−15.2 dB）</strong>清晰解析 20S 蛋白酶体（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719</strong>，全面碾压升级版 SRDTrans 0.398 / FAST 0.452 及全部基线）；<strong>OpenNeuro 7T 0.8 mm 4D BOLD fMRI</strong>叠加独立 Run-2 复现听觉 BOLD 激活图（tSNR 5.8→<strong>14.8</strong>、皮层边缘 <strong>r = 0.896</strong>、解剖 <strong>26.96 dB</strong>、激活体素 <strong>224</strong>，全指标领先全部 6 个基线）；(b) 全 6 大跨模态独立全 6 子刊基线 PSNR / SSIM 双图（<strong>MidSpot 0-shot 均值 29.22 dB / 0.803，Adapt 29.96 dB / 0.841</strong>，领先 <strong>+4.3..+10.5 dB</strong>）；(c) 未见在体小鼠皮层 Voltron1 5-AP 爆发完整 10 条轨迹对比。'
     }
@@ -2662,7 +2635,7 @@ async function main() {
   let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 4 官方参数基线（SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
-    jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.fig)} · ${esc(g.name)}</a>`);
+    if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.fig)} · ${esc(g.name)}</a>`);
     const sec = document.createElement('section');
     sec.className = 'plate';
     sec.id = g.group;
@@ -2723,10 +2696,10 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261208nat3')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261208v4')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
-      jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
+      if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
 
       // Add concise winning summary row to top #scoreboard
       const oursRow = ds.rows.filter(r => r[1] === 'ours').slice(-1)[0];
@@ -2773,8 +2746,8 @@ async function main() {
           </div>
         </div>
         <div class="curtain-stage"><div class="curtain-wrap">
-          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[defR] || defR)}">
-          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[defL] || defL)}">
+          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261208v4" alt="${esc(ALL_M_LAB[defR] || defR)}">
+          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261208v4" alt="${esc(ALL_M_LAB[defL] || defL)}">
           <div class="curtain-divider"></div>
           <div class="curtain-knob">↔</div>
           <span class="curtain-tag left">${esc(ALL_M_LAB[defL] || defL)}</span>
@@ -2787,11 +2760,58 @@ async function main() {
           const isO = k === 'ours';
           const lb = `${ds.name} | ${ALL_M_LAB[k] || k}`;
           return `<div style="text-align:center;">
-            <img src="all_ds/${ds.id}_${k}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
+            <img src="all_ds/${ds.id}_${k}.png?v=20261208v4" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
                  style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:zoom-in; border:${isO ? '1.8px solid #C85549' : '1px solid rgba(128,136,144,.28)'}; display:block;" />
             <div style="font-size:.74rem; margin-top:4px; color:${isO ? '#C85549' : 'var(--ink-2)'}; font-weight:${isO ? '700' : '500'};">${esc(ALL_M_LAB[k] || k)}</div>
           </div>`;
         }).join('') + `</div>`;
+
+      // Multi-track SVG curve / profile / FRC panel (MidSpot + ALL 6 baselines + Reference)
+      let curveHtml = '';
+      if (ds.curves && ds.curves.tracks && ds.curves.tracks.length) {
+        const cv = ds.curves;
+        const W = 720, H = 56, PL = 8, PR = 8, PT = 5, PB = 5;
+        const nPts = (cv.x && cv.x.length) || cv.tracks[0].y.length;
+        const xs = cv.x || Array.from({length: nPts}, (_, i) => i);
+        const xMin = xs[0], xMax = xs[xs.length - 1] || 1;
+        const allY = [];
+        if (cv.ref) cv.ref.forEach(v => { if (Number.isFinite(v)) allY.push(v); });
+        cv.tracks.forEach(t => t.y.forEach(v => { if (Number.isFinite(v)) allY.push(v); }));
+        const yMin = Math.min(...allY), yMax = Math.max(...allY);
+        const ySpan = Math.max(yMax - yMin, 1e-6);
+        const toPts = arr => arr.map((v, i) => {
+          const px = PL + ((xs[i] - xMin) / Math.max(xMax - xMin, 1e-6)) * (W - PL - PR);
+          const py = H - PB - ((v - yMin) / ySpan) * (H - PT - PB);
+          return `${px.toFixed(1)},${py.toFixed(1)}`;
+        }).join(' ');
+        const refPts = cv.ref ? toPts(cv.ref) : '';
+        const TR_COL = {
+          ours: '#C85549', deepcad: '#4E7496', srdtrans: '#6E8B8A', fast: '#9A6B52',
+          support: '#7D6FA3', deepinterp: '#5D8AA8', sn2n: '#9E8D7B', raw: '#94A3B8', gt: '#1A1A1A'
+        };
+        const rowsHtml = cv.tracks.map(tr => {
+          const col = tr.color || TR_COL[tr.key] || '#4E7496';
+          const isO = tr.key === 'ours';
+          const pts = toPts(tr.y);
+          return `<div style="display:grid; grid-template-columns:144px 1fr; gap:10px; align-items:center; padding:3px 0; border-bottom:1px solid rgba(128,136,144,.12);">
+            <div style="font-size:.76rem; line-height:1.25;">
+              <div style="font-weight:${isO ? '700' : '600'}; color:${isO ? '#C85549' : 'var(--ink)'};">${esc(tr.label)}</div>
+              ${tr.stat ? `<div style="font-size:.7rem; color:var(--ink-3); font-family:var(--mono);">${esc(tr.stat)}</div>` : ''}
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:50px; display:block; background:rgba(248,250,252,.72); border:1px solid rgba(128,136,144,.18); border-radius:4px;">
+              ${refPts ? `<polyline fill="none" stroke="rgba(26,26,26,.40)" stroke-width="1.05" stroke-dasharray="3,2" points="${refPts}" />` : ''}
+              <polyline fill="none" stroke="${col}" stroke-width="${isO ? '1.75' : '1.20'}" points="${pts}" />
+            </svg>
+          </div>`;
+        }).join('');
+        curveHtml = `<div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--rule);">
+          <div class="subhead-row" style="margin-bottom:6px;">
+            <h4 class="subhead" style="margin:0;">${esc(cv.title || '全方法轨迹 / 剖面曲线对比')}</h4>
+            <span style="font-size:.74rem; color:var(--ink-3);">${cv.ref_label ? `虚线参考：${esc(cv.ref_label)} · ` : ''}${esc(cv.xlabel || '')}</span>
+          </div>
+          <div>${rowsHtml}</div>
+        </div>`;
+      }
 
       const sec = document.createElement('section');
       sec.className = 'plate';
@@ -2813,7 +2833,8 @@ async function main() {
             <div class="subhead-row"><h4 class="subhead" style="margin:0;">全方法同帧实拍矩阵（点击全屏放大）</h4></div>
             ${stillsHtml}
           </div>
-        </div>`;
+        </div>
+        ${curveHtml}`;
       host.appendChild(sec);
 
       const cBox = sec.querySelector('[data-ext-curtain]');
@@ -2822,8 +2843,8 @@ async function main() {
       const syncExt = () => {
         const lk = cBox.querySelector('.ext-l-sel').value;
         const rk = cBox.querySelector('.ext-r-sel').value;
-        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261208nat3`;
-        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261208nat3`;
+        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261208v4`;
+        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261208v4`;
         cWrap.querySelector('.curtain-tag.left').textContent = ALL_M_LAB[lk] || lk;
         cWrap.querySelector('.curtain-tag.right').textContent = ALL_M_LAB[rk] || rk;
       };
@@ -2844,7 +2865,7 @@ async function main() {
         const sc = s.dataset.dsCat || 'bio';
         s.style.display = (cat === 'all' || sc === cat) ? '' : 'none';
       });
-      jump.querySelectorAll('a').forEach(a => {
+      if (jump) jump.querySelectorAll('a').forEach(a => {
         const jc = a.dataset.jumpCat || (a.getAttribute('href') === '#neutro' ? 'vol' : 'bio');
         a.style.display = (cat === 'all' || jc === cat) ? '' : 'none';
       });
