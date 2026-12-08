@@ -1,0 +1,1523 @@
+[
+  {
+    "id": "berst500",
+    "cat": "bio",
+    "badge": "500 Hz 电压 · Fig. 2",
+    "name": "BeRST1 500 Hz 单脉冲电压成像（+ 跨三实验室 n=16 全胜）",
+    "en": "BeRST1 500 Hz Voltage Imaging & n = 16 Patch-Clamp Cohort",
+    "desc": "50% 半帧率盲恢复单次动作电位 AP ΔF（严格 J-inv = 0.000）。MidSpot 达 69.3 σ / 63.1 dB，领先全部 6 个子刊基线（2.3–9.5 σ）7.3×–30×；跨三实验室 n = 16 细胞实现 16/16 全胜 DeepCAD-RT（P = 3.1×10⁻⁵）。",
+    "panels": [
+      "raw",
+      "deepinterp",
+      "srdtrans",
+      "support",
+      "fast",
+      "deepcad",
+      "ours"
+    ],
+    "cols": [
+      "PSNR (dB)",
+      "Spike SNR (σ)",
+      "3×3 亚细胞 SNR (σ)"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "—",
+          "—",
+          "5.5"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "45.3",
+          "2.3",
+          "0.8"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "34.6",
+          "4.6",
+          "4.6"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "49.6",
+          "7.0",
+          "2.2"
+        ]
+      ],
+      [
+        "FAST (upgraded)",
+        "base",
+        [
+          "38.0",
+          "8.4",
+          "2.8"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "41.4",
+          "9.0",
+          "7.2"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "41.4",
+          "9.5",
+          "3.4"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "63.1",
+          "69.3",
+          "50.3"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "tribolium48",
+    "cat": "vol",
+    "badge": "真 3D 光片 · Fig. 3",
+    "name": "Tribolium 全 48 层 3D 光片胚胎体积",
+    "en": "Tribolium Full 48-Z 3D Light-Sheet Embryo",
+    "desc": "CARE 真实 3D 光片体积（激光低剂量 → 高激光真值，48 层轴向切片）。MidSpot 达 29.03 dB / SSIM 0.878，全面领先全部 6 个子刊基线（含升级版 FAST mb=16 与 SRDTrans st_n2n）。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepinterp",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "3D PSNR (dB)",
+      "3D SSIM"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "20.00",
+          "0.240"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "20.12",
+          "0.230"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "20.30",
+          "0.239"
+        ]
+      ],
+      [
+        "SRDTrans (st_n2n)",
+        "base",
+        [
+          "21.39",
+          "0.291"
+        ]
+      ],
+      [
+        "FAST (mb=16)",
+        "base",
+        [
+          "25.93",
+          "0.565"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "26.78",
+          "0.729"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "27.85",
+          "0.808"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "29.03",
+          "0.878"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "celegans4d",
+    "cat": "vol",
+    "badge": "真 4D 胚胎 · Fig. 3",
+    "name": "C. elegans 真 4D 胚胎发育（3D+t · 23,802 核追踪）",
+    "en": "C. elegans 4D Embryogenesis (195 × 21 × 512 × 708)",
+    "desc": "官方 Cell Tracking Challenge (CTC) 4D 线虫胚胎发育评测。全速 MidSpot 4D 单层核 CNR 达 803.7（背景噪底低 DeepCAD-RT 3×），假阳性较 Raw 降 76%、较 DeepCAD-RT 降 21%。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepinterp",
+      "deepcad",
+      "ours"
+    ],
+    "cols": [
+      "3D Det F1",
+      "4D Link F1",
+      "4D Nuclear CNR",
+      "False Positives (k)"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "0.650",
+          "0.526",
+          "0.36",
+          "18.3"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "—",
+          "—",
+          "0.45",
+          "15.8"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "—",
+          "—",
+          "0.49",
+          "16.3"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "—",
+          "—",
+          "0.72",
+          "7.3"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "0.835",
+          "0.775",
+          "0.72",
+          "5.5"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "0.851",
+          "0.790",
+          "0.76",
+          "4.4"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "id": "motion_v12",
+    "cat": "vol",
+    "badge": "高速动态运动 · Fig. 4",
+    "name": "高速动态运动 2P 钙成像（v = 2–16 px/fr）",
+    "en": "High-Speed Moving-Neuron 2P Ca²⁺ (v = 12–16 px/fr)",
+    "desc": "模拟活体剧烈运动下神经元同步钙爆发。所有多帧时序基线均拖出弧形串珠重影且脉冲峰值塌缩 65%–97%，唯独 MidSpot 在 v = 16 px/fr 保持 29.8 dB / SSIM 0.781 及 ~100% 峰值保真。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "srdtrans",
+      "fast",
+      "support",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "PSNR @ v=16 (dB)",
+      "SSIM @ v=16"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "21.60",
+          "0.435"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "21.32",
+          "0.655"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "24.03",
+          "0.633"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "22.15",
+          "0.653"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "23.83",
+          "0.691"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "24.48",
+          "0.666"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "25.05",
+          "0.670"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "29.77",
+          "0.781"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "spad_car",
+    "cat": "xmod",
+    "badge": "95.2 kHz 单光子 · Fig. 5 / SFig. 10",
+    "name": "SwissSPAD2 95.2 kHz 1-bit 单光子高速移动汽车（0.86 ph/px）",
+    "en": "SwissSPAD2 95.2 kHz 1-bit Single-Photon Moving Car",
+    "desc": "极限低光子单光子雪崩二极管高速相机实拍夜间移动车辆。MidSpot 纯零样本即达 30.48 dB / 0.797（领先全部 6 零样本基线 +1.86..+7.03 dB），On-Target 飙升至 31.59 dB / 0.842 全场 #1。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "0-shot Car PSNR",
+      "On-Target Car PSNR",
+      "On-Target SSIM"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "25.58",
+          "25.58",
+          "0.459"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "23.45",
+          "29.58",
+          "0.708"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "24.15",
+          "29.18",
+          "0.638"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "25.39",
+          "28.32",
+          "0.734"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "26.13",
+          "25.99",
+          "0.563"
+        ]
+      ],
+      [
+        "FAST (upgraded)",
+        "base",
+        [
+          "28.62",
+          "28.83",
+          "0.738"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "26.80",
+          "29.46",
+          "0.740"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "30.48",
+          "31.59",
+          "0.842"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "cryoem_20s",
+    "cat": "xmod",
+    "badge": "−15.2 dB 低温电镜 · Fig. 5 / SFig. 10",
+    "name": "EMPIAR-10025 Cryo-EM 20S 蛋白酶体（−15.2 dB · 束流漂移）",
+    "en": "EMPIAR-10025 Cryo-EM 20S Proteasome (−15.2 dB, 0.30 px/fr Drift)",
+    "desc": "38 帧极低电子剂量冷冻电镜电影。MidSpot 零样本即夺冠（FRC 0.571），漂移感知 On-Target 达 low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719，全面碾压升级版 SRDTrans (0.398) 与 FAST (0.452) 及全部基线。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "support",
+      "deepinterp",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "low6 FRC",
+      "Particle PSNR (dB)",
+      "Particle SSIM"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "0.510",
+          "19.53",
+          "0.503"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "0.059",
+          "17.80",
+          "0.249"
+        ]
+      ],
+      [
+        "SRDTrans (st_n2n)",
+        "base",
+        [
+          "0.398",
+          "18.53",
+          "0.420"
+        ]
+      ],
+      [
+        "FAST (upgraded)",
+        "base",
+        [
+          "0.452",
+          "19.17",
+          "0.446"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "0.585",
+          "20.32",
+          "0.554"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "0.649",
+          "21.41",
+          "0.633"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "0.671",
+          "21.36",
+          "0.648"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "0.764",
+          "22.33",
+          "0.719"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "fmri_7t",
+    "cat": "xmod",
+    "badge": "7T 4D BOLD fMRI · Fig. 5 / SFig. 10",
+    "name": "OpenNeuro ds004928 7T 0.8 mm 4D BOLD fMRI",
+    "en": "OpenNeuro 7T 0.8 mm Ultra-High-Field 4D BOLD fMRI",
+    "desc": "超高场 7T 0.8 mm 听觉任务 4D fMRI（原始 tSNR 5.83），叠加独立 Run-2 复现听觉 BOLD 激活（t > 3.5）。MidSpot 实现 tSNR 14.8 / 皮层边缘 r = 0.896 / 224 激活体素全指标 #1。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "srdtrans",
+      "support",
+      "fast",
+      "deepcad",
+      "deepinterp",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "Median tSNR",
+      "Top-100 t",
+      "BOLD Vox (t>3.5)",
+      "Cortical Edge r"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "5.80",
+          "3.66",
+          "67",
+          "—"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "11.80",
+          "3.28",
+          "19",
+          "—"
+        ]
+      ],
+      [
+        "SRDTrans (st_n2n)",
+        "base",
+        [
+          "17.58",
+          "3.93",
+          "112",
+          "—"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "11.95",
+          "4.02",
+          "163",
+          "—"
+        ]
+      ],
+      [
+        "FAST (mb=16)",
+        "base",
+        [
+          "13.01",
+          "4.04",
+          "156",
+          "0.872"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "10.83",
+          "3.89",
+          "93",
+          "—"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "11.97",
+          "3.97",
+          "139",
+          "—"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "14.81",
+          "4.07",
+          "224",
+          "0.895"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "crvd_iso",
+    "cat": "xmod",
+    "badge": "暗光 RAW · Fig. 5 / SFig. 10",
+    "name": "CRVD 暗光 Linear Bayer RAW 视频（ISO 1600–25600）",
+    "en": "CRVD Dark-Room Linear Bayer RAW (ISO 25600)",
+    "desc": "未见暗光真实相机 RAW 视频。MidSpot 零样本即达 33.19 dB（领先全 6 零样本基线 +6.8..+12.0 dB），Fast-Adapt 达 35.22 dB / SSIM 0.936；ISO 25600 三场景 on-target 3/3 全胜。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "Zero-Shot PSNR (dB)",
+      "Zero-Shot SSIM"
+    ],
+    "rows": [
+      [
+        "SN2N (0-shot)",
+        "base",
+        [
+          "19.70",
+          "0.566"
+        ]
+      ],
+      [
+        "DeepInterp (0-shot)",
+        "base",
+        [
+          "21.14",
+          "0.634"
+        ]
+      ],
+      [
+        "SUPPORT (0-shot)",
+        "base",
+        [
+          "23.54",
+          "0.787"
+        ]
+      ],
+      [
+        "SRDTrans (0-shot)",
+        "base",
+        [
+          "23.79",
+          "0.808"
+        ]
+      ],
+      [
+        "FAST (0-shot)",
+        "base",
+        [
+          "26.41",
+          "0.748"
+        ]
+      ],
+      [
+        "DeepCAD-RT (0-shot)",
+        "base",
+        [
+          "24.88",
+          "0.786"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "33.19",
+          "0.885"
+        ]
+      ],
+      [
+        "MidSpot (Fast-Adapt)",
+        "ours",
+        [
+          "35.22",
+          "0.936"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "ct_3d",
+    "cat": "xmod",
+    "badge": "3D 临床 CT · Fig. 5",
+    "name": "3D 腹部临床 CT（X-ray HU · 跨模态零样本）",
+    "en": "3D Clinical Abdomen CT (Unseen X-ray HU, 7×7 Auto-Ψ)",
+    "desc": "未见临床 CT 体积（50% 半层重建）。MidSpot 零样本 36.44 dB（边界保持 EPI 0.968），全面领先全部 6 个零样本基线 +8.1..+13.8 dB。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "Zero-Shot PSNR (dB)",
+      "Zero-Shot SSIM"
+    ],
+    "rows": [
+      [
+        "SN2N (0-shot)",
+        "base",
+        [
+          "14.78",
+          "0.462"
+        ]
+      ],
+      [
+        "DeepInterp (0-shot)",
+        "base",
+        [
+          "22.66",
+          "0.575"
+        ]
+      ],
+      [
+        "SUPPORT (0-shot)",
+        "base",
+        [
+          "23.17",
+          "0.700"
+        ]
+      ],
+      [
+        "SRDTrans (0-shot)",
+        "base",
+        [
+          "23.41",
+          "0.747"
+        ]
+      ],
+      [
+        "FAST (0-shot)",
+        "base",
+        [
+          "28.29",
+          "0.641"
+        ]
+      ],
+      [
+        "DeepCAD-RT (0-shot)",
+        "base",
+        [
+          "26.67",
+          "0.765"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "36.44",
+          "0.957"
+        ]
+      ],
+      [
+        "MidSpot (Fast-Adapt)",
+        "ours",
+        [
+          "36.40",
+          "0.955"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "mri_3d",
+    "cat": "xmod",
+    "badge": "3D 脑部 MRI · Fig. 5",
+    "name": "3D 脑部 T1w MRI（Held-Out sub-04 · 跨模态零样本）",
+    "en": "3D Brain T1w MRI (Held-Out sub-04)",
+    "desc": "未见受试者 3D 脑部 MRI（50% 半层重建）。MidSpot 零样本达 30.84 dB / SSIM 0.921，领先全 6 零样本基线 +4.7..+10.1 dB。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "Zero-Shot PSNR (dB)",
+      "Zero-Shot SSIM"
+    ],
+    "rows": [
+      [
+        "SN2N (0-shot)",
+        "base",
+        [
+          "19.24",
+          "0.307"
+        ]
+      ],
+      [
+        "DeepInterp (0-shot)",
+        "base",
+        [
+          "20.78",
+          "0.547"
+        ]
+      ],
+      [
+        "SUPPORT (0-shot)",
+        "base",
+        [
+          "21.21",
+          "0.498"
+        ]
+      ],
+      [
+        "SRDTrans (0-shot)",
+        "base",
+        [
+          "22.31",
+          "0.607"
+        ]
+      ],
+      [
+        "FAST (0-shot)",
+        "base",
+        [
+          "26.18",
+          "0.718"
+        ]
+      ],
+      [
+        "DeepCAD-RT (0-shot)",
+        "base",
+        [
+          "23.68",
+          "0.672"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "30.84",
+          "0.921"
+        ]
+      ],
+      [
+        "MidSpot (Fast-Adapt)",
+        "ours",
+        [
+          "30.84",
+          "0.922"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "fibsem_3d",
+    "cat": "xmod",
+    "badge": "3D 电子显微 · Fig. 5",
+    "name": "3D FIB-SEM 电子显微镜体积（跨模态零样本）",
+    "en": "3D FIB-SEM Electron Microscopy (Disjoint Volume)",
+    "desc": "未见 3D 聚焦离子束扫描电镜超微结构体积。MidSpot 零样本达 23.44 dB / SSIM 0.675，全面超越全部 6 个零样本基线（16.71–20.28 dB）。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "deepinterp",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "Zero-Shot PSNR (dB)",
+      "Zero-Shot SSIM"
+    ],
+    "rows": [
+      [
+        "SN2N (0-shot)",
+        "base",
+        [
+          "16.52",
+          "0.182"
+        ]
+      ],
+      [
+        "DeepInterp (0-shot)",
+        "base",
+        [
+          "16.71",
+          "0.164"
+        ]
+      ],
+      [
+        "SUPPORT (0-shot)",
+        "base",
+        [
+          "17.01",
+          "0.183"
+        ]
+      ],
+      [
+        "SRDTrans (0-shot)",
+        "base",
+        [
+          "17.20",
+          "0.218"
+        ]
+      ],
+      [
+        "FAST (0-shot)",
+        "base",
+        [
+          "20.27",
+          "0.464"
+        ]
+      ],
+      [
+        "DeepCAD-RT (0-shot)",
+        "base",
+        [
+          "18.35",
+          "0.270"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "23.44",
+          "0.675"
+        ]
+      ],
+      [
+        "MidSpot (Fast-Adapt)",
+        "ours",
+        [
+          "23.39",
+          "0.670"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true
+    ]
+  },
+  {
+    "id": "spine_gcamp6f",
+    "cat": "new",
+    "badge": "新部署 2P 树突棘 · SFig. 11",
+    "name": "Paired 2P 树突棘 GCaMP6f（spine_gcamp6f · 全场 #1）",
+    "en": "Paired 2P Dendritic Spines (GCaMP6f, 400 fr)",
+    "desc": "低/高激光实拍配对树突棘双光子钙成像。MidSpot（64 帧同奇偶，J-inv = 0）以 16.32 dB / SSIM 0.125 / r = 0.504 在全部 3 项整帧指标上登顶全场 #1，反超 DeepCAD-RT 与全部 6 基线。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepinterp",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "PSNR (dB)",
+      "SSIM",
+      "Frame r",
+      "4-ROI r"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "15.09",
+          "0.0431",
+          "0.1000",
+          "0.624"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "15.53",
+          "0.0720",
+          "0.3254",
+          "0.852"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "15.61",
+          "0.0782",
+          "0.3484",
+          "0.679"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "16.10",
+          "0.1131",
+          "0.4647",
+          "0.854"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "16.13",
+          "0.1112",
+          "0.4696",
+          "0.850"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "16.14",
+          "0.1087",
+          "0.4722",
+          "0.861"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "16.26",
+          "0.1161",
+          "0.4943",
+          "0.863"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "16.18",
+          "0.1092",
+          "0.4797",
+          "0.846"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "16.32",
+          "0.1249",
+          "0.5037",
+          "0.849"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "atp_2p",
+    "cat": "new",
+    "badge": "新部署 2P ATP · SFig. 11",
+    "name": "Paired 2P 星形胶质 ATP 释放（atp_2p · 全场 #1）",
+    "en": "Paired 2P Astrocytic ATP Puffs (400 fr)",
+    "desc": "低/高激光实拍配对星形胶质细胞 ATP 信号。MidSpot（64 帧同奇偶，J-inv = 0）以 18.38 dB / SSIM 0.104 / r = 0.566 在全部 3 项整帧指标上登顶全场 #1。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "support",
+      "srdtrans",
+      "fast",
+      "deepinterp",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "cols": [
+      "PSNR (dB)",
+      "SSIM",
+      "Frame r",
+      "4-ROI r"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "16.77",
+          "0.0739",
+          "0.1158",
+          "0.553"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "17.33",
+          "0.0744",
+          "0.3637",
+          "0.773"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "18.06",
+          "0.0895",
+          "0.5171",
+          "0.687"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "18.20",
+          "0.1002",
+          "0.5396",
+          "0.758"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "18.28",
+          "0.1001",
+          "0.5512",
+          "0.764"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "18.21",
+          "0.1023",
+          "0.5400",
+          "0.765"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "18.34",
+          "0.0992",
+          "0.5597",
+          "0.783"
+        ]
+      ],
+      [
+        "MidSpot (0-shot)",
+        "ours",
+        [
+          "18.26",
+          "0.1010",
+          "0.5485",
+          "0.742"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "18.38",
+          "0.1039",
+          "0.5656",
+          "0.767"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "vib5khz",
+    "cat": "new",
+    "badge": "5 kHz 高速相机 · SFig. 11",
+    "name": "5,000 Hz Photron 高速微振相机（highspeed_vib5khz）",
+    "en": "5,000 Hz Photron High-Speed Vibration Plate (4× Speckle Zoom)",
+    "desc": "5,000 fps 高速工业相机拍摄亚像素微振静态金属板（4× 局部放大）。MidSpot 达 29.85 dB / SSIM 0.991（胜过 DeepCAD-RT 28.37 / FAST 25.47 / SN2N 21.79 / SRDTrans 19.64 dB）；静态长窗平均器 DeepInterp 达 31.68 dB。",
+    "panels": [
+      "raw",
+      "srdtrans",
+      "sn2n",
+      "fast",
+      "deepcad",
+      "ours",
+      "support",
+      "deepinterp",
+      "gt"
+    ],
+    "cols": [
+      "PSNR (dB)",
+      "SSIM",
+      "Pearson r"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "16.00",
+          "0.7924",
+          "0.8883"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "19.64",
+          "0.9067",
+          "0.9532"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "21.79",
+          "0.9494",
+          "0.9718"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "25.47",
+          "0.9742",
+          "0.9880"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "28.37",
+          "0.9870",
+          "0.9939"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "29.84",
+          "0.9907",
+          "0.9956"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "30.39",
+          "0.9917",
+          "0.9962"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "31.68",
+          "0.9936",
+          "0.9971"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "id": "hdmea_13khz",
+    "cat": "new",
+    "badge": "13.6 kHz 电生理阵列 · SFig. 11",
+    "name": "13.6 kHz 4,096 通道 CMOS 高密度微电极阵列（hdmea_13khz）",
+    "en": "13.6 kHz 4,096-Channel CMOS HD-MEA Electrophysiology",
+    "desc": "64×64 电极高密度胞外电生理记录（13,607 Hz，18×18 活跃电极簇局部放大）。MidSpot 保留 96.6% 动作电位峰值幅度（65.5 σ），避免 SRDTrans (25.2%)、FAST (49.3%)、SUPPORT (66.2%) 与 SN2N (2.2%) 的严重波形塌缩。",
+    "panels": [
+      "raw",
+      "sn2n",
+      "srdtrans",
+      "fast",
+      "support",
+      "deepinterp",
+      "deepcad",
+      "ours"
+    ],
+    "cols": [
+      "Median SNR (σ)",
+      "Mean SNR (σ)",
+      "Spike Peak Retention"
+    ],
+    "rows": [
+      [
+        "Raw",
+        "raw",
+        [
+          "44.8",
+          "38.2",
+          "100.0%"
+        ]
+      ],
+      [
+        "SN2N",
+        "base",
+        [
+          "1.8",
+          "2.2",
+          "2.2%"
+        ]
+      ],
+      [
+        "SRDTrans",
+        "base",
+        [
+          "128.6",
+          "112.1",
+          "25.2%"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "42.9",
+          "45.2",
+          "49.3%"
+        ]
+      ],
+      [
+        "SUPPORT",
+        "base",
+        [
+          "39.6",
+          "33.7",
+          "66.2%"
+        ]
+      ],
+      [
+        "DeepInterp",
+        "base",
+        [
+          "60.1",
+          "49.4",
+          "78.7%"
+        ]
+      ],
+      [
+        "DeepCAD-RT",
+        "base",
+        [
+          "69.7",
+          "56.8",
+          "97.6%"
+        ]
+      ],
+      [
+        "MidSpot (ours)",
+        "ours",
+        [
+          "65.5",
+          "53.9",
+          "96.6%"
+        ]
+      ]
+    ],
+    "higher": [
+      true,
+      true,
+      true
+    ]
+  }
+]

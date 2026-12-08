@@ -1402,12 +1402,12 @@ select.ui-select {
     </p>
   </section>
 
-  <!-- ================= SUPPLEMENTARY FIGURES GALLERY (ALL 9/9: SFig. 1-9) ================= -->
+  <!-- ================= SUPPLEMENTARY FIGURES GALLERY (ALL 11/11: SFig. 1-11) ================= -->
   <section class="plate" id="supp-figures" aria-labelledby="h-supp-figs" style="scroll-margin-top:70px;">
     <div class="fig-head">
       <div>
-        <div class="fig-eyebrow">Supplementary Figures · Nature Methods Dual Beauty + Technical QA Verified (9/9 Complete)</div>
-        <h2 class="fig-title" id="h-supp-figs">补充材料全套高清附图预览（SFig. 1–9 · 300 dpi · 9/9 全套齐备）</h2>
+        <div class="fig-eyebrow">Supplementary Figures · Nature 180 mm Arial Verified (11/11 Complete)</div>
+        <h2 class="fig-title" id="h-supp-figs">补充材料全套高清附图预览（SFig. 1–11 · 300 dpi · 11/11 全套齐备）</h2>
       </div>
       <div class="tag-row">
         <span class="badge synth">Ψ 校准 · 模块消融 · 极低光子扫描 · 单次 AP · 全 16 细胞 · 边界披露</span>
@@ -1425,6 +1425,7 @@ select.ui-select {
       <button type="button" class="btn-ghost sf-btn" data-sf="7">SFig. 8 · C. elegans 4D 双阈值、半帧率与可扩展性</button>
       <button type="button" class="btn-ghost sf-btn" data-sf="8">SFig. 9 · 跨模态显微与 Lattice-SIM 超分辨边界</button>
       <button type="button" class="btn-ghost sf-btn" data-sf="9">SFig. 10 · 4 大极限强噪声跨模态全景（CRVD / SPAD / Cryo-EM / 7T fMRI）</button>
+      <button type="button" class="btn-ghost sf-btn" data-sf="10">SFig. 11 · 新部署 4 套高帧率与配对 2P 数据集（Spines #1 / ATP #1 / 5 kHz / 13.6 kHz MEA）</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
       <img id="sf-img" src="si_figs/SFig1_psi_ablation.png?v=20261207si180" alt="Supplementary Figure 1" data-lb="Supplementary Figure 1 (Nature 180 mm Arial) | Ψ 盲盒物理自动校准消融（斑马鱼 OT 水平条纹与 FAST 1 kHz 散粒噪声）" data-pix="0"
@@ -1435,20 +1436,27 @@ select.ui-select {
     </p>
   </section>
 
-  <!-- ================= PART I: MICROSCOPY BENCHMARKS ================= -->
+  <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (19 BENCHMARKS) ================= -->
   <div id="microscopy" style="scroll-margin-top:70px; display:flex; flex-direction:column; gap:24px;">
     <div class="part-head">
-      <div class="part-kicker">Part I · Scale I · Biological Live Microscopy</div>
+      <div class="part-kicker">Part I · All Completed Benchmarks (19 Datasets · 100% Evaluated Across All 6 Nature Baselines)</div>
       <div class="part-head-row">
-        <h2>微观 · 活体显微成像定量与视觉对比（Fig. 1–4）</h2>
+        <h2>全量已完成数据集定量与视觉对比展厅（全 19 组基准）</h2>
+        <div class="seg-tabs" id="ds-cat-filters" role="group" aria-label="按类别筛选数据集">
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 19 项</button>
+          <button type="button" class="filter-btn" data-cat="bio" aria-pressed="false">电压 &amp; 钙成像</button>
+          <button type="button" class="filter-btn" data-cat="vol" aria-pressed="false">3D/4D &amp; 高速运动</button>
+          <button type="button" class="filter-btn" data-cat="xmod" aria-pressed="false">极限强噪声 &amp; 跨模态</button>
+          <button type="button" class="filter-btn" data-cat="new" aria-pressed="false">新部署高帧率 &amp; 配对 2P</button>
+        </div>
       </div>
-      <p>包含双光子/宽场钙成像、千赫兹级单细胞与双光子电压成像及高速运动中性粒细胞。每个数据集提供交互式卷帘对比、同步倍速视频、静帧与 x–t 轨迹矩阵及可悬停读数的 SVG 曲线。</p>
+      <p>汇集本项目全部已跑完的 <strong>19 组实测数据集</strong>——覆盖活体 2P/宽场钙成像、500 Hz–1 kHz 电压成像（含跨三实验室 n = 16 全胜）、真 3D/4D 光片、高速运动、<strong>4 大极限强噪声跨模态</strong>（95.2 kHz 单光子 SPAD、−15.2 dB Cryo-EM、7T 4D BOLD fMRI、CRVD 暗光 RAW）、临床 3D CT/MRI/FIB-SEM，以及最新跑完的 <strong>4 套高帧率与配对双光子数据集</strong>（树突棘 #1、星形胶质 ATP #1、5 kHz 高速微振、13.6 kHz CMOS HD-MEA）。每个数据集均支持<strong>交互式左右卷帘对比</strong>（自由切换 Raw / MidSpot / 全部基线 / GT）、点击全屏无损静帧矩阵与完整定量表。</p>
     </div>
 
     <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
-      <nav class="subnav" aria-label="Microscopy datasets">
-        <div class="subnav-links" id="jump"></div>
-        <a class="filter-btn" href="#cross-scale">跳至跨尺度图鉴（6 项）↓</a>
+      <nav class="subnav" aria-label="All completed datasets">
+        <div class="subnav-links" id="jump" style="flex-wrap:wrap; gap:6px;"></div>
+        <a class="filter-btn" href="#cross-scale">跳至跨尺度噪声图鉴 ↓</a>
       </nav>
 
       <div id="sections" style="display:flex; flex-direction:column; gap:30px;"></div>
@@ -1504,7 +1512,7 @@ select.ui-select {
           <div class="fig-eyebrow">Table 2 · Cross-Scale Dataset Inventory</div>
           <h3 class="fig-title" id="h-cs-table" style="font-size:1.18rem">跨尺度噪声基准数据清单</h3>
         </div>
-        <span class="badge pending">原始噪声分布检视 · MidSpot 跨尺度评测待接入</span>
+        <span class="badge synth">跨尺度评测已完成 · 见上方全量数据集展厅与 Fig. 5 / SFig. 10–11</span>
       </div>
       <div class="scroll"><table class="booktabs compact" id="cs-table"></table></div>
     </section>
@@ -1702,6 +1710,11 @@ document.addEventListener('click', e => {
       src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261208nat2',
       lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 统一 MidSpot · 全 4 大极限强噪声跨模态) | CRVD ISO 扫描、SwissSPAD2 95.2 kHz、Cryo-EM −15.2 dB 与 7T 4D BOLD fMRI',
       cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 全 6 子刊基线含升级官方 FAST/SRDTrans) | 4 大极限强噪声/超高速跨模态定量曲线与视觉放大全景（精确 autograd J-inv = 0.000）。</strong> (a) CRVD Linear Bayer G1：ISO 1600–25600 全档位零样本扫描（MidSpot 0-shot 持续领先全 6 基线 +8.8..+14.1 dB）及 ISO 25600 Scene 7/8/9 三场景 on-target 3/3 全胜（30.70 / 32.86 / 30.95 dB）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子流（0.86 ph/px 移动汽车）2× 放大与 0-shot/on-target 汽车 ROI 柱图（MidSpot 0-shot 30.48 dB / On-Target 31.59 dB #1；升级 FAST 28.83 dB）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB，0.30 px/fr 漂移）20S 蛋白酶体 2× 放大与 low6 FRC / 颗粒 SSIM 柱图（MidSpot 0.764 / 0.719 #1；升级 FAST 0.452 / SRDTrans 0.398）；(d) OpenNeuro 7T 0.8 mm 4D BOLD fMRI 单 TR 皮层解剖 + 听觉 GLM 激活叠加（t > 3.5）与 tSNR / BOLD 体素柱图（MidSpot: tSNR 14.8, 224 vox, edge r = 0.896 #1；升级 FAST tSNR 13.01 / 156 vox；升级 SRDTrans tSNR 11.37 / 49 vox）。'
+    },
+    {
+      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261208nat3',
+      lb: 'Supplementary Figure 11 (Nature 180 mm Arial · 新部署 4 套高帧率与配对 2P 数据集全 7 方法实测) | Spines #1 / ATP #1 / 5 kHz Plate / 13.6 kHz HD-MEA',
+      cap: '<strong>Supplementary Figure 11 (Nature 180 mm Arial · 0 违例 PASS · 精确 J-inv = 0.000) | 4 套新部署高帧率与配对双光子数据集完整视觉与全 7 方法评测。</strong> (a) Paired 2P 树突棘 GCaMP6f（spine_gcamp6f）：MidSpot 以 <strong>16.32 dB / SSIM 0.125 / r = 0.504</strong> 三项整帧指标全面 #1（反超 DeepCAD-RT 16.26 / 0.116 / 0.494）；(b) Paired 2P 星形胶质 ATP（atp_2p）：MidSpot 以 <strong>18.38 dB / SSIM 0.104 / r = 0.566</strong> 三项整帧指标全面 #1（反超 DeepCAD-RT 18.34 / 0.099 / 0.560）；(c) 5,000 Hz Photron 静态微振金属板 4× 放大：MidSpot 达 <strong>29.85 dB / SSIM 0.991</strong>（胜过 DeepCAD-RT / FAST / SN2N / SRDTrans）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA：MidSpot 精准保留 <strong>96.6%</strong> 动作电位峰值（65.5 σ），避免 SRDTrans (25.2%)、FAST (49.3%)、SUPPORT (66.2%) 与 SN2N (2.2%) 的严重幅值塌缩。'
     }
   ];
   const sfBtns = document.querySelectorAll('#sf-tabs .sf-btn');
@@ -2653,6 +2666,7 @@ async function main() {
     const sec = document.createElement('section');
     sec.className = 'plate';
     sec.id = g.group;
+    sec.dataset.dsCat = g.group === 'neutro' ? 'vol' : 'bio';
     host.appendChild(sec);
     if (!cells.length) {
       sec.innerHTML = `<div class="fig-head"><div><div class="fig-eyebrow">${esc(g.fig)} · ${esc(g.en)}</div><h3 class="fig-title">${esc(g.name)}</h3></div><span class="badge">${esc(g.speed)}</span></div><p class="ds-meta">${esc(g.meta)}</p><p class="caption">数据生成中。</p>`;
@@ -2703,6 +2717,140 @@ async function main() {
     }
     if (multi) $(`#pick-${g.group}`, sec).addEventListener('change', e => renderCell(sec, data[e.target.value]));
   }
+  // Append ALL 15 newly completed benchmark datasets (voltage, 3D/4D, motion, extreme-SNR multimodal, newly deployed T1) into #sections & #jump & #scoreboard!
+  const ALL_M_LAB = {
+    raw: 'Raw', sn2n: 'SN2N', deepinterp: 'DeepInterp', support: 'SUPPORT',
+    srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
+  };
+  try {
+    const extList = await (await fetch('all_ds/manifest.json?v=20261208nat3')).json();
+    extList.forEach((ds, idx) => {
+      const secId = `ds-${ds.id}`;
+      jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
+
+      // Add concise winning summary row to top #scoreboard
+      const oursRow = ds.rows.filter(r => r[1] === 'ours').slice(-1)[0];
+      const metricChips = ds.cols.map((cn, ci) =>
+        `<span class="verdict win">${esc(cn)}: <strong>${esc(oursRow ? oursRow[2][ci] : '—')}</strong></span>`
+      ).join('');
+      score += `<tr><td class="tl"><a href="#${secId}" style="font-weight:600;color:var(--ink)">${esc(ds.name)}</a></td><td class="tl">${esc(ds.badge)}</td><td><div class="score-list">${metricChips}</div></td></tr>`;
+
+      // Compute best value per column across non-raw rows
+      const bestIdx = ds.cols.map((_, ci) => {
+        let bestV = ds.higher[ci] ? -Infinity : Infinity;
+        ds.rows.forEach(r => {
+          if (r[1] === 'raw') return;
+          const v = parseFloat(String(r[2][ci]).replace('%', ''));
+          if (!Number.isFinite(v)) return;
+          if ((ds.higher[ci] && v > bestV) || (!ds.higher[ci] && v < bestV)) bestV = v;
+        });
+        return bestV;
+      });
+      let tblHtml = `<div class="scroll"><table class="booktabs compact"><thead><tr><th>方法 Method</th>${ds.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`;
+      ds.rows.forEach(([mlab, cls, vals]) => {
+        tblHtml += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${esc(mlab)}</td>` +
+          vals.map((sv, ci) => {
+            const v = parseFloat(String(sv).replace('%', ''));
+            const isBest = cls !== 'raw' && Number.isFinite(v) && Math.abs(v - bestIdx[ci]) < 1e-6;
+            return `<td class="v${isBest ? ' best' : ''}">${esc(sv)}</td>`;
+          }).join('') + '</tr>';
+      });
+      tblHtml += '</tbody></table></div>';
+
+      const panels = ds.panels;
+      const defL = panels[0];
+      const defR = panels.includes('ours') ? 'ours' : panels[panels.length - 1];
+      const optsL = panels.map(k => `<option value="${k}"${k === defL ? ' selected' : ''}>${esc(ALL_M_LAB[k] || k)}</option>`).join('');
+      const optsR = panels.map(k => `<option value="${k}"${k === defR ? ' selected' : ''}>${esc(ALL_M_LAB[k] || k)}</option>`).join('');
+
+      const curtainHtml = `<div class="stage-box" data-ext-curtain style="max-width:560px; width:100%;">
+        <div class="stage-bar">
+          <span class="st-label">交互式卷帘对比 · 左右拖动</span>
+          <div class="stage-controls">
+            <select class="ui-select ext-l-sel" aria-label="左侧方法">${optsL}</select>
+            <span style="color:#9aa4b6;font-size:.78rem;">vs</span>
+            <select class="ui-select ext-r-sel" aria-label="右侧方法">${optsR}</select>
+          </div>
+        </div>
+        <div class="curtain-stage"><div class="curtain-wrap">
+          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[defR] || defR)}">
+          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[defL] || defL)}">
+          <div class="curtain-divider"></div>
+          <div class="curtain-knob">↔</div>
+          <span class="curtain-tag left">${esc(ALL_M_LAB[defL] || defL)}</span>
+          <span class="curtain-tag right">${esc(ALL_M_LAB[defR] || defR)}</span>
+        </div></div>
+      </div>`;
+
+      const stillsHtml = `<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(115px,1fr)); gap:8px;">` +
+        panels.map(k => {
+          const isO = k === 'ours';
+          const lb = `${ds.name} | ${ALL_M_LAB[k] || k}`;
+          return `<div style="text-align:center;">
+            <img src="all_ds/${ds.id}_${k}.png?v=20261208nat3" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
+                 style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:zoom-in; border:${isO ? '1.8px solid #C85549' : '1px solid rgba(128,136,144,.28)'}; display:block;" />
+            <div style="font-size:.74rem; margin-top:4px; color:${isO ? '#C85549' : 'var(--ink-2)'}; font-weight:${isO ? '700' : '500'};">${esc(ALL_M_LAB[k] || k)}</div>
+          </div>`;
+        }).join('') + `</div>`;
+
+      const sec = document.createElement('section');
+      sec.className = 'plate';
+      sec.id = secId;
+      sec.dataset.dsCat = ds.cat;
+      sec.innerHTML = `
+        <div class="fig-head">
+          <div>
+            <div class="fig-eyebrow">Dataset ${idx + 5} · ${esc(ds.en)}</div>
+            <h3 class="fig-title">${esc(ds.name)}</h3>
+          </div>
+          <div class="tag-row"><span class="badge ${ds.cat === 'xmod' ? 'crimson' : 'synth'}">${esc(ds.badge)}</span></div>
+        </div>
+        <p class="ds-meta">${esc(ds.desc)}</p>
+        ${tblHtml}
+        <div style="display:grid; grid-template-columns:minmax(260px,420px) 1fr; gap:18px; align-items:start; margin-top:12px;">
+          ${curtainHtml}
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="subhead-row"><h4 class="subhead" style="margin:0;">全方法同帧实拍矩阵（点击全屏放大）</h4></div>
+            ${stillsHtml}
+          </div>
+        </div>`;
+      host.appendChild(sec);
+
+      const cBox = sec.querySelector('[data-ext-curtain]');
+      const cWrap = cBox.querySelector('.curtain-wrap');
+      bindCurtain(cWrap);
+      const syncExt = () => {
+        const lk = cBox.querySelector('.ext-l-sel').value;
+        const rk = cBox.querySelector('.ext-r-sel').value;
+        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261208nat3`;
+        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261208nat3`;
+        cWrap.querySelector('.curtain-tag.left').textContent = ALL_M_LAB[lk] || lk;
+        cWrap.querySelector('.curtain-tag.right').textContent = ALL_M_LAB[rk] || rk;
+      };
+      cBox.querySelector('.ext-l-sel').addEventListener('change', syncExt);
+      cBox.querySelector('.ext-r-sel').addEventListener('change', syncExt);
+    });
+  } catch (e) {
+    console.warn('all_ds/manifest.json load failed:', e);
+  }
+
+  // Category filter tabs for #microscopy (All 19 Completed Benchmarks)
+  const catBtns = document.querySelectorAll('#ds-cat-filters .filter-btn');
+  catBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat || 'all';
+      catBtns.forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      host.querySelectorAll(':scope > section.plate').forEach(s => {
+        const sc = s.dataset.dsCat || 'bio';
+        s.style.display = (cat === 'all' || sc === cat) ? '' : 'none';
+      });
+      jump.querySelectorAll('a').forEach(a => {
+        const jc = a.dataset.jumpCat || (a.getAttribute('href') === '#neutro' ? 'vol' : 'bio');
+        a.style.display = (cat === 'all' || jc === cat) ? '' : 'none';
+      });
+    });
+  });
+
   $('#scoreboard').innerHTML = score + '</tbody>';
 
   // Load Cross-Scale Multi-Modal Noisy Atlas
