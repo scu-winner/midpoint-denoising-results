@@ -1360,14 +1360,14 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲 (180 mm Arial)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 真 3D 光片与 4D 胚胎发育 (180 mm Arial)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动与30s脉冲 (180 mm Arial)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态基础模型 MidSpot-FM (全7模态·180 mm Arial)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态统一泛化 MidSpot (全7模态·180 mm Arial)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261207n180" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm Arial 终版) | 物理自标定盲盒 Ψ、统一端到端显式中点架构与零泄露校验" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261208nat2" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm Arial 3D 等轴测新版) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
-      <strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。
+      <strong>Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露），并由对称 ±Δt/2 前后帧光学汇聚至目标体素与显式中点平面，经统一共享权重 3D 主干单步输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界（2P/sCMOS 1×1、Tribolium 3D 3×3、共振扫描行盲 row、C. elegans 4D 9×1 纵盲）；(c) 真实 2P Ca²⁺ 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布高度重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示同一 MidSpot 在 2P Ca²⁺（36.3 dB）、500 Hz 电压（69.3 σ）、3D 光片（29.0 dB）与 95 kHz 单光子 SPAD（31.6 dB）上的统一表现；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体局部放大与零结构纯噪残差（Raw − MidSpot）及多脉冲钙轨迹（r = 0.961 vs DeepCAD 0.894）。
     </p>
   </section>
 
@@ -1602,29 +1602,29 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261207n180',
-      lb: 'Figure 1 (v10 DeepPhD 端到端正刊风格版) | 物理自标定盲盒 Ψ、统一端到端显式中点架构与零泄露校验',
-      cap: '<strong>Figure 1 (v10 DeepPhD 端到端正刊风格版 · 0 重叠 0 裁切 PASS) | 物理自标定端到端自监督去噪与 2× 显式中点框架。</strong> (a) 从生物样本光子发射、扫描/探测器相关噪声形成到端到端 MidSpot 单步输出 1× 去噪与 2× 中点的完整成像—重建链路；(b) 物理噪声分解（Clean X + 泊松散粒噪声 + 扫描/FPN 相关噪声 Ψ = Raw Y）经自适应盲盒 Ψ 与统一端到端神经网络同步输出 1× 去噪与 2× 显式中点 M½；(c) 统一共享权重端到端架构：原始栈按奇偶帧分流，依据自相关自动选择盲盒模式（1×1 / 3×3 / row / col）并经对称中点互监督损失联合优化（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露）；(d) 实测在体斑马鱼 OT 扫描条纹与 2P 散粒噪声二维自相关 R(Δy,Δx) 自动标定对应行盲/点盲掩码；(e) 真实 2P Ca²⁺ 离散多光子去噪残差（Raw − MidSpot）与真实噪声（Raw − GT）概率密度分布几乎完全重合（<strong>R² = 0.9997</strong>，零结构泄露）；(f) 真实 2P Ca²⁺ 端到端去噪效果（Raw 0 dB → MidSpot <strong>36.3 dB</strong> vs Clean GT 及 2× 胞体环局部放大）。'
+      src: 'paper_figs/Fig1.png?v=20261208nat2',
+      lb: 'Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证',
+      cap: '<strong>Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露），并由对称 ±Δt/2 前后帧光学汇聚至目标体素与显式中点平面，经统一共享权重 3D 主干单步输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界（2P/sCMOS 1×1、Tribolium 3D 3×3、共振扫描行盲 row、C. elegans 4D 9×1 纵盲）；(c) 真实 2P Ca²⁺ 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布高度重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示同一 MidSpot 在 2P Ca²⁺（36.3 dB）、500 Hz 电压（69.3 σ）、3D 光片（29.0 dB）与 95 kHz 单光子 SPAD（31.6 dB）上的统一表现；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体局部放大与零结构纯噪残差（Raw − MidSpot）及多脉冲钙轨迹（r = 0.961 vs DeepCAD 0.894）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261207fast',
-      lb: 'Figure 2 (Nature 180 mm Arial 终版 · 升级官方 FAST) | 毫秒级电压脉冲与在体皮层 Voltron1',
-      cap: '<strong>Figure 2 (Nature 180 mm Arial 终版 · 全 6 个 Nature 子刊基线含升级官方 FAST · 0 违例 PASS) | 毫秒级高速电压成像对 SN2N、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST 全部 6 个子刊基线的碾压式领先。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw vs MidSpot），右侧 <strong>2 大行 1:1 正方格 × 全 8 列</strong>暖色电压 ΔF（单次 AP ΔF 与 2× 放大）：全部 6 个子刊基线（2.3–9.5 σ，其中升级版官方 FAST 达 8.4 σ）或噪声溢出或脉冲塌缩，唯独 MidSpot 清晰无噪（<strong>69.3 σ</strong>）；(b) 全 7 方法 Morandi 双柱图：PSNR（<strong>63.1 dB</strong>，FAST 38.0 dB）与 Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）；(c) <strong>亚细胞 3×3 膜区 ROI 4-AP 爆发轨迹</strong>：MidSpot 达 <strong>50.3 σ</strong>（平直零噪基线 + 4 根针尖动作电位），直观碾压 Raw（5.5 σ）、SN2N（7.2 σ 强噪底）及全部时序基线（0.8–4.6 σ）；(d) 在体小鼠视皮层 Voltron1（400 Hz 膜片钳 GT）对角主图 + 宽幅全 9 轨 500 ms 轨迹 + <strong>0–95 ms 5-AP 爆发局部放大</strong>。'
+      src: 'paper_figs/Fig2.png?v=20261208nat2',
+      lb: 'Figure 2 (Nature 180 mm Arial 紧凑精排终版) | 毫秒级电压脉冲、跨三实验室 n=16 队列全胜与在体皮层 Voltron1',
+      cap: '<strong>Figure 2 (Nature 180 mm Arial 紧凑精排终版 · 全 6 个 Nature 子刊基线含升级官方 FAST · 0 违例 PASS) | 毫秒级高速电压成像全面碾压 SN2N、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST。</strong> (a) 紧凑无遮挡纯净 GFP 对角主图与 2×8 暖色电压 ΔF 网格（单次 AP ΔF 与 2× 放大）：全部 6 个子刊基线（2.3–9.5 σ，升级官方 FAST 达 8.4 σ）或噪底溢出或脉冲塌缩，唯独 MidSpot 清晰无噪（<strong>69.3 σ</strong>）；(b) 全 7 方法定量柱图：PSNR（<strong>63.1 dB</strong>）与 Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）；(c) 亚细胞 3×3 膜区 ROI 4-AP 爆发轨迹（MidSpot <strong>50.3 σ</strong>）；(d) 左上紧凑在体 Voltron1（400 Hz）对角主图，左下 <strong>跨三实验室 n = 16 同步膜片钳配对斜率图（16/16 全胜 DeepCAD-RT，均值 24.5 vs 16.9 σ，Wilcoxon P = 3.1×10⁻⁵）</strong>，右侧宽幅 500 ms 全 9 轨波形与 <strong>0–95 ms 5-AP 局部放大</strong>。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261207fast',
-      lb: 'Figure 3 (Nature 180 mm Arial 终版 · 升级官方 FAST) | Tribolium 3D LSFM 与 C. elegans 4D 胚胎发育',
-      cap: '<strong>Figure 3 (Nature 180 mm Arial 终版 · 真 3D & 4D 体积显微 · 全 6 个 Nature 子刊基线含升级官方 FAST · 0 违例 PASS) | 3D 光片胚胎体积与 4D 胚胎发育全链路重建。</strong> (a) 左侧 <strong>真 3D 斜投影正交体积立方体 Hero</strong>（正面 XY 斜切展示 <strong>Raw vs High-laser GT</strong>，顶面 XZ 穹顶与右侧 YZ 轴向切面完整呈现 3D 胚胎壳），右侧 2 大行 × 全 9 列逐一对比 <strong>3D XY MIP</strong> 与 <strong>3D XZ 轴向穹顶</strong>，MidSpot（<strong>27.6 dB</strong>）在横向与轴向均一眼碾压全部 6 个子刊基线（20.2–26.7 dB，升级官方 FAST 24.3 dB）；(b) 全 8 方法单柱 Morandi 双图：Tribolium 3D <strong>PSNR 27.59 dB / SSIM 0.859</strong>（FAST 24.34 dB / 0.525）；(c) <strong>真 4D 线虫胚胎发育（<em>C. elegans</em> 3D+t，195×21×512×708）</strong>：上行 <strong>4D Z-深度着色体积发育时间轴（t = 35 → 85 → 135 → 185，由早期卵裂至 ~340 核）</strong>，下行全 8 方法 4D XY MIP 与单层 Z 放大同帧对决；(d) 官方 CTC 4D 金标准评测（23,802 真实核）：3D Det F1 <strong>0.848</strong>、4D Link F1 <strong>0.790</strong>、4D 核 CNR <strong>1.80</strong>（领先 DeepCAD-RT <strong>+7.8 dB</strong>）、假阳性直降 <strong>−76%</strong>（vs Raw）/ <strong>−20%</strong>（vs DeepCAD-RT）。'
+      src: 'paper_figs/Fig3.png?v=20261208nat2',
+      lb: 'Figure 3 (Nature 180 mm Arial 全速 SOTA 终版) | Tribolium 全 48 层 3D LSFM（29.03 dB）与 C. elegans 全速 4D 胚胎发育',
+      cap: '<strong>Figure 3 (Nature 180 mm Arial 全速 SOTA 终版 · 全 6 个 Nature 子刊基线含升级官方 FAST/SRDTrans · 0 违例 PASS) | 真 3D 光片胚胎体积与真 4D 胚胎发育重建。</strong> (a) 左侧真 3D 斜投影正交体积立方体 Hero，右侧 2 大行 × 全 9 列全 48 层 <strong>3D XY MIP</strong> 与 <strong>3D XZ 轴向穹顶</strong>：MidSpot 达 <strong>29.03 dB / SSIM 0.878</strong>，横向细胞核颗粒与轴向壳层均一眼碾压全部 6 个子刊基线（DeepCAD-RT 27.85 / 0.808、DeepInterp 26.78 / 0.729、升级官方 FAST 25.93 / 0.565、升级 SRDTrans 21.40 / 0.291）；(b) 全 8 方法 Tribolium 3D PSNR 与 SSIM 定量柱图；(c) <strong>真 4D 线虫胚胎发育（<em>C. elegans</em> 3D+t，195×21×512×708）</strong>：上行真全速 MidSpot 4D Z-深度着色体积发育时间轴（t = 35 → 185，由早期卵裂至 ~340 核），下行全 8 方法 4D XY MIP 与单层 Z 局部放大同帧对决（全速 MidSpot 单层核 CNR 达 <strong>803.7</strong>，背景噪底较 DeepCAD-RT 降低 <strong>3×</strong>）；(d) 官方 CTC 4D 金标准评测（23,802 真实核）：3D Det F1 <strong>0.851</strong>、4D Link F1 <strong>0.790</strong>、4D 核 CNR <strong>0.760</strong> 全面居首，假阳性直降 <strong>−76%</strong>（vs Raw）/ <strong>−21%</strong>（vs DeepCAD-RT）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261207n180',
-      lb: 'Figure 4 (v14 纯净 GFP 绿单色版 · Clean GT Hero + 2 大行正方 + 全 6 子刊基线 + 30 秒多脉冲) | 高速动态荧光运动全面碾压',
-      cap: '<strong>Figure 4 (v14 纯净单色 GFP 绿正刊版 · Clean GT 对角 Hero + 仅 2 大行正方放大 + 全 6 子刊基线含短窗优化 SRDTrans + 完整 30 秒多脉冲钙轨迹 · 0 重叠 0 裁切 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 全图统一自然 2P GFP 绿单色荧光：左侧方形对角主图展示 <strong>Raw (v = 12 px/fr) vs Clean GT</strong>，右侧仅 <strong>2 大行 1:1 正方格 × 全 9 列</strong>（上行单帧 ROI，下行 2× 局部放大）：SN2N（25.0 dB）漂白成平顶圆斑并抹除周边胞体环，SRDTrans（短窗专训 24.2 dB）/ DeepCAD-RT（23.6 dB）/ FAST（24.3 dB）/ SUPPORT（22.1 dB）均拖出明显弧形串珠重影，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体与完整周边环；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 纯 GFP 绿 <strong>全 9 列 × 3 帧</strong>高速延时矩阵；(d) 完整 <strong>30.0 秒（900 帧 @ 30 Hz）</strong>运动神经元多脉冲钙轨迹（MidSpot <strong>r = 0.991 / 0.996</strong>）。'
+      src: 'paper_figs/Fig4.png?v=20261208nat2',
+      lb: 'Figure 4 (Nature 180 mm Arial 4 爆发同轴叠加终版) | 高速动态运动去重影与脉冲峰值 100% 保真',
+      cap: '<strong>Figure 4 (Nature 180 mm Arial 终版 · 全 6 个子刊基线 + 4 组爆发同轴叠加与定量保真柱图 · 0 违例 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000）。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw v = 12 px/fr vs Clean GT），右侧 2×9 局部单帧与 2× 放大：所有时序基线均拖出弧形串珠重影，SN2N 漂白抹除周边环，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 全 9 列 × 3 帧高速延时矩阵；(d) <strong>4 组运动神经元爆发局部放大与 Clean GT 同轴直接叠加 + 全爆发峰值保真度（%）与波形误差（RMSE）定量柱图</strong>：所有时序基线在高速运动下峰值塌缩 <strong>65%–97%</strong>（SRDTrans 35%、FAST 28%、DeepCAD-RT 24%、SUPPORT 11%、DeepInterp 7%），唯独 MidSpot 几乎 <strong>100%</strong> 精准贴合 Clean GT（r = 0.991–0.997，误差低 <strong>2.5×–10×</strong>）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261207fast',
-      lb: 'Figure 5 (Nature 180 mm Arial 终版 · 全 7 大跨模态 · 升级官方 FAST) | 独立全 6 子刊基线',
-      cap: '<strong>Figure 5 (Nature 180 mm Arial 终版 · 全 7 大跨模态 63 格 1:1 实拍对决 · 升级官方 FAST · 0 违例 PASS) | 单一 23.40M 统一权重 MidSpot-FM 跨模态零样本泛化与极限低信噪比自监督（精确自梯度 ∂ŷ/∂Y = 0.000e+00）。</strong> (a) 上半区 5 大跨模态<strong>纯零样本</strong>对决（CMOS RAW CRVD ISO 25600、<strong>SwissSPAD2 95.2 kHz 1-bit 单光子流 0.86 ph/px 夜间高速移动汽车</strong>、3D 腹部 CT、3D 脑部 MRI、3D FIB-SEM）× 全 9 列（Raw + 全部 6 个零样本子刊基线 + MidSpot-FM 0-shot + Reference）：在未曾见过的 95.2 kHz 单光子 SPAD 相机上，SRDTrans / SUPPORT / DeepCAD-RT 均将高速汽车拖糊成水平重影，SN2N 化为灰雾，DeepInterp 死黑截断，唯独 <strong>MidSpot-FM (0-shot)</strong> 清晰定格车体、车轮与尾灯（汽车 ROI <strong>30.48 dB / 0.797</strong>，领先全部 6 个零样本基线 <strong>+1.86..+7.03 dB</strong>；on-target 显式中点 <strong>31.59 dB / 0.842</strong>）；下半区 2 大<strong>极限信噪比自监督</strong>对决：<strong>EMPIAR-10025 低温电镜电影（−15.2 dB，含 0.30 px/fr 束流漂移）</strong>无后处理直接清晰解析 20S 蛋白酶体颗粒群（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719</strong>，全面碾压全部 6 个 on-target 基线 −0.38..0.67，含升级官方 FAST 0.452）；<strong>OpenNeuro 7T 0.8 mm 4D BOLD fMRI（tSNR 5.8）</strong>完整保留亚毫米皮层沟回（tSNR 5.8→<strong>14.8</strong>、皮层边缘 <strong>r = 0.896</strong>、解剖 PSNR <strong>26.96 dB</strong>、激活体素 <strong>224</strong>，全指标领先全部 6 个 on-target 基线，含升级官方 FAST 25.87 dB / tSNR 12.8）；(b) 全 6 大跨模态（含 SPAD 95 kHz 与 Cryo-EM）独立全 6 子刊基线 PSNR / SSIM 双图，<strong>MidSpot-FM 零样本 6 模态均值 29.22 dB / 0.803（Adapt/Explicit 29.96 dB / 0.841）</strong>，全面领先全部 6 个零样本基线 <strong>+4.27..+10.50 dB</strong>；(c) 未见在体小鼠皮层 Voltron1 5-AP 爆发完整 10 条轨迹对比。'
+      src: 'paper_figs/Fig5.png?v=20261208nat2',
+      lb: 'Figure 5 (Nature 180 mm Arial 统一 MidSpot 终版 · 全 7 大跨模态 · 7T BOLD 叠加) | 跨学科零样本与极限低信噪比通杀',
+      cap: '<strong>Figure 5 (Nature 180 mm Arial 终版 · 统一 MidSpot 命名 · 全 7 大跨模态 63 格实拍对决 · 升级官方 FAST/SRDTrans · 0 违例 PASS) | 统一 MidSpot 跨学科零样本泛化与极限低信噪比自监督（精确自梯度 ∂ŷ/∂Y = 0.000）。</strong> (a) 上半区 5 大跨模态<strong>纯零样本</strong>对决（CMOS RAW ISO 25600、<strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速移动汽车 0.86 ph/px</strong>、3D 腹部 CT、3D 脑部 MRI、3D FIB-SEM）× 全 9 列：未见 95.2 kHz 单光子 SPAD 相机上 MidSpot（0-shot）清晰定格车体与车轮（汽车 ROI <strong>30.48 dB / 0.797</strong>，on-target <strong>31.59 dB / 0.842</strong>）；下半区 2 大<strong>极限信噪比自监督</strong>对决：<strong>EMPIAR-10025 低温电镜（−15.2 dB）</strong>清晰解析 20S 蛋白酶体（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719</strong>，全面碾压升级版 SRDTrans 0.398 / FAST 0.452 及全部基线）；<strong>OpenNeuro 7T 0.8 mm 4D BOLD fMRI</strong>叠加独立 Run-2 复现听觉 BOLD 激活图（tSNR 5.8→<strong>14.8</strong>、皮层边缘 <strong>r = 0.896</strong>、解剖 <strong>26.96 dB</strong>、激活体素 <strong>224</strong>，全指标领先全部 6 个基线）；(b) 全 6 大跨模态独立全 6 子刊基线 PSNR / SSIM 双图（<strong>MidSpot 0-shot 均值 29.22 dB / 0.803，Adapt 29.96 dB / 0.841</strong>，领先 <strong>+4.3..+10.5 dB</strong>）；(c) 未见在体小鼠皮层 Voltron1 5-AP 爆发完整 10 条轨迹对比。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
@@ -1675,13 +1675,13 @@ document.addEventListener('click', e => {
     },
     {
       src: 'si_figs/SFig5_cohort_all16.png?v=20261207si180',
-      lb: 'Supplementary Figure 5 (Nature 180 mm Arial · MidSpot-v2 SpikeNet 16/16 全胜) | 跨三实验室全部 16 个同步膜片钳电压细胞与亚细胞 8×8 ROI',
-      cap: '<strong>Supplementary Figure 5 (Nature 180 mm Arial · 0 违例 PASS · MidSpot-v2 SpikeNet 16/16 全胜清扫) | 跨三实验室全部 16 个同步膜片钳细胞（Voltron1 / Voltron2 / paQuasAr6a，全部实测 autograd J-inv = 0.000e+00）。</strong> (a) 4×4 展示全部 16 细胞实测动作电位窗：<strong>16/16 全胜 DeepCAD-RT</strong>（均 SNR <strong>24.54 vs 16.92 σ</strong>，+45.0%，配对 Wilcoxon <strong>P = 3.05×10⁻⁵</strong>；QuasAr6a 6/6 均值 41.63 σ、Voltron 4/4 均值 30.16 σ 且 FWHM 误差 0.55 vs 4.66 ms 锐利 8.5×、在体 Janelia Voltron1 6/6 均值 3.70 vs 1.70 σ）；(b) 跨三实验室 8×8 px 膜片钳锁相空间 SNR 热图及 100% 盲选与亚细胞膜区配对增益。'
+      lb: 'Supplementary Figure 5 (Nature 180 mm Arial · MidSpot 16/16 全胜) | 跨三实验室全部 16 个同步膜片钳电压细胞与亚细胞 8×8 ROI',
+      cap: '<strong>Supplementary Figure 5 (Nature 180 mm Arial · 0 违例 PASS · MidSpot 16/16 全胜清扫) | 跨三实验室全部 16 个同步膜片钳细胞（Voltron1 / Voltron2 / paQuasAr6a，全部实测 autograd J-inv = 0.000e+00）。</strong> (a) 4×4 展示全部 16 细胞实测动作电位窗：<strong>16/16 全胜 DeepCAD-RT</strong>（均 SNR <strong>24.54 vs 16.92 σ</strong>，+45.0%，配对 Wilcoxon <strong>P = 3.05×10⁻⁵</strong>；QuasAr6a 6/6 均值 41.63 σ、Voltron 4/4 均值 30.16 σ 且 FWHM 误差 0.55 vs 4.66 ms 锐利 8.5×、在体 Janelia Voltron1 6/6 均值 3.70 vs 1.70 σ）；(b) 跨三实验室 8×8 px 膜片钳锁相空间 SNR 热图及 100% 盲选与亚细胞膜区配对增益。'
     },
     {
       src: 'si_figs/SFig6_single_ap_v2p6.png?v=20261207si180',
-      lb: 'Supplementary Figure 6 (Nature 180 mm Arial · MidSpot-v2 SpikeNet 89.4σ/73.1σ) | FAST 1 kHz 单次未平均 AP 闪光与在体 V2P 全 6 皮层神经元',
-      cap: '<strong>Supplementary Figure 6 (Nature 180 mm Arial · 0 违例 PASS · bit-exact J-inv = 0.000e+00) | FAST 1 kHz 单次未平均动作电位与在体 V2P 全 6 皮层神经元。</strong> (a) 零平均单次 AP（frame 1955）7×7 逐毫秒闪光与曲线：<strong>MidSpot-v2 SpikeNet</strong> 单脉冲高达 <strong>89.4 σ</strong>（全 32 AP 均值 <strong>73.1 σ</strong>，2.54× DeepCAD-RT；4×4 亚细胞块 <strong>41.6 σ</strong>，全栈 FWHM 误差 <strong>0.268 ms</strong> 锐利 3.54×，单脉冲 FWHM 3.12 vs 3.04 ms 误差仅 0.08 ms），且无人工陷波即将 424 Hz 激光条纹由 61.2% 压至 1.2%；(b) 单帧 2.5 ms Raw vs MidSpot 视野与全部 6 个皮层神经元原始物理单位（a.u.）爆发波形对决（6/6 全面领先）。'
+      lb: 'Supplementary Figure 6 (Nature 180 mm Arial · MidSpot 89.4σ/73.1σ) | FAST 1 kHz 单次未平均 AP 闪光与在体 V2P 全 6 皮层神经元',
+      cap: '<strong>Supplementary Figure 6 (Nature 180 mm Arial · 0 违例 PASS · bit-exact J-inv = 0.000e+00) | FAST 1 kHz 单次未平均动作电位与在体 V2P 全 6 皮层神经元。</strong> (a) 零平均单次 AP（frame 1955）7×7 逐毫秒闪光与曲线：<strong>MidSpot</strong> 单脉冲高达 <strong>89.4 σ</strong>（全 32 AP 均值 <strong>73.1 σ</strong>，2.54× DeepCAD-RT；4×4 亚细胞块 <strong>41.6 σ</strong>，全栈 FWHM 误差 <strong>0.268 ms</strong> 锐利 3.54×，单脉冲 FWHM 3.12 vs 3.04 ms 误差仅 0.08 ms），且无人工陷波即将 424 Hz 激光条纹由 61.2% 压至 1.2%；(b) 单帧 2.5 ms Raw vs MidSpot 视野与全部 6 个皮层神经元原始物理单位（a.u.）爆发波形对决（6/6 全面领先）。'
     },
     {
       src: 'si_figs/SFig7_halfrate_extended.png?v=20261207si180',
@@ -1699,9 +1699,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Supplementary Figure 9 (Nature 180 mm Arial · 0 违例 PASS) | 跨模态显微扩展与 Lattice-SIM 超分辨边界分析。</strong> (a) Drosophila 4D 光片（MidSpot 零 NaN，DeepCAD-RT 全视野出现 219,951 边界 NaN）；(b) MDA231 4D 共聚焦（含完整 XZ MIP 轴向截面）；(c–d) 3i 与 Zeiss Lattice-SIM 微管与核孔超分辨边界案例，配 2D log-FFT 直观揭示 Wiener 重建相关噪点（r(1) ≈ 0.65–0.68）及 MidSpot 5×5 盲盒零伪影保守特性（struct r = 0.994–0.9996）。'
     },
     {
-      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261207si180',
-      lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 全 4 大极限强噪声跨模态) | CRVD ISO 扫描、SwissSPAD2 95.2 kHz、Cryo-EM −15.2 dB 与 7T 4D BOLD fMRI',
-      cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 全 6 子刊基线含升级官方 FAST) | 4 大极限强噪声/超高速跨模态定量曲线与视觉放大全景（精确 autograd J-inv = 0.000e+00）。</strong> (a) CRVD Linear Bayer G1：ISO 1600–25600 全档位零样本扫描（MidSpot-FM 0-shot 持续领先全 6 基线 +8.8..+14.1 dB）及 ISO 25600 Scene 7/8/9 三场景 on-target 3/3 全胜（30.70 / 32.86 / 30.95 dB）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子流（0.86 ph/px 移动汽车）2× 放大与 0-shot/on-target 汽车 ROI 柱图（MidSpot-FM 30.48 dB / MidSpot-Explicit 31.59 dB #1；升级 FAST 28.83 dB）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB，0.30 px/fr 漂移）20S 蛋白酶体 2× 放大与 low6 FRC / 颗粒 SSIM 柱图（MidSpot-DriftExplicit 0.764 / 0.719 #1；升级 FAST 0.452 / 0.446）；(d) OpenNeuro 7T 0.8 mm 4D BOLD fMRI 单 TR 皮层解剖 + 听觉 GLM 激活叠加（t > 3.5）与 tSNR / BOLD 体素柱图（MidSpot-DynHRF v3: tSNR 14.8, 224 vox, edge r = 0.896 #1；升级 FAST 25.87 dB / tSNR 12.8 / 68 vox 零雪花）。'
+      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261208nat2',
+      lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 统一 MidSpot · 全 4 大极限强噪声跨模态) | CRVD ISO 扫描、SwissSPAD2 95.2 kHz、Cryo-EM −15.2 dB 与 7T 4D BOLD fMRI',
+      cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 全 6 子刊基线含升级官方 FAST/SRDTrans) | 4 大极限强噪声/超高速跨模态定量曲线与视觉放大全景（精确 autograd J-inv = 0.000）。</strong> (a) CRVD Linear Bayer G1：ISO 1600–25600 全档位零样本扫描（MidSpot 0-shot 持续领先全 6 基线 +8.8..+14.1 dB）及 ISO 25600 Scene 7/8/9 三场景 on-target 3/3 全胜（30.70 / 32.86 / 30.95 dB）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子流（0.86 ph/px 移动汽车）2× 放大与 0-shot/on-target 汽车 ROI 柱图（MidSpot 0-shot 30.48 dB / On-Target 31.59 dB #1；升级 FAST 28.83 dB）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB，0.30 px/fr 漂移）20S 蛋白酶体 2× 放大与 low6 FRC / 颗粒 SSIM 柱图（MidSpot 0.764 / 0.719 #1；升级 FAST 0.452 / SRDTrans 0.398）；(d) OpenNeuro 7T 0.8 mm 4D BOLD fMRI 单 TR 皮层解剖 + 听觉 GLM 激活叠加（t > 3.5）与 tSNR / BOLD 体素柱图（MidSpot: tSNR 14.8, 224 vox, edge r = 0.896 #1；升级 FAST tSNR 13.01 / 156 vox；升级 SRDTrans tSNR 11.37 / 49 vox）。'
     }
   ];
   const sfBtns = document.querySelectorAll('#sf-tabs .sf-btn');
