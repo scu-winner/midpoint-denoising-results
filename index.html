@@ -1241,6 +1241,8 @@ select.ui-select {
       <span class="chip"><span class="swatch-line" style="color:var(--s3)"></span>DeepCAD-RT</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s4)"></span>SRDTrans</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s5)"></span>FAST</span>
+      <span class="chip"><span class="swatch-line" style="color:#5D8AA8"></span>DeepInterp</span>
+      <span class="chip"><span class="swatch-line" style="color:#2A9D8F"></span>DeepSeMi</span>
       <span class="chip"><span class="swatch-line" style="color:var(--raw)"></span>Raw（原始带噪）</span>
       <span class="chip"><span class="swatch-line" style="color:var(--ink)"></span>Reference（HIGH / 电生理 / Clean）</span>
     </div>
@@ -1255,7 +1257,7 @@ select.ui-select {
       </div>
       <div class="tag-row">
         <span class="badge synth">全录像自监督 · 零参考泄露</span>
-        <span class="badge">官方参数四基线同帧对齐</span>
+        <span class="badge">全 7 大 Nature 子刊基线（含 DeepSeMi）同帧对齐</span>
       </div>
     </div>
 
@@ -2161,7 +2163,7 @@ function stillsGrid(d, base) {
     h += `<div class="lab">${esc(lab)}</div>`;
     for (const k of keys) {
       h += (d.images[k] || []).includes(`${k}_${suffix}.png`)
-        ? `<img loading="lazy" src="${base}/${k}_${suffix}.png" alt="${esc(M[k].n)} ${esc(lab)}" data-lb="${esc(M[k].n + ' · ' + lab)}" class="${suffix}">`
+        ? `<img loading="lazy" src="${base}/${k}_${suffix}.png?v=20261209v9" alt="${esc(M[k].n)} ${esc(lab)}" data-lb="${esc(M[k].n + ' · ' + lab)}" class="${suffix}">`
         : '<div></div>';
     }
   }
@@ -2309,8 +2311,8 @@ function renderCell(sec, d) {
       </div>
     </div>
     <div class="curtain-stage"><div class="curtain-wrap pixelated">
-      <img class="c-base" src="${base}/${defaultRight}_frame.png" alt="Right comparison">
-      <img class="c-top" src="${base}/raw_frame.png" alt="Left comparison">
+      <img class="c-base" src="${base}/${defaultRight}_frame.png?v=20261209v9" alt="Right comparison">
+      <img class="c-top" src="${base}/raw_frame.png?v=20261209v9" alt="Left comparison">
       <div class="curtain-divider"></div>
       <div class="curtain-knob">↔</div>
       <span class="curtain-tag left">${esc(M.raw.n)}</span>
@@ -2329,7 +2331,7 @@ function renderCell(sec, d) {
         <button type="button" data-rate="2" aria-pressed="false">2×</button>
       </div>
     </div>
-    <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${d.video.width}" height="${d.video.height}" src="${base}/video.mp4"></video></div>
+    <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${d.video.width}" height="${d.video.height}" src="${base}/video.mp4?v=20261209v9"></video></div>
     <p class="caption" style="color:#9aa4b6">各面板按自身 0.5–99.8 百分位独立映射。${d.kind === 'voltage' ? '片段取电生理 spike 最密集的 400 帧。' : ''}</p>
   </div>` : '';
 
@@ -2383,8 +2385,8 @@ function renderCell(sec, d) {
   const syncCurtain = () => {
     const lk = cBox.querySelector('.c-left-sel').value;
     const rk = cBox.querySelector('.c-right-sel').value;
-    cWrap.querySelector('.c-top').src = `${base}/${lk}_${curMode}.png`;
-    cWrap.querySelector('.c-base').src = `${base}/${rk}_${curMode}.png`;
+    cWrap.querySelector('.c-top').src = `${base}/${lk}_${curMode}.png?v=20261209v9`;
+    cWrap.querySelector('.c-base').src = `${base}/${rk}_${curMode}.png?v=20261209v9`;
     cWrap.querySelector('.curtain-tag.left').textContent = M[lk].n;
     cWrap.querySelector('.curtain-tag.right').textContent = M[rk].n;
   };
@@ -2511,7 +2513,7 @@ function renderCrossScale(items) {
               <button type="button" data-rate="1" aria-pressed="true">1×</button>
             </div>
           </div>
-          <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${it.video.width}" height="${it.video.height}" src="${base}/video.mp4"></video></div>
+          <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${it.video.width}" height="${it.video.height}" src="${base}/video.mp4?v=20261209v9"></video></div>
           <p class="caption" style="color:#9aa4b6">左：${esc(it.panel_labels[0])} ｜ 中：${esc(it.panel_labels[1])} ｜ 右：${esc(it.panel_labels[2])}。</p>
         </div>
       </div>
@@ -2632,7 +2634,7 @@ async function main() {
   const sum = await (await fetch('summary.json')).json();
   const ids = Object.keys(sum);
   const data = {};
-  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch {} }));
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261209v9`)).json(); } catch {} }));
 
   const host = $('#sections'), jump = $('#jump');
   let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 4 官方参数基线（SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
@@ -2699,7 +2701,7 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261209v7')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261209v9')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
@@ -2749,8 +2751,8 @@ async function main() {
           </div>
         </div>
         <div class="curtain-stage"><div class="curtain-wrap">
-          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261209v7" alt="${esc(ALL_M_LAB[defR] || defR)}">
-          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261209v7" alt="${esc(ALL_M_LAB[defL] || defL)}">
+          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261209v9" alt="${esc(ALL_M_LAB[defR] || defR)}">
+          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261209v9" alt="${esc(ALL_M_LAB[defL] || defL)}">
           <div class="curtain-divider"></div>
           <div class="curtain-knob">↔</div>
           <span class="curtain-tag left">${esc(ALL_M_LAB[defL] || defL)}</span>
@@ -2763,7 +2765,7 @@ async function main() {
           const isO = k === 'ours';
           const lb = `${ds.name} | ${ALL_M_LAB[k] || k}`;
           return `<div style="text-align:center;">
-            <img src="all_ds/${ds.id}_${k}.png?v=20261209v7" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
+            <img src="all_ds/${ds.id}_${k}.png?v=20261209v9" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
                  style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:zoom-in; border:${isO ? '1.8px solid #C85549' : '1px solid rgba(128,136,144,.28)'}; display:block;" />
             <div style="font-size:.74rem; margin-top:4px; color:${isO ? '#C85549' : 'var(--ink-2)'}; font-weight:${isO ? '700' : '500'};">${esc(ALL_M_LAB[k] || k)}</div>
           </div>`;
@@ -2846,8 +2848,8 @@ async function main() {
       const syncExt = () => {
         const lk = cBox.querySelector('.ext-l-sel').value;
         const rk = cBox.querySelector('.ext-r-sel').value;
-        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261209v7`;
-        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261209v7`;
+        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261209v9`;
+        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261209v9`;
         cWrap.querySelector('.curtain-tag.left').textContent = ALL_M_LAB[lk] || lk;
         cWrap.querySelector('.curtain-tag.right').textContent = ALL_M_LAB[rk] || rk;
       };
