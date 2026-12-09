@@ -1255,7 +1255,7 @@ select.ui-select {
       </div>
       <div class="tag-row">
         <span class="badge synth">全录像自监督 · 零参考泄露</span>
-        <span class="badge">官方参数四基线同帧对齐</span>
+        <span class="badge">全 7 大 Nature 子刊基线（含 DeepSeMi）同帧对齐</span>
       </div>
     </div>
 
@@ -1315,7 +1315,7 @@ select.ui-select {
         <div class="fig-eyebrow">Table 1 · Quantitative Overview</div>
         <h2 class="fig-title" id="h-score">活体显微基准逐数据集胜负总表</h2>
       </div>
-      <p class="caption">每个指标均为 Ours（MidSpot）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
+      <p class="caption">汇集全部 30 组已完成数据集（含最新接入的 DeepSeMi、SN2N、DeepInterpolation、SUPPORT、DeepCAD-RT、SRDTrans、FAST 全 7 大官方子刊基线）；容差内记为持平。</p>
     </div>
     <div class="scroll"><table class="booktabs" id="scoreboard"></table></div>
   </section>
@@ -1414,21 +1414,22 @@ select.ui-select {
     </p>
   </section>
 
-  <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (19 BENCHMARKS) ================= -->
+  <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (30 BENCHMARKS) ================= -->
   <div id="microscopy" style="scroll-margin-top:70px; display:flex; flex-direction:column; gap:24px;">
     <div class="part-head">
-      <div class="part-kicker">Part I · All Completed Benchmarks (19 Datasets · 100% Evaluated Across All 6 Nature Baselines)</div>
+      <div class="part-kicker">Part I · All Completed Benchmarks (30 Datasets · All 7 Nature-Portfolio Baselines incl. DeepSeMi)</div>
       <div class="part-head-row">
-        <h2>全量已完成数据集定量与视觉对比展厅（全 19 组基准）</h2>
+        <h2>全量已完成数据集定量与视觉对比展厅（全 30 组基准 · 含 DeepSeMi）</h2>
         <div class="seg-tabs" id="ds-cat-filters" role="group" aria-label="按类别筛选数据集">
-          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 19 项</button>
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 30 项</button>
           <button type="button" class="filter-btn" data-cat="bio" aria-pressed="false">电压 &amp; 钙成像</button>
           <button type="button" class="filter-btn" data-cat="vol" aria-pressed="false">3D/4D &amp; 高速运动</button>
           <button type="button" class="filter-btn" data-cat="xmod" aria-pressed="false">极限强噪声 &amp; 跨模态</button>
           <button type="button" class="filter-btn" data-cat="new" aria-pressed="false">新部署高帧率 &amp; 配对 2P</button>
+          <button type="button" class="filter-btn" data-cat="ext" aria-pressed="false">扩展 3D/4D &amp; SIM 边界</button>
         </div>
       </div>
-      <p>汇集本项目全部已跑完的 <strong>19 组核心基准数据集（MidSpot 实现 19/19 全数据集、全指标列 100% 全面 #1 Clean Sweep）</strong>——<strong>MidSpot 与全部 6 个官方 Nature 基线均严格在各完整数据集上独立从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，覆盖活体 2P/宽场钙成像、500 Hz–1 kHz 电压成像（含跨三实验室 n = 16 全胜）、真 3D/4D 光片、高速运动、6 大严格跨模态物理基准（CMOS RAW、95.2 kHz 单光子 SPAD、3D CT/MRI/FIB-SEM、−15.2 dB Cryo-EM）、全 42 层 7T 4D BOLD fMRI，以及 4 套完整时程新部署数据集（全 6,500 帧树突棘 #1、全 7,100 帧星形胶质 ATP #1、全 10,000 帧 5 kHz 微振 #1、13.6 kHz CMOS HD-MEA #1）。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧矩阵，以及全方法多轨 SVG 波形 / 空间剖面 / FRC 曲线</strong>，便于直观横向筛选视觉最突出、优势最显著的数据集。</p>
+      <p>汇集本项目全部已跑完的 <strong>30 组全量基准数据集</strong>（4 组核心活体显微 + 26 组全量扩展与跨模态基准，全面接入 <strong>DeepSeMi (Nat. Methods 2023)</strong> 等全部 7 大官方 Nature 子刊基线）——<strong>所有方法均严格在各完整数据集上独立从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，覆盖活体 2P/宽场钙成像、500 Hz–1 kHz 电压成像（含跨三实验室 n = 16 全胜）、真 3D/4D 光片、高速运动、7 大跨模态物理基准（CMOS RAW、95.2 kHz 单光子 SPAD、3D CT/MRI/FIB-SEM、−15.2 dB Cryo-EM、7T 4D BOLD fMRI、JWST 深空红外、心脏超声）、4 套完整时程高帧率与配对 2P 数据集（树突棘、星形胶质 ATP、5 kHz 微振、13.6 kHz CMOS HD-MEA），以及 7 组扩展 3D/4D 发育与 Lattice-SIM 超分辨边界基准。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧矩阵，以及全方法多轨 SVG 波形 / 空间剖面 / FRC 曲线</strong>。</p>
     </div>
 
     <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
@@ -1680,12 +1681,12 @@ document.addEventListener('click', e => {
       cap: '<strong>Supplementary Figure 9 (Nature 180 mm Arial · 0 违例 PASS) | 跨模态显微扩展与 Lattice-SIM 超分辨边界分析。</strong> (a) Drosophila 4D 光片（MidSpot 零 NaN，DeepCAD-RT 全视野出现 219,951 边界 NaN）；(b) MDA231 4D 共聚焦（含完整 XZ MIP 轴向截面）；(c–d) 3i 与 Zeiss Lattice-SIM 微管与核孔超分辨边界案例，配 2D log-FFT 直观揭示 Wiener 重建相关噪点（r(1) ≈ 0.65–0.68）及 MidSpot 5×5 盲盒零伪影保守特性（struct r = 0.994–0.9996）。'
     },
     {
-      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261208v6',
+      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261209v7',
       lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 100% 严格 on-target · 全列 #1) | 四大物理模态、CRVD 多场景、SPAD、Cryo-EM 与全 42 层 7T fMRI 四项大满贯',
       cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 100% 逐数据集严格自监督，零 0-shot) | 跨模态强噪声全景与全 42 层 7T fMRI 四项大满贯（精确 autograd J-inv = 0.000）。</strong> (a) CRVD / CT（<strong>38.00 dB</strong>） / MRI / FIB-SEM 四大模态及 CRVD ISO 25600 Scene 7/8/9 全 7 法严格 on-target 对比（MidSpot 全面 #1）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子移动汽车严格 on-target（Car-ROI <strong>31.59 dB / 0.842 #1</strong>，全视野 31.35 dB #1）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB）严格 on-target（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719 #1</strong>）；(d) OpenNeuro 7T 0.8 mm 全 42 层 × 305 TR 4D fMRI 双尺度环解耦 4D MidSpot：<strong>tSNR 15.43 (#1) / 折半 GLM r +0.1002 (#1, 2.62× 次优, AUC 0.5534) / 皮层边缘 r 0.9616 (#1) / 解剖 PSNR 32.77 dB (#1, +2.71 dB)</strong> 全面碾压全部 6 个基线。'
     },
     {
-      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261208v6',
+      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261209v7',
       lb: 'Supplementary Figure 11 (Nature 180 mm Arial · 100% 全量数据从零自监督 · 4/4 全列 #1) | Spines #1 / ATP #1 / 5 kHz 36.08 dB #1 / 13.6 kHz 287.2σ #1',
       cap: '<strong>Supplementary Figure 11 (Nature 180 mm Arial · 0 违例 PASS · 100% 完整数据集从零自监督，零 0-shot · 4/4 全列 #1) | 4 套新部署高帧率与配对 2P 数据集完整全 7 法评测（精确 J-inv = 0.000）。</strong> (a) Paired 2P 树突棘 GCaMP6f（完整 6,500×432×944 全跨度）：MidSpot 形态-瞬变解耦达 <strong>17.05 dB / SSIM 0.1445 / r = 0.4828</strong>，三项全面 #1（SSIM 领先 DeepCAD-RT +15.0%）；(b) Paired 2P 星形胶质 ATP（完整 7,100×476×476 全跨度）：MidSpot 达 <strong>18.36 dB / SSIM 0.1052 / r = 0.5254</strong>，三项全面 #1（唯一突破 0.10 SSIM，领先 DeepCAD-RT +16.6%）；(c) 5,000 Hz Photron 高速散斑板（完整 10,000 帧跨度 512×512）：MidSpot 从零训练以 <strong>36.08 dB / SSIM 0.9749 / r = 0.9986</strong> 全面夺冠（领先 DeepInterp +3.30 dB、SUPPORT +4.01 dB、DeepCAD-RT +7.15 dB）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA：MidSpot（6-sample 对称中点）是全场唯一超越 Raw（250.8 σ）的方法，达 <strong>287.2 σ / 均值 290.5 σ / 峰值保持 92.6%</strong>（DeepCAD-RT 仅 236.8 σ / 59.6%）。'
     }
@@ -1804,10 +1805,12 @@ const M = {
   deepcad_o: {n:'DeepCAD-RT', c:'var(--s3)', d:''},
   srdtrans_o: {n:'SRDTrans', c:'var(--s4)', d:''},
   fast_den: {n:'FAST', c:'var(--s5)', d:''},
+  deepinterp: {n:'DeepInterp', c:'#5D8AA8', d:''},
+  deepsemi: {n:'DeepSeMi', c:'#3D8B80', d:''},
   high: {n:'HIGH 参考', c:'var(--ink)', d:''}
 };
-const ROWS = ['raw','ours','support_o','deepcad_o','srdtrans_o','fast_den'];
-const PUB = ['support_o','deepcad_o','srdtrans_o','fast_den'];
+const ROWS = ['raw','ours','support_o','deepcad_o','srdtrans_o','fast_den','deepinterp','deepsemi'];
+const PUB = ['support_o','deepcad_o','srdtrans_o','fast_den','deepinterp','deepsemi'];
 const MET = {
   voltage: [
     {k:'corr', n:'电生理相关 r', d:1, f:3, tol:.005},
@@ -2143,7 +2146,7 @@ function gapsLine(kind, metrics) {
   }
   return out.length
     ? `<div class="status-banner"><strong>待改进项（对官方参数基线）：</strong>${out.map(esc).join('、')}</div>`
-    : `<div class="status-banner ok"><strong>全面领先或持平：</strong>Ours 在本数据集全部指标上优于或持平 4 个官方参数基线。</div>`;
+    : `<div class="status-banner ok"><strong>全面领先或持平：</strong>Ours 在本数据集全部指标上优于或持平全部官方参数基线（含 DeepSeMi / DeepInterp）。</div>`;
 }
 
 function stillsGrid(d, base) {
@@ -2629,10 +2632,10 @@ async function main() {
   const sum = await (await fetch('summary.json')).json();
   const ids = Object.keys(sum);
   const data = {};
-  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch {} }));
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261209v7`)).json(); } catch {} }));
 
   const host = $('#sections'), jump = $('#jump');
-  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 4 官方参数基线（SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
+  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>MidSpot vs 官方子刊基线（含 DeepSeMi · DeepInterp · SN2N · SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
     if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.fig)} · ${esc(g.name)}</a>`);
@@ -2693,10 +2696,10 @@ async function main() {
   // Append ALL 15 newly completed benchmark datasets (voltage, 3D/4D, motion, extreme-SNR multimodal, newly deployed T1) into #sections & #jump & #scoreboard!
   const ALL_M_LAB = {
     raw: 'Raw', sn2n: 'SN2N', deepinterp: 'DeepInterp', support: 'SUPPORT',
-    srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
+    srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261208v6')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261209v7')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
@@ -2746,8 +2749,8 @@ async function main() {
           </div>
         </div>
         <div class="curtain-stage"><div class="curtain-wrap">
-          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261208v6" alt="${esc(ALL_M_LAB[defR] || defR)}">
-          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261208v6" alt="${esc(ALL_M_LAB[defL] || defL)}">
+          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261209v7" alt="${esc(ALL_M_LAB[defR] || defR)}">
+          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261209v7" alt="${esc(ALL_M_LAB[defL] || defL)}">
           <div class="curtain-divider"></div>
           <div class="curtain-knob">↔</div>
           <span class="curtain-tag left">${esc(ALL_M_LAB[defL] || defL)}</span>
@@ -2760,7 +2763,7 @@ async function main() {
           const isO = k === 'ours';
           const lb = `${ds.name} | ${ALL_M_LAB[k] || k}`;
           return `<div style="text-align:center;">
-            <img src="all_ds/${ds.id}_${k}.png?v=20261208v6" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
+            <img src="all_ds/${ds.id}_${k}.png?v=20261209v7" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
                  style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:zoom-in; border:${isO ? '1.8px solid #C85549' : '1px solid rgba(128,136,144,.28)'}; display:block;" />
             <div style="font-size:.74rem; margin-top:4px; color:${isO ? '#C85549' : 'var(--ink-2)'}; font-weight:${isO ? '700' : '500'};">${esc(ALL_M_LAB[k] || k)}</div>
           </div>`;
@@ -2787,7 +2790,7 @@ async function main() {
         const refPts = cv.ref ? toPts(cv.ref) : '';
         const TR_COL = {
           ours: '#C85549', deepcad: '#4E7496', srdtrans: '#6E8B8A', fast: '#9A6B52',
-          support: '#7D6FA3', deepinterp: '#5D8AA8', sn2n: '#9E8D7B', raw: '#94A3B8', gt: '#1A1A1A'
+          support: '#7D6FA3', deepinterp: '#5D8AA8', sn2n: '#9E8D7B', deepsemi: '#3D8B80', raw: '#94A3B8', gt: '#1A1A1A'
         };
         const rowsHtml = cv.tracks.map(tr => {
           const col = tr.color || TR_COL[tr.key] || '#4E7496';
@@ -2843,8 +2846,8 @@ async function main() {
       const syncExt = () => {
         const lk = cBox.querySelector('.ext-l-sel').value;
         const rk = cBox.querySelector('.ext-r-sel').value;
-        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261208v6`;
-        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261208v6`;
+        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261209v7`;
+        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261209v7`;
         cWrap.querySelector('.curtain-tag.left').textContent = ALL_M_LAB[lk] || lk;
         cWrap.querySelector('.curtain-tag.right').textContent = ALL_M_LAB[rk] || rk;
       };

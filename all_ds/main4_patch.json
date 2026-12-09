@@ -1,0 +1,166 @@
+{
+  "ot": {
+    "raw": {
+      "rmse": 284.23,
+      "psnr": 5.062,
+      "ssim": -0.0164,
+      "temporal_corr": -0.0079,
+      "mean_psnr": 19.02,
+      "mean_ssim": 0.4654
+    },
+    "deepsemi": {
+      "rmse": 84.86,
+      "psnr": 15.562,
+      "ssim": 0.0647,
+      "temporal_corr": 0.0089,
+      "mean_psnr": 11.64,
+      "mean_ssim": 0.7305,
+      "sec": 309.9
+    },
+    "srdtrans": {
+      "rmse": 76.41,
+      "psnr": 16.473,
+      "ssim": 0.0749,
+      "temporal_corr": 0.0289,
+      "mean_psnr": 13.3,
+      "mean_ssim": 0.647,
+      "sec": 287.3
+    },
+    "fast": {
+      "rmse": 71.73,
+      "psnr": 17.022,
+      "ssim": 0.0766,
+      "temporal_corr": 0.023,
+      "mean_psnr": 20.02,
+      "mean_ssim": 0.6408,
+      "sec": 161.0
+    },
+    "deepinterp": {
+      "rmse": 75.11,
+      "psnr": 16.622,
+      "ssim": 0.0813,
+      "temporal_corr": 0.0238,
+      "mean_psnr": 14.45,
+      "mean_ssim": 0.6974,
+      "sec": 299.8
+    }
+  },
+  "v2p": {
+    "raw": {
+      "temporal_noise": 168.617,
+      "bg_sd": 456.619
+    },
+    "deepsemi": {
+      "temporal_noise": 4.805,
+      "bg_sd": 13.684,
+      "sec": 451.6
+    },
+    "srdtrans": {
+      "temporal_noise": 2.749,
+      "bg_sd": 4.587,
+      "sec": 318.8
+    },
+    "fast": {
+      "temporal_noise": 7.796,
+      "bg_sd": 18.82,
+      "sec": 166.8
+    },
+    "deepinterp": {
+      "temporal_noise": 9.216,
+      "bg_sd": 20.186,
+      "sec": 330.6
+    }
+  },
+  "fast": {
+    "raw": {
+      "corr": 0.9211,
+      "spike_snr": 13.88,
+      "fwhm_err_ms": 1.03,
+      "peak_lag_ms": 0.0,
+      "recall_at_fp1": 1.0,
+      "n_spikes": 32
+    },
+    "deepsemi": {
+      "corr": 0.1336,
+      "spike_snr": 1.56,
+      "fwhm_err_ms": 6.179,
+      "peak_lag_ms": 3.09,
+      "recall_at_fp1": 0.0,
+      "n_spikes": 32,
+      "sec": 496.6
+    },
+    "srdtrans": {
+      "corr": 0.8566,
+      "spike_snr": 10.39,
+      "fwhm_err_ms": 2.06,
+      "peak_lag_ms": 1.03,
+      "recall_at_fp1": 1.0,
+      "n_spikes": 32,
+      "sec": 412.4
+    },
+    "fast": {
+      "corr": 0.8369,
+      "spike_snr": 18.82,
+      "fwhm_err_ms": 4.12,
+      "peak_lag_ms": 0.0,
+      "recall_at_fp1": 1.0,
+      "n_spikes": 32,
+      "sec": 325.5
+    },
+    "deepinterp": {
+      "corr": 0.858,
+      "spike_snr": 21.3,
+      "fwhm_err_ms": 4.12,
+      "peak_lag_ms": 2.06,
+      "recall_at_fp1": 1.0,
+      "n_spikes": 32,
+      "sec": 400.1
+    }
+  },
+  "neutrophil": {
+    "raw": {
+      "rmse": 452.42,
+      "psnr": 10.106,
+      "ssim": 0.0244,
+      "temporal_corr": 0.1172,
+      "mean_psnr": 29.4,
+      "mean_ssim": 0.77
+    },
+    "deepsemi": {
+      "rmse": 153.21,
+      "psnr": 19.511,
+      "ssim": 0.2313,
+      "temporal_corr": 0.3777,
+      "mean_psnr": 22.89,
+      "mean_ssim": 0.8763,
+      "sec": 301.3
+    },
+    "srdtrans": {
+      "rmse": 167.76,
+      "psnr": 18.723,
+      "ssim": 0.1934,
+      "temporal_corr": 0.3652,
+      "mean_psnr": 19.33,
+      "mean_ssim": 0.7577,
+      "sec": 220.6
+    },
+    "fast": {
+      "rmse": 142.85,
+      "psnr": 20.119,
+      "ssim": 0.2287,
+      "temporal_corr": 0.3545,
+      "mean_psnr": 29.95,
+      "mean_ssim": 0.8877,
+      "sec": 162.6
+    },
+    "deepinterp": {
+      "rmse": 153.9,
+      "psnr": 19.472,
+      "ssim": 0.2181,
+      "temporal_corr": 0.3301,
+      "mean_psnr": 22.47,
+      "mean_ssim": 0.8417,
+      "sec": 319.1
+    }
+  }
+}
