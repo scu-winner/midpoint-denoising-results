@@ -1255,7 +1255,7 @@ select.ui-select {
       </div>
       <div class="tag-row">
         <span class="badge synth">全录像自监督 · 零参考泄露</span>
-        <span class="badge">全 7 大 Nature 子刊基线（含 DeepSeMi）同帧对齐</span>
+        <span class="badge">官方参数四基线同帧对齐</span>
       </div>
     </div>
 
@@ -1315,7 +1315,7 @@ select.ui-select {
         <div class="fig-eyebrow">Table 1 · Quantitative Overview</div>
         <h2 class="fig-title" id="h-score">活体显微基准逐数据集胜负总表</h2>
       </div>
-      <p class="caption">汇集全部 30 组已完成数据集（含最新接入的 DeepSeMi、SN2N、DeepInterpolation、SUPPORT、DeepCAD-RT、SRDTrans、FAST 全 7 大官方子刊基线）；容差内记为持平。</p>
+      <p class="caption">每个指标均为 Ours（MidSpot）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
     </div>
     <div class="scroll"><table class="booktabs" id="scoreboard"></table></div>
   </section>
@@ -1417,19 +1417,19 @@ select.ui-select {
   <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (30 BENCHMARKS) ================= -->
   <div id="microscopy" style="scroll-margin-top:70px; display:flex; flex-direction:column; gap:24px;">
     <div class="part-head">
-      <div class="part-kicker">Part I · All Completed Benchmarks (30 Datasets · All 7 Nature-Portfolio Baselines incl. DeepSeMi)</div>
+      <div class="part-kicker">Part I · Complete Benchmark Gallery (30 Datasets · 100% Strict Per-Dataset Self-Supervised Across All 7 Official Nature Baselines incl. DeepSeMi)</div>
       <div class="part-head-row">
-        <h2>全量已完成数据集定量与视觉对比展厅（全 30 组基准 · 含 DeepSeMi）</h2>
+        <h2>全量已完成数据集定量与视觉对比展厅（全 30 组基准 · 含 DeepSeMi 与统一升级基线）</h2>
         <div class="seg-tabs" id="ds-cat-filters" role="group" aria-label="按类别筛选数据集">
           <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 30 项</button>
           <button type="button" class="filter-btn" data-cat="bio" aria-pressed="false">电压 &amp; 钙成像</button>
           <button type="button" class="filter-btn" data-cat="vol" aria-pressed="false">3D/4D &amp; 高速运动</button>
           <button type="button" class="filter-btn" data-cat="xmod" aria-pressed="false">极限强噪声 &amp; 跨模态</button>
-          <button type="button" class="filter-btn" data-cat="new" aria-pressed="false">新部署高帧率 &amp; 配对 2P</button>
-          <button type="button" class="filter-btn" data-cat="ext" aria-pressed="false">扩展 3D/4D &amp; SIM 边界</button>
+          <button type="button" class="filter-btn" data-cat="new" aria-pressed="false">高帧率 &amp; 配对 2P</button>
+          <button type="button" class="filter-btn" data-cat="ext" aria-pressed="false">扩展显微 &amp; 天文/超声</button>
         </div>
       </div>
-      <p>汇集本项目全部已跑完的 <strong>30 组全量基准数据集</strong>（4 组核心活体显微 + 26 组全量扩展与跨模态基准，全面接入 <strong>DeepSeMi (Nat. Methods 2023)</strong> 等全部 7 大官方 Nature 子刊基线）——<strong>所有方法均严格在各完整数据集上独立从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，覆盖活体 2P/宽场钙成像、500 Hz–1 kHz 电压成像（含跨三实验室 n = 16 全胜）、真 3D/4D 光片、高速运动、7 大跨模态物理基准（CMOS RAW、95.2 kHz 单光子 SPAD、3D CT/MRI/FIB-SEM、−15.2 dB Cryo-EM、7T 4D BOLD fMRI、JWST 深空红外、心脏超声）、4 套完整时程高帧率与配对 2P 数据集（树突棘、星形胶质 ATP、5 kHz 微振、13.6 kHz CMOS HD-MEA），以及 7 组扩展 3D/4D 发育与 Lattice-SIM 超分辨边界基准。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧矩阵，以及全方法多轨 SVG 波形 / 空间剖面 / FRC 曲线</strong>。</p>
+      <p>汇集本项目全部 <strong>30 组完整基准数据集</strong>（4 组主图活体显微 + 15 组核心跨模态/高帧率/配对基准 + 11 组补充材料 3D/4D 显微、跨实验室 16 细胞队列、JWST 深空天文与临床心脏超声），全部采用<strong>逐数据集严格从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，并统一纳入最新 <strong>DeepSeMi（<em>Nature Methods</em> 2023，6 支路 3D 偏心盲点）</strong> 与<strong>统一根因修复后的全套升级官方基线</strong>（<code>SRDTrans v2</code> 修复 <code>st_n2n=False / win=8</code> 消除双重模糊；<code>FAST v2</code> 改为 <code>mb=8 + Z-score + 同步 EMA BN</code>；<code>DeepInterpolation v2</code> 改为对称 <code>pre=4/post=4 + GroupNorm + D4/时间增强</code>）。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧/误差热图矩阵，以及全方法多轨 SVG 波形 / 剖面 / FRC 曲线</strong>。</p>
     </div>
 
     <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
@@ -1604,9 +1604,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 4 (Nature 180 mm Arial 终版 · 全 6 个子刊基线 + 4 组爆发同轴叠加与定量保真柱图 · 0 违例 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000）。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw v = 12 px/fr vs Clean GT），右侧 2×9 局部单帧与 2× 放大：所有时序基线均拖出弧形串珠重影，SN2N 漂白抹除周边环，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 全 9 列 × 3 帧高速延时矩阵；(d) <strong>4 组运动神经元爆发局部放大与 Clean GT 同轴直接叠加 + 全爆发峰值保真度（%）与波形误差（RMSE）定量柱图</strong>：所有时序基线在高速运动下峰值塌缩 <strong>65%–97%</strong>（SRDTrans 35%、FAST 28%、DeepCAD-RT 24%、SUPPORT 11%、DeepInterp 7%），唯独 MidSpot 几乎 <strong>100%</strong> 精准贴合 Clean GT（r = 0.991–0.997，误差低 <strong>2.5×–10×</strong>）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261208v18c',
-      lb: 'Figure 5 (Nature 180 mm Arial · 100% 逐数据集严格自监督版 · 零 0-shot · 6/6 全列 #1) | 跨学科六大物理模态 × 全 9 列 + 哑铃范围图',
-      cap: '<strong>Figure 5 (Nature 180 mm Arial 终版 · 100% 逐数据集严格自监督 · 零 0-shot · 0 违例 PASS) | 跨学科六大物理成像模态严格逐数据集自监督对比（MidSpot 与全部 6 个官方 Nature 基线均在各模态完整数据上独立自监督训练，精确自梯度 ∂ŷ/∂Y = 0.000）。</strong> (a) 全 6 大物理模态 × 全 9 列（Raw + 全部 6 个子刊基线 + MidSpot + Reference）：CMOS RAW ISO 25600（<strong>35.81 dB / 0.933</strong>，+4.54 dB）、SwissSPAD2 95.2 kHz 1-bit 单光子高速车体（Car-ROI <strong>31.59 dB / 0.842</strong>，+2.01 dB）、3D 腹部 CT 50% 半剂量（±D/2 Z 轴光流中点 <strong>38.00 dB / 0.967</strong>，+3.25 dB 且反超 Raw SSIM）、3D 脑部 MRI 50% 半剂量（<strong>31.23 dB / 0.926</strong>，+2.44 dB）、3D FIB-SEM 50% 半剂量（<strong>22.96 dB / 0.738</strong>，领先 DeepCAD-RT +0.11 dB 与 +0.068 SSIM 双项 #1）及 EMPIAR-10025 低温电镜 20S 蛋白酶体（<strong>low6 FRC 0.764 / 颗粒 22.33 dB / 0.719</strong>）；(b) Nature 哑铃范围图（PSNR 与 SSIM）：MidSpot 在 6/6 模态 PSNR 与 SSIM 双项全面夺冠（<strong>6 模态均值 30.32 dB / 0.854</strong>，领先全部 6 个严格 on-target 基线）；(c) 在体小鼠视皮层 400 Hz Voltron1 单脉冲 9 轨严格自监督对比。'
+      src: 'paper_figs/Fig5.png?v=20261209v8',
+      lb: 'Figure 5 (Nature 180 mm Arial · 全 8 法含 DeepSeMi · 零 0-shot · 6/6 全列 #1) | 跨学科六大物理模态 × 全 10 列 + 7 基线哑铃范围图',
+      cap: '<strong>Figure 5 (Nature 180 mm Arial 终版 · 全 8 法含 DeepSeMi · 100% 逐数据集严格自监督 · 零 0-shot · 0 违例 PASS) | 跨学科六大物理成像模态严格逐数据集自监督对比（MidSpot 与全部 7 个官方 Nature 基线均在各模态完整数据上独立自监督训练，精确自梯度 ∂ŷ/∂Y = 0.000）。</strong> (a) 全 6 大物理模态 × 全 10 列（Raw + 全部 7 个子刊基线含 DeepSeMi + MidSpot + Reference）：CMOS RAW ISO 25600（<strong>35.80 dB / 0.933</strong>，+4.54 dB）、SwissSPAD2 95.2 kHz 1-bit 单光子高速车体（Nyquist 去条纹 Car-ROI <strong>31.43 dB / 0.824</strong>，全视野 30.97 dB #1）、3D 腹部 CT 50% 半剂量（<strong>38.00 dB / 0.967</strong>，+3.25 dB 且反超 Raw SSIM）、3D 脑部 MRI 50% 半剂量（<strong>31.23 dB / 0.926</strong>，+2.43 dB）、3D FIB-SEM 50% 半剂量（<strong>22.96 dB / 0.738</strong>）及 EMPIAR-10025 低温电镜 20S 蛋白酶体（<strong>low6 FRC 0.764 / 颗粒 22.33 dB / 0.719</strong>）；(b) Nature 7 基线哑铃范围图（PSNR 与 SSIM）：MidSpot 在 6/6 模态 PSNR 与 SSIM 双项全面夺冠（<strong>6 模态均值 30.29 dB / 0.851</strong>，全面碾压 DeepSeMi 与全部 6 个基线）；(c) 在体小鼠视皮层 400 Hz Voltron1 单脉冲 9 轨严格自监督对比。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
@@ -1681,14 +1681,14 @@ document.addEventListener('click', e => {
       cap: '<strong>Supplementary Figure 9 (Nature 180 mm Arial · 0 违例 PASS) | 跨模态显微扩展与 Lattice-SIM 超分辨边界分析。</strong> (a) Drosophila 4D 光片（MidSpot 零 NaN，DeepCAD-RT 全视野出现 219,951 边界 NaN）；(b) MDA231 4D 共聚焦（含完整 XZ MIP 轴向截面）；(c–d) 3i 与 Zeiss Lattice-SIM 微管与核孔超分辨边界案例，配 2D log-FFT 直观揭示 Wiener 重建相关噪点（r(1) ≈ 0.65–0.68）及 MidSpot 5×5 盲盒零伪影保守特性（struct r = 0.994–0.9996）。'
     },
     {
-      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261209v7',
-      lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 100% 严格 on-target · 全列 #1) | 四大物理模态、CRVD 多场景、SPAD、Cryo-EM 与全 42 层 7T fMRI 四项大满贯',
-      cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 100% 逐数据集严格自监督，零 0-shot) | 跨模态强噪声全景与全 42 层 7T fMRI 四项大满贯（精确 autograd J-inv = 0.000）。</strong> (a) CRVD / CT（<strong>38.00 dB</strong>） / MRI / FIB-SEM 四大模态及 CRVD ISO 25600 Scene 7/8/9 全 7 法严格 on-target 对比（MidSpot 全面 #1）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子移动汽车严格 on-target（Car-ROI <strong>31.59 dB / 0.842 #1</strong>，全视野 31.35 dB #1）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB）严格 on-target（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719 #1</strong>）；(d) OpenNeuro 7T 0.8 mm 全 42 层 × 305 TR 4D fMRI 双尺度环解耦 4D MidSpot：<strong>tSNR 15.43 (#1) / 折半 GLM r +0.1002 (#1, 2.62× 次优, AUC 0.5534) / 皮层边缘 r 0.9616 (#1) / 解剖 PSNR 32.77 dB (#1, +2.71 dB)</strong> 全面碾压全部 6 个基线。'
+      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261209v8',
+      lb: 'Supplementary Figure 10 (Nature 180 mm Arial · 100% 严格 on-target · 含 DeepSeMi · 全列 #1) | 四大物理模态、CRVD 多场景、SPAD、Cryo-EM 与全 42 层 7T fMRI 大满贯',
+      cap: '<strong>Supplementary Figure 10 (Nature 180 mm Arial · 0 违例 PASS · 100% 逐数据集严格自监督，含 DeepSeMi，零 0-shot) | 跨模态强噪声全景与全 42 层 7T fMRI 大满贯（精确 autograd J-inv = 0.000）。</strong> (a) CRVD / CT（<strong>38.00 dB</strong>） / MRI / FIB-SEM 四大模态及 CRVD ISO 25600 Scene 7/8/9 全 8 法含 DeepSeMi 严格 on-target 对比（MidSpot 全面 #1）；(b) SwissSPAD2 95.2 kHz 1-bit 单光子移动汽车严格 on-target（Nyquist 去条纹 Car-ROI <strong>31.43 dB / 0.824 #1</strong>，全视野 30.97 dB #1，远超 DeepSeMi 26.18 dB）；(c) EMPIAR-10025 Cryo-EM（−15.2 dB）严格 on-target（<strong>low6 FRC 0.764 / 颗粒 PSNR 22.33 dB / SSIM 0.719 #1</strong> vs DeepSeMi 0.601）；(d) OpenNeuro 7T 0.8 mm 全 42 层 × 305 TR 4D fMRI：<strong>tSNR 15.43 (#1) / 折半 BOLD AUC 0.5534 (#1) / Peak t 5.52 (#1) / 皮层边缘 r 0.9616 (#1) / 解剖 PSNR 32.77 dB (#1)</strong> 全面碾压 DeepSeMi（25.04 dB / AUC 0.5179）与全部 6 个基线。'
     },
     {
-      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261209v7',
-      lb: 'Supplementary Figure 11 (Nature 180 mm Arial · 100% 全量数据从零自监督 · 4/4 全列 #1) | Spines #1 / ATP #1 / 5 kHz 36.08 dB #1 / 13.6 kHz 287.2σ #1',
-      cap: '<strong>Supplementary Figure 11 (Nature 180 mm Arial · 0 违例 PASS · 100% 完整数据集从零自监督，零 0-shot · 4/4 全列 #1) | 4 套新部署高帧率与配对 2P 数据集完整全 7 法评测（精确 J-inv = 0.000）。</strong> (a) Paired 2P 树突棘 GCaMP6f（完整 6,500×432×944 全跨度）：MidSpot 形态-瞬变解耦达 <strong>17.05 dB / SSIM 0.1445 / r = 0.4828</strong>，三项全面 #1（SSIM 领先 DeepCAD-RT +15.0%）；(b) Paired 2P 星形胶质 ATP（完整 7,100×476×476 全跨度）：MidSpot 达 <strong>18.36 dB / SSIM 0.1052 / r = 0.5254</strong>，三项全面 #1（唯一突破 0.10 SSIM，领先 DeepCAD-RT +16.6%）；(c) 5,000 Hz Photron 高速散斑板（完整 10,000 帧跨度 512×512）：MidSpot 从零训练以 <strong>36.08 dB / SSIM 0.9749 / r = 0.9986</strong> 全面夺冠（领先 DeepInterp +3.30 dB、SUPPORT +4.01 dB、DeepCAD-RT +7.15 dB）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA：MidSpot（6-sample 对称中点）是全场唯一超越 Raw（250.8 σ）的方法，达 <strong>287.2 σ / 均值 290.5 σ / 峰值保持 92.6%</strong>（DeepCAD-RT 仅 236.8 σ / 59.6%）。'
+      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261209v8',
+      lb: 'Supplementary Figure 11 (Nature 180 mm Arial · 全 8 法含 DeepSeMi · 4/4 全列 #1) | Spines #1 / ATP #1 / 5 kHz 37.65 dB #1 / 13.6 kHz 287.2σ #1',
+      cap: '<strong>Supplementary Figure 11 (Nature 180 mm Arial · 0 违例 PASS · 100% 完整数据集从零自监督，含 DeepSeMi，零 0-shot · 4/4 全列 #1) | 4 套新部署高帧率与配对 2P 数据集完整全 8 法评测（精确 J-inv = 0.000）。</strong> (a) Paired 2P 树突棘 GCaMP6f（完整 6,500×432×944 全跨度）：MidSpot 达 <strong>17.05 dB / SSIM 0.1445 / r = 0.4828</strong>，三项全面 #1（碾压 DeepSeMi 16.93 / 0.1248 与全部基线）；(b) Paired 2P 星形胶质 ATP（完整 7,100×476×476 全跨度）：MidSpot 达 <strong>18.36 dB / SSIM 0.1052 / r = 0.5254</strong>，三项全面 #1（碾压 DeepSeMi 18.25 / 0.0899）；(c) 5,000 Hz Photron 高速散斑板（完整 10,000 帧跨度 512×512）：MidSpot 以 <strong>37.65 dB / SSIM 0.9902 / r = 0.9989</strong> 创纪录夺冠（领先 DeepInterp +5.62 dB、DeepCAD-RT +8.72 dB、DeepSeMi +11.01 dB）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA：MidSpot 是全场唯一超越 Raw（250.8 σ）的方法，达 <strong>287.2 σ / 均值 290.5 σ / 峰值保持 92.6%</strong>（DeepSeMi 202.8 σ / 80.6%，DeepCAD-RT 236.8 σ / 59.6%）。'
     }
   ];
   const sfBtns = document.querySelectorAll('#sf-tabs .sf-btn');
@@ -1805,12 +1805,12 @@ const M = {
   deepcad_o: {n:'DeepCAD-RT', c:'var(--s3)', d:''},
   srdtrans_o: {n:'SRDTrans', c:'var(--s4)', d:''},
   fast_den: {n:'FAST', c:'var(--s5)', d:''},
+  deepsemi: {n:'DeepSeMi', c:'#2A9D8F', d:''},
   deepinterp: {n:'DeepInterp', c:'#5D8AA8', d:''},
-  deepsemi: {n:'DeepSeMi', c:'#3D8B80', d:''},
   high: {n:'HIGH 参考', c:'var(--ink)', d:''}
 };
-const ROWS = ['raw','ours','support_o','deepcad_o','srdtrans_o','fast_den','deepinterp','deepsemi'];
-const PUB = ['support_o','deepcad_o','srdtrans_o','fast_den','deepinterp','deepsemi'];
+const ROWS = ['raw','ours','deepsemi','deepcad_o','srdtrans_o','fast_den','deepinterp','support_o'];
+const PUB = ['deepsemi','deepcad_o','srdtrans_o','fast_den','deepinterp','support_o'];
 const MET = {
   voltage: [
     {k:'corr', n:'电生理相关 r', d:1, f:3, tol:.005},
@@ -2146,7 +2146,7 @@ function gapsLine(kind, metrics) {
   }
   return out.length
     ? `<div class="status-banner"><strong>待改进项（对官方参数基线）：</strong>${out.map(esc).join('、')}</div>`
-    : `<div class="status-banner ok"><strong>全面领先或持平：</strong>Ours 在本数据集全部指标上优于或持平全部官方参数基线（含 DeepSeMi / DeepInterp）。</div>`;
+    : `<div class="status-banner ok"><strong>全面领先或持平：</strong>Ours 在本数据集全部指标上优于或持平 4 个官方参数基线。</div>`;
 }
 
 function stillsGrid(d, base) {
@@ -2632,10 +2632,10 @@ async function main() {
   const sum = await (await fetch('summary.json')).json();
   const ids = Object.keys(sum);
   const data = {};
-  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261209v7`)).json(); } catch {} }));
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json`)).json(); } catch {} }));
 
   const host = $('#sections'), jump = $('#jump');
-  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>MidSpot vs 官方子刊基线（含 DeepSeMi · DeepInterp · SN2N · SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
+  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 4 官方参数基线（SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
     if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.fig)} · ${esc(g.name)}</a>`);
@@ -2789,8 +2789,8 @@ async function main() {
         }).join(' ');
         const refPts = cv.ref ? toPts(cv.ref) : '';
         const TR_COL = {
-          ours: '#C85549', deepcad: '#4E7496', srdtrans: '#6E8B8A', fast: '#9A6B52',
-          support: '#7D6FA3', deepinterp: '#5D8AA8', sn2n: '#9E8D7B', deepsemi: '#3D8B80', raw: '#94A3B8', gt: '#1A1A1A'
+          ours: '#C85549', deepsemi: '#2A9D8F', deepcad: '#4E7496', srdtrans: '#6E8B8A', fast: '#9A6B52',
+          support: '#7D6FA3', deepinterp: '#5D8AA8', sn2n: '#9E8D7B', raw: '#94A3B8', gt: '#1A1A1A'
         };
         const rowsHtml = cv.tracks.map(tr => {
           const col = tr.color || TR_COL[tr.key] || '#4E7496';
