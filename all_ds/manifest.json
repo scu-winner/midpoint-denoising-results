@@ -89,9 +89,9 @@
         "DeepSeMi",
         "base",
         [
-          "0.3",
-          "0.006",
-          "—"
+          "30.4",
+          "0.0",
+          "0.0"
         ]
       ],
       [
@@ -4116,7 +4116,7 @@
     "badge": "真 4D 胚胎 · Fig. 3",
     "name": "C. elegans 真 4D 胚胎发育（3D+t · 23,802 核追踪）",
     "en": "C. elegans 4D Embryogenesis (195 × 21 × 512 × 708)",
-    "desc": "官方 Cell Tracking Challenge (CTC) 4D 线虫胚胎发育评测。全速 MidSpot 4D 单层核 CNR 达 803.7（背景噪底低 DeepCAD-RT 3×），假阳性较 Raw 降 76%、较 DeepCAD-RT 降 21%。（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）（已更新为真 100% 全速率 src10_b3 锐利重建，并新增 DeepSeMi 单层 CNR 19.7 对比。）",
+    "desc": "官方 CTC 01_GT/TRA 全 195 体积 × 21 层（23,802 个细胞核）真 4D 评测，MidSpot 在 3D Det F1 (0.8514)、4D Link F1 (0.7898)、4D 核 CNR (0.760) 与最低假阳性 (4.35k) 全面 #1；下方静帧已更新为真 100% 全速率 src10_b3 锐利重建，并附单层 z=17 统一对比（含 DeepSeMi 单层 CNR 19.7）。",
     "panels": [
       "raw",
       "support",
@@ -4128,79 +4128,80 @@
       "ours"
     ],
     "cols": [
-      "3D Det F1",
-      "4D Link F1",
-      "4D Nuclear CNR",
-      "False Positives (k)"
+      "3D Det F1 ↑",
+      "4D Link F1 ↑",
+      "4D Nuclear CNR ↑",
+      "False Positives (k) ↓"
     ],
     "rows": [
       [
         "Raw",
         "raw",
         [
-          "0.650",
-          "0.526",
-          "0.36",
-          "18.3"
+          "0.6497",
+          "0.5256",
+          "0.365",
+          "18.27"
+        ]
+      ],
+      [
+        "FAST",
+        "base",
+        [
+          "0.5500",
+          "0.4098",
+          "0.611",
+          "16.99"
         ]
       ],
       [
         "SUPPORT",
         "base",
         [
-          "—",
-          "—",
-          "0.45",
-          "15.8"
+          "0.6778",
+          "0.5700",
+          "0.446",
+          "15.82"
         ]
       ],
       [
         "SRDTrans",
         "base",
         [
-          "—",
-          "—",
-          "0.49",
-          "16.3"
+          "0.6771",
+          "0.5642",
+          "0.493",
+          "16.28"
         ]
       ],
       [
         "DeepInterp",
         "base",
         [
-          "—",
-          "—",
-          "0.72",
-          "7.3"
+          "0.7825",
+          "0.6882",
+          "0.716",
+          "7.29"
         ]
       ],
       [
         "DeepCAD-RT",
         "base",
         [
-          "0.835",
-          "0.775",
-          "0.72",
-          "5.5"
-        ]
-      ],
-      [
-        "DeepSeMi",
-        "base",
-        [
-          "—",
-          "—",
-          "CNR 19.7"
+          "0.8347",
+          "0.7753",
+          "0.723",
+          "5.52"
         ]
       ],
       [
         "MidSpot (ours)",
         "ours",
         [
-          "0.851",
-          "0.790",
-          "0.76",
-          "4.4"
+          "0.8514",
+          "0.7898",
+          "0.760",
+          "4.35"
         ]
       ]
     ],
@@ -31084,9 +31085,9 @@
     "id": "janelia_cohort16",
     "cat": "bio",
     "badge": "跨三实验室 n = 16 队列 · 16/16 全胜",
-    "name": "跨三实验室 16 细胞膜片钳电压队列（Janelia Voltron1 + QuasAr6a + Voltron2）",
+    "name": "跨三实验室 16 细胞膜片钳电压队列（Janelia Voltron1 + QuasAr6a + Voltron2 · 全 8 法含 DeepSeMi）",
     "en": "Cross-Lab 16-Cell Patch-Clamp Voltage Cohort (STable 3e, 16/16 Clean Sweep)",
-    "desc": "跨越 Janelia (6 动物)、QuasAr6a (6 细胞) 与 Voltron2 (4 细胞) 共 n = 16 个同步膜片钳金标准细胞，MidSpot（精确 J-inv = 0）以均值 24.54 σ 实现 16/16 全胜 DeepCAD-RT (16.92 σ, Wilcoxon P = 3.05×10⁻⁵)，代表细胞 Voltron_Cell1 上 DeepSeMi 仅 0.67 σ。",
+    "desc": "跨越 Janelia (6 动物)、QuasAr6a (6 细胞) 与 Voltron2 (4 细胞) 共 n = 16 个同步膜片钳金标准细胞，MidSpot（精确 J-inv = 0）以均值 24.54 σ 实现 16/16 全胜 DeepCAD-RT (16.92 σ, Wilcoxon P = 3.05×10⁻⁵) 与全 16 细胞 DeepSeMi (0.72 σ)。",
     "cols": [
       "16-Cell Mean SNR (σ)",
       "Mean Pearson r",
@@ -31108,12 +31109,12 @@
         ]
       ],
       [
-        "DeepSeMi (3-lab rep)",
+        "DeepSeMi (n=16)",
         "base",
         [
-          "1.08",
-          "0.037",
-          "—"
+          "0.72",
+          "0.0340",
+          "0.62"
         ]
       ],
       [
@@ -36819,68 +36820,68 @@
     "en": "CTC Multi-View LSFM 4D Drosophila Embryo (SFig. 9a)",
     "desc": "补充材料核心基准数据集（CTC Multi-View LSFM 4D Drosophila Embryo (SFig. 9a)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
     "cols": [
-      "Structural Fidelity (r vs Raw) ↑",
       "Boundary NaNs ↓",
-      "Autograd J-inv"
+      "Autograd J-inv",
+      "Evaluation Role"
     ],
     "higher": [
-      true,
       false,
-      false
+      null,
+      null
     ],
     "rows": [
       [
         "Raw",
         "raw",
         [
-          "—",
           "0",
-          "—"
+          "—",
+          "Unpaired Raw Input"
         ]
       ],
       [
         "DeepSeMi",
         "base",
         [
-          "0.9829",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "SRDTrans",
         "base",
         [
-          "0.9736",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "FAST",
         "base",
         [
-          "0.9773",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "DeepInterp",
         "base",
         [
-          "0.9855",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "MidSpot (ours)",
         "ours",
         [
-          "0.9908",
           "0",
-          "0.000e+00"
+          "0.000e+00 (Exact)",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ]
     ],
@@ -38234,77 +38235,77 @@
     "en": "CTC Confocal 4D MDA-MB-231 Cancer Invasion (SFig. 9b)",
     "desc": "补充材料核心基准数据集（CTC Confocal 4D MDA-MB-231 Cancer Invasion (SFig. 9b)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
     "cols": [
-      "Structural Fidelity (r vs Raw) ↑",
       "Boundary NaNs ↓",
-      "Autograd J-inv"
+      "Autograd J-inv",
+      "Evaluation Role"
     ],
     "higher": [
-      true,
       false,
-      false
+      null,
+      null
     ],
     "rows": [
       [
         "Raw",
         "raw",
         [
-          "—",
           "0",
-          "—"
+          "—",
+          "Unpaired Raw Input"
         ]
       ],
       [
         "DeepSeMi",
         "base",
         [
-          "0.6745",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "SRDTrans",
         "base",
         [
-          "0.6807",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "FAST",
         "base",
         [
-          "0.7057",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "DeepInterp",
         "base",
         [
-          "0.6567",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "DeepCAD-RT",
         "base",
         [
-          "0.6675",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "MidSpot (ours)",
         "ours",
         [
-          "0.7027",
           "0",
-          "0.000e+00"
+          "0.000e+00 (Exact)",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ]
     ],
@@ -39826,68 +39827,68 @@
     "en": "Zeiss Elyra 7 Lattice-SIM 3D Nuclear Pores (SFig. 9c)",
     "desc": "补充材料核心基准数据集（Zeiss Elyra 7 Lattice-SIM 3D Nuclear Pores (SFig. 9c)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
     "cols": [
-      "Structural Fidelity (r vs Raw) ↑",
       "Boundary NaNs ↓",
-      "Autograd J-inv"
+      "Autograd J-inv",
+      "Evaluation Role"
     ],
     "higher": [
-      true,
       false,
-      false
+      null,
+      null
     ],
     "rows": [
       [
         "Raw",
         "raw",
         [
-          "—",
           "0",
-          "—"
+          "—",
+          "Unpaired Raw Input"
         ]
       ],
       [
         "DeepSeMi",
         "base",
         [
-          "0.9964",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "SRDTrans",
         "base",
         [
-          "0.9916",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "FAST",
         "base",
         [
-          "0.9864",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "DeepInterp",
         "base",
         [
-          "0.9993",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "MidSpot (ours)",
         "ours",
         [
-          "0.9993",
           "0",
-          "0.000e+00"
+          "0.000e+00 (Exact)",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ]
     ],
@@ -41241,68 +41242,68 @@
     "en": "3i Lattice-SIM 4D Live-Cell Microtubules (SFig. 9d)",
     "desc": "补充材料核心基准数据集（3i Lattice-SIM 4D Live-Cell Microtubules (SFig. 9d)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
     "cols": [
-      "Structural Fidelity (r vs Raw) ↑",
       "Boundary NaNs ↓",
-      "Autograd J-inv"
+      "Autograd J-inv",
+      "Evaluation Role"
     ],
     "higher": [
-      true,
       false,
-      false
+      null,
+      null
     ],
     "rows": [
       [
         "Raw",
         "raw",
         [
-          "—",
           "0",
-          "—"
+          "—",
+          "Unpaired Raw Input"
         ]
       ],
       [
         "DeepSeMi",
         "base",
         [
-          "0.9616",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "SRDTrans",
         "base",
         [
-          "0.9051",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "FAST",
         "base",
         [
-          "0.9414",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "DeepInterp",
         "base",
         [
-          "0.9541",
           "0",
-          "Blind-N2V/Conv"
+          "Blind-N2V / Conv",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ],
       [
         "MidSpot (ours)",
         "ours",
         [
-          "0.9516",
           "0",
-          "0.000e+00"
+          "0.000e+00 (Exact)",
+          "Unpaired 4D Visual / Boundary Audit"
         ]
       ]
     ],

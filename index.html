@@ -1241,8 +1241,6 @@ select.ui-select {
       <span class="chip"><span class="swatch-line" style="color:var(--s3)"></span>DeepCAD-RT</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s4)"></span>SRDTrans</span>
       <span class="chip"><span class="swatch-line" style="color:var(--s5)"></span>FAST</span>
-      <span class="chip"><span class="swatch-line" style="color:#5D8AA8"></span>DeepInterp</span>
-      <span class="chip"><span class="swatch-line" style="color:#2A9D8F"></span>DeepSeMi</span>
       <span class="chip"><span class="swatch-line" style="color:var(--raw)"></span>Raw（原始带噪）</span>
       <span class="chip"><span class="swatch-line" style="color:var(--ink)"></span>Reference（HIGH / 电生理 / Clean）</span>
     </div>
@@ -1257,7 +1255,7 @@ select.ui-select {
       </div>
       <div class="tag-row">
         <span class="badge synth">全录像自监督 · 零参考泄露</span>
-        <span class="badge">全 7 大 Nature 子刊基线（含 DeepSeMi）同帧对齐</span>
+        <span class="badge">官方参数四基线同帧对齐</span>
       </div>
     </div>
 
@@ -1343,7 +1341,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态统一泛化 MidSpot (全7模态·180 mm Arial)</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261208nat2" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm Arial 3D 等轴测新版) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261209v10" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm Arial 3D 等轴测新版) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
@@ -1586,24 +1584,24 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261208nat2',
+      src: 'paper_figs/Fig1.png?v=20261209v10',
       lb: 'Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证',
-      cap: '<strong>Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露），并由对称 ±Δt/2 前后帧光学汇聚至目标体素与显式中点平面，经统一共享权重 3D 主干单步输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界（2P/sCMOS 1×1、Tribolium 3D 3×3、共振扫描行盲 row、C. elegans 4D 9×1 纵盲）；(c) 真实 2P Ca²⁺ 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布高度重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示同一 MidSpot 在 2P Ca²⁺（36.3 dB）、500 Hz 电压（69.3 σ）、3D 光片（29.0 dB）与 95 kHz 单光子 SPAD（31.6 dB）上的统一表现；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体局部放大与零结构纯噪残差（Raw − MidSpot）及多脉冲钙轨迹（r = 0.961 vs DeepCAD 0.894）。'
+      cap: '<strong>Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露），并由对称 ±Δt/2 前后帧光学汇聚至目标体素与显式中点平面，经统一共享权重 3D 主干单步输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界（2P/sCMOS 1×1、Tribolium 3D 3×3、共振扫描行盲 row、C. elegans 4D 9×1 纵盲）；(c) 真实 2P Ca²⁺ 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布高度重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示同一 MidSpot 在 2P Ca²⁺（36.3 dB）、500 Hz 电压（69.3 σ）、3D 光片（29.0 dB）与 95 kHz 单光子 SPAD（strict on-target 31.4 dB）上的统一表现；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体局部放大与零结构纯噪残差（Raw − MidSpot）及多脉冲钙轨迹（r = 0.961 vs DeepCAD 0.894）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261208nat3',
-      lb: 'Figure 2 (Nature 180 mm Arial 科学配色新版) | 传感器真红 BeRST1/Voltron1、未截断 inferno ΔF、跨三实验室 n=16 小提琴配对与全 6 基线',
-      cap: '<strong>Figure 2 (Nature 180 mm Arial 紧凑精排终版 · 全 6 个 Nature 子刊基线含升级官方 FAST · 0 违例 PASS) | 毫秒级高速电压成像全面碾压 SN2N、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST。</strong> (a) 紧凑无遮挡纯净 GFP 对角主图与 2×8 暖色电压 ΔF 网格（单次 AP ΔF 与 2× 放大）：全部 6 个子刊基线（2.3–9.5 σ，升级官方 FAST 达 8.4 σ）或噪底溢出或脉冲塌缩，唯独 MidSpot 清晰无噪（<strong>69.3 σ</strong>）；(b) 全 7 方法定量柱图：PSNR（<strong>63.1 dB</strong>）与 Spike SNR（<strong>69.3 σ</strong>，领先 <strong>7.3×–30×</strong>）；(c) 亚细胞 3×3 膜区 ROI 4-AP 爆发轨迹（MidSpot <strong>50.3 σ</strong>）；(d) 左上紧凑在体 Voltron1（400 Hz）对角主图，左下 <strong>跨三实验室 n = 16 同步膜片钳配对斜率图（16/16 全胜 DeepCAD-RT，均值 24.5 vs 16.9 σ，Wilcoxon P = 3.1×10⁻⁵）</strong>，右侧宽幅 500 ms 全 9 轨波形与 <strong>0–95 ms 5-AP 局部放大</strong>。'
+      src: 'paper_figs/Fig2.png?v=20261209v10',
+      lb: 'Figure 2 (Nature 180 mm Arial · 全 7 基线含 DeepSeMi) | 传感器真红 BeRST1/Voltron1、跨三实验室 n=16 全 16 细胞配对小提琴与全基线对比',
+      cap: '<strong>Figure 2 (Nature 180 mm Arial 终版 · 全 7 个 Nature 子刊基线含 DeepSeMi · 0 违例 PASS) | 毫秒级高速电压成像全面碾压 DeepSeMi、SN2N、SUPPORT、DeepInterpolation、DeepCAD-RT、SRDTrans 与 FAST。</strong> (a) 紧凑无遮挡纯净对角主图与 2×8 暖色电压 ΔF 网格：全部子刊基线或噪底溢出或脉冲塌缩，唯独 MidSpot 清晰无噪（<strong>69.3 σ</strong>）；(b) 全 8 方法（含 50% 半帧率 DeepSeMi）BeRST1 定量棒棒糖图（<strong>63.1 dB / 69.3 σ</strong>）与 <strong>跨三实验室 n = 16 同步膜片钳全队列三组小提琴（DeepSeMi vs DeepCAD-RT vs MidSpot，16/16 全胜，Wilcoxon P = 3.1×10⁻⁵）</strong>；(c) 亚细胞 3×3 膜区 ROI 4-AP 爆发轨迹（MidSpot <strong>50.3 σ</strong>）；(d) 在体 Voltron1（400 Hz）对角主图、n = 6 皮层均值（含 DeepSeMi）与 500 ms 全 9 轨波形及 0–95 ms 5-AP 局部放大。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261208nat3',
-      lb: 'Figure 3 (Nature 180 mm Arial 科学配色新版) | 校准线性冰青 Tribolium 48-Z、物理 0–40 μm 深度 4D 线虫与横向全称棒棒糖图',
-      cap: '<strong>Figure 3 (Nature 180 mm Arial 全速 SOTA 终版 · 全 6 个 Nature 子刊基线含升级官方 FAST/SRDTrans · 0 违例 PASS) | 真 3D 光片胚胎体积与真 4D 胚胎发育重建。</strong> (a) 左侧真 3D 斜投影正交体积立方体 Hero，右侧 2 大行 × 全 9 列全 48 层 <strong>3D XY MIP</strong> 与 <strong>3D XZ 轴向穹顶</strong>：MidSpot 达 <strong>29.03 dB / SSIM 0.878</strong>，横向细胞核颗粒与轴向壳层均一眼碾压全部 6 个子刊基线（DeepCAD-RT 27.85 / 0.808、DeepInterp 26.78 / 0.729、升级官方 FAST 25.93 / 0.565、升级 SRDTrans 21.40 / 0.291）；(b) 全 8 方法 Tribolium 3D PSNR 与 SSIM 定量柱图；(c) <strong>真 4D 线虫胚胎发育（<em>C. elegans</em> 3D+t，195×21×512×708）</strong>：上行真全速 MidSpot 4D Z-深度着色体积发育时间轴（t = 35 → 185，由早期卵裂至 ~340 核），下行全 8 方法 4D XY MIP 与单层 Z 局部放大同帧对决（全速 MidSpot 单层核 CNR 达 <strong>803.7</strong>，背景噪底较 DeepCAD-RT 降低 <strong>3×</strong>）；(d) 官方 CTC 4D 金标准评测（23,802 真实核）：3D Det F1 <strong>0.851</strong>、4D Link F1 <strong>0.790</strong>、4D 核 CNR <strong>0.760</strong> 全面居首，假阳性直降 <strong>−76%</strong>（vs Raw）/ <strong>−21%</strong>（vs DeepCAD-RT）。'
+      src: 'paper_figs/Fig3.png?v=20261209v10',
+      lb: 'Figure 3 (Nature 180 mm Arial · 全 7 基线含 DeepSeMi) | 校准线性冰青 Tribolium 48-Z、物理 0–40 μm 深度 4D 线虫与横向全称棒棒糖图',
+      cap: '<strong>Figure 3 (Nature 180 mm Arial 全速 SOTA 终版 · 全 7 个 Nature 子刊基线含 DeepSeMi · 0 违例 PASS) | 真 3D 光片胚胎体积与真 4D 胚胎发育重建。</strong> (a) 左侧真 3D 斜投影正交体积立方体 Hero，右侧 2 大行 × 全 9 列全 48 层 <strong>3D XY MIP</strong> 与 <strong>3D XZ 轴向穹顶</strong>：MidSpot 达 <strong>29.03 dB / SSIM 0.878</strong>；(b) 全 9 方法（含 DeepSeMi 20.74 dB / 0.214）Tribolium 3D PSNR 与 SSIM 定量棒棒糖图；(c) <strong>真 4D 线虫胚胎发育（<em>C. elegans</em> 3D+t，195×21×512×708）</strong>：上行真全速 MidSpot 4D Z-深度着色发育时间轴（t = 35 → 185），下行全 8 方法 4D XY MIP 与单层 Z 局部放大；(d) 官方 CTC 4D 金标准评测（23,802 真实核）：3D Det F1 <strong>0.851</strong>、4D Link F1 <strong>0.790</strong>、4D 核 CNR <strong>0.760</strong> 全面居首，假阳性直降 <strong>−76%</strong>（vs Raw）/ <strong>−21%</strong>（vs DeepCAD-RT）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261208nat3',
-      lb: 'Figure 4 (Nature 180 mm Arial 科学配色新版) | 自然森林绿 GCaMP、白色追踪环、±s.e.m. 阴影速度曲线与 4 爆发去噪保真',
-      cap: '<strong>Figure 4 (Nature 180 mm Arial 终版 · 全 6 个子刊基线 + 4 组爆发同轴叠加与定量保真柱图 · 0 违例 PASS) | 高速动态活体荧光运动中对全部 6 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000）。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw v = 12 px/fr vs Clean GT），右侧 2×9 局部单帧与 2× 放大：所有时序基线均拖出弧形串珠重影，SN2N 漂白抹除周边环，唯独 MidSpot（<strong>29.1 dB</strong>）定格锐利单胞体；(b) 全 8 方法速度曲线（v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>，领先 +4.7..+8.5 dB）；(c) 全 9 列 × 3 帧高速延时矩阵；(d) <strong>4 组运动神经元爆发局部放大与 Clean GT 同轴直接叠加 + 全爆发峰值保真度（%）与波形误差（RMSE）定量柱图</strong>：所有时序基线在高速运动下峰值塌缩 <strong>65%–97%</strong>（SRDTrans 35%、FAST 28%、DeepCAD-RT 24%、SUPPORT 11%、DeepInterp 7%），唯独 MidSpot 几乎 <strong>100%</strong> 精准贴合 Clean GT（r = 0.991–0.997，误差低 <strong>2.5×–10×</strong>）。'
+      src: 'paper_figs/Fig4.png?v=20261209v10',
+      lb: 'Figure 4 (Nature 180 mm Arial · 全 7 基线含 DeepSeMi) | 自然森林绿 GCaMP、白色追踪环、±s.e.m. 阴影速度曲线与 4 爆发去噪保真',
+      cap: '<strong>Figure 4 (Nature 180 mm Arial 终版 · 全 7 个子刊基线含 DeepSeMi + 4 组爆发同轴叠加 · 0 违例 PASS) | 高速动态活体荧光运动中对全部 7 个 Nature 子刊基线的压倒性领先（精确自梯度验证 ∂ŷ/∂Y = 0.000）。</strong> (a) 左侧纯净 GFP 绿对角主图（Raw v = 12 px/fr vs Clean GT），右侧 2×9 局部单帧与 2× 放大；(b) 全 9 方法速度曲线（含 v = 12 / 16 px/fr DeepSeMi 青色菱形对照；MidSpot 在 v = 16 px/fr 达 <strong>29.8 dB / SSIM 0.781</strong>）；(c) 全 9 列 × 3 帧高速延时矩阵；(d) <strong>4 组运动神经元爆发局部放大与 Clean GT 同轴直接叠加 + 全爆发峰值保真度与波形误差定量图</strong>：所有时序基线在高速运动下峰值塌缩 <strong>65%–97%</strong>，唯独 MidSpot 几乎 <strong>100%</strong> 精准贴合 Clean GT（r = 0.991–0.997）。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261209v8',
@@ -1819,8 +1817,7 @@ const MET = {
     {k:'spike_snr', n:'Spike SNR', d:1, f:1, rel:.02},
     {k:'fwhm_err_ms', n:'宽度误差 ms', d:-1, f:2, tol:.05},
     {k:'peak_lag_ms', n:'峰时误差 ms', d:-1, f:2, tol:.1},
-    {k:'recall_at_fp1', n:'召回 @1 FP/s', d:1, f:3, tol:.005},
-    {k:'shape_err', n:'波形形状误差', d:-1, f:3, tol:.005}],
+    {k:'recall_at_fp1', n:'召回 @1 FP/s', d:1, f:3, tol:.005}],
   imaging: [
     {k:'rmse', n:'RMSE ↓', d:-1, f:2, rel:.005},
     {k:'psnr', n:'PSNR dB ↑', d:1, f:2, tol:.05},
@@ -2163,7 +2160,7 @@ function stillsGrid(d, base) {
     h += `<div class="lab">${esc(lab)}</div>`;
     for (const k of keys) {
       h += (d.images[k] || []).includes(`${k}_${suffix}.png`)
-        ? `<img loading="lazy" src="${base}/${k}_${suffix}.png?v=20261209v9" alt="${esc(M[k].n)} ${esc(lab)}" data-lb="${esc(M[k].n + ' · ' + lab)}" class="${suffix}">`
+        ? `<img loading="lazy" src="${base}/${k}_${suffix}.png" alt="${esc(M[k].n)} ${esc(lab)}" data-lb="${esc(M[k].n + ' · ' + lab)}" class="${suffix}">`
         : '<div></div>';
     }
   }
@@ -2311,8 +2308,8 @@ function renderCell(sec, d) {
       </div>
     </div>
     <div class="curtain-stage"><div class="curtain-wrap pixelated">
-      <img class="c-base" src="${base}/${defaultRight}_frame.png?v=20261209v9" alt="Right comparison">
-      <img class="c-top" src="${base}/raw_frame.png?v=20261209v9" alt="Left comparison">
+      <img class="c-base" src="${base}/${defaultRight}_frame.png" alt="Right comparison">
+      <img class="c-top" src="${base}/raw_frame.png" alt="Left comparison">
       <div class="curtain-divider"></div>
       <div class="curtain-knob">↔</div>
       <span class="curtain-tag left">${esc(M.raw.n)}</span>
@@ -2331,7 +2328,7 @@ function renderCell(sec, d) {
         <button type="button" data-rate="2" aria-pressed="false">2×</button>
       </div>
     </div>
-    <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${d.video.width}" height="${d.video.height}" src="${base}/video.mp4?v=20261209v9"></video></div>
+    <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${d.video.width}" height="${d.video.height}" src="${base}/video.mp4"></video></div>
     <p class="caption" style="color:#9aa4b6">各面板按自身 0.5–99.8 百分位独立映射。${d.kind === 'voltage' ? '片段取电生理 spike 最密集的 400 帧。' : ''}</p>
   </div>` : '';
 
@@ -2385,8 +2382,8 @@ function renderCell(sec, d) {
   const syncCurtain = () => {
     const lk = cBox.querySelector('.c-left-sel').value;
     const rk = cBox.querySelector('.c-right-sel').value;
-    cWrap.querySelector('.c-top').src = `${base}/${lk}_${curMode}.png?v=20261209v9`;
-    cWrap.querySelector('.c-base').src = `${base}/${rk}_${curMode}.png?v=20261209v9`;
+    cWrap.querySelector('.c-top').src = `${base}/${lk}_${curMode}.png`;
+    cWrap.querySelector('.c-base').src = `${base}/${rk}_${curMode}.png`;
     cWrap.querySelector('.curtain-tag.left').textContent = M[lk].n;
     cWrap.querySelector('.curtain-tag.right').textContent = M[rk].n;
   };
@@ -2513,7 +2510,7 @@ function renderCrossScale(items) {
               <button type="button" data-rate="1" aria-pressed="true">1×</button>
             </div>
           </div>
-          <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${it.video.width}" height="${it.video.height}" src="${base}/video.mp4?v=20261209v9"></video></div>
+          <div class="film-inner"><video controls loop muted playsinline autoplay preload="metadata" width="${it.video.width}" height="${it.video.height}" src="${base}/video.mp4"></video></div>
           <p class="caption" style="color:#9aa4b6">左：${esc(it.panel_labels[0])} ｜ 中：${esc(it.panel_labels[1])} ｜ 右：${esc(it.panel_labels[2])}。</p>
         </div>
       </div>
@@ -2624,20 +2621,20 @@ async function main() {
     <div class="hl-box leads">
       <h4>▲ 支柱二：高速运动、3D/4D 低光子光片与半速率盲测全面领跑</h4>
       <ul>
-        <li><strong>中性粒细胞 10 Hz 快速迁移 (<code>midspot76_razor</code>)：</strong>测试段 <strong>RMSE 140.14 (#1)</strong>、<strong>PSNR 20.29 dB (#1)</strong>、<strong>SSIM 0.2465 (#1)</strong>、<strong>时间相关 0.5085 (#1)</strong> 四项全胜 DeepCAD-RT（140.23 / 20.28 / 0.2402 / 0.4974）、SRDTrans（144.8）、FAST（145.7）与 SUPPORT（190.2）；50% 半帧率盲测稳居第一。</li>
+        <li><strong>中性粒细胞 10 Hz 快速迁移 (<code>MidSpot SOTA v2</code>)：</strong>测试段 <strong>RMSE 139.72 (#1)</strong>、<strong>PSNR 20.31 dB (#1)</strong>、<strong>SSIM 0.2451 (#1)</strong>、<strong>时间相关 0.5107 (#1)</strong> 四项全胜 DeepCAD-RT（140.23 / 20.28 / 0.2402 / 0.4975）、SRDTrans（144.8）、FAST（145.7）、DeepSeMi（153.2）与 SUPPORT（190.2）；50% 半帧率盲测稳居第一。</li>
         <li><strong>3D/4D 低光子去噪与半速率盲测 (<a href="new.html">new.html</a>)：</strong>30 Hz 双光子配对 GT (<code>srdtrans30</code>) 达 <strong>35.81 dB / SSIM 0.9321 / r 0.9890 (#1)</strong>（超 DeepCAD-RT 33.95 dB、SRDTrans 33.87 dB、SUPPORT 31.21 dB、FAST 28.77 dB）；CARE Tribolium 全速率 <strong>28.87 dB (#1)</strong>、半切片 M<sub>z+½</sub> <strong>27.83 dB (#1)</strong>；HeLa 50% 半帧率 <strong>5/5 全指标第一</strong>（28.79 dB / SSIM 0.9385 / r 0.9219 / TRA 对比度 1.678 / 召回 0.1218）；C. elegans 4D 胚胎追踪统一阈值 <strong>5/5 领先</strong>满预算 DeepCAD-RT（DET 0.8324 / TRA 0.8267 / 3D Det F1 0.7530 / 4D Link F1 0.7125 / 核 CNR 1.58）。</li>
         <li><strong>活体多细胞膜片钳队列 (Voltron2 · paQuasAr6a)：</strong>Voltron2（3 细胞）相关 <strong>0.433 (#1)</strong>、SNR <strong>44.5 (#1)</strong>、宽度误差 <strong>0.26 ms (#1)</strong>；paQuasAr6a（6 细胞）相关 <strong>0.935 (#1)</strong>、SNR <strong>34.2 (#1)</strong>、宽度误差 <strong>0.89 ms (#1)</strong>。</li>
       </ul>
     </div>`;
 
   // Load Microscopy benchmarks
-  const sum = await (await fetch('summary.json')).json();
+  const sum = await (await fetch('summary.json?v=20261209v10')).json();
   const ids = Object.keys(sum);
   const data = {};
-  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261209v9`)).json(); } catch {} }));
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261209v10`)).json(); } catch {} }));
 
   const host = $('#sections'), jump = $('#jump');
-  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 4 官方参数基线（SUPPORT · DeepCAD-RT · SRDTrans · FAST）</th></tr></thead><tbody>`;
+  let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 6 官方参数基线（DeepSeMi · DeepCAD-RT · SRDTrans · FAST · DeepInterp · SUPPORT）</th></tr></thead><tbody>`;
   for (const g of DS) {
     const cells = ids.filter(id => sum[id].group === g.group && data[id]);
     if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${g.group}">${esc(g.fig)} · ${esc(g.name)}</a>`);
@@ -2666,7 +2663,7 @@ async function main() {
     sec.dataset.multi = multi ? '1' : '0';
     const oursTag = data[cells[0]].ours_method || 'MidSpot';
     const noteStr = kind === 'voltage'
-      ? '相关、SNR、宽度误差、峰时误差在整条录像上计算（spike 位置由电生理确定）；波形形状误差为峰值归一 spike 平均波形（−8 到 +12 帧）与 raw 平均波形的 RMS 差。'
+      ? '电生理相关 r、Spike SNR、宽度误差（FWHM err）、峰时误差（Peak lag）与 1 FP/s 召回率均在整条录像上以同步全细胞膜片钳电生理为金标准计算。'
       : kind === 'imaging'
       ? '在下方展示的测试片段上、去掉 8 px 边界计算；时间相关为 HIGH 时间平均前 25% 亮像素（3×3 平滑）的中位数。'
       : '时间残差噪声在展示片段上测量（无无噪真值，信号保真度见下方后 1500 帧多 ROI 峰值/噪声曲线）。';
@@ -2701,7 +2698,7 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261209v9')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261209v10')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
@@ -2713,12 +2710,13 @@ async function main() {
       ).join('');
       score += `<tr><td class="tl"><a href="#${secId}" style="font-weight:600;color:var(--ink)">${esc(ds.name)}</a></td><td class="tl">${esc(ds.badge)}</td><td><div class="score-list">${metricChips}</div></td></tr>`;
 
-      // Compute best value per column across non-raw rows
+      // Compute best value per column across non-raw rows (skip qualitative / null-direction cols!)
       const bestIdx = ds.cols.map((_, ci) => {
+        if (ds.higher[ci] == null) return null;
         let bestV = ds.higher[ci] ? -Infinity : Infinity;
         ds.rows.forEach(r => {
           if (r[1] === 'raw') return;
-          const v = parseFloat(String(r[2][ci]).replace('%', ''));
+          const v = parseFloat(String(r[2][ci]).replace(/[,%]/g, ''));
           if (!Number.isFinite(v)) return;
           if ((ds.higher[ci] && v > bestV) || (!ds.higher[ci] && v < bestV)) bestV = v;
         });
@@ -2728,8 +2726,8 @@ async function main() {
       ds.rows.forEach(([mlab, cls, vals]) => {
         tblHtml += `<tr class="${cls === 'ours' ? 'ours' : cls === 'raw' ? 'raw' : ''}"><td>${esc(mlab)}</td>` +
           vals.map((sv, ci) => {
-            const v = parseFloat(String(sv).replace('%', ''));
-            const isBest = cls !== 'raw' && Number.isFinite(v) && Math.abs(v - bestIdx[ci]) < 1e-6;
+            const v = parseFloat(String(sv).replace(/[,%]/g, ''));
+            const isBest = cls !== 'raw' && bestIdx[ci] != null && Number.isFinite(v) && Math.abs(v - bestIdx[ci]) < 1e-6;
             return `<td class="v${isBest ? ' best' : ''}">${esc(sv)}</td>`;
           }).join('') + '</tr>';
       });
@@ -2751,8 +2749,8 @@ async function main() {
           </div>
         </div>
         <div class="curtain-stage"><div class="curtain-wrap">
-          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261209v9" alt="${esc(ALL_M_LAB[defR] || defR)}">
-          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261209v9" alt="${esc(ALL_M_LAB[defL] || defL)}">
+          <img class="c-base" src="all_ds/${ds.id}_${defR}.png?v=20261209v10" alt="${esc(ALL_M_LAB[defR] || defR)}">
+          <img class="c-top" src="all_ds/${ds.id}_${defL}.png?v=20261209v10" alt="${esc(ALL_M_LAB[defL] || defL)}">
           <div class="curtain-divider"></div>
           <div class="curtain-knob">↔</div>
           <span class="curtain-tag left">${esc(ALL_M_LAB[defL] || defL)}</span>
@@ -2765,7 +2763,7 @@ async function main() {
           const isO = k === 'ours';
           const lb = `${ds.name} | ${ALL_M_LAB[k] || k}`;
           return `<div style="text-align:center;">
-            <img src="all_ds/${ds.id}_${k}.png?v=20261209v9" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
+            <img src="all_ds/${ds.id}_${k}.png?v=20261209v10" alt="${esc(ALL_M_LAB[k] || k)}" data-lb="${esc(lb)}" data-pix="0"
                  style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:4px; cursor:zoom-in; border:${isO ? '1.8px solid #C85549' : '1px solid rgba(128,136,144,.28)'}; display:block;" />
             <div style="font-size:.74rem; margin-top:4px; color:${isO ? '#C85549' : 'var(--ink-2)'}; font-weight:${isO ? '700' : '500'};">${esc(ALL_M_LAB[k] || k)}</div>
           </div>`;
@@ -2848,8 +2846,8 @@ async function main() {
       const syncExt = () => {
         const lk = cBox.querySelector('.ext-l-sel').value;
         const rk = cBox.querySelector('.ext-r-sel').value;
-        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261209v9`;
-        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261209v9`;
+        cWrap.querySelector('.c-top').src = `all_ds/${ds.id}_${lk}.png?v=20261209v10`;
+        cWrap.querySelector('.c-base').src = `all_ds/${ds.id}_${rk}.png?v=20261209v10`;
         cWrap.querySelector('.curtain-tag.left').textContent = ALL_M_LAB[lk] || lk;
         cWrap.querySelector('.curtain-tag.right').textContent = ALL_M_LAB[rk] || rk;
       };

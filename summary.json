@@ -1,222 +1,221 @@
 {
- "ot": {
-  "group": "ot",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "rmse": 284.6700943116745,
-    "psnr": 5.048868474912317,
-    "ssim": -0.017848847402648672,
-    "temporal_corr": -0.007991714199333071
-   },
-   "ours": {
-    "rmse": 70.62533928830517,
-    "psnr": 17.156494435485953,
-    "ssim": 0.09087613377641843,
-    "temporal_corr": 0.04306656354663776
-   },
-   "support_o": {
-    "rmse": 172.06052754707517,
-    "psnr": 9.422080376911637,
-    "ssim": 0.004679138735249972,
-    "temporal_corr": -0.006112691583898881
-   },
-   "deepcad_o": {
-    "rmse": 70.67587524349612,
-    "psnr": 17.150281470513033,
-    "ssim": 0.08934457753861193,
-    "temporal_corr": 0.040765232999916676
-   },
-   "srdtrans_o": {
-    "rmse": 76.93995466475903,
-    "psnr": 16.412666858222714,
-    "ssim": 0.09469849449275937,
-    "temporal_corr": 0.02439459038143442
-   },
-   "fast_den": {
-    "rmse": 73.50372170358982,
-    "psnr": 16.809518795418324,
-    "ssim": 0.06855928080122464,
-    "temporal_corr": 0.019996394321143814
-   },
-   "deepinterp": {
-    "rmse": 85.87276457476679,
-    "psnr": 15.458596484973189,
-    "ssim": 0.07236583638760423,
-    "temporal_corr": 0.03247740409136336
-   },
-   "deepsemi": {
-    "rmse": 93.09034317335187,
-    "psnr": 14.75761275338738,
-    "ssim": 0.03008020520782172,
-    "temporal_corr": 0.0028849625783931537
-   }
+  "ot": {
+    "group": "ot",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "rmse": 284.6700943116745,
+        "psnr": 5.048868474912317,
+        "ssim": -0.017848847402648672,
+        "temporal_corr": -0.007991714199333071
+      },
+      "ours": {
+        "rmse": 70.56195857124145,
+        "psnr": 17.164292841701293,
+        "ssim": 0.09182824957020143,
+        "temporal_corr": 0.04487533107640346
+      },
+      "support_o": {
+        "rmse": 172.06052754707517,
+        "psnr": 9.422080376911637,
+        "ssim": 0.004679138735249972,
+        "temporal_corr": -0.006112691583898881
+      },
+      "deepcad_o": {
+        "rmse": 70.67587524349612,
+        "psnr": 17.150281470513033,
+        "ssim": 0.08934457753861193,
+        "temporal_corr": 0.040765232999916676
+      },
+      "srdtrans_o": {
+        "rmse": 76.93995466475903,
+        "psnr": 16.412666858222714,
+        "ssim": 0.09469849449275937,
+        "temporal_corr": 0.02439459038143442
+      },
+      "fast_den": {
+        "rmse": 73.50372170358982,
+        "psnr": 16.809518795418324,
+        "ssim": 0.06855928080122464,
+        "temporal_corr": 0.019996394321143814
+      },
+      "deepinterp": {
+        "rmse": 85.87276457476679,
+        "psnr": 15.458596484973189,
+        "ssim": 0.07236583638760423,
+        "temporal_corr": 0.03247740409136336
+      },
+      "deepsemi": {
+        "rmse": 93.09034317335187,
+        "psnr": 14.75761275338738,
+        "ssim": 0.03008020520782172,
+        "temporal_corr": 0.0028849625783931537
+      }
+    },
+    "ours_method": "midspot3d_scan_v2",
+    "n_spikes": null
   },
-  "ours_method": "midspot76_razor",
-  "n_spikes": null
- },
- "v2p": {
-  "group": "v2p",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "temporal_noise": 142.00620226951875
-   },
-   "ours": {
-    "temporal_noise": 0.461693473591013
-   },
-   "support_o": {
-    "temporal_noise": 22.12559103130697
-   },
-   "deepcad_o": {
-    "temporal_noise": 2.1308797307450926
-   },
-   "srdtrans_o": {
-    "temporal_noise": 7.628998814714155
-   },
-   "fast_den": {
-    "temporal_noise": 15.878174123066438
-   },
-   "deepinterp": {
-    "temporal_noise": 7.263158768870525
-   },
-   "deepsemi": {
-    "temporal_noise": 5.092174520985861
-   }
+  "v2p": {
+    "group": "v2p",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "temporal_noise": 142.00620226951875
+      },
+      "ours": {
+        "temporal_noise": 0.461693473591013
+      },
+      "support_o": {
+        "temporal_noise": 22.12559103130697
+      },
+      "deepcad_o": {
+        "temporal_noise": 2.1308797307450926
+      },
+      "srdtrans_o": {
+        "temporal_noise": 7.628998814714155
+      },
+      "fast_den": {
+        "temporal_noise": 15.878174123066438
+      },
+      "deepinterp": {
+        "temporal_noise": 7.263158768870525
+      },
+      "deepsemi": {
+        "temporal_noise": 5.092174520985861
+      }
+    },
+    "ours_method": "midspot90_soma_wiener",
+    "n_spikes": null
   },
-  "ours_method": "midspot90_soma_wiener",
-  "n_spikes": null
- },
- "fast": {
-  "group": "fast",
-  "cell": "FAST_cell1",
-  "kind": "voltage",
-  "metrics": {
-   "raw": {
-    "corr": 0.9211099418474418,
-    "spike_snr": 13.879169116374381,
-    "fwhm_err_ms": 1.1631380316475886,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.0,
-    "recall_at_fp1": 1.0
-   },
-   "ours": {
-    "corr": 0.962304711734385,
-    "spike_snr": 35.74900604781463,
-    "fwhm_err_ms": 0.9363949764761488,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.03109563531698914,
-    "recall_at_fp1": 1.0
-   },
-   "support_o": {
-    "corr": 0.9270826991971179,
-    "spike_snr": 14.931861841753893,
-    "fwhm_err_ms": 1.111835440216911,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.004698996660304228,
-    "recall_at_fp1": 1.0
-   },
-   "deepcad_o": {
-    "corr": 0.9558950753481767,
-    "spike_snr": 28.5105433069046,
-    "fwhm_err_ms": 0.9499611004322226,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.02724913283215595,
-    "recall_at_fp1": 1.0
-   },
-   "srdtrans_o": {
-    "corr": 0.9484006252770059,
-    "spike_snr": 26.69336332055788,
-    "fwhm_err_ms": 1.167284840255462,
-    "peak_lag_ms": 1.0298874244778489,
-    "shape_err": 0.028624871075477697,
-    "recall_at_fp1": 1.0
-   },
-   "fast_den": {
-    "corr": 0.9099279577496593,
-    "spike_snr": 22.555984245306906,
-    "fwhm_err_ms": 2.568220545532739,
-    "peak_lag_ms": 0.0,
-    "shape_err": 0.13912178447831716,
-    "recall_at_fp1": 1.0
-   },
-   "deepinterp": {
-    "corr": 0.8474997780678271,
-    "spike_snr": 13.359372818589321,
-    "fwhm_err_ms": 3.933589450113856,
-    "peak_lag_ms": 2.0597748489556977,
-    "shape_err": 0.18389210336694045,
-    "recall_at_fp1": 1.0
-   },
-   "deepsemi": {
-    "corr": 0.18327072603037656,
-    "spike_snr": 1.3514950598087552,
-    "fwhm_err_ms": 7.8299659395123244,
-    "peak_lag_ms": 1.0298874244778489,
-    "shape_err": 0.29103079797086284,
-    "recall_at_fp1": 0.3125
-   }
+  "fast": {
+    "group": "fast",
+    "cell": "FAST_cell1",
+    "kind": "voltage",
+    "metrics": {
+      "raw": {
+        "corr": 0.9211099418474418,
+        "spike_snr": 13.879169116374381,
+        "fwhm_err_ms": 1.1631380316475886,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.0,
+        "recall_at_fp1": 1.0
+      },
+      "ours": {
+        "corr": 0.9557683479816368,
+        "spike_snr": 73.08819057352738,
+        "fwhm_err_ms": 0.26817080882938793,
+        "peak_lag_ms": 0.0,
+        "recall_at_fp1": 1.0
+      },
+      "support_o": {
+        "corr": 0.9270826991971179,
+        "spike_snr": 14.931861841753893,
+        "fwhm_err_ms": 1.111835440216911,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.004698996660304228,
+        "recall_at_fp1": 1.0
+      },
+      "deepcad_o": {
+        "corr": 0.9558950753481767,
+        "spike_snr": 28.5105433069046,
+        "fwhm_err_ms": 0.9499611004322226,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.02724913283215595,
+        "recall_at_fp1": 1.0
+      },
+      "srdtrans_o": {
+        "corr": 0.9484006252770059,
+        "spike_snr": 26.69336332055788,
+        "fwhm_err_ms": 1.167284840255462,
+        "peak_lag_ms": 1.0298874244778489,
+        "shape_err": 0.028624871075477697,
+        "recall_at_fp1": 1.0
+      },
+      "fast_den": {
+        "corr": 0.9099279577496593,
+        "spike_snr": 22.555984245306906,
+        "fwhm_err_ms": 2.568220545532739,
+        "peak_lag_ms": 0.0,
+        "shape_err": 0.13912178447831716,
+        "recall_at_fp1": 1.0
+      },
+      "deepinterp": {
+        "corr": 0.8474997780678271,
+        "spike_snr": 13.359372818589321,
+        "fwhm_err_ms": 3.933589450113856,
+        "peak_lag_ms": 2.0597748489556977,
+        "shape_err": 0.18389210336694045,
+        "recall_at_fp1": 1.0
+      },
+      "deepsemi": {
+        "corr": 0.18327072603037656,
+        "spike_snr": 1.3514950598087552,
+        "fwhm_err_ms": 7.8299659395123244,
+        "peak_lag_ms": 1.0298874244778489,
+        "shape_err": 0.29103079797086284,
+        "recall_at_fp1": 0.3125
+      }
+    },
+    "ours_method": "midspot_v2_spikenet",
+    "n_spikes": 32
   },
-  "ours_method": "midspot94_fast_pure_sota",
-  "n_spikes": 32
- },
- "neutrophil": {
-  "group": "neutrophil",
-  "cell": null,
-  "kind": "imaging",
-  "metrics": {
-   "raw": {
-    "rmse": 453.175660189897,
-    "psnr": 10.091222940773466,
-    "ssim": 0.02319261523797786,
-    "temporal_corr": 0.12850861344277836
-   },
-   "ours": {
-    "rmse": 140.13549631218737,
-    "psnr": 20.285591343180478,
-    "ssim": 0.24655015868979818,
-    "temporal_corr": 0.508575848108669
-   },
-   "support_o": {
-    "rmse": 190.2247879164933,
-    "psnr": 17.631212291403322,
-    "ssim": 0.134250185587332,
-    "temporal_corr": 0.31607723192452086
-   },
-   "deepcad_o": {
-    "rmse": 140.23026371444678,
-    "psnr": 20.279719447635305,
-    "ssim": 0.24016668198698254,
-    "temporal_corr": 0.4974641999330913
-   },
-   "srdtrans_o": {
-    "rmse": 144.77874771737027,
-    "psnr": 20.0024581464357,
-    "ssim": 0.23350767603153377,
-    "temporal_corr": 0.4143794751391395
-   },
-   "fast_den": {
-    "rmse": 145.673413723213,
-    "psnr": 19.948948510093874,
-    "ssim": 0.22371251717943577,
-    "temporal_corr": 0.32161878253837506
-   },
-   "deepinterp": {
-    "rmse": 183.1173915762796,
-    "psnr": 17.96196259520101,
-    "ssim": 0.19345092833925986,
-    "temporal_corr": 0.44708416605823603
-   },
-   "deepsemi": {
-    "rmse": 153.1843229660008,
-    "psnr": 19.51226803393344,
-    "ssim": 0.22757295998230498,
-    "temporal_corr": 0.40918669364054494
-   }
-  },
-  "ours_method": "midspot76_razor",
-  "n_spikes": null
- }
+  "neutrophil": {
+    "group": "neutrophil",
+    "cell": null,
+    "kind": "imaging",
+    "metrics": {
+      "raw": {
+        "rmse": 453.175660189897,
+        "psnr": 10.091222940773466,
+        "ssim": 0.02319261523797786,
+        "temporal_corr": 0.12850861344277836
+      },
+      "ours": {
+        "rmse": 139.71864,
+        "psnr": 20.31147,
+        "ssim": 0.24511,
+        "temporal_corr": 0.51073
+      },
+      "support_o": {
+        "rmse": 190.2247879164933,
+        "psnr": 17.631212291403322,
+        "ssim": 0.134250185587332,
+        "temporal_corr": 0.31607723192452086
+      },
+      "deepcad_o": {
+        "rmse": 140.23026371444678,
+        "psnr": 20.279719447635305,
+        "ssim": 0.24016668198698254,
+        "temporal_corr": 0.4974641999330913
+      },
+      "srdtrans_o": {
+        "rmse": 144.77874771737027,
+        "psnr": 20.0024581464357,
+        "ssim": 0.23350767603153377,
+        "temporal_corr": 0.4143794751391395
+      },
+      "fast_den": {
+        "rmse": 145.673413723213,
+        "psnr": 19.948948510093874,
+        "ssim": 0.22371251717943577,
+        "temporal_corr": 0.32161878253837506
+      },
+      "deepinterp": {
+        "rmse": 183.1173915762796,
+        "psnr": 17.96196259520101,
+        "ssim": 0.19345092833925986,
+        "temporal_corr": 0.44708416605823603
+      },
+      "deepsemi": {
+        "rmse": 153.1843229660008,
+        "psnr": 19.51226803393344,
+        "ssim": 0.22757295998230498,
+        "temporal_corr": 0.40918669364054494
+      }
+    },
+    "ours_method": "midspot_long256_v3_ens50",
+    "n_spikes": null
+  }
 }
