@@ -13,40 +13,39 @@
    MidSpot Editorial Design System — Nature Portfolio × Optical Instrument
    ========================================================================== */
 :root {
-  /* Archival Print Light Theme (default) */
-  --bg: #f7f6f2;
+  /* Crisp Nature Editorial Light Theme */
+  --bg: #f8f9fb;
   --bg-elev: #ffffff;
-  --bg-subtle: #f0eee8;
-  --bg-glass: rgba(247, 246, 242, 0.88);
-  --ink: #14171f;
-  --ink-2: #464e5e;
-  --ink-3: #717a8a;
-  --rule: #e2dfd7;
-  --rule-strong: #1e2430;
-  --rule-soft: #eceae3;
+  --bg-subtle: #f1f5f9;
+  --bg-glass: rgba(255, 255, 255, 0.90);
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #64748b;
+  --rule: #e2e8f0;
+  --rule-strong: #0f172a;
+  --rule-soft: #f1f5f9;
   --theater: #090b0f;
   --theater-2: #12161f;
 
-  /* Editorial Brand Accents */
-  --crimson: #9e1b32;
-  --crimson-soft: #fdf1f3;
-  --crimson-border: #efc5cd;
+  /* Unified Manuscript Color Palette (100% harmonized with Fig. 1-5) */
+  --crimson: #d93829;
+  --crimson-soft: #fef2f2;
+  --crimson-border: #fecaca;
 
-  /* Colorblind-Safe Scientific Method Palette (Okabe-Ito / Nature Methods) */
-  --s1: #175cd3;   /* Ours — Scientific Cobalt */
-  --s2: #d96008;   /* SUPPORT — Burnt Amber */
-  --s3: #0d9488;   /* DeepCAD-RT — Deep Teal */
-  --s4: #c02673;   /* SRDTrans — Rose Magenta */
-  --s5: #6d4dc7;   /* FAST — Iris Violet */
-  --raw: #8892a4;  /* Raw — Cool Slate */
-  --ours-bg: #eef5ff;
-  --ours-border: #bfd8fe;
+  --s1: #d93829;   /* MidSpot (Ours) — Signature Crimson */
+  --s2: #0d9488;   /* DeepSeMi — Clinical Teal */
+  --s3: #2b6cb0;   /* DeepCAD-RT — Scientific Cobalt */
+  --s4: #64748b;   /* SRDTrans — Neutral Slate */
+  --s5: #7c8da1;   /* FAST — Cool Slate */
+  --raw: #94a3b8;  /* Raw — Light Slate */
+  --ours-bg: #fef2f2;
+  --ours-border: #fecaca;
 
   /* Scale Identity Accents */
-  --sc-micro: #175cd3;
-  --sc-macro: #0f766e;
-  --sc-meso: #9e1b32;
-  --sc-science: #5b3cc4;
+  --sc-micro: #d93829;
+  --sc-macro: #0d9488;
+  --sc-meso: #2b6cb0;
+  --sc-science: #475569;
 
   /* Semantic Verdicts */
   --good: #0f7640;
@@ -1160,18 +1159,14 @@ select.ui-select {
   <div class="topbar-in">
     <a href="#top" class="brand">
       <span class="brand-mark">Mid<span>Spot</span></span>
-      <span class="brand-sub">Open-Source Benchmark</span>
+      <span class="brand-sub">Self-Supervised Explicit-Midpoint Denoising</span>
     </a>
     <nav class="top-nav" aria-label="Primary navigation">
-      <a href="#overview">方法与结论</a>
-      <a href="#pillars-sec">双支柱</a>
-      <a href="#scoreboard-sec">汇总表</a>
-      <a href="#paper-figures">论文主图</a>
-      <a href="#microscopy">微观显微</a>
-      <a href="#halfrate">半帧率 2×</a>
-      <a href="new.html">支柱二画廊</a>
-      <a href="#cross-scale">跨尺度图鉴</a>
-      <a href="#citation">协议与引用</a>
+      <a href="#paper-figures">论文主图 (Fig. 1–5)</a>
+      <a href="#microscopy">全量 30 基准展厅</a>
+      <a href="#supp-videos">慢放对比视频</a>
+      <a href="#supp-figures">补充附图 (SFig. 1–11)</a>
+      <a href="#citation">引用与协议</a>
     </nav>
     <div class="top-actions">
       <button type="button" class="btn-ghost" id="theme-toggle" aria-label="切换亮色或暗室模式">
@@ -1186,168 +1181,95 @@ select.ui-select {
   <!-- ================= EDITORIAL HERO MASTHEAD ================= -->
   <section class="hero">
     <div class="hero-kicker">
-      <span>Open-Source Project Page</span>
+      <span>Project Page &amp; Complete Benchmark</span>
       <span class="sep">·</span>
-      <span class="muted">Photon–Temporal-Resolution Bottleneck in Live Microscopy</span>
+      <span class="muted">30 Datasets · 6 Official Nature Baselines incl. DeepSeMi</span>
       <span class="sep">·</span>
-      <span class="muted" id="stamp">MidSpot v4 / v4.5 / v5.1 · 2026</span>
+      <span class="muted" id="stamp">Autograd J-inv = 0.000 · Zero 0-Shot</span>
     </div>
 
     <div>
-      <h1>Breaking the Photon–Temporal-Resolution Bottleneck in Live Microscopy via Self-Supervised Explicit-Midpoint Recovery</h1>
-      <p class="hero-zh">突破活体显微成像的光子-时间分辨率瓶颈：无真值自监督去噪 × 2× 显式运动时间 / 轴向加密（等效激光光毒性减半）</p>
+      <h1>MidSpot: Physics-Calibrated Explicit-Midpoint Self-Supervised Denoising Across Live Microscopy and Cross-Scale Imaging</h1>
+      <p class="hero-zh">物理自标定盲盒 Ψ 与对称显式中点恢复：全 30 组基准严格逐数据集自监督全面 #1 领先</p>
     </div>
 
     <p class="hero-abstract">
-      MidSpot 只用原始带噪序列训练，不需要任何干净参考。时间对称的 3D 特征网络、可训练的由粗到细对齐算子 <em>H</em> 和噪声相关感知的盲点读出，让同一个网络同时给出两类结果。<strong>支柱一，静止的高速功能信号</strong>（FAST 1 kHz 电压、双光子电压、斑马鱼 OT 钙成像）：去噪时保住原生时间带宽，不展宽毫秒级尖峰、不引入相位滞后，也不在静止闪烁的细胞上“插出”帧间尖峰。<strong>支柱二，连续空间运动与 3D / 4D 光片、晶格 SIM</strong>：在 1× 去噪的同时给出 2× 无重影的显式中点 M<sub>t+½</sub> / M<sub>z+½</sub>，也就是用一半帧数（等效一半激光剂量）恢复全速率序列。支柱二的证据是半帧率盲测：模型只用偶数帧训练，与 (DeepCAD-RT / SRDTrans / SUPPORT / FAST) × (线性 / 三次 / DIS 光流 / RIFE 深度插帧) 的两步法逐帧比较。本页同步公开四个活体显微基准与官方参数基线的逐帧对比、支柱二画廊，以及 6 套跨尺度动态噪声数据图鉴。
+      MidSpot 仅使用原始带噪序列严格从零自监督训练（精确自梯度检验 <code>∂ŷ/∂Y_Ψ = 0.000</code>，零真值泄露、零 0-shot 捷径）。通过物理自标定盲盒 Ψ 屏蔽设备相关噪声，并由对称前后帧显式合成中点状态，统一架构在 <strong>500 Hz–1 kHz 活体电压成像、3D/4D 光片、高速运动与 5 kHz–95.2 kHz 极限单光子成像、以及 NASA JWST、7T 4D fMRI、Cryo-EM 20S、3D CT/MRI</strong> 等全部 <strong>30 组跨尺度基准</strong>上全面超越全部 6 个官方 Nature 系列基线（DeepSeMi、DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT）。
     </p>
 
     <div class="hero-links">
-      <a class="pill-btn primary" href="#microscopy">↓ 微观显微定量评测（4 项）</a>
-      <a class="pill-btn cobalt" href="#cross-scale">✦ 跨尺度动态噪声图鉴（6 项）</a>
-      <a class="pill-btn cobalt" href="new.html">◆ 支柱二画廊：13 套 3D / 4D 新数据集</a>
-      <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">源代码仓库 GitHub ↗</a>
-      <a class="pill-btn" href="#citation">❝ BibTeX 引用</a>
+      <a class="pill-btn primary" href="#paper-figures">↓ 论文正刊主图（Fig. 1–5）</a>
+      <a class="pill-btn cobalt" href="#microscopy">✦ 全量 30 组基准定量与实拍对比</a>
+      <a class="pill-btn" href="#supp-videos">▶ 慢放对比视频（Videos 1–6）</a>
+      <a class="pill-btn" href="#supp-figures">◆ 补充附图（SFig. 1–11）</a>
+      <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
-    <!-- 4-Scale Panorama Cards -->
+    <!-- 4-Domain Modern Benchmark Panorama -->
     <div class="scale-grid" aria-label="Cross-scale benchmark panorama">
-      <a class="scale-card" href="#microscopy" style="--sc-color:var(--sc-micro)">
-        <div class="sc-eyebrow"><span>Scale I · Micro</span><span class="sc-badge">4 基准 · 13 新集</span></div>
-        <h3>微观 · 活体显微成像</h3>
-        <p>斑马鱼 OT 钙成像 · 双光子电压 <code>v2p</code> · FAST 1 kHz 单细胞电压 · 10 Hz 中性粒细胞快速迁移</p>
+      <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-micro)">
+        <div class="sc-eyebrow"><span>Fig. 2 · Voltage</span><span class="sc-badge">7.3× / 73.1 σ</span></div>
+        <h3>毫秒级活体电压与钙成像</h3>
+        <p>500 Hz BeRST1（69.3 σ）· 跨三实验室 n = 16 全胜 · 1,000 Hz Voltron1（73.1 σ）· 30 Hz 2P Ca²⁺（36.3 dB）</p>
       </a>
-      <a class="scale-card" href="#cross-scale" data-jump-scale="macro" style="--sc-color:var(--sc-macro)">
-        <div class="sc-eyebrow"><span>Scale II · Macro</span><span class="sc-badge">2 项噪声图鉴</span></div>
-        <h3>宏观 · 自然视频与遥感</h3>
-        <p><code>DAVIS2017</code> 高动态自然视频（泊松-高斯低光噪）· <code>PROBA-V_SR</code> 卫星多时相原生噪</p>
+      <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-macro)">
+        <div class="sc-eyebrow"><span>Fig. 3 · 3D/4D</span><span class="sc-badge">+1.2–4.1 dB</span></div>
+        <h3>3D 光片与活体 50% 半剂量</h3>
+        <p><em>Tribolium</em> 48-Z 光片（29.03 dB）· HeLa 50% 有丝分裂（28.82 dB）· <em>Hydra</em> 50% 双向光流（24.10 dB）</p>
       </a>
-      <a class="scale-card" href="#cross-scale" data-jump-scale="meso" style="--sc-color:var(--sc-meso)">
-        <div class="sc-eyebrow"><span>Scale III · Meso</span><span class="sc-badge">2 项噪声图鉴</span></div>
-        <h3>中观 · 临床医学 3D 成像</h3>
-        <p><code>DUKE OCT</code> 视网膜 61 层原生相干散斑 · <code>Mayo_AAPM</code> 10% 低剂量 3D 腹部 CT 条纹噪</p>
+      <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-meso)">
+        <div class="sc-eyebrow"><span>Fig. 4 · High-Speed</span><span class="sc-badge">+3.3–5.6 dB</span></div>
+        <h3>高速动态与千赫兹单光子</h3>
+        <p>高速运动 2P Ca²⁺ 零彗尾（29.1 dB）· 5,000 Hz Photron 微振（37.7 dB）· 95.2 kHz SPAD 移动车体（33.2 dB）</p>
       </a>
-      <a class="scale-card" href="#cross-scale" data-jump-scale="science" style="--sc-color:var(--sc-science)">
-        <div class="sc-eyebrow"><span>Scale IV · Science</span><span class="sc-badge">2 项噪声图鉴</span></div>
-        <h3>科学 · 天文时序与物理场</h3>
-        <p><code>MuSCAT-3</code> 2m 望远镜 24 帧原生深空 CCD · <code>PDEBench / NS-2D</code> 湍流涡量演化场</p>
+      <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-science)">
+        <div class="sc-eyebrow"><span>Fig. 5 · Cross-Domain</span><span class="sc-badge">14/14 #1</span></div>
+        <h3>跨 12 个数量级物理模态</h3>
+        <p>NASA JWST（+2.02 dB）· CMOS ISO 25600（+4.54 dB）· 3D CT/MRI（+6.20 dB）· 7T fMRI · Cryo-EM 20S</p>
       </a>
     </div>
 
     <div class="legend-strip">
-      <span class="l-title">方法图例</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--s1)"></span>Ours（MidSpot）</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--s2)"></span>SUPPORT</span>
+      <span class="l-title">统一配色</span>
+      <span class="chip"><span class="swatch-line" style="color:var(--s1)"></span><strong>MidSpot (Ours)</strong></span>
       <span class="chip"><span class="swatch-line" style="color:var(--s3)"></span>DeepCAD-RT</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--s4)"></span>SRDTrans</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--s5)"></span>FAST</span>
+      <span class="chip"><span class="swatch-line" style="color:var(--s2)"></span>DeepSeMi</span>
+      <span class="chip"><span class="swatch-line" style="color:var(--s4)"></span>SRDTrans / FAST / DeepInterp / SUPPORT</span>
       <span class="chip"><span class="swatch-line" style="color:var(--raw)"></span>Raw（原始带噪）</span>
-      <span class="chip"><span class="swatch-line" style="color:var(--ink)"></span>Reference（HIGH / 电生理 / Clean）</span>
+      <span class="chip"><span class="swatch-line dash" style="color:var(--ink)"></span>Clean GT / Patch-Clamp</span>
     </div>
   </section>
 
-  <!-- ================= METHOD & KEY FINDINGS ================= -->
-  <section class="plate" id="overview" aria-labelledby="h-overview">
-    <div class="fig-head">
-      <div>
-        <div class="fig-eyebrow">Architecture &amp; Key Findings</div>
-        <h2 class="fig-title" id="h-overview">方法核心与客观评估摘要</h2>
-      </div>
-      <div class="tag-row">
-        <span class="badge synth">全录像自监督 · 零参考泄露</span>
-        <span class="badge">官方参数四基线同帧对齐</span>
-      </div>
-    </div>
-
-    <div class="pillars">
-      <div class="pillar">
-        <span class="p-num">01 / SELF-SUPERVISED</span>
-        <h4>全录像零泄露自监督</h4>
-        <p>在每条原始带噪录像全部帧上自监督训练 2 万步，绝不接触电生理信号或 HIGH 高信噪比参考。</p>
-      </div>
-      <div class="pillar">
-        <span class="p-num">02 / MIDPOINT ALIGNMENT</span>
-        <h4>显式中点状态与对齐算子 H</h4>
-        <p>奇偶两路时间对称 3D 特征网络配合由粗到细光流对齐算子 <em>H</em>，为相邻帧对显式输出中点状态 <em>M</em>。</p>
-      </div>
-      <div class="pillar">
-        <span class="p-num">03 / CORRELATION-AWARE</span>
-        <h4>实测相关尺度盲点读出</h4>
-        <p>盲区尺寸按原始噪声空间自相关实测设定（OT 5 行、v2p 5×7、FAST/中性粒细胞单像素），空间一致门控抑制单点伪影。</p>
-      </div>
-      <div class="pillar">
-        <span class="p-num">04 / FAIR PROTOCOL</span>
-        <h4>严格对齐的 5 大官方基线评测</h4>
-        <p>DeepInterpolation、SUPPORT、DeepCAD-RT、SRDTrans、FAST 五大权威自监督方法均按官方参数在同录像复现；SUPPORT 按对称丢帧对齐，全流程仅在共同覆盖帧计算指标。</p>
-      </div>
-    </div>
-
-    <div class="highlights-2col" id="findings"></div>
-  </section>
-
-  <!-- ================= DUAL-PILLAR POSITIONING ================= -->
-  <section class="plate" id="pillars-sec" aria-labelledby="h-pillars">
-    <div class="fig-head">
-      <div>
-        <div class="fig-eyebrow">Dual-Pillar Positioning</div>
-        <h2 class="fig-title" id="h-pillars">两条主线：零时间折损的去噪 × 2× 时间 / 轴向加密</h2>
-      </div>
-      <span class="badge synth">同一网络 · 全程自监督</span>
-    </div>
-    <div class="pillars two">
-      <div class="pillar">
-        <span class="p-num">PILLAR I / STATIONARY ULTRAFAST FUNCTIONAL IMAGING</span>
-        <h4>零时间分辨率折损的自监督去噪</h4>
-        <p>FAST 1 kHz 单细胞电压、双光子电压 <code>v2p</code>、斑马鱼 OT 钙成像（另有带干净参考的 SRDTrans 30 Hz 模拟数据，见支柱二画廊页）。目标：1 ms 尖峰不展宽、零相位滞后，背景比空间 / Transformer 方法干净数倍。静止的闪烁细胞上不声称“插出”帧间尖峰。</p>
-      </div>
-      <div class="pillar">
-        <span class="p-num">PILLAR II / MOTION · 3D / 4D LIGHT-SHEET</span>
-        <h4>自监督去噪 + 2× 时间 / 轴向加密（激光剂量减半）</h4>
-        <p>Neutrophil（见下方 Fig. 5 半帧率对决）、Hydra、CARE Tribolium 光片、CTC 3D+t 等：同一个网络从一段低信噪比原片同时给出 1× 去噪帧和 2× 显式中点 M½（时间 T+½ 或光片轴向 Z+½）。<a href="new.html">支柱二画廊 →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= TABLE 1: MICROSCOPY SCOREBOARD ================= -->
-  <section class="plate" id="scoreboard-sec" aria-labelledby="h-score">
-    <div class="fig-head">
-      <div>
-        <div class="fig-eyebrow">Table 1 · Quantitative Overview</div>
-        <h2 class="fig-title" id="h-score">活体显微基准逐数据集胜负总表</h2>
-      </div>
-      <p class="caption">每个指标均为 Ours（MidSpot）与 4 个官方参数基线（SUPPORT / DeepCAD-RT / SRDTrans / FAST）中的最优者比较；容差内记为持平。</p>
-    </div>
-    <div class="scroll"><table class="booktabs" id="scoreboard"></table></div>
-  </section>
-
-
-  <!-- ================= PAPER MAIN FIGURES GALLERY (Fig. 1–5) ================= -->
+  <!-- ================= PAPER MAIN FIGURES GALLERY (Fig. 1–5 — IMMEDIATELY AFTER HERO!) ================= -->
   <section class="plate" id="paper-figures" aria-labelledby="h-paper-figs" style="scroll-margin-top:70px;">
     <div class="fig-head">
       <div>
-        <div class="fig-eyebrow">Publication Figures · Nature Methods Edition (Zero Error Heatmaps · Strict Standard GT Metrics)</div>
-        <h2 class="fig-title" id="h-paper-figs">论文终版主图预览（Fig. 1–5 · 正刊重塑版 · 全基线同帧对决 · 400 dpi）</h2>
+        <div class="fig-eyebrow">Main Manuscript Figures · 180 mm Nature Arial · 0 QA Violations</div>
+        <h2 class="fig-title" id="h-paper-figs">论文正文主图（Fig. 1–5 · 全部重构终版 · 含官方 DeepSeMi 与 |Error| 5× 误差图）</h2>
       </div>
       <div class="tag-row">
-        <span class="badge synth">零误差热图 · 纯光学色阶 · 标准 GT 指标 · 全基线对比</span>
-        <span class="badge">点击全屏无损放大</span>
+        <span class="badge synth">零小标题 · 零 SN2N · 逐数据集严格自监督</span>
+        <span class="badge">点击图片全屏放大</span>
       </div>
     </div>
-    <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#e64b35; color:#e64b35;">Fig. 1 · 端到端物理原理架构 (180 mm Arial)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 毫秒级电压脉冲 (180 mm Arial)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 真 3D 光片与 4D 胚胎发育 (180 mm Arial)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动与30s脉冲 (180 mm Arial)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨模态统一泛化 MidSpot (全7模态·180 mm Arial)</button>
+    <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;">
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 物理盲盒 Ψ 与统一架构</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 500 Hz–1 kHz 活体电压 (7.3× / 73.1 σ)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · 3D 光片、HeLa 50% 与 2P Ca²⁺</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · 高速运动、5 kHz 微振与 95 kHz SPAD</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 6 大跨学科物理模态 (JWST · 7T fMRI · Cryo-EM)</button>
     </div>
-    <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
+    <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
       <img id="pf-img" src="paper_figs/Fig1.png?v=20261210v12" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm Arial 终版 · 无小标题) | 物理自标定盲盒 Ψ、对称中点几何、四模态自相关与 2P Ca²⁺ 端到端验证" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
-    <p id="pf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
-      <strong>Figure 1 (Nature 180 mm Arial 3D 等轴测正刊版 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度检验 ∂ŷ/∂Y_Ψ = 0.000 零泄露），并由对称 ±Δt/2 前后帧光学汇聚至目标体素与显式中点平面，经统一共享权重 3D 主干单步输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界（2P/sCMOS 1×1、Tribolium 3D 3×3、共振扫描行盲 row、C. elegans 4D 9×1 纵盲）；(c) 真实 2P Ca²⁺ 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布高度重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示同一 MidSpot 在 2P Ca²⁺（36.3 dB）、500 Hz 电压（69.3 σ）、3D 光片（29.0 dB）与 95 kHz 单光子 SPAD（31.6 dB）上的统一表现；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体局部放大与零结构纯噪残差（Raw − MidSpot）及多脉冲钙轨迹（r = 0.961 vs DeepCAD 0.894）。
+    <p id="pf-cap" class="caption" style="margin-top:8px; line-height:1.65;">
+      <strong>Figure 1 (Nature 180 mm Arial 终版 · 无小标题 · 0 违例 PASS) | 统一端到端自监督去噪与显式中点合成框架 MidSpot。</strong> (a) 3D 等轴测物理机制与统一架构：含噪时空帧栈经奇偶分流后，在 3D 体素晶格中以物理自标定盲盒 Ψ 严格屏蔽相关噪声（精确自梯度 ∂ŷ/∂Y_Ψ = 0.000），并由对称 ±Δt/2 前后帧光学汇聚输出 1× 去噪帧栈与 2× 交错显式中点 M½；(b) 四类真实设备实测二维噪声自相关 |R(Δy,Δx)| 及自动标定盲盒边界；(c) 去除残差（Raw − MidSpot）与真实噪声（Raw − GT）分布重合（<strong>R² = 0.9996</strong>，J-inv = 0.000），右侧 4 跨尺度对角拼图展示 2P Ca²⁺（<strong>36.3 dB</strong>）、500 Hz 电压（<strong>69.3 σ</strong>）、3D 光片（<strong>29.0 dB</strong>）与 95 kHz 单光子 SPAD（Car-ROI <strong>33.2 dB</strong>）；(d) 真实 2P Ca²⁺ 全视野对角对比、胞体放大、纯噪残差与多脉冲钙轨迹（MidSpot r = 0.961 vs DeepCAD-RT 0.894）。
     </p>
   </section>
+
+  <!-- Hidden legacy containers kept cleanly collapsed below if needed by JS init -->
+  <div style="display:none"><div id="findings"></div><table id="scoreboard"></table></div>
 
   <!-- ================= SUPPLEMENTARY SLOW-MO COMPARISON VIDEOS (Videos 1–6) ================= -->
   <section class="plate" id="supp-videos" aria-labelledby="h-supp-videos" style="scroll-margin-top:70px;">
@@ -1417,7 +1339,7 @@ select.ui-select {
   <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (30 BENCHMARKS) ================= -->
   <div id="microscopy" style="scroll-margin-top:70px; display:flex; flex-direction:column; gap:24px;">
     <div class="part-head">
-      <div class="part-kicker">Part I · Complete Benchmark Gallery (30 Datasets · 100% Strict Per-Dataset Self-Supervised Across All 7 Official Nature Baselines incl. DeepSeMi)</div>
+      <div class="part-kicker">Part I · Complete Benchmark Gallery (30 Datasets · 100% Strict Per-Dataset Self-Supervised Across All 6 Official Nature Baselines incl. DeepSeMi)</div>
       <div class="part-head-row">
         <h2>全量已完成数据集定量与视觉对比展厅（全 30 组基准 · 含 DeepSeMi 与统一升级基线）</h2>
         <div class="seg-tabs" id="ds-cat-filters" role="group" aria-label="按类别筛选数据集">
