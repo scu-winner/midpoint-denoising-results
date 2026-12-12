@@ -1210,12 +1210,12 @@ select.ui-select {
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-micro)">
         <div class="sc-eyebrow"><span>Fig. 2 · Voltage</span><span class="sc-badge">7.3× / 73.1 σ</span></div>
         <h3>毫秒级活体电压与钙成像</h3>
-        <p>500 Hz BeRST1（69.3 σ）· 跨三实验室 n = 16 全胜 · 1,000 Hz Voltron1（73.1 σ）· 30 Hz 2P Ca²⁺（36.3 dB）</p>
+        <p>500 Hz BeRST1（69.3 σ）· 跨三实验室 n = 16 全胜 · 1,000 Hz Voltron1（73.1 σ）· 30 Hz 2P Ca²⁺（36.5 dB）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-macro)">
         <div class="sc-eyebrow"><span>Fig. 3 · 3D/4D</span><span class="sc-badge">+1.2–4.1 dB</span></div>
         <h3>3D 光片与活体 50% 半剂量</h3>
-        <p><em>Tribolium</em> 48-Z 光片（29.03 dB）· HeLa 50% 有丝分裂（28.82 dB）· <em>Hydra</em> 50% 双向光流（24.10 dB）</p>
+        <p><em>Tribolium</em> 48-Z 光片（29.03 dB）· HeLa 50% 有丝分裂（28.86 dB）· <em>Hydra</em> 50% 双向光流（24.35 dB）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-meso)">
         <div class="sc-eyebrow"><span>Fig. 4 · High-Speed</span><span class="sc-badge">+3.3–5.6 dB</span></div>
@@ -1260,7 +1260,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨 12 个数量级物理泛化 (Cryo-EM · 7T fMRI · CT/MRI · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261210v32" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v32 终版 · 9.8/10 PASS) | 物理自标定盲盒 Ψ、对称显式中点架构与实拍配对 2P 树突棘端到端验证" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261212v33" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v32 终版 · 9.8/10 PASS) | 物理自标定盲盒 Ψ、对称显式中点架构与实拍配对 2P 树突棘端到端验证" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:8px; line-height:1.65;">
@@ -1331,7 +1331,7 @@ select.ui-select {
       <button type="button" class="btn-ghost sf-btn" data-sf="13">SFig. 14 · 官方基线时间窗扫描、单帧空间基线与 4D 效率 Pareto</button>
     </div>
     <div style="background:#ffffff; border:1px solid rgba(128,136,144,.28); border-radius:10px; padding:12px; text-align:center;">
-      <img id="sf-img" src="si_figs/SFig1_psi_ablation.png?v=20261210v32" alt="Supplementary Figure 1" data-lb="Supplementary Figure 1 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | Ψ 盲盒物理自动校准消融（斑马鱼 OT 水平条纹与 FAST 1 kHz 散粒噪声）" data-pix="0"
+      <img id="sf-img" src="si_figs/SFig1_psi_ablation.png?v=20261212v33" alt="Supplementary Figure 1" data-lb="Supplementary Figure 1 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | Ψ 盲盒物理自动校准消融（斑马鱼 OT 水平条纹与 FAST 1 kHz 散粒噪声）" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="sf-cap" class="caption" style="margin-top:10px; line-height:1.6;">
@@ -1509,27 +1509,27 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261210v32',
+      src: 'paper_figs/Fig1.png?v=20261212v33',
       lb: 'Figure 1 (Nature 180 mm v32 终版 · 9.8/10 PASS) | 物理自标定盲盒 Ψ、对称显式中点架构与实拍配对 2P 树突棘端到端验证',
       cap: '<strong>Figure 1 (Nature 180 mm v32 · 10 pt/7 pt 纯黑极简规范 · 9.8/10 PASS) | 统一物理自标定盲盒与显式中点框架 MidSpot。</strong> (a) 光学奇偶采样与双输出架构：物理自标定 3D 盲盒 Ψ 严格屏蔽相关噪声（∂ŷ/∂Y_Ψ = 0.000），同步输出 1× 零滞后去噪帧栈与 2× 显式中点 M½；(b) 四类真实显微设备实测噪声纹理、盲盒掩膜与二维自相关 |R|；(c) 零泄漏噪声分布拟合（<strong>R² = 0.9996</strong>）；(d) <strong>实拍高/低激光配对 2P 树突棘 GCaMP6f 端到端验证</strong>（替换原合成仿真）：大视野对角切分、核心树突分支放大对比（MidSpot 锐利分辨细微树突干与离散树突棘，消除 DeepSeMi 棋盘格噪点与 DeepCAD-RT 模糊）、高功率实拍参考及 1D 树突棘强度剖面（<strong>SSIM 0.145 #1</strong>）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261210v32',
+      src: 'paper_figs/Fig2.png?v=20261212v33',
       lb: 'Figure 2 (Nature 180 mm v32 终版 · 9.8/10 PASS) | 500 Hz BeRST1、跨三实验室膜片钳队列实拍（Janelia 454597 + Voltron2 1 kHz）与 2× 中点恢复',
       cap: '<strong>Figure 2 (Nature 180 mm v32 · 视觉优先 + 跨实验室膜片钳队列升级 · 9.8/10 PASS) | 跨多实验室同步膜片钳验证的亚毫秒活体电压去噪与 2× 显式中点恢复。</strong> (a) <strong>500 Hz BeRST1</strong>：全景 Raw | MidSpot 对角切分 + 5 列解剖膜与 AP ΔF 复合放大（1× & 2×）；(b) <strong>跨三实验室 16 细胞膜片钳队列精选实拍与同步 STA</strong>：左侧 <em>Janelia (454597)</em>（MidSpot 完整保留细树突且 STA 紧贴黑线膜片钳，DeepCAD-RT 将树突糊成椭圆并展宽波形 3–4×），右侧 <em>Voltron2 (1 kHz)</em> 单细胞去噪与同步 STA；(c) 同步膜片钳对齐 Kymograph、动作电位波形与 2× 显式中点 M_{t+1/2} 亚毫秒尖峰恢复（~63 σ）；(d) 跨三实验室 n = 16 队列汇总（<strong>16/16 全胜，P = 3.1×10⁻⁵</strong>）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261210v32',
+      src: 'paper_figs/Fig3.png?v=20261212v33',
       lb: 'Figure 3 (Nature 180 mm v32 终版 · 9.8/10 PASS) | Tribolium 48-Z 真 3D 光片（含 50% 半剂量）与 C. elegans 真 4D 胚胎发育（23,802 核）',
       cap: '<strong>Figure 3 (Nature 180 mm v32 · 10 pt/7 pt 纯黑极简规范 · 9.8/10 PASS) | 真 3D 光片与真 4D 活体胚胎发育成像。</strong> (a) <em>Tribolium</em> 48-Z <strong>Raw vs MidSpot</strong> 3D 透视切面立方体、5 列 × 3 行（XY MIP / XZ 轴向切片 / 3D 核分割）、轴向 Z 剖面与 PSNR–SSIM 汇总（MidSpot <strong>29.03 dB / 0.878</strong>）；(b) <em>C. elegans</em> 真 4D 胚胎发育：暗场深度伪彩三视图、单 z 层放大、t = 35 → 185 核分裂连拍及官方 CTC 4D 谱系追踪指标（<strong>Det F1 0.851 / Link F1 0.790 / FP −76%</strong>）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261210v32',
+      src: 'paper_figs/Fig4.png?v=20261212v33',
       lb: 'Figure 4 (Nature 180 mm v32 终版 · 9.8/10 PASS) | 高速运动去彗尾鬼影、x–t 轨迹 Kymograph 与活体 10 Hz 中性粒细胞彩虹迁移',
       cap: '<strong>Figure 4 (Nature 180 mm v32 · 10 pt/7 pt 纯黑极简规范 · 9.8/10 PASS) | 高速动态运动免疫与在体免疫细胞迁移。</strong> (a) 高速运动 2P Ca²⁺（v = 2–16 px/fr）：Raw | MidSpot 对角主图、5 帧连拍对比基线五珠彗尾鬼影与 MidSpot 单核精准定位（<strong>29.8 dB / 0.781</strong>）、x–t Kymograph 与全速曲线；(b) 在体 10 Hz 迁移中性粒细胞：大视野对角切分、t = 0 → 12 s 伪足连续追踪连拍与 0–18 s 彩虹时间编码迁移轨迹。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261210v32',
+      src: 'paper_figs/Fig5.png?v=20261212v33',
       lb: 'Figure 5 (Nature 180 mm v32 封面级升级) | Cryo-EM 20S、全幅脑部 MRI、全幅腹部 CT 与 NASA JWST WASP-39b 系外行星红外 PSF',
       cap: '<strong>Figure 5 (Nature 180 mm v32 · 四大封面级跨尺度英雄 · 10 pt/7 pt 纯黑极简规范) | 从 Å 级冷冻电镜到系外行星红外深空观测的通用物理去噪泛化。</strong> (a) <strong>EMPIAR-10025 Cryo-EM 20S</strong>（10 nm）：Raw | MidSpot 对角切分、5 列单颗粒放大与 FRC 曲线（<strong>0.764 #1</strong>）；(b) <strong>50% 半剂量 3D 人脑 T1w MRI</strong>（30 mm，全幅升级）：DeepCAD-RT | MidSpot 对角切分与 4 列皮层脑回放大（MidSpot 锐利还原全部脑沟褶皱，<strong>31.23 dB #1</strong>）；(c) <strong>50% 半剂量 3D 临床腹部 CT</strong>（50 mm，全幅升级）：DeepCAD-RT | MidSpot 对角切分与 4 列血管实质放大（<strong>38.00 dB #1</strong>）；(d) <strong>NASA JWST NIRCam WASP-39b 系外行星红外成像</strong>（20 px）：完整剥离 1/f 水平条纹并锐利保持 18 镜六边形衍射 PSF（<strong>38.77 dB / +2.02 dB #1</strong>）；(e) 跨 12 数量级离散汇总条（涵盖 5 kHz Photron +5.58 dB、13.6 kHz HD-MEA +50.4 σ、95 kHz SPAD +2.79 dB 等全线 12 模态）。'
     }
@@ -1561,74 +1561,74 @@ document.addEventListener('click', e => {
 (() => {
   const SF_DATA = [
     {
-      src: 'si_figs/SFig1_psi_ablation.png?v=20261210v32',
+      src: 'si_figs/SFig1_psi_ablation.png?v=20261212v33',
       lb: 'Supplementary Figure 1 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | Ψ 盲盒物理自动校准消融（斑马鱼 OT 水平条纹与 FAST 1 kHz 散粒噪声）',
       cap: '<strong>Supplementary Figure 1 (Nature 180 mm Arial · 0 违例 PASS) | 物理自动校准盲盒 Ψ 消融验证。</strong> (a–c) 在体斑马鱼视顶盖（OT）共振扫描 2P 钙成像横向盲盒扫描（s_v = 3, s_h ∈ {0, 1, 2, 3, 5, ∞}）：随水平条纹噪声被排除，空间分支 PSNR 单调跃升 +11.73 dB（5.21 → 16.94 dB），条纹 PSD 残留比由 0.543/1.149 骤降至 0.098（门控完整输出稳定于 0.008–0.016），1D 垂直相对 PSD 直降至 10⁻⁹。(d–f) FAST 1 kHz sCMOS 电压成像各向同性盲盒扫描（s ∈ {0, 1*, 2, 3, 5}）：非盲点 s=0 泄漏散粒噪声（4×4 块相关跌至 0.657 并引入 1 帧滞后与 3.15 ms FWHM 畸变），自动校准 s = 1* 立即实现 0 帧零滞后与 Spike SNR 跃升（22.02 → 27.76 σ）。'
     },
     {
-      src: 'si_figs/SFig2_module_ablation.png?v=20261210v32',
+      src: 'si_figs/SFig2_module_ablation.png?v=20261212v33',
       lb: 'Supplementary Figure 2 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | 中点对齐策略四场景受控消融（2P 钙成像、1 kHz 电压、50% 半剂量有丝分裂与高速运动）',
       cap: '<strong>Supplementary Figure 2 (Nature 180 mm Arial · 0 违例 PASS) | 中点对齐策略四场景受控消融（严格匹配预算，autograd J-invariance 与因果性 0.000e+00）。</strong> 去除中点对齐策略后四个物理场景性能全线显著暴降：(a) 2P Ca²⁺ 30 Hz 双中点与对称性：去双中点共识降 −1.55 dB，去中点特征或改纯因果暴降 −4.20 / −4.23 dB；(b) FAST 1 kHz 电压膜片钳真值：改因果 Zero-Lag SNR 暴降 −36.6%、r 降 −0.101，改宽窗均化脉冲展宽 1.82×；(c) 50% 半剂量显式中点 M½：HeLa-Half 去 M_{t+1/2} 头跌 −0.75 dB 且 CTC 有丝分裂追踪召回率暴降 −31% 至 −56%，Tribolium 50% 非对称保持跌 −0.76 dB；(d) Hydra 高速非刚性收缩（>6 px/fr）：去 ±D/2 双向光流对齐（D=0）边缘相关崩塌 −83.3%，非对称保持彻底崩塌 −99.7%。'
     },
     {
-      src: 'si_figs/SFig3_motion_ablation.png?v=20261210v32',
+      src: 'si_figs/SFig3_motion_ablation.png?v=20261212v33',
       lb: 'Supplementary Figure 3 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | Hydra 与 Neutrophil 50% 半帧率速度分桶运动消融（含 2× 触手与伪足前缘放大）',
       cap: '<strong>Supplementary Figure 3 (Nature 180 mm Arial · 0 违例 PASS) | 高速非刚性收缩（Hydra）与伪足迁移（Neutrophil）速度分桶运动消融。</strong> (a) Hydra 50% 半帧率：MidSpot M½ 在全部 4 个速度区间均胜过线性/DeepInterp（>6 px/步降 1,144 RMSE），并诚实揭示 >6 px 极端非刚性急缩时 Stage-1+DIS/RIFE 模块化协同增益，配 2× 触手去重影放大；(b) Neutrophil 50% 半帧率：MidSpot M½ 在全部速度区间与 4.99 px 高速伪足前缘梯度相关均居第一（r = 0.566，RMSE 127.9 甚至优于 100% 帧训练的 DeepCAD-RT* 128.3）。'
     },
     {
-      src: 'si_figs/SFig4_noise_sweep.png?v=20261210v32',
+      src: 'si_figs/SFig4_noise_sweep.png?v=20261212v33',
       lb: 'Supplementary Figure 4 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | 极低光子零样本噪声扫描（−5 至 +15 dB 5/5 全面 #1）与 15→30 Hz 纯时间 50% 半帧率净 GT 恢复',
       cap: '<strong>Supplementary Figure 4 (Nature 180 mm Arial · 0 违例 PASS) | 极低光子零样本噪声扫描（5/5 全档位 #1）与 15→30 Hz 纯时间 2× 超分。</strong> (a–b) MidSpot3D-LongAttn v2 在 srdtrans30 净 GT 跨 5 档光子通量（−5 至 +15 dB，0.27–29 光子/像素）零样本全线夺冠：极端 −5 dB 达 <strong>33.03 dB / SSIM 0.874</strong>（领先 SRDTrans +1.46 dB / DeepCAD-RT +1.36 dB），+15 dB 达 <strong>39.47 dB / 0.966</strong>；(c–d) 仅用 50% 偶数帧（15 Hz）盲恢复 300 帧保留奇数帧（30 Hz 净 GT），MidSpot M½ 以 <strong>34.50 dB / SSIM 0.916 / r 0.985</strong> 全面居首。'
     },
     {
-      src: 'si_figs/SFig5_cohort_all16.png?v=20261210v32',
+      src: 'si_figs/SFig5_cohort_all16.png?v=20261212v33',
       lb: 'Supplementary Figure 5 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范 · MidSpot 16/16 全胜) | 跨三实验室全部 16 个同步膜片钳电压细胞与亚细胞 8×8 ROI',
       cap: '<strong>Supplementary Figure 5 (Nature 180 mm Arial · 0 违例 PASS · MidSpot 16/16 全胜清扫) | 跨三实验室全部 16 个同步膜片钳细胞（Voltron1 / Voltron2 / paQuasAr6a，全部实测 autograd J-inv = 0.000e+00）。</strong> (a) 4×4 展示全部 16 细胞实测动作电位窗：<strong>16/16 全胜 DeepCAD-RT</strong>（均 SNR <strong>24.54 vs 16.92 σ</strong>，+45.0%，配对 Wilcoxon <strong>P = 3.05×10⁻⁵</strong>；QuasAr6a 6/6 均值 41.63 σ、Voltron 4/4 均值 30.16 σ 且 FWHM 误差 0.55 vs 4.66 ms 锐利 8.5×、在体 Janelia Voltron1 6/6 均值 3.70 vs 1.70 σ）；(b) 跨三实验室 8×8 px 膜片钳锁相空间 SNR 热图及 100% 盲选与亚细胞膜区配对增益。'
     },
     {
-      src: 'si_figs/SFig6_single_ap_v2p6.png?v=20261210v32',
+      src: 'si_figs/SFig6_single_ap_v2p6.png?v=20261212v33',
       lb: 'Supplementary Figure 6 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范 · MidSpot 89.4σ/73.1σ) | FAST 1 kHz 单次未平均 AP 闪光与在体 V2P 全 6 皮层神经元',
       cap: '<strong>Supplementary Figure 6 (Nature 180 mm Arial · 0 违例 PASS · bit-exact J-inv = 0.000e+00) | FAST 1 kHz 单次未平均动作电位与在体 V2P 全 6 皮层神经元。</strong> (a) 零平均单次 AP（frame 1955）7×7 逐毫秒闪光与曲线：<strong>MidSpot</strong> 单脉冲高达 <strong>89.4 σ</strong>（全 32 AP 均值 <strong>73.1 σ</strong>，2.54× DeepCAD-RT；4×4 亚细胞块 <strong>41.6 σ</strong>，全栈 FWHM 误差 <strong>0.268 ms</strong> 锐利 3.54×，单脉冲 FWHM 3.12 vs 3.04 ms 误差仅 0.08 ms），且无人工陷波即将 424 Hz 激光条纹由 61.2% 压至 1.2%；(b) 单帧 2.5 ms Raw vs MidSpot 视野与全部 6 个皮层神经元原始物理单位（a.u.）爆发波形对决（6/6 全面领先）。'
     },
     {
-      src: 'si_figs/SFig7_halfrate_extended.png?v=20261210v32',
+      src: 'si_figs/SFig7_halfrate_extended.png?v=20261212v33',
       lb: 'Supplementary Figure 7 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | 50% 半帧率拓展评测（HeLa-Half 有丝分裂 / Hydra-Half / Flywing-Half 极低光子边界）',
       cap: '<strong>Supplementary Figure 7 (Nature 180 mm Arial · 0 违例 PASS) | 50% 半帧率显式中点拓展验证与极低光子边界诚实披露。</strong> (a) HeLa-Half 盲测奇数帧（28.79 dB #1，TRA 召回 12.18% vs 11.01%，局部 RMSE 较 Raw+Lin 降 35.8%）；(b) Hydra-Half 300 帧实测（+1.27 dB）；(c) Flywing-Half C0 极低光子（~1–2 光子/像素）+ 1×1 盲点导致 sCMOS 列固定模式噪点边界案例，在物理原始色阶 [23, 45 a.u.] 下诚实呈现。'
     },
     {
-      src: 'si_figs/SFig8_celegans_extended.png?v=20261210v32',
+      src: 'si_figs/SFig8_celegans_extended.png?v=20261212v33',
       lb: 'Supplementary Figure 8 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | C. elegans 4D 胚胎双阈值追踪、发育时程曲线、50% 半帧率恢复与 4D 基线可扩展性审计',
       cap: '<strong>Supplementary Figure 8 (Nature 180 mm Arial · 0 违例 PASS) | C. elegans 4D 胚胎追踪深度评测（195 体积 / 23,802 GT 细胞核）。</strong> (a) 固定（5.5 σ）与最优（17.5 σ）双阈值下 MidSpot 4D 在 3D Det F1（0.851 vs 0.836）、4D Link F1（0.790 vs 0.776）与精确率全面领先，假阳性较 DeepCAD-RT 减少 20%、较 Raw 减少 76%；(b) 4→362 核分裂全发育周期 F1(t) 与 CNR(t)；(c) 50% 盲半帧率 4D 恢复（MidSpot 4D M½ 假阳性降 63.5%）及 4D 基线算力可扩展性审计表。'
     },
     {
-      src: 'si_figs/SFig9_crossmod_boundaries.png?v=20261210v32',
+      src: 'si_figs/SFig9_crossmod_boundaries.png?v=20261212v33',
       lb: 'Supplementary Figure 9 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | 跨模态显微（Drosophila 4D LSFM / MDA231 共聚焦）与 Lattice-SIM 超分辨相关噪点边界',
       cap: '<strong>Supplementary Figure 9 (Nature 180 mm Arial · 0 违例 PASS) | 跨模态显微扩展与 Lattice-SIM 超分辨边界分析。</strong> (a) Drosophila 4D 光片（MidSpot 零 NaN，DeepCAD-RT 全视野出现 219,951 边界 NaN）；(b) MDA231 4D 共聚焦（含完整 XZ MIP 轴向截面）；(c–d) 3i 与 Zeiss Lattice-SIM 微管与核孔超分辨边界案例，配 2D log-FFT 直观揭示 Wiener 重建相关噪点（r(1) ≈ 0.65–0.68）及 MidSpot 5×5 盲盒零伪影保守特性（struct r = 0.994–0.9996）。'
     },
     {
-      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261210v32',
+      src: 'si_figs/SFig10_multimodal_extreme_snr.png?v=20261212v33',
       lb: 'Supplementary Figure 10 (Nature 180 mm v32 · 9.8/10 PASS · 10 pt/7 pt 纯黑规范) | SwissSPAD2 33.19 dB、CRVD 37.46 dB 与 CT/MRI/FIB-SEM/超声扩展',
       cap: '<strong>Supplementary Figure 10 (Nature 180 mm v32 · 9.8/10 PASS · 公平基线 v3) | 极限强噪跨模态物理基准扩展验证。</strong> (a) SwissSPAD2 95.2 kHz 1-bit 单光子移动汽车（MidSpot <strong>33.19 dB / SSIM 0.816 #1</strong> vs DeepSeMi v3 30.40 dB）；(b) CRVD 暗光 Linear Bayer RAW ISO 25600（MidSpot 3D 盲盒 <strong>37.46 dB / SSIM 0.950 #1</strong> vs DeepSeMi v3 36.28 dB）与多场景/多 ISO 扫描；(c) 3D 腹部 CT、脑部 MRI、FIB-SEM 与 CAMUS 心脏超声全 7 法 ΔPSNR / ΔSSIM 扩展汇总。'
     },
     {
-      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261210v32',
+      src: 'si_figs/SFig11_new_highspeed_paired.png?v=20261212v33',
       lb: 'Supplementary Figure 11 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范) | Spines #1 / ATP #1 / 5 kHz 37.65 dB #1 / 13.6 kHz 287.2σ #1',
-      cap: '<strong>Supplementary Figure 11 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范 · 公平基线 v3) | 4 套新部署高帧率与实拍配对 2P 完整基准。</strong> (a) Paired 2P 树突棘 GCaMP6f（<strong>17.05 dB / SSIM 0.1445 / r = 0.4833 #1</strong>）；(b) Paired 2P 星形胶质 ATP（<strong>18.36 dB / SSIM 0.1052 / r = 0.5254 #1</strong>）；(c) 5,000 Hz Photron 高速微振（<strong>37.65 dB / SSIM 0.9902 / r = 0.9989 #1</strong>，+5.58 dB）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA（<strong>287.2 σ / 峰值保持 92.6% #1</strong>，全场唯一超越 Raw）。'
+      cap: '<strong>Supplementary Figure 11 (Nature 180 mm v32 · 10 pt/7 pt 纯黑规范 · 公平基线 v3) | 4 套新部署高帧率与实拍配对 2P 完整基准。</strong> (a) Paired 2P 树突棘 GCaMP6f（<strong>17.06 dB / SSIM 0.1431 / r = 0.4844 #1</strong>）；(b) Paired 2P 星形胶质 ATP（<strong>18.36 dB / SSIM 0.1052 / r = 0.5254 #1</strong>）；(c) 5,000 Hz Photron 高速微振（<strong>37.65 dB / SSIM 0.9902 / r = 0.9989 #1</strong>，+5.58 dB）；(d) 13.6 kHz 4,096 通道 CMOS HD-MEA（<strong>287.2 σ / 峰值保持 92.6% #1</strong>，全场唯一超越 Raw）。'
     },
     {
-      src: 'si_figs/SFig12_calibration_jinv_whiteness.png?v=20261210v32',
+      src: 'si_figs/SFig12_calibration_jinv_whiteness.png?v=20261212v33',
       lb: 'Supplementary Figure 12 (Nature 180 mm v32 · 10/10 PASS · 10 pt/7 pt 纯黑规范) | 四模式零泄漏 Jacobian 核、强度线性度、Poisson–Gaussian 标定与 2D 残差白噪声审计',
       cap: '<strong>Supplementary Figure 12 (Nature 180 mm v32 · 10/10 PASS · 10 pt/7 pt 纯黑规范) | 物理保真度、精确 autograd J-不变性与残差白噪声审计。</strong> (a) 四模式实时 autograd 2D 雅可比敏感核（1×1 / 3×3 / Row-blind / 9×1 均严格实现 <strong>max |∂ŷ/∂Y_Ψ| = 0.000e+00</strong>）；(b) 240,100 像素强度线性度对数密度散点（<strong>R² = 0.9856</strong>，零偏置截断）；(c) 异方差 Poisson–Gaussian 方差-均值标定（<strong>R² = 0.9980</strong>，精准还原散粒增益与读出噪底）；(d) 2D/1D 残差自相关白噪声检验（<strong>ρ_h(1) = +0.0044, ρ_v(1) = −0.0033</strong>，零生物结构泄漏）。'
     },
     {
-      src: 'si_figs/SFig13_otf_frc_axial_nyquist.png?v=20261210v32',
+      src: 'si_figs/SFig13_otf_frc_axial_nyquist.png?v=20261212v33',
       lb: 'Supplementary Figure 13 (Nature 180 mm v32 · 10/10 PASS · 10 pt/7 pt 纯黑规范) | 1D 径向 OTF/FRC 空间分辨率保真、48 层轴向 EPI 与轴向 Nyquist 边界',
       cap: '<strong>Supplementary Figure 13 (Nature 180 mm v32 · 10/10 PASS · 10 pt/7 pt 纯黑规范) | 空间频率 OTF/FRC 保真度与 3D 轴向各向同性审计。</strong> (a) 2D log-FFT 频谱与 1D 径向 FRC 曲线（证明无高频过平滑）；(b) 1D 径向 OTF 功率谱紧贴 Clean GT；(c) <em>Tribolium</em> 48 层逐层轴向 PSNR 与边缘保真指数 EPI(z)（MidSpot 均值 <strong>0.819</strong> vs DeepCAD-RT 0.785 / Raw 0.296）；(d) 1D 轴向 Z-PSF 剖面（FWHM 7.3 vs GT 7.4 px）与 1×/2×/3×/4× 轴向欠采样 Nyquist 边界。'
     },
     {
-      src: 'si_figs/SFig14_temporal_sweep_pareto_spatial.png?v=20261210v32',
+      src: 'si_figs/SFig14_temporal_sweep_pareto_spatial.png?v=20261212v33',
       lb: 'Supplementary Figure 14 (Nature 180 mm v32 · 9.8/10 PASS · 10 pt/7 pt 纯黑规范) | 官方 DeepCAD-RT 时间窗扫描 (T_win=4..64)、4D 效率 Pareto 与单帧空间基线对照',
-      cap: '<strong>Supplementary Figure 14 (Nature 180 mm v32 · 9.8/10 PASS · 10 pt/7 pt 纯黑规范) | 官方基线时间窗公平性扫描、单帧空间基线与 4D 效率 Pareto。</strong> (a) 官方 DeepCAD-RT 时间窗 T_win ∈ {4, 8, 16, 32, 64} 扫描实测：缩窗后 30 Hz Ca²⁺ 暴跌至 27.83 dB，1 kHz 电压仍卡死于 0.85–0.94 σ（vs MidSpot <strong>36.32 dB / 73.1 σ</strong>）；(b) 全 7 法 A100-80GB 4D 效率 Pareto 气泡图（MidSpot 3D <strong>49.03 FPS / 4.43 GB</strong> 比 DeepSeMi 26.44 FPS / 5.93 GB 快 1.85× 且更省显存）；(c) 单帧空间自监督基线（Noise2Fast / Noise2Void）实测对照；(d) 在体斑马鱼 OT 2D log-PSD 水平共振条纹剥离验证。'
+      cap: '<strong>Supplementary Figure 14 (Nature 180 mm v32 · 9.8/10 PASS · 10 pt/7 pt 纯黑规范) | 官方基线时间窗公平性扫描、单帧空间基线与 4D 效率 Pareto。</strong> (a) 官方 DeepCAD-RT 时间窗 T_win ∈ {4, 8, 16, 32, 64} 扫描实测：缩窗后 30 Hz Ca²⁺ 暴跌至 27.83 dB，1 kHz 电压仍卡死于 0.85–0.94 σ（vs MidSpot <strong>36.52 dB / 73.1 σ</strong>）；(b) 全 7 法 A100-80GB 4D 效率 Pareto 气泡图（MidSpot 3D <strong>49.03 FPS / 4.43 GB</strong> 比 DeepSeMi 26.44 FPS / 5.93 GB 快 1.85× 且更省显存）；(c) 单帧空间自监督基线（Noise2Fast / Noise2Void）实测对照；(d) 在体斑马鱼 OT 2D log-PSD 水平共振条纹剥离验证。'
     }
   ];
   const sfBtns = document.querySelectorAll('#sf-tabs .sf-btn');
@@ -2638,7 +2638,7 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261210v30')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261212v33')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);

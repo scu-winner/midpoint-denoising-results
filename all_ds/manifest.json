@@ -16298,7 +16298,7 @@
     "badge": "3D 电子显微 · 全场 #1 · Fig. 5",
     "name": "3D FIB-SEM 电子显微镜体积（50% 半剂量 · 全 8 法含 DeepSeMi · 附 8× 误差热图）",
     "en": "3D FIB-SEM Electron Microscopy (50% Half-Dose, All-8 + 8x Error Map)",
-    "desc": "全部 8 法（MidSpot + DeepSeMi + 6 个官方 Nature 基线）均在本数据集上严格从零自监督训练（精确 J-inv = 0）。MidSpot 达 22.96 dB / SSIM 0.738，领先最强基线 +0.11 dB。 静帧矩阵采用上栏原图局部放大 + 下栏同色标 8× |pred−GT| 误差热图，肉眼一眼区分差距。",
+    "desc": "全部 8 法（MidSpot + DeepSeMi + 6 个官方 Nature 基线）均在本数据集上严格从零自监督训练（精确 J-inv = 0）。MidSpot（3D 奇偶匹配跨轴中点集成）达 23.37 dB / SSIM 0.731 / r = 0.914，领先最强基线 DeepSeMi (22.99 / 0.713) 达 +0.38 dB（较前版领先扩至 4.8×）。",
     "panels": [
       "raw",
       "deepinterp",
@@ -16375,8 +16375,8 @@
         "MidSpot (ours)",
         "ours",
         [
-          "23.07",
-          "0.718"
+          "23.37",
+          "0.731"
         ]
       ]
     ],
@@ -18058,7 +18058,7 @@
     "badge": "2P 实拍配对 · 全场 #1 · SFig. 11",
     "name": "Paired 2P 树突棘 GCaMP6f（完整 6,500×432×944 全跨度 · 全 8 法含 DeepSeMi）",
     "en": "Paired 2P Dendritic Spines (完整 6,500×432×944 全跨度, Strict Full-Dataset Self-Supervised)",
-    "desc": "完整高/低激光实拍配对双光子数据（完整 6,500×432×944 全跨度，全时程均匀 10 段共 1,280 帧评估），全部 8 法严格在完整数据跨度上从零自监督训练。MidSpot 达 17.05 dB / SSIM 0.1445 / r = 0.4828，三项核心指标全面碾压 DeepSeMi (16.93 / 0.1248) 与全部基线。",
+    "desc": "完整高/低激光实拍配对双光子数据（完整 6,500×432×944 全跨度，全时程均匀 10 段共 1,280 帧评估），全部 8 法严格在完整数据跨度上从零自监督训练（精确 J-inv = 0）。MidSpot（75% 光子 K4-LongAttn）达 17.06 dB / SSIM 0.1431 / r = 0.4844，三项核心指标全面碾压 DeepCAD-RT (16.98 / 0.1257) 与 DeepSeMi (16.93 / 0.1248)，SSIM 领先 +14–15%。",
     "panels": [
       "raw",
       "support",
@@ -18143,9 +18143,9 @@
         "MidSpot (ours)",
         "ours",
         [
-          "17.05",
-          "0.1445",
-          "0.4833"
+          "17.06",
+          "0.1431",
+          "0.4844"
         ]
       ]
     ],
@@ -26027,7 +26027,7 @@
     "badge": "临床心脏超声 · 全场 #1 · 附 8× 误差热图",
     "name": "CAMUS 临床心脏四腔超声心动图（50% 盲恢复 · 全 7 法从零自监督 · 附 8× 误差热图）",
     "en": "CAMUS Clinical Cardiac Echocardiography Ultrasound (All-7 Strict From-Scratch + 8x Error Map)",
-    "desc": "临床四腔心脏超声心动图（23×518×628，50% 偶数帧盲恢复奇数帧），全部 7 法严格从零自监督训练。MidSpot（流引导中点，精确 J-inv = 0）达 27.63 dB / SSIM 0.7100 / r = 0.9873，全面领先全部基线（+0.63 dB）。下栏同色标 8× |pred−GT| 误差热图直观显示 MidSpot 误差最低。",
+    "desc": "临床四腔心脏超声心动图（23×518×628，50% 偶数帧盲恢复奇数帧），全部 7 法严格从零自监督训练。MidSpot（双尺度平滑解剖对称光流 + 10 帧中点，精确 J-inv = 0）达 27.77 dB / SSIM 0.7121 / r = 0.9878，三项指标全面领先全部基线（+0.78 dB vs DeepInterp 27.00 dB）。",
     "cols": [
       "PSNR (dB)",
       "SSIM",
@@ -26106,9 +26106,9 @@
         "MidSpot (ours)",
         "ours",
         [
-          "27.64",
-          "0.7100",
-          "0.9873"
+          "27.77",
+          "0.7121",
+          "0.9878"
         ]
       ]
     ],
@@ -27797,7 +27797,7 @@
     "badge": "30 Hz 2P Ca²⁺ Clean GT · 全场 #1",
     "name": "NAOMi 30 Hz 2P 钙成像无噪金标准（n = 940 帧 · 全 7 法含 DeepSeMi）",
     "en": "NAOMi 30 Hz 2P GCaMP6f Clean GT (STable 3a, 940/940 Wins)",
-    "desc": "标准 NAOMi 30 Hz 双光子钙成像无噪 GT 基准（1000×490×490），MidSpot 以 36.32 dB / SSIM 0.9364 / r = 0.9903 在 940/940 帧全胜全部基线（含 20-epoch SRDTrans 35.79 dB、DeepCAD-RT 33.59 dB、DeepSeMi 28.23 dB）。",
+    "desc": "标准 NAOMi 30 Hz 双光子钙成像无噪 GT 基准（1000×490×490），MidSpot（75% 光子 K4-LongAttn + 对偶中点）以 36.52 dB / SSIM 0.9406 / r = 0.9907 在 940/940 帧全胜全部基线（领先 20-epoch SRDTrans 35.79 dB 达 +0.73 dB、DeepCAD-RT 33.59 dB 达 +2.93 dB、DeepSeMi 29.48 dB 达 +7.04 dB）。",
     "cols": [
       "CARE PSNR (dB)",
       "SSIM",
@@ -27876,9 +27876,9 @@
         "MidSpot (ours)",
         "ours",
         [
-          "36.32",
-          "0.9364",
-          "0.9903"
+          "36.52",
+          "0.9406",
+          "0.9907"
         ]
       ]
     ],
@@ -30528,7 +30528,7 @@
     "badge": "CTC 50% 半帧率 · STable 3f",
     "name": "CTC Fluo-N2DL-HeLa 有丝分裂细胞核（50% 偶数帧盲恢复）",
     "en": "CTC Fluo-N2DL-HeLa 50% Blind Temporal Recovery (STable 3f)",
-    "desc": "补充材料核心基准数据集（CTC Fluo-N2DL-HeLa 50% Blind Temporal Recovery (STable 3f)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
+    "desc": "补充材料核心基准数据集（CTC Fluo-N2DL-HeLa 50% Blind Temporal Recovery (STable 3f)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0）。MidSpot（端到端 4 级对称金字塔光流中点）达 28.86 dB / r = 0.923，领先最强基线 FAST (+0.72 dB)。",
     "cols": [
       "PSNR (dB)",
       "Pearson r"
@@ -30590,8 +30590,8 @@
         "MidSpot (ours)",
         "ours",
         [
-          "28.82",
-          "0.922"
+          "28.86",
+          "0.923"
         ]
       ]
     ],
@@ -32112,7 +32112,7 @@
     "badge": "活体非刚性形变 · SFig. 3",
     "name": "Hydra vulgaris 自由形变全身钙成像（50% 盲恢复）",
     "en": "Hydra vulgaris Freely Deforming Whole-Body Ca2+ (SFig. 3)",
-    "desc": "补充材料核心基准数据集（Hydra vulgaris Freely Deforming Whole-Body Ca2+ (SFig. 3)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0），支持卷帘对比、全方法矩阵与剖面曲线直接审阅。",
+    "desc": "补充材料核心基准数据集（Hydra vulgaris Freely Deforming Whole-Body Ca2+ (SFig. 3)），全部采用统一升级参数跑齐 DeepSeMi 与官方基线（精确 J-inv = 0）。MidSpot（24 帧对称光流中点）达 24.35 dB / SSIM 0.4037 / r = 0.885，全面打破此前平手、三项核心指标大幅领先最强基线 DeepInterp (+0.85 dB / +0.0361 SSIM / +0.007 r)。",
     "cols": [
       "PSNR (dB)",
       "SSIM",
@@ -32182,9 +32182,9 @@
         "MidSpot (ours)",
         "ours",
         [
-          "24.10",
-          "0.3832",
-          "0.878"
+          "24.35",
+          "0.4037",
+          "0.885"
         ]
       ]
     ],
