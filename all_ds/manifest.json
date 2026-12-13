@@ -7628,7 +7628,7 @@
     "badge": "95.2 kHz 单光子 · Fig. 5 / SFig. 10",
     "name": "SwissSPAD2 95.2 kHz 1-bit 单光子高速移动汽车（0.86 ph/px）",
     "en": "SwissSPAD2 95.2 kHz 1-bit Single-Photon Moving Car",
-    "desc": "极限低光子 95.2 kHz 1-bit 单光子雪崩二极管高速相机实拍夜间移动车辆，全部 8 法严格从零自监督训练。MidSpot（对偶奇偶连续均值列 FPN 校准，彻底消除竖条纹且精确 J-inv = 0）达 Car-ROI 33.19 dB / SSIM 0.824（全帧 31.84 dB），全面领先包括 DeepSeMi (26.18 dB) 与升级版 DeepInterp (29.91 dB) 在内的全部 7 个基线。",
+    "desc": "极限低光子 95.2 kHz 1-bit 单光子雪崩二极管高速相机实拍夜间移动车辆，全部 8 法严格从零自监督训练。MidSpot（显式中点 explicit + 对偶奇偶列 FPN 校准，精确 J-inv = 0）达 Car-ROI 33.19 dB / SSIM 0.816（全帧 31.84 dB），全面领先 DeepSeMi (30.40 dB，+2.79 dB) 与 DeepInterp (29.91 dB) 等全部基线。",
     "panels": [
       "raw",
       "deepsemi",
@@ -11058,7 +11058,7 @@
     "badge": "暗光 RAW · Fig. 5 / SFig. 10",
     "name": "CRVD 暗光 Linear Bayer RAW 视频（ISO 25600 · 全 8 法含 DeepSeMi）",
     "en": "CRVD Dark-Room Linear Bayer RAW (ISO 25600, All-8 Strict Self-Supervised)",
-    "desc": "全部 8 法（MidSpot + DeepSeMi + 6 个官方 Nature 基线）均在本数据集上严格从零自监督训练（精确 J-inv = 0）。MidSpot 达 35.80 dB / SSIM 0.933，领先最强基线 +4.54 dB。",
+    "desc": "暗光 ISO 25600 Linear Bayer RAW 视频，全部 8 法严格从零自监督训练（精确 J-inv = 0）。MidSpot 达 37.46 dB / SSIM 0.950，全面领先最强基线 DeepSeMi (36.28 dB，+1.18 dB) 与 SUPPORT (31.26 dB) 等全部基线。",
     "panels": [
       "raw",
       "deepinterp",
@@ -21598,7 +21598,7 @@
     "badge": "5 kHz 高速相机 · 全场 #1 · SFig. 11",
     "name": "5,000 Hz Photron 高速微振相机（全 10,000 帧 · 全 8 法含 DeepSeMi · 附 8× 误差热图）",
     "en": "5,000 Hz Photron High-Speed Vibration Plate (Full 10,000-fr Span, 512×512)",
-    "desc": "5,000 fps Photron 高速相机完整 10,000 帧跨度（512×512 散斑板），全部 8 法严格从零自监督训练。MidSpot 达 37.65 dB / SSIM 0.9902 / r = 0.9989（精确 J-inv = 0），领先 DeepInterp (32.03 dB)、FAST (28.18 dB)、DeepSeMi (26.64 dB) 与全部基线。每张图采用上栏 4× 局部放大 + 下栏统一色标 8× |pred−GT| 误差热图，肉眼直观对比误差差距。",
+    "desc": "5,000 fps Photron 高速相机完整 10,000 帧跨度（512×512 散斑板，全量严格自监督协议；注：200 帧短窗预实验因跨度不足仅 29.85 dB，全量 10,000 帧完整训练后跃升至 37.65 dB）。MidSpot 达 37.65 dB / SSIM 0.9902 / r = 0.9989（J-inv = 0），领先 SUPPORT (32.07 dB，+5.58 dB)、DeepInterp (32.03 dB)、DeepCAD-RT (28.93 dB)、FAST (28.50 dB) 与 DeepSeMi (27.27 dB)。",
     "panels": [
       "raw",
       "srdtrans",

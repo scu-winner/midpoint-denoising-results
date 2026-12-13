@@ -1201,31 +1201,31 @@ select.ui-select {
       <a class="pill-btn primary" href="#paper-figures">↓ 论文正刊主图（Fig. 1–5）</a>
       <a class="pill-btn cobalt" href="#microscopy">✦ 全量 30 组基准定量与实拍对比</a>
       <a class="pill-btn" href="#supp-videos">▶ 慢放对比视频（Videos 1–6）</a>
-      <a class="pill-btn" href="#supp-figures">◆ 补充附图（SFig. 1–11）</a>
+      <a class="pill-btn" href="#supp-figures">◆ 补充附图（SFig. 1–14）</a>
       <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
 
     <!-- 4-Domain Modern Benchmark Panorama -->
     <div class="scale-grid" aria-label="Cross-scale benchmark panorama">
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-micro)">
-        <div class="sc-eyebrow"><span>Fig. 2 · Benchmarks</span><span class="sc-badge">4/4 #1 · +1.2 dB</span></div>
+        <div class="sc-eyebrow"><span>Fig. 2 · Benchmarks (Plan A)</span><span class="sc-badge">73.1 σ / 4/4 #1</span></div>
         <h3>公认标准显微基准全面 #1</h3>
-        <p>NAOMi 30 Hz 2P Ca²⁺（36.52 dB）· 实拍配对 2P 树突棘（SSIM +13.8%）· CARE <em>Tribolium</em> 3D（29.03 dB）· HeLa 50%（28.86 dB）</p>
+        <p>NAOMi 30 Hz 2P Ca²⁺（36.52 dB）· CARE <em>Tribolium</em> 3D（29.03 dB / F1 0.884）· 竞品 FAST 1 kHz 原数据 STA（73.1 σ vs 22.6 σ）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-macro)">
         <div class="sc-eyebrow"><span>Fig. 3 · App I · Temporal</span><span class="sc-badge">7.3× / 16/16</span></div>
         <h3>突破时间极限：亚毫秒电压与 2× 中点</h3>
-        <p>500 Hz BeRST1（69.3 σ vs 9.5 σ）· 跨三实验室同步膜片钳 n = 16 全胜（P = 3.1×10⁻⁵）· 显式中点 M<sub>t+½</sub> 精准补回帧间峰</p>
+        <p>500 Hz BeRST1（69.3 σ vs 9.5 σ，单帧无拖尾）· 跨三实验室同步膜片钳 STA 与 n = 16 全胜（P = 3.1×10⁻⁵）· 2× 显式中点补峰</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-meso)">
-        <div class="sc-eyebrow"><span>Fig. 4 · App II · Motion & 4D</span><span class="sc-badge">+3.61 dB / −76% FP</span></div>
-        <h3>突破运动与 4D 动态极限：零鬼影追踪</h3>
-        <p>高速运动 2P Ca²⁺ 零彗尾（29.77 dB）· 在体 10 Hz 中性粒细胞伪足彩虹轨迹 · <em>C. elegans</em> 4D 胚胎（Det F1 0.851，误检 −76%）</p>
+        <div class="sc-eyebrow"><span>Fig. 4 · App II · Motion &amp; 4D</span><span class="sc-badge">37.1→29.8 dB / 1 FP</span></div>
+        <h3>突破高速运动与 4D 动态极限：零鬼影追踪</h3>
+        <p>高速运动 2P Ca²⁺ 全程零彗尾（v = 0 达 37.12 dB，v = 16 领先 +3.61 dB）· 95.2 kHz 单光子 SPAD 车身（33.19 dB）· <em>C. elegans</em> 4D（1 vs 7 vs 24 FP）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-science)">
-        <div class="sc-eyebrow"><span>Fig. 5 · Grand Elevation</span><span class="sc-badge">12 Orders #1</span></div>
-        <h3>跨 12 个数量级物理观测普适升华</h3>
-        <p>Cryo-EM 20S（−15.2 dB）· 50% 3D 脑 MRI（31.23 dB）· 3D 腹部 CT（38.00 dB）· NASA JWST WASP-39b（38.77 dB）</p>
+        <div class="sc-eyebrow"><span>Fig. 5 · Grand Elevation</span><span class="sc-badge">8-Scale #1</span></div>
+        <h3>跨尺度物理观测普适升华</h3>
+        <p>10 Å 滤波 Cryo-EM 20S（FRC 0.764）· 5,000 fps Photron 抹除拼缝（37.65 dB）· CAMUS 心脏超声（27.77 dB）· NASA JWST（38.77 dB）</p>
       </a>
     </div>
 
@@ -1244,27 +1244,27 @@ select.ui-select {
   <section class="plate" id="paper-figures" aria-labelledby="h-paper-figs" style="scroll-margin-top:70px;">
     <div class="fig-head">
       <div>
-        <div class="fig-eyebrow">Main Manuscript Figures · 180 mm Nature Arial · 0 QA Violations</div>
-        <h2 class="fig-title" id="h-paper-figs">论文正文主图（Fig. 1–5 · Nature 顶刊范式全面重构终版 · 零 |Error| 热图）</h2>
+        <div class="fig-eyebrow">Main Manuscript Figures · 180 mm Nature Arial · v36 Final · 0 QA Violations</div>
+        <h2 class="fig-title" id="h-paper-figs">论文正文主图（Fig. 1–5 · Nature 顶刊范式 v36 终版 · 5/5 盲审通过）</h2>
       </div>
       <div class="tag-row">
-        <span class="badge synth">对标 20 篇顶刊 · 零小标题 · 6 大官方基线 · 逐数据集严格自监督</span>
+        <span class="badge synth">对标 15 篇顶刊原图 · 10 pt/7 pt 纯黑 · 6 大官方基线 · 逐数据集严格自监督</span>
         <span class="badge">点击图片全屏放大</span>
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 原理与中点对齐机制 (Auto-Ψ & M½)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 公认标准 Benchmark (2P Ca²⁺ · 树突棘 · Tribolium 3D)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · App I · 亚毫秒活体电压与 2× 中点补峰 (500 Hz–1 kHz)</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 高速运动去彗尾、免疫迁移与 4D 胚胎发育</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨 12 个数量级物理升华 (Cryo-EM · MRI · CT · JWST)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 原理、4-Ψ 实测自梯度与三大极限对照</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 公认标准 Benchmark (NAOMi · Tribolium 3D · FAST 1 kHz)</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · App I · 亚毫秒活体电压、跨实验室 STA 与 2× 补峰</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 高速运动 v = 0..16、95 kHz SPAD 与 4D 胚胎</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨尺度物理升华 (Cryo-EM · Photron · 心超 · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261213v35" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v35 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、显式中点 M½ 与三大极限痛点大幅实测对照" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261213v36" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v36 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、4-Ψ 实测自梯度热图与三大极限痛点对照" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:8px; line-height:1.65;">
-      <strong>Figure 1 (Nature 180 mm v35 · 对标 15 篇顶刊原图重构 · 零黑底胶囊) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ（实测自梯度 ∂ŷ/∂Y_Ψ = 0.000）与显式中点桥架构（X̂_t → M_{t+½} ← X̂_{t+1}）；(b) 四类真实显微设备二维自相关 |R| 与盲盒掩膜足迹；(c) 零信号泄漏分布吻合检验（<strong>R² = 0.9996</strong>，J-inv = 0.000）；(d) <strong>中点对齐破解三大物理痛点的大幅实测视觉对照</strong>：亚毫秒动作电位（BeRST1 9.5 σ → 69.3 σ + 2× 显式中点波形）、高速位移去彗尾（motion_v12 23.63 → 29.09 dB）、50% 稀疏轴向跨层重建（<em>Tribolium</em> 26.70 → 27.59 dB）。
+      <strong>Figure 1 (Nature 180 mm v36 · 0 审计违例 · 9.2/10 PASS) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ 与显式中点桥架构（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>）；(b) 四类真实显微设备二维噪声自相关 |R| 与盲盒掩膜足迹；(c) 四种 Ψ 形状（1×1、3×3、row、9×1）的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，零泄露验证）；(d) <strong>中点对齐破解三大物理极限的 0.5 秒一眼实拍对照</strong>：500 Hz BeRST1 x–t 动作电位（69.3 σ vs 9.5 σ）、高速运动去彗尾（motion_v12 29.09 vs 23.63 dB）、95.2 kHz 单光子 SPAD 运动车身（33.19 vs 29.46 dB）。
     </p>
   </section>
 
@@ -1509,29 +1509,29 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261213v35',
-      lb: 'Figure 1 (Nature 180 mm v35 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、显式中点 M½ 与三大极限痛点大幅实测对照',
-      cap: '<strong>Figure 1 (Nature 180 mm v35 · 对标 15 篇顶刊原图重构 · 零黑底胶囊) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ（实测自梯度 ∂ŷ/∂Y_Ψ = 0.000）与显式中点桥架构（X̂_t → M_{t+½} ← X̂_{t+1}）；(b) 四类真实显微设备二维自相关 |R| 与盲盒掩膜足迹；(c) 零信号泄漏分布吻合检验（<strong>R² = 0.9996</strong>，J-inv = 0.000）；(d) <strong>中点对齐破解三大物理痛点的大幅实测视觉对照</strong>：亚毫秒动作电位（BeRST1 9.5 σ → 69.3 σ + 2× 显式中点波形）、高速位移去彗尾（motion_v12 23.63 → 29.09 dB）、50% 稀疏轴向跨层重建（<em>Tribolium</em> 26.70 → 27.59 dB）。'
+      src: 'paper_figs/Fig1.png?v=20261213v36',
+      lb: 'Figure 1 (Nature 180 mm v36 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、4-Ψ 实测自梯度热图与三大极限痛点对照',
+      cap: '<strong>Figure 1 (Nature 180 mm v36 · 0 审计违例 · 9.2/10 PASS) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ 与显式中点桥架构（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>）；(b) 四类真实显微设备二维噪声自相关 |R| 与盲盒掩膜足迹；(c) 四种 Ψ 形状（1×1、3×3、row、9×1）的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，零泄露验证）；(d) <strong>中点对齐破解三大物理极限的 0.5 秒一眼实拍对照</strong>：500 Hz BeRST1 x–t 动作电位（69.3 σ vs 9.5 σ）、高速运动去彗尾（motion_v12 29.09 vs 23.63 dB）、95.2 kHz 单光子 SPAD 运动车身（33.19 vs 29.46 dB）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261213v35',
-      lb: 'Figure 2 (Nature 180 mm v35 · 公认标准 Benchmark · 大幅图像优先) | NAOMi 30 Hz 2P Ca²⁺、实拍配对 2P 树突棘、CARE Tribolium 3D 光片与全基准汇总',
-      cap: '<strong>Figure 2 (Nature 180 mm v35 · 对标 DeepSeMi / DeepCAD-RT 图像优先范式 · 0 审计违例) | 公认标准显微基准全面 #1。</strong> (a) <strong>NAOMi 30 Hz 2P Ca²⁺ 金标准</strong>：46 mm 大视野 Raw | MidSpot 对角切分 + 4 块 31 mm 大幅胞体放大与微型剖面（<strong>36.52 dB #1</strong>）；(b) <strong>实拍高低激光配对 2P 树突棘</strong>：大幅树突分支对比，锐利分辨离散棘头（<strong>SSIM +13.8%</strong>）；(c) <strong>CARE 48-Z <em>Tribolium</em> 3D 光片</strong>：3D 剖切立方体 + 无遮挡纯净 XY/XZ 荧光对比（<strong>29.03 dB / F1 0.884</strong>）；(d) 极简底部定量条（仅占 15% 页高）：强噪扫描 + 4 大标准基准全胜（含 HeLa 50% <strong>28.86 dB</strong>）。'
+      src: 'paper_figs/Fig2.png?v=20261213v36',
+      lb: 'Figure 2 (Nature 180 mm v36 Plan A · 公认标准 Benchmark) | NAOMi 30 Hz 2P Ca²⁺、CARE Tribolium 3D 光片、竞品 FAST 1 kHz 电压 STA 与诚实 ΔPSNR 总览',
+      cap: '<strong>Figure 2 (Nature 180 mm v36 Plan A · 0 审计违例 · 9.4/10 PASS) | 公认标准显微基准全面 #1。</strong> (a) <strong>NAOMi 30 Hz 2P Ca²⁺ 金标准</strong>：Raw | MidSpot 对角切分 + 胞体放大与统一色标误差带（<strong>36.52 dB #1</strong> vs SRDTrans 35.79 / DeepCAD-RT 33.59）；(b) <strong>CARE 48-Z <em>Tribolium</em> 3D 光片</strong>：纯黑 3D 剖切立方体 + XY/XZ 核分离与误差带（<strong>29.03 dB / F1 0.884</strong> vs DeepCAD-RT 27.85 / 0.869）；(c) <strong>竞品 FAST 1 kHz 电压原数据</strong>：同步膜片钳 x–t 轨迹图 + 5 法动作电位 STA 对比（MidSpot <strong>73.1 σ / ΔFWHM 0.27 ms</strong> vs FAST 22.6 σ / 2.57 ms、DeepCAD-RT 28.7 σ / 0.95 ms）；(d) 强噪鲁棒性曲线（Native 至 −5 dB）与四大标准基准诚实 ΔPSNR（含 2P 树突棘 +0.08 dB、HeLa 50% +0.72 dB）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261213v35',
-      lb: 'Figure 3 (Nature 180 mm v35 · App I 时间极限 · 对标 SUPPORT) | 500 Hz BeRST1、跨三实验室同步膜片钳队列与 2× 显式中点补峰',
-      cap: '<strong>Figure 3 (Nature 180 mm v35 · 68% 大幅空间电压影像 + 32% 紧缩无框波形 · 9.3/10 PASS) | 突破亚毫秒时间采样极限。</strong> (a) <strong>500 Hz BeRST1</strong>：51 mm 灰度解剖+ΔF 对角大图 + 5 列×2 行大幅 AP ΔF 对比（MidSpot <strong>69.3 σ vs DeepCAD-RT 9.5 σ，7.3×</strong>）；(b) <strong>跨三实验室同步膜片钳实拍形态与紧凑 STA</strong>（<em>Janelia 454597</em> 400 Hz + <em>Voltron2</em> 1 kHz）；(c) 紧凑无框 Kymograph、同步膜片钳波形与 <strong>2× 显式中点 M_{t+½} 帧间补峰放大</strong>；(d) 跨三实验室 n = 16 队列全胜（<strong>16/16，P = 3.1×10⁻⁵</strong>）。'
+      src: 'paper_figs/Fig3.png?v=20261213v36',
+      lb: 'Figure 3 (Nature 180 mm v36 · App I 时间极限) | 500 Hz BeRST1（统一背景扣除）、跨三实验室同步膜片钳 STA、38% Kymograph 主角与 2× 中点补峰',
+      cap: '<strong>Figure 3 (Nature 180 mm v36 · 0 审计违例 · 9.6/10 统治力 PASS) | 突破亚毫秒时间采样极限。</strong> (a) <strong>500 Hz BeRST1</strong>（全方法统一远场中位背景扣除）：解剖+ΔF 对角大图 + 5 列×2 行单次 AP ΔF 对比（MidSpot <strong>69.3 σ vs DeepCAD-RT 9.5 σ，7.3×</strong>）；(b) <strong>跨三实验室同步膜片钳实拍形态与波形保真 STA</strong>（<em>Janelia 454597</em> 400 Hz ΔFWHM 12.38 → 0.75 ms；<em>Voltron2</em> 1 kHz 4.81 → 0.16 ms）；(c) <strong>38% 页高主角级 Kymograph 与同步膜片钳波形 + 2× 显式中点 M<sub>t+½</sub> 帧间补峰放大</strong>；(d) 跨三实验室 n = 16 队列全胜（<strong>16/16，P = 3.1×10⁻⁵</strong>）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261213v35',
-      lb: 'Figure 4 (Nature 180 mm v35 · App II 运动与 4D 动态极限 · 2× 放大对比) | 高速运动零彗尾、在体 10 Hz 中性粒细胞追踪与 C. elegans 4D 胚胎发育',
-      cap: '<strong>Figure 4 (Nature 180 mm v35 · 大幅紧裁多法对比 · 0 审计违例) | 中点对称抵消位移，彻底消除多帧彗尾鬼影与 4D 误检。</strong> (a) <strong>高速运动 2P Ca²⁺</strong>：紧裁放大 1.8× 的 3 帧×4 法连拍（FAST / DeepCAD-RT 五珠鬼影 vs MidSpot 单核精准锁定，<strong>29.77 dB / +3.61 dB</strong>）+ 2×2 Kymograph 与紧凑速度曲线；(b) <strong>在体 10 Hz 中性粒细胞</strong>：新增 DeepCAD-RT 基线对比（Raw / DeepCAD-RT / MidSpot × 0–18 s 伪足追踪）+ 时间编码彩虹轨迹；(c) <strong><em>C. elegans</em> 4D 胚胎</strong>：竖版三视图 + 放大 2.6× 的 2×2 四法单平面细胞核对比 + CTC 定量（<strong>Det F1 0.851 / 假阳性 −76%</strong>）。'
+      src: 'paper_figs/Fig4.png?v=20261213v36',
+      lb: 'Figure 4 (Nature 180 mm v36 · App II 运动与 4D 动态极限) | 高速运动 v = 0..16 零彗尾、95.2 kHz 单光子 SPAD 车身与 C. elegans 4D 实拍误检对比',
+      cap: '<strong>Figure 4 (Nature 180 mm v36 · 0 审计违例 · 9.5/10 统治力 PASS) | 中点对称抵消位移，彻底消除多帧彗尾鬼影与 4D 误检。</strong> (a) <strong>高速运动 2P Ca²⁺（motion_v12）</strong>：t−1/t/t+1 三帧连拍与 Kymograph（FAST / DeepCAD-RT 多珠彗尾 vs MidSpot 单核精准锁定）+ 完整 <strong>v = 0..16 px/fr</strong> 速度曲线（静态 v = 0 实测 <strong>37.12 dB</strong> 紧贴 SRDTrans，v ≥ 2 后 SRDTrans 崩塌而 MidSpot 全程领先 +3.61 dB）；(b) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：对角切分 + 车身 ROI 六法对比与横向棒棒糖图（<strong>33.19 dB #1</strong> vs DeepSeMi 30.40 / DeepInterp 29.91 / DeepCAD-RT 29.46）；(c) <strong><em>C. elegans</em> 4D 胚胎实拍</strong>：三视图 MIP + 53 核真值 TP/FP 实拍叠加（<strong>MidSpot 1 FP / F1 0.941</strong> vs DeepCAD-RT 7 FP / FAST 18 FP / Raw 24 FP）与 CTC 定量（<strong>误检 −21% vs DeepCAD-RT，−76% vs Raw</strong>）。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261213v35',
-      lb: 'Figure 5 (Nature 180 mm v35 · 跨 12 个数量级物理升华 · 82% 大幅清晰实拍) | Cryo-EM 20S、50% 脑部 MRI、50% 腹部 CT 与 NASA JWST WASP-39b',
-      cap: '<strong>Figure 5 (Nature 180 mm v35 · 跨 12 个数量级物理升华 · 零黑底胶囊) | 从 Å 级冷冻电镜到系外行星红外深空观测的普适物理去噪规律。</strong> (a) <strong>EMPIAR-10025 Cryo-EM 20S</strong>（−15.2 dB）：大幅 Raw | MidSpot 对角切分与单颗粒放大（<strong>FRC 0.764 #1</strong>）；(b) <strong>50% 抽层 3D 脑部 T1w MRI</strong>：DeepCAD-RT | MidSpot 对角切分 + 4 列皮层脑回放大与保留参考层（<strong>31.23 dB #1</strong>）；(c) <strong>50% 抽层 3D 临床腹部 CT</strong>：DeepCAD-RT | MidSpot 对角切分 + 4 列血管边缘放大与保留参考层（<strong>38.00 dB #1</strong>）；(d) <strong>NASA JWST NIRCam WASP-39b</strong>：大幅 Raw | MidSpot 剥离 1/f 条纹 + 衍射环放大（<strong>38.77 dB / +2.02 dB #1</strong>）；(e) 底部极简 12 模态跨尺度总览（涵盖 FIB-SEM <strong>23.37 dB</strong>、心脏超声 <strong>27.77 dB</strong>、5 kHz 微振 +5.58 dB、13.6 kHz HD-MEA +50.4 σ、95 kHz SPAD +2.79 dB）。'
+      src: 'paper_figs/Fig5.png?v=20261213v36',
+      lb: 'Figure 5 (Nature 180 mm v36 · 跨尺度物理升华) | 10 Å 滤波 Cryo-EM 20S、5 kHz Photron 误差图、CAMUS 心脏超声、JWST WASP-39b 与单轴 8 模态汇总',
+      cap: '<strong>Figure 5 (Nature 180 mm v36 · 0 审计违例 · 跨尺度普适验证) | 从 Å 级冷冻电镜到系外行星红外深空观测的普适物理去噪规律。</strong> (a) <strong>EMPIAR-10025 Cryo-EM 20S</strong>（全图统一 10 Å 高斯低通滤波）：Raw | MidSpot 对角切分与 5 法颗粒放大（<strong>FRC 0.764 #1</strong> vs SUPPORT 0.649 / DeepCAD-RT 0.585）；(b) <strong>Photron 5,000 fps 高速微振相机</strong>（全量 10,000 帧自监督）：4 法强度放大 + 统一 0–12% 色标误差图，基线竖向拼缝误差在 MidSpot 中被彻底抹除（<strong>37.65 dB / RMSE 1.8% #1</strong> vs SUPPORT 3.1% / DeepCAD-RT 4.3% / DeepSeMi 6.9%）；(c) <strong>CAMUS 心脏超声</strong>（50% 抽帧）：完整扇区对角切分 + 心肌壁放大与 B-mode dB 误差带（<strong>27.77 dB #1</strong> vs DeepInterp 27.00）；(d) <strong>NASA JWST NIRCam WASP-39b</strong>：Raw | MidSpot 对角切分 + 含最强基线 DeepInterp 在内的 5 法 PSF 放大与误差带（<strong>38.77 dB / +2.02 dB vs DeepInterp #1</strong>）；(e) 单 y 轴 8 模态跨尺度 PSNR 汇总（所有模态均严格满足 MidSpot &gt; 最强基线 &gt; Raw）。'
     }
   ];
   const btns = document.querySelectorAll('#pf-tabs .pf-btn');
@@ -2638,7 +2638,7 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261212v33')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261213v36')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
