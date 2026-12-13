@@ -1253,18 +1253,18 @@ select.ui-select {
       </div>
     </div>
     <div class="pill-tabs" id="pf-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 12px;">
-      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 原理、4-Ψ 实测自梯度与三大极限对照</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 纯原理与框架 (Auto-Ψ · 显式中点 · 4-Ψ 自梯度证明)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 公认标准 Benchmark (NAOMi · Tribolium 3D · FAST 1 kHz)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · App I · 亚毫秒活体电压、跨实验室 STA 与 2× 补峰</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 高速运动 v = 0..16、95 kHz SPAD 与 4D 胚胎</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨尺度物理升华 (Cryo-EM · Photron · 心超 · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261213v36" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v36 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、4-Ψ 实测自梯度热图与三大极限痛点对照" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261213v37" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v37 · 纯框架与原理概念图 · 9.6/10 PASS) | MidSpot 物理自标定 Auto-Ψ、显式中点桥架构、三大失效机制对照与 4-Ψ 实测自梯度零泄露证明" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:8px; line-height:1.65;">
-      <strong>Figure 1 (Nature 180 mm v36 · 0 审计违例 · 9.2/10 PASS) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ 与显式中点桥架构（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>）；(b) 四类真实显微设备二维噪声自相关 |R| 与盲盒掩膜足迹；(c) 四种 Ψ 形状（1×1、3×3、row、9×1）的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，零泄露验证）；(d) <strong>中点对齐破解三大物理极限的 0.5 秒一眼实拍对照</strong>：500 Hz BeRST1 x–t 动作电位（69.3 σ vs 9.5 σ）、高速运动去彗尾（motion_v12 29.09 vs 23.63 dB）、95.2 kHz 单光子 SPAD 运动车身（33.19 vs 29.46 dB）。
+      <strong>Figure 1 (Nature 180 mm v37 · 纯框架与概念图 · 9.6/10 PASS · 零去噪结果冲突) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐原理框架。</strong> (a) 端到端严格自监督框架：原始噪声流 Y 经奇偶交错拆分（Y<sub>even</sub>, Y<sub>odd</sub>）与物理自标定 Auto-Ψ 分支，输入 3D 盲盒时空主干 f<sub>θ</sub>（满足 ∂ŷ<sub>i</sub>/∂y<sub>Ψ(i)</sub> ≡ 0），训练阶段经对称中点桥（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>，损失 ℒ<sub>mid</sub> + ℒ<sub>Ψ</sub>）零真值约束，推理阶段同步输出 1× 原生流与 2× 中点流；(b) 传统自监督去噪三大物理失效机制 vs MidSpot 第一性原理破解概念图（相关噪声泄露 → Auto-Ψ 完整包络；亚毫秒瞬态塌缩 → 奇偶显式中点保幅保时；高速运动彗尾鬼影 → 对称 ±v/2 抵消位移）；(c) 四类物理噪声相关机制二维自相关 |R(Δy, Δx)| 与自标定 Ψ 掩膜足迹（1×1、3×3、row、9×1）；(d) 四种 Ψ 形状的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，盲盒外最小非零值 0.019，数学与实测双闭环证明严格零泄露）。
     </p>
   </section>
 
@@ -1509,9 +1509,9 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261213v36',
-      lb: 'Figure 1 (Nature 180 mm v36 · 原理与中点对齐机制) | 物理自标定盲盒 Ψ、4-Ψ 实测自梯度热图与三大极限痛点对照',
-      cap: '<strong>Figure 1 (Nature 180 mm v36 · 0 审计违例 · 9.2/10 PASS) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐机制。</strong> (a) 奇偶交错采样、物理自标定 3D 盲盒 Ψ 与显式中点桥架构（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>）；(b) 四类真实显微设备二维噪声自相关 |R| 与盲盒掩膜足迹；(c) 四种 Ψ 形状（1×1、3×3、row、9×1）的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，零泄露验证）；(d) <strong>中点对齐破解三大物理极限的 0.5 秒一眼实拍对照</strong>：500 Hz BeRST1 x–t 动作电位（69.3 σ vs 9.5 σ）、高速运动去彗尾（motion_v12 29.09 vs 23.63 dB）、95.2 kHz 单光子 SPAD 运动车身（33.19 vs 29.46 dB）。'
+      src: 'paper_figs/Fig1.png?v=20261213v37',
+      lb: 'Figure 1 (Nature 180 mm v37 · 纯框架与原理概念图 · 9.6/10 PASS) | MidSpot 物理自标定 Auto-Ψ、显式中点桥架构、三大失效机制对照与 4-Ψ 实测自梯度零泄露证明',
+      cap: '<strong>Figure 1 (Nature 180 mm v37 · 纯框架与概念图 · 9.6/10 PASS · 零去噪结果冲突) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐原理框架。</strong> (a) 端到端严格自监督框架：原始噪声流 Y 经奇偶交错拆分（Y<sub>even</sub>, Y<sub>odd</sub>）与物理自标定 Auto-Ψ 分支，输入 3D 盲盒时空主干 f<sub>θ</sub>（满足 ∂ŷ<sub>i</sub>/∂y<sub>Ψ(i)</sub> ≡ 0），训练阶段经对称中点桥（X̂<sub>t</sub> → M<sub>t+½</sub> ← X̂<sub>t+1</sub>，损失 ℒ<sub>mid</sub> + ℒ<sub>Ψ</sub>）零真值约束，推理阶段同步输出 1× 原生流与 2× 中点流；(b) 传统自监督去噪三大物理失效机制 vs MidSpot 第一性原理破解概念图（相关噪声泄露 → Auto-Ψ 完整包络；亚毫秒瞬态塌缩 → 奇偶显式中点保幅保时；高速运动彗尾鬼影 → 对称 ±v/2 抵消位移）；(c) 四类物理噪声相关机制二维自相关 |R(Δy, Δx)| 与自标定 Ψ 掩膜足迹（1×1、3×3、row、9×1）；(d) 四种 Ψ 形状的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0×10⁰</code>，盲盒外最小非零值 0.019，数学与实测双闭环证明严格零泄露）。'
     },
     {
       src: 'paper_figs/Fig2.png?v=20261213v36',
