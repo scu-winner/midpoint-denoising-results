@@ -1218,9 +1218,9 @@ select.ui-select {
         <p>500 Hz BeRST1（69.3 σ vs 9.5 σ，单帧无拖尾）· 跨三实验室同步膜片钳 STA 与 n = 16 全胜（P = 3.1×10⁻⁵）· 2× 显式中点补峰</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-meso)">
-        <div class="sc-eyebrow"><span>Fig. 4 · App II · Real High-Speed &amp; 4D</span><span class="sc-badge">r = +0.991 / 1 FP</span></div>
-        <h3>突破真实高速运动与 4D 动态极限：零重影追踪</h3>
-        <p><strong>200 fps 活体跳动斑马鱼心脏</strong>（24.2 px 位移，一维核剖面 r = +0.991 vs 全基线负相关 −0.17~−0.47，收缩期 +1.67~+5.37 dB）· 95.2 kHz SPAD 车身（33.19 dB）· <em>C. elegans</em> 4D（1 vs 7 vs 24 FP）</p>
+        <div class="sc-eyebrow"><span>Fig. 4 · App II · High-Speed Motion &amp; 4D</span><span class="sc-badge">+3.61 dB / r = 0.991</span></div>
+        <h3>突破高速运动与 4D 动态极限：零彗尾零重影</h3>
+        <p><strong>高速动态运动 2P Ca²⁺ 零彗尾</strong>（v = 0 达 37.12 dB，v = 16 +3.61 dB）· <strong>200 fps 活体跳动斑马鱼心脏</strong>（r = +0.991 vs 全基线负相关）· 95.2 kHz SPAD（33.19 dB）· <em>C. elegans</em> 4D（1 FP）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-science)">
         <div class="sc-eyebrow"><span>Fig. 5 · Grand Elevation</span><span class="sc-badge">8-Scale #1</span></div>
@@ -1256,7 +1256,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 纯原理与框架 (Auto-Ψ · 显式中点 · 4-Ψ 自梯度证明)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 公认标准 Benchmark (NAOMi · Tribolium 3D · FAST 1 kHz)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · App I · 亚毫秒活体电压、跨实验室 STA 与 2× 补峰</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 200 fps 活体跳动斑马鱼心脏、95 kHz SPAD 与 4D 胚胎</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 高速运动 2P 彗尾、200 fps 斑马鱼心跳、SPAD 与 4D 胚胎</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨尺度物理升华 (Cryo-EM · Photron · 心超 · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
@@ -1524,9 +1524,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 3 (Nature 180 mm v36 · 0 审计违例 · 9.6/10 统治力 PASS) | 突破亚毫秒时间采样极限。</strong> (a) <strong>500 Hz BeRST1</strong>（全方法统一远场中位背景扣除）：解剖+ΔF 对角大图 + 5 列×2 行单次 AP ΔF 对比（MidSpot <strong>69.3 σ vs DeepCAD-RT 9.5 σ，7.3×</strong>）；(b) <strong>跨三实验室同步膜片钳实拍形态与波形保真 STA</strong>（<em>Janelia 454597</em> 400 Hz ΔFWHM 12.38 → 0.75 ms；<em>Voltron2</em> 1 kHz 4.81 → 0.16 ms）；(c) <strong>38% 页高主角级 Kymograph 与同步膜片钳波形 + 2× 显式中点 M<sub>t+½</sub> 帧间补峰放大</strong>；(d) 跨三实验室 n = 16 队列全胜（<strong>16/16，P = 3.1×10⁻⁵</strong>）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261213v37',
-      lb: 'Figure 4 (Nature 180 mm v37 · App II 真实高速运动与 4D 动态极限) | 200 fps 活体跳动斑马鱼心脏（1D 分裂核 r=+0.991）、motion_v12 速度律、95.2 kHz 单光子 SPAD 与 C. elegans 4D',
-      cap: '<strong>Figure 4 (Nature 180 mm v37 · 全真实高速活体与单光子基准 · 0 审计违例) | 中点对称抵消位移，彻底消除真实高速心跳重影、单光子运动模糊与 4D 误检。</strong> (a) <strong>真实在体 200 fps 活体跳动斑马鱼心脏 4D 光片（cmlc2:nucGFP，7 dpf，5 层 Z × 300 帧）</strong>：全心脏 Raw | MidSpot 对角切分 + 收缩期峰值 6 法实拍与统一色标误差图（MidSpot <strong>ROI RMSE 23.45 ADU</strong> vs DeepSeMi 51.21 / DeepCAD-RT 52.56 / SRDTrans 70.05，误差骤降 <strong>−54.2% / +6.78 dB</strong>；全量收缩期 <strong>34.24 dB</strong>，领先 +1.67 至 +5.37 dB）+ <strong>24.2 px 位移轴一维强度剖面</strong>（全部 6 个基线呈 M 型双峰重影、相关系数 <strong>r = −0.17 至 −0.47</strong>，唯有 MidSpot 单峰精准重合真值 <strong>r = +0.991</strong>）+ 受控速度律曲线（motion_v12 v = 0..16，静态 v = 0 实测 <strong>37.12 dB</strong>，v = 16 领先 +3.61 dB）；(b) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：对角切分 + 车身 ROI 六法对比与横向棒棒糖图（<strong>33.19 dB #1</strong>）；(c) <strong><em>C. elegans</em> 4D 胚胎实拍</strong>：三视图 MIP + 53 核真值 TP/FP 实拍叠加（<strong>MidSpot 1 FP / F1 0.941</strong> vs DeepCAD-RT 7 FP / FAST 18 FP / Raw 24 FP）与 CTC 定量（<strong>误检 −21% vs DeepCAD-RT，−76% vs Raw</strong>）。'
+      src: 'paper_figs/Fig4.png?v=20261213v38',
+      lb: 'Figure 4 (Nature 180 mm v38 · App II 高速运动与 4D 满血四联版 · 9.6/10 统治力 PASS) | 高速动态运动 2P 彗尾连拍与速度律、200 fps 活体跳动斑马鱼心脏、95.2 kHz SPAD 与 C. elegans 4D',
+      cap: '<strong>Figure 4 (Nature 180 mm v38 · 满血四联整页版 · 0 审计违例 · 9.6/10 统治力 PASS) | 中点对称抵消位移，从受控高速运动到真实活体心跳、单光子与 4D 追踪全面碾压。</strong> (a) <strong>高速动态运动 2P Ca²⁺（v = 0–16 px/fr）</strong>：t−1/t/t+1 三帧连拍与 2×2 Kymograph（FAST / DeepCAD-RT 拖出多珠彗尾鬼影 vs MidSpot 单核精准锁定）+ 完整速度律曲线（静态 v = 0 实测 <strong>37.12 dB</strong>，v = 16 领先 <strong>+3.61 dB</strong>）；(b) <strong>真实在体 200 fps 活体跳动斑马鱼心脏 4D 光片（cmlc2:nucGFP，7 dpf，5 层 Z × 300 帧）</strong>：全心脏对角切分 + 5×2 收缩峰期实拍与统一色标误差图（MidSpot <strong>ROI RMSE 23.45 ADU</strong> vs DeepSeMi 51.21 / DeepCAD-RT 52.56 / SRDTrans 70.05，误差骤降 <strong>−54.2% / +6.78 dB</strong>；全量收缩期 <strong>34.24 dB</strong>）+ <strong>24.2 px 位移轴 1D 分裂核剖面</strong>（全部基线呈 M 型双峰重影、<strong>r = −0.17 至 −0.47</strong>，唯有 MidSpot 单峰精准重合真值 <strong>r = +0.991</strong>）；(c) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：对角切分 + 棒棒糖图 + 3×2 车身 ROI 对比（<strong>33.19 dB #1</strong>）；(d) <strong><em>C. elegans</em> 4D 胚胎实拍</strong>：三视图 MIP + 53 核真值 TP/FP 实拍叠加（<strong>MidSpot 1 FP / F1 0.941</strong> vs DeepCAD-RT 7 FP / FAST 18 FP / Raw 24 FP）与 CTC 定量（<strong>误检 −21% vs DeepCAD-RT，−76% vs Raw</strong>）。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261213v36',
