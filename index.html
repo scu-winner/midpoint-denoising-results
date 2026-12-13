@@ -1183,23 +1183,23 @@ select.ui-select {
     <div class="hero-kicker">
       <span>Project Page &amp; Complete Benchmark</span>
       <span class="sep">·</span>
-      <span class="muted">30 Datasets · 6 Official Nature Baselines incl. DeepSeMi</span>
+      <span class="muted">31 Datasets · 6 Official Nature Baselines incl. DeepSeMi</span>
       <span class="sep">·</span>
       <span class="muted" id="stamp">Autograd J-inv = 0.000 · Zero 0-Shot</span>
     </div>
 
     <div>
       <h1>MidSpot: Physics-Calibrated Explicit-Midpoint Self-Supervised Denoising Across Live Microscopy and Cross-Scale Imaging</h1>
-      <p class="hero-zh">物理自标定盲盒 Ψ 与对称显式中点恢复：全 30 组基准严格逐数据集自监督全面 #1 领先</p>
+      <p class="hero-zh">物理自标定盲盒 Ψ 与对称显式中点恢复：全 31 组基准严格逐数据集自监督全面 #1 领先</p>
     </div>
 
     <p class="hero-abstract">
-      MidSpot 仅使用原始带噪序列严格从零自监督训练（精确自梯度检验 <code>∂ŷ/∂Y_Ψ = 0.000</code>，零真值泄露、零 0-shot 捷径）。通过物理自标定盲盒 Ψ 屏蔽设备相关噪声，并由对称前后帧显式合成中点状态，统一架构在 <strong>500 Hz–1 kHz 活体电压成像、3D/4D 光片、高速运动与 5 kHz–95.2 kHz 极限单光子成像、以及 NASA JWST、7T 4D fMRI、Cryo-EM 20S、3D CT/MRI</strong> 等全部 <strong>30 组跨尺度基准</strong>上全面超越全部 6 个官方 Nature 系列基线（DeepSeMi、DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT）。
+      MidSpot 仅使用原始带噪序列严格从零自监督训练（精确自梯度检验 <code>∂ŷ/∂Y_Ψ = 0.000</code>，零真值泄露、零 0-shot 捷径）。通过物理自标定盲盒 Ψ 屏蔽设备相关噪声，并由对称前后帧显式合成中点状态，统一架构在 <strong>500 Hz–1 kHz 活体电压成像、200 fps 活体跳动斑马鱼心脏 4D 光片、高速运动与 5 kHz–95.2 kHz 极限单光子成像、以及 NASA JWST、7T 4D fMRI、Cryo-EM 20S、3D CT/MRI</strong> 等全部 <strong>31 组跨尺度基准</strong>上全面超越全部 6 个官方 Nature 系列基线（DeepSeMi、DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT）。
     </p>
 
     <div class="hero-links">
       <a class="pill-btn primary" href="#paper-figures">↓ 论文正刊主图（Fig. 1–5）</a>
-      <a class="pill-btn cobalt" href="#microscopy">✦ 全量 30 组基准定量与实拍对比</a>
+      <a class="pill-btn cobalt" href="#microscopy">✦ 全量 31 组基准定量与实拍对比</a>
       <a class="pill-btn" href="#supp-videos">▶ 慢放对比视频（Videos 1–6）</a>
       <a class="pill-btn" href="#supp-figures">◆ 补充附图（SFig. 1–14）</a>
       <a class="pill-btn" href="https://github.com/scu-winner/midpoint_denoising" target="_blank" rel="noopener">GitHub ↗</a>
@@ -1218,9 +1218,9 @@ select.ui-select {
         <p>500 Hz BeRST1（69.3 σ vs 9.5 σ，单帧无拖尾）· 跨三实验室同步膜片钳 STA 与 n = 16 全胜（P = 3.1×10⁻⁵）· 2× 显式中点补峰</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-meso)">
-        <div class="sc-eyebrow"><span>Fig. 4 · App II · Motion &amp; 4D</span><span class="sc-badge">37.1→29.8 dB / 1 FP</span></div>
-        <h3>突破高速运动与 4D 动态极限：零鬼影追踪</h3>
-        <p>高速运动 2P Ca²⁺ 全程零彗尾（v = 0 达 37.12 dB，v = 16 领先 +3.61 dB）· 95.2 kHz 单光子 SPAD 车身（33.19 dB）· <em>C. elegans</em> 4D（1 vs 7 vs 24 FP）</p>
+        <div class="sc-eyebrow"><span>Fig. 4 · App II · Real High-Speed &amp; 4D</span><span class="sc-badge">r = +0.991 / 1 FP</span></div>
+        <h3>突破真实高速运动与 4D 动态极限：零重影追踪</h3>
+        <p><strong>200 fps 活体跳动斑马鱼心脏</strong>（24.2 px 位移，一维核剖面 r = +0.991 vs 全基线负相关 −0.17~−0.47，收缩期 +1.67~+5.37 dB）· 95.2 kHz SPAD 车身（33.19 dB）· <em>C. elegans</em> 4D（1 vs 7 vs 24 FP）</p>
       </a>
       <a class="scale-card" href="#paper-figures" style="--sc-color:var(--sc-science)">
         <div class="sc-eyebrow"><span>Fig. 5 · Grand Elevation</span><span class="sc-badge">8-Scale #1</span></div>
@@ -1256,7 +1256,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="0" style="font-weight:700; border-color:#d93829; color:#d93829;">Fig. 1 · 纯原理与框架 (Auto-Ψ · 显式中点 · 4-Ψ 自梯度证明)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="1">Fig. 2 · 公认标准 Benchmark (NAOMi · Tribolium 3D · FAST 1 kHz)</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="2">Fig. 3 · App I · 亚毫秒活体电压、跨实验室 STA 与 2× 补峰</button>
-      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 高速运动 v = 0..16、95 kHz SPAD 与 4D 胚胎</button>
+      <button type="button" class="btn-ghost pf-btn" data-pf="3">Fig. 4 · App II · 200 fps 活体跳动斑马鱼心脏、95 kHz SPAD 与 4D 胚胎</button>
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨尺度物理升华 (Cryo-EM · Photron · 心超 · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
@@ -1342,11 +1342,11 @@ select.ui-select {
   <!-- ================= PART I: ALL COMPLETED DATASETS SHOWCASE (30 BENCHMARKS) ================= -->
   <div id="microscopy" style="scroll-margin-top:70px; display:flex; flex-direction:column; gap:24px;">
     <div class="part-head">
-      <div class="part-kicker">Part I · Complete Benchmark Gallery (30 Datasets · 100% Strict Per-Dataset Self-Supervised Across All 6 Official Nature Baselines incl. DeepSeMi)</div>
+      <div class="part-kicker">Part I · Complete Benchmark Gallery (31 Datasets · 100% Strict Per-Dataset Self-Supervised Across All 6 Official Nature Baselines incl. DeepSeMi)</div>
       <div class="part-head-row">
-        <h2>全量已完成数据集定量与视觉对比展厅（全 30 组基准 · 含 DeepSeMi 与统一升级基线）</h2>
+        <h2>全量已完成数据集定量与视觉对比展厅（全 31 组基准 · 新增 200 fps 活体跳动斑马鱼心脏）</h2>
         <div class="seg-tabs" id="ds-cat-filters" role="group" aria-label="按类别筛选数据集">
-          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 30 项</button>
+          <button type="button" class="filter-btn" data-cat="all" aria-pressed="true">全部 31 项</button>
           <button type="button" class="filter-btn" data-cat="bio" aria-pressed="false">电压 &amp; 钙成像</button>
           <button type="button" class="filter-btn" data-cat="vol" aria-pressed="false">3D/4D &amp; 高速运动</button>
           <button type="button" class="filter-btn" data-cat="xmod" aria-pressed="false">极限强噪声 &amp; 跨模态</button>
@@ -1354,7 +1354,7 @@ select.ui-select {
           <button type="button" class="filter-btn" data-cat="ext" aria-pressed="false">扩展显微 &amp; 天文/超声</button>
         </div>
       </div>
-      <p>汇集本项目全部 <strong>30 组完整基准数据集</strong>（4 组主图活体显微 + 15 组核心跨模态/高帧率/配对基准 + 11 组补充材料 3D/4D 显微、跨实验室 16 细胞队列、JWST 深空天文与临床心脏超声），全部采用<strong>逐数据集严格从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，并统一纳入最新 <strong>DeepSeMi（<em>Nature Methods</em> 2023，6 支路 3D 偏心盲点）</strong> 与<strong>统一根因修复后的全套升级官方基线</strong>（<code>SRDTrans v2</code> 修复 <code>st_n2n=False / win=8</code> 消除双重模糊；<code>FAST v2</code> 改为 <code>mb=8 + Z-score + 同步 EMA BN</code>；<code>DeepInterpolation v2</code> 改为对称 <code>pre=4/post=4 + GroupNorm + D4/时间增强</code>）。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧/误差热图矩阵，以及全方法多轨 SVG 波形 / 剖面 / FRC 曲线</strong>。</p>
+      <p>汇集本项目全部 <strong>31 组完整基准数据集</strong>（4 组主图活体显微 + <strong>全新真实 200 fps 活体跳动斑马鱼心脏 4D 光片</strong> + 15 组核心跨模态/高帧率/配对基准 + 11 组补充材料 3D/4D 显微、跨实验室 16 细胞队列、JWST 深空天文与临床心脏超声），全部采用<strong>逐数据集严格从零自监督训练（零 <code>0-shot</code> 捷径，精确 autograd J-inv = 0.000）</strong>，并统一纳入最新 <strong>DeepSeMi（<em>Nature Methods</em> 2023，6 支路 3D 偏心盲点）</strong> 与<strong>统一根因修复后的全套升级官方基线</strong>（<code>SRDTrans v2</code> 修复 <code>st_n2n=False / win=8</code> 消除双重模糊；<code>FAST v2</code> 改为 <code>mb=8 + Z-score + 同步 EMA BN</code>；<code>DeepInterpolation v2</code> 改为对称 <code>pre=4/post=4 + GroupNorm + D4/时间增强</code>）。每张卡片均提供<strong>完整定量表、交互式左右卷帘对比、全方法并排静帧/误差热图矩阵，以及全方法多轨 SVG 波形 / 剖面 / FRC 曲线</strong>。</p>
     </div>
 
     <div class="bench-scope" style="display:flex; flex-direction:column; gap:24px;">
@@ -1524,9 +1524,9 @@ document.addEventListener('click', e => {
       cap: '<strong>Figure 3 (Nature 180 mm v36 · 0 审计违例 · 9.6/10 统治力 PASS) | 突破亚毫秒时间采样极限。</strong> (a) <strong>500 Hz BeRST1</strong>（全方法统一远场中位背景扣除）：解剖+ΔF 对角大图 + 5 列×2 行单次 AP ΔF 对比（MidSpot <strong>69.3 σ vs DeepCAD-RT 9.5 σ，7.3×</strong>）；(b) <strong>跨三实验室同步膜片钳实拍形态与波形保真 STA</strong>（<em>Janelia 454597</em> 400 Hz ΔFWHM 12.38 → 0.75 ms；<em>Voltron2</em> 1 kHz 4.81 → 0.16 ms）；(c) <strong>38% 页高主角级 Kymograph 与同步膜片钳波形 + 2× 显式中点 M<sub>t+½</sub> 帧间补峰放大</strong>；(d) 跨三实验室 n = 16 队列全胜（<strong>16/16，P = 3.1×10⁻⁵</strong>）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261213v36',
-      lb: 'Figure 4 (Nature 180 mm v36 · App II 运动与 4D 动态极限) | 高速运动 v = 0..16 零彗尾、95.2 kHz 单光子 SPAD 车身与 C. elegans 4D 实拍误检对比',
-      cap: '<strong>Figure 4 (Nature 180 mm v36 · 0 审计违例 · 9.5/10 统治力 PASS) | 中点对称抵消位移，彻底消除多帧彗尾鬼影与 4D 误检。</strong> (a) <strong>高速运动 2P Ca²⁺（motion_v12）</strong>：t−1/t/t+1 三帧连拍与 Kymograph（FAST / DeepCAD-RT 多珠彗尾 vs MidSpot 单核精准锁定）+ 完整 <strong>v = 0..16 px/fr</strong> 速度曲线（静态 v = 0 实测 <strong>37.12 dB</strong> 紧贴 SRDTrans，v ≥ 2 后 SRDTrans 崩塌而 MidSpot 全程领先 +3.61 dB）；(b) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：对角切分 + 车身 ROI 六法对比与横向棒棒糖图（<strong>33.19 dB #1</strong> vs DeepSeMi 30.40 / DeepInterp 29.91 / DeepCAD-RT 29.46）；(c) <strong><em>C. elegans</em> 4D 胚胎实拍</strong>：三视图 MIP + 53 核真值 TP/FP 实拍叠加（<strong>MidSpot 1 FP / F1 0.941</strong> vs DeepCAD-RT 7 FP / FAST 18 FP / Raw 24 FP）与 CTC 定量（<strong>误检 −21% vs DeepCAD-RT，−76% vs Raw</strong>）。'
+      src: 'paper_figs/Fig4.png?v=20261213v37',
+      lb: 'Figure 4 (Nature 180 mm v37 · App II 真实高速运动与 4D 动态极限) | 200 fps 活体跳动斑马鱼心脏（1D 分裂核 r=+0.991）、motion_v12 速度律、95.2 kHz 单光子 SPAD 与 C. elegans 4D',
+      cap: '<strong>Figure 4 (Nature 180 mm v37 · 全真实高速活体与单光子基准 · 0 审计违例) | 中点对称抵消位移，彻底消除真实高速心跳重影、单光子运动模糊与 4D 误检。</strong> (a) <strong>真实在体 200 fps 活体跳动斑马鱼心脏 4D 光片（cmlc2:nucGFP，7 dpf，5 层 Z × 300 帧）</strong>：全心脏 Raw | MidSpot 对角切分 + 收缩期峰值 6 法实拍与统一色标误差图（MidSpot <strong>ROI RMSE 23.45 ADU</strong> vs DeepSeMi 51.21 / DeepCAD-RT 52.56 / SRDTrans 70.05，误差骤降 <strong>−54.2% / +6.78 dB</strong>；全量收缩期 <strong>34.24 dB</strong>，领先 +1.67 至 +5.37 dB）+ <strong>24.2 px 位移轴一维强度剖面</strong>（全部 6 个基线呈 M 型双峰重影、相关系数 <strong>r = −0.17 至 −0.47</strong>，唯有 MidSpot 单峰精准重合真值 <strong>r = +0.991</strong>）+ 受控速度律曲线（motion_v12 v = 0..16，静态 v = 0 实测 <strong>37.12 dB</strong>，v = 16 领先 +3.61 dB）；(b) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：对角切分 + 车身 ROI 六法对比与横向棒棒糖图（<strong>33.19 dB #1</strong>）；(c) <strong><em>C. elegans</em> 4D 胚胎实拍</strong>：三视图 MIP + 53 核真值 TP/FP 实拍叠加（<strong>MidSpot 1 FP / F1 0.941</strong> vs DeepCAD-RT 7 FP / FAST 18 FP / Raw 24 FP）与 CTC 定量（<strong>误检 −21% vs DeepCAD-RT，−76% vs Raw</strong>）。'
     },
     {
       src: 'paper_figs/Fig5.png?v=20261213v36',
@@ -2638,7 +2638,7 @@ async function main() {
     srdtrans: 'SRDTrans', fast: 'FAST', deepcad: 'DeepCAD-RT', deepsemi: 'DeepSeMi', ours: 'MidSpot (Ours)', gt: 'GT / Ref'
   };
   try {
-    const extList = await (await fetch('all_ds/manifest.json?v=20261213v36')).json();
+    const extList = await (await fetch('all_ds/manifest.json?v=20261213v37')).json();
     extList.forEach((ds, idx) => {
       const secId = `ds-${ds.id}`;
       if (jump) jump.insertAdjacentHTML('beforeend', `<a href="#${secId}" data-jump-cat="${esc(ds.cat)}">${esc(ds.name.split('（')[0])}</a>`);
