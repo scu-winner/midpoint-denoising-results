@@ -1244,8 +1244,8 @@ select.ui-select {
   <section class="plate" id="paper-figures" aria-labelledby="h-paper-figs" style="scroll-margin-top:70px;">
     <div class="fig-head">
       <div>
-        <div class="fig-eyebrow">Main Manuscript Figures · 180 mm Nature Arial · v40 Dual-Audited · 0 Error Maps</div>
-        <h2 class="fig-title" id="h-paper-figs">论文正文主图（Fig. 1–5 · Nature 顶刊范式 v40 · Opus 5.5 max × GPT 6.3 Astra max 双模型共创审计）</h2>
+        <div class="fig-eyebrow">Main Manuscript Figures · 180 mm Nature Methods Unified v41 · Claude Opus 5.5 max × GPT 6.3 Astra max</div>
+        <h2 class="fig-title" id="h-paper-figs">论文正文主图（Fig. 1–5 · Nature 荧光显微统一视觉体系 v41 · 双模型互换共编终版）</h2>
       </div>
       <div class="tag-row">
         <span class="badge synth">对标 15 篇顶刊原图 · 10 pt/7 pt 纯黑 · 6 大官方基线 · 逐数据集严格自监督</span>
@@ -1260,7 +1260,7 @@ select.ui-select {
       <button type="button" class="btn-ghost pf-btn" data-pf="4">Fig. 5 · 跨尺度非显微升华 (Cryo-EM · Photron · SwissSPAD2 · JWST)</button>
     </div>
     <div style="background:#ffffff; border:1px solid var(--rule); border-radius:10px; padding:14px; text-align:center;">
-      <img id="pf-img" src="paper_figs/Fig1.png?v=20261214v40" alt="Figure 1" data-lb="Figure 1 (Nature 180 mm v40 · 纯原理与框架 · 零样本/零残差复用) | MidSpot 物理自标定 Auto-Ψ、奇偶步长-2 显式中点桥与 4-Ψ 实测 PyTorch Autograd 雅可比零泄露证明" data-pix="0"
+      <img id="pf-img" src="paper_figs/Fig1.png?v=20261215v41" alt="Figure 1" data-lb="Figure 1 (Nature Methods 180 mm v41 · 双模型联合精修) | 无边框轻盈架构、暗场荧光质感示意、奇偶步长-2 中点桥与 4-Ψ 实测 PyTorch Autograd 零泄露证明" data-pix="0"
            style="width:100%; max-width:1080px; height:auto; display:block; margin:0 auto; cursor:zoom-in; border-radius:4px;" />
     </div>
     <p id="pf-cap" class="caption" style="margin-top:8px; line-height:1.65;">
@@ -1509,27 +1509,27 @@ document.addEventListener('click', e => {
 (() => {
   const PF_DATA = [
     {
-      src: 'paper_figs/Fig1.png?v=20261214v40',
+      src: 'paper_figs/Fig1.png?v=20261215v41',
       lb: 'Figure 1 (Nature 180 mm v40 · 纯原理与框架 · 零样本/零残差复用) | MidSpot 物理自标定 Auto-Ψ、奇偶步长-2 显式中点桥与 4-Ψ 实测 PyTorch Autograd 雅可比零泄露证明',
       cap: '<strong>Figure 1 (Nature 180 mm v40 · 纯原理与概念图 · 0 审计违例) | MidSpot 物理自标定盲盒 Ψ 与显式中点对齐原理框架。</strong> (a) 端到端严格自监督框架：原始噪声流经 Auto-Ψ 自标定、奇偶交错拆分与 3D 盲盒主干 f<sub>θ</sub>（满足 ∂ŷ<sub>i</sub>/∂y<sub>Ψ(i)</sub> ≡ 0），训练阶段严格采用同奇偶步长-2 中点监督、推理阶段同步输出 1× 原生流与 2× 显式中点流；(b) 三大物理失效机制与对称 ±D/2 抵消位移原理图；(c) 四类噪声相关机制二维自相关与自标定 Ψ 掩膜（1×1、3×3、Full row、9×1）；(d) 四种 Ψ 形状的<strong>实测 PyTorch Autograd 雅可比热图 |∂ŷ/∂y|</strong>（盲盒内部精确 <code>0.0</code>，紧邻外部全非零，零标本图像与残差复用）。'
     },
     {
-      src: 'paper_figs/Fig2.png?v=20261214v40',
+      src: 'paper_figs/Fig2.png?v=20261215v41',
       lb: 'Figure 2 (Nature 180 mm v40 · 零误差图 · 大视野对角切分 + PyVista 真 3D 体渲染 + 全 6 基线同序) | NAOMi 30 Hz 2P、CARE Tribolium 48-Z 真 3D、FAST 1 kHz 电压与三基准棒棒糖汇总',
       cap: '<strong>Figure 2 (Nature 180 mm v40 · 0 审计违例 · 零误差图 · Opus 5.5 max × GPT 6.3 Astra max 双审通过) | 公认标准显微基准全面 #1。</strong> 彻底移除全部 <code>|pred − GT|</code> 误差图，全部四个面板严格固定同一全 6 官方基线列序（<code>Raw | SUPPORT | DeepSeMi | DeepInterp | FAST | SRDTrans | DeepCAD-RT | MidSpot | GT/Patch</code>）：(a) <strong>NAOMi 30 Hz 2P Ca²⁺</strong>：44 mm 大视野 <code>Raw | MidSpot</code> 对角线切分 + 琥珀/青色双框全 9 列像素级对齐放大与线性荧光强度剖面（MidSpot <strong>36.52 dB #1，+0.73 dB vs SRDTrans</strong>）；(b) <strong>CARE 48-Z <em>Tribolium</em> 真 3D 光片</strong>：70 × 41 mm <strong>PyVista/VTK 光线投射真 3D 体积渲染</strong> + 同视角 3D 局部块与 XY/XZ 核分离全 9 列对照（MidSpot <strong>29.03 dB #1，+1.18 dB vs DeepCAD-RT</strong>）；(c) <strong>竞品 FAST 1 kHz 电压</strong>：同步膜片钳 412 ms x–t 轨迹 + 32-AP 动作电位 STA 全 9 列对照（MidSpot <strong>73.1 σ / ΔFWHM 0.27 ms #1，2.6×–52×</strong>）；(d) 三大基准统一 8 法棒棒糖汇总 + −5 dB 极低光子扫描（33.03 dB vs DeepCAD-RT 31.68 dB）。'
     },
     {
-      src: 'paper_figs/Fig3.png?v=20261214v40',
+      src: 'paper_figs/Fig3.png?v=20261215v41',
       lb: 'Figure 3 (Nature 180 mm v40 · App I 活体电压与膜片钳仲裁 · 0 误差图) | 500 Hz BeRST1、跨机构三探针同步膜片钳 STA、Kymograph 与 2× 中点波形宽保真及 n = 16 配对全胜',
       cap: '<strong>Figure 3 (Nature 180 mm v40 · 0 审计违例 · 严格口径分离) | 活体毫秒级电压成像与同步膜片钳电极金标准。</strong> (a) <strong>500 Hz BeRST1</strong>：全视野与单次 AP 光学 ΔF 放大对照，MidSpot 清晰凸显胞体动作电位闪光而基线洗平；(b) <strong>跨机构三探针同步膜片钳 STA</strong>（Voltron1、Voltron2、paQuasAr6a），严格分口径展示实拍形态与波形追踪；(c) <strong>全速 Kymograph 与同步膜片钳波形 + 半速率 6 事件均值波形宽对比</strong>（MidSpot <strong>4.60 ms</strong> 紧贴膜片钳 <strong>4.25 ms</strong> vs DeepCAD-RT+线性插值 <strong>16.44 ms</strong>）；(d) 跨实验室 <strong>n = 16</strong> 细胞逐 ID 配对全胜（<strong>16/16</strong>，中位增益 <strong>+4.95 σ</strong>，95% Bootstrap 区间 1.96–10.71 σ）。'
     },
     {
-      src: 'paper_figs/Fig4.png?v=20261214v40',
+      src: 'paper_figs/Fig4.png?v=20261215v41',
       lb: 'Figure 4 (Nature 180 mm v40 · 100% 纯活体生物显微 · 零误差图 · PyVista 真 3D 4D 胚胎) | 高速动态 2P 彗尾与速度律、52 mm 大视野 200 fps 跳动斑马鱼心脏与真 3D 线虫胚胎',
       cap: '<strong>Figure 4 (Nature 180 mm v40 · 100% 纯活体生物显微 · 0 误差图 · Opus 5.5 max × GPT 6.3 Astra max 双审通过) | 中点对称抵消位移，从受控高速 2P 运动到真实 200 fps 活体心跳与真 3D/4D 胚胎发育全面碾压。</strong> (a) <strong>高速动态运动 2P Ca²⁺（v = 0–16 px/fr）</strong>：非饱和窗 t−1/t/t+1 三帧连拍与 Kymograph（FAST / DeepCAD-RT 拖出多珠彗尾 vs MidSpot 单核精准锁定）+ 完整速度律曲线（静态 v = 0 达 <strong>37.12 dB</strong>，v = 16 领先 <strong>+3.61 dB</strong>）；(b) <strong>真实在体 200 fps 活体跳动斑马鱼心脏 4D 光片（cmlc2:nucGFP，7 dpf）</strong>：52 mm 大视野全心脏对角切分 + 23.2 mm 高倍收缩峰期核放大（彻底去除误差图，直观呈现基线双峰分裂重影 vs MidSpot 单核精准锁定）+ <strong>24.2 px 位移轴 1D 剖面</strong>（MidSpot <strong>r = +0.991</strong> vs 全部 6 个学习基线负相关 <strong>r = −0.171 至 −0.466</strong>）；(c) <strong><em>C. elegans</em> 真 4D 胚胎发育</strong>：<strong>PyVista/VTK 真 3D 体积渲染时间序列与 3D 核检出球体叠加</strong>（<strong>24 → 18 → 7 → 1 FP</strong>）+ 全 195 体积固定阈值（5.5）透明 CTC 检测/追踪 F1 对比。'
     },
     {
-      src: 'paper_figs/Fig5.png?v=20261214v40',
+      src: 'paper_figs/Fig5.png?v=20261215v41',
       lb: 'Figure 5 (Nature 180 mm v40 · 跨尺度非显微物理升华 · 0 误差图) | Cryo-EM 20S、5 kHz Photron、SwissSPAD2 95.2 kHz 单光子汽车、居中 JWST WASP-39b 与 8 模态 ΔPSNR 汇总',
       cap: '<strong>Figure 5 (Nature 180 mm v40 · 0 审计违例 · 彻底移除 8 张误差图与重复对角切分) | 跨尺度非显微物理观测的普适自监督去噪。</strong> 全部采用配准全视野 + 局部高倍放大 + 实测强度剖面线：(a) <strong>EMPIAR-10025 Cryo-EM 20S</strong>（共享非截断窗，Raw 截断率由 56.6% 降至 0.31%；单帧 FRC 0.5985 / low6 FRC <strong>0.7640 #1</strong>）；(b) <strong>Photron 5,000 fps 高速微振相机</strong>：紧缩放局部 + 实测剖面线直观展示 <strong>37.65 dB（+5.58 dB）</strong> 的绝对压制；(c) <strong>SwissSPAD2 95.2 kHz 1-bit 单光子高速汽车</strong>：全视野 + 2×2 清晰车灯/A 柱边缘放大（<strong>33.19 dB #1，+2.79 dB vs DeepSeMi 30.40 dB</strong>）；(d) <strong>NASA JWST NIRCam WASP-39b</strong>：完整居中六角 PSF 放大 + 高对比实测剖面（<strong>38.77 dB / +2.02 dB vs DeepInterp</strong>）；(e) 统一单轴 8 模态 ΔPSNR 棒棒糖汇总表（全 8 模态 +0.38 至 +5.58 dB 全面领先）。'
     }
