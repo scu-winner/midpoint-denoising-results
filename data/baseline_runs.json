@@ -5439,6 +5439,27 @@
      "pearson_r": 0.9867
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/deepcad.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 16:29"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 37.085,
+     "psnr_core": 33.569,
+     "psnr_systole": 31.507,
+     "ssim": 0.9175,
+     "pearson_r": 0.9875,
+     "steps": 2800.0
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -5461,6 +5482,27 @@
      "pearson_r": 0.9867
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/support.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 16:30"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 37.483,
+     "psnr_core": 34.087,
+     "psnr_systole": 32.389,
+     "ssim": 0.9175,
+     "pearson_r": 0.9889,
+     "steps": 2800.0
+    },
+    "scorer": "at the end of the run"
    }
   },
   "srdtrans": {
@@ -5483,6 +5525,27 @@
      "pearson_r": 0.9821
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/srdtrans.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 18:44"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 37.536,
+     "psnr_core": 34.161,
+     "psnr_systole": 32.387,
+     "ssim": 0.9174,
+     "pearson_r": 0.9892,
+     "steps": 3200.0
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -5505,6 +5568,27 @@
      "pearson_r": 0.9768
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/fast.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 19:02"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 37.12,
+     "psnr_core": 33.641,
+     "psnr_systole": 31.46,
+     "ssim": 0.9154,
+     "pearson_r": 0.987,
+     "steps": 3200.0
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepinterp": {
@@ -5527,6 +5611,27 @@
      "pearson_r": 0.9818
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/deepinterp.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 19:37"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 36.475,
+     "psnr_core": 32.896,
+     "psnr_systole": 30.265,
+     "ssim": 0.9141,
+     "pearson_r": 0.9815,
+     "steps": 2800.0
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -5549,6 +5654,27 @@
      "pearson_r": 0.9894
     },
     "scorer": "metrics file of the archive: published protocol, five planes"
+   },
+   "sota_v4_opus56/runs/b_x4_heart/deepsemi.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 19:37"
+    ],
+    "frames": 150,
+    "covered": 150,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr_full": 37.727,
+     "psnr_core": 34.376,
+     "psnr_systole": 32.666,
+     "ssim": 0.9197,
+     "pearson_r": 0.9897,
+     "steps": 2200.0
+    },
+    "scorer": "at the end of the run"
    }
   }
  },

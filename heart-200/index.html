@@ -6,7 +6,7 @@
 <title>MidSpot · 200 Hz cardiac imaging</title>
 <meta name="description" content="Compare intermediate estimates with 149 withheld images from a 200 Hz light-sheet recording of a zebrafish heart.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="heart.css?v=509be61c8805fd">
+<link rel="stylesheet" href="heart.css?v=381def09f9f9bf">
 <script>
 const state=new URLSearchParams(location.search);
 document.documentElement.lang=state.get('lang')==='zh'?'zh':'en';
@@ -98,18 +98,18 @@ document.documentElement.dataset.theme=state.get('theme')==='dark'?'dark':'light
     </div>
     <div>
      <b lang="en">Two ways to inspect the field</b><b lang="zh">两个固定视野</b>
-     <p lang="en">The original crop shows the preselected event. The Fig. 4 crop centers the brightest smoothed nucleus in measured frame 59 after the first crop was inspected. Both crops stay fixed over time. All methods share one brightness scale set from the input. The overview averages groups of 4 × 4 pixels.</p>
-     <p lang="zh">原始视野是预先选定的事件区域。检查后，为了看清运动，图 4 视野以第 59 帧实测图像平滑后的最亮细胞核为中心。两个范围全程固定，所有方法共用输入帧确定的亮度映射。概览图按 4 × 4 像素取均值。</p>
+     <p lang="en">The original crop shows the preselected event. The Fig. 4 crop centers the brightest smoothed nucleus in measured frame 59 after the first crop was inspected. Both crops stay fixed over time. All methods share one brightness scale set from the input. Values below 99 camera units appear black and are scored without clipping. The overview averages groups of 4 × 4 pixels.</p>
+     <p lang="zh">原始视野是预先选定的事件区域。检查后，为了看清运动，图 4 视野以第 59 帧实测图像平滑后的最亮细胞核为中心。两个范围全程固定，所有方法共用输入帧确定的亮度映射。小于 99 的相机读数显示为黑色，评分保留原值。概览图按 4 × 4 像素取均值。</p>
     </div>
     <div>
      <b lang="en">Shared timing and controls</b><b lang="zh">统一的时间点与对照组</b>
-     <p lang="en">Each section shows a vertical line averaged over five columns. Its marker follows the selected time. The menu contains six trained methods, linear and cubic interpolation, and flow between adjacent inputs. A method is selected for the full sequence by full-field PSNR.</p>
-     <p lang="zh">时空切片在中心纵线两侧共取五列平均，标记随时间移动。对照包含六种学习方法、线性和三次插值，以及相邻帧的光流插值。每种方法按整段全视野 PSNR 选定一次，不按单帧切换。</p>
+     <p lang="en">Each section shows a vertical line averaged over five columns. Its marker follows the selected time. The menu contains six trained methods, linear and cubic interpolation, and flow between adjacent inputs. Each method uses the better full-sequence PSNR from its original and fourfold training schedules. Each of the six benefited from the longer schedule.</p>
+     <p lang="zh">时空切片在中心纵线两侧共取五列平均，标记随时间移动。对照包含六种学习方法、线性和三次插值，以及相邻帧的光流插值。每种方法按整段全视野 PSNR 在原训练量与四倍训练量中选定一次。六种学习方法增加训练量后均有所改善。</p>
     </div>
    </div>
    <div class="links"><a href="measurements.csv" download><span lang="en">Frame measurements · CSV</span><span lang="zh">逐帧测量值 · CSV</span> ↓</a><a href="../paper_figs/Fig4_v44.pdf"><span lang="en">Figure 4 · PDF</span><span lang="zh">图 4 · PDF</span> ↗</a><a id="calcium" href="../calcium-122/"><span lang="en">122 Hz calcium imaging</span><span lang="zh">122 Hz 钙成像</span> ↗</a></div>
  </section>
  <footer><span lang="en">Cropped and mapped from Xinyuan Zhang (2023), </span><span lang="zh">图像经裁剪和亮度映射，原始数据来自 Xinyuan Zhang（2023），</span><a href="https://doi.org/10.5281/zenodo.7953887">4D Light-Sheet Imaging and Interactive Analysis of Cardiac Contractility in Zebrafish Larvae</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 </main>
-<script type="module" src="heart.js?v=509be61c8805fd"></script>
+<script type="module" src="heart.js?v=381def09f9f9bf"></script>
 </body></html>

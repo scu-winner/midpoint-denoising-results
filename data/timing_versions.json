@@ -1,11 +1,11 @@
 {
- "made": "2026-12-23 17:02 UTC",
+ "made": "2026-12-23 19:42 UTC",
  "events": 20261223,
  "events_sha256": "2b7944522020c9060b246929911bf52077b5cc7e3494c4fdf036cf03b43fecbc",
  "evaluator_sha256": {
   "tf_eval.py": "a2739875bfe0f276481593ff638c8f412c867d740ec1d2945f8ba0f591e07c74",
   "tf_spike.py": "3a188e33facb51ce6175db030472b41d91bd2f445bb64a2a690fe59da687492e",
-  "tfdata.py": "50bd0a3dd50fc794822d0e92acc76ea4f0f15f47432a61e7d85154a0b669ad70",
+  "tfdata.py": "561940320766b66eee6bc894899d7a504a60a834fa73130f0e51992416389869",
   "tf_events.py": "f99dfed8b936c8e105c88d2f98952acd37176ab9c0a8519afe2198eabb473f8b"
  },
  "rows": {
@@ -769,6 +769,14 @@
    "methods": {
     "deepcad": [
      {
+      "file": "runs/b_x4_heart/deepcad.npy",
+      "sha256": "4b01369c485cb7eb4753f0bf17b7891ef2ba6defad4741ed1404e68991de556f",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 16:29"
+     }
+    ],
+    "deepcad_r1": [
+     {
       "file": "zebrafish_heart_4d/results_full_5z/pred_deepcad_z30.npy",
       "sha256": "bb79eed59f5f564abba5ed9ee4bcebba3b97bed4b22cdff28a36e819f7630750",
       "bytes": 157286528,
@@ -776,6 +784,14 @@
      }
     ],
     "support": [
+     {
+      "file": "runs/b_x4_heart/support.npy",
+      "sha256": "86f2fa16d3d44fc9d8ef3373d9c906551d55abdc66352ee6984b29a0e29335b2",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 16:30"
+     }
+    ],
+    "support_r1": [
      {
       "file": "zebrafish_heart_4d/results_full_5z/pred_support_z30.npy",
       "sha256": "f2ff7d83c789b4450273e009279076eb83b594912514aa252c86a7efe14b9675",
@@ -785,6 +801,14 @@
     ],
     "srdtrans": [
      {
+      "file": "runs/b_x4_heart/srdtrans.npy",
+      "sha256": "8e437545a6595357d0da26bb22d16009992eced88cd163e59dda6a8fec6d1f52",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 18:44"
+     }
+    ],
+    "srdtrans_r1": [
+     {
       "file": "zebrafish_heart_4d/results_full_5z/pred_srdtrans_z30.npy",
       "sha256": "c440a175b4c4ee06b6fffd21de9465540e56c5f651c7c4a626d66e4203da4beb",
       "bytes": 157286528,
@@ -792,6 +816,14 @@
      }
     ],
     "fast": [
+     {
+      "file": "runs/b_x4_heart/fast.npy",
+      "sha256": "9039d1aa4a7b7763f9f9b7b53d461050967bfc6c519a3d3efd7527453fc7a77e",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 19:02"
+     }
+    ],
+    "fast_r1": [
      {
       "file": "zebrafish_heart_4d/results_full_5z/pred_fast_z30.npy",
       "sha256": "df3400b89a7e5046a8e0f6d54bc1f1215958335c4d8f4214da89aee585ea0983",
@@ -801,6 +833,14 @@
     ],
     "deepinterp": [
      {
+      "file": "runs/b_x4_heart/deepinterp.npy",
+      "sha256": "d438663ebd098b278a3ffbd32f11ce87e2a2726e5e66a3f88cfa924a6ea05b9e",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 19:37"
+     }
+    ],
+    "deepinterp_r1": [
+     {
       "file": "zebrafish_heart_4d/results_full_5z/pred_deepinterp_z30.npy",
       "sha256": "d61d213db609df3b359c20c8c9689ee55c2a7900dbcfe647e8c8e61620c5b254",
       "bytes": 157286528,
@@ -808,6 +848,14 @@
      }
     ],
     "deepsemi": [
+     {
+      "file": "runs/b_x4_heart/deepsemi.npy",
+      "sha256": "0a7d0a7481e913b4ee57bd13ba732fbe39b9f6f0870095121eb4e80e685ee8a5",
+      "bytes": 157286528,
+      "time_utc": "2026-12-23 19:37"
+     }
+    ],
+    "deepsemi_r1": [
      {
       "file": "zebrafish_heart_4d/results_full_5z/pred_deepsemi_z30.npy",
       "sha256": "47882c5870b01adfa3317aa375e43a58800c27b303caaa8e38192a75689d9bd7",

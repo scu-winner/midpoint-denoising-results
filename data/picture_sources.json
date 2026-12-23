@@ -835,50 +835,50 @@
  },
  "zebrafish_heart_4d": {
   "deepcad": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepcad_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/deepcad.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 36.828,
+   "score": 37.085,
    "covered": 150,
    "frames": 150
   },
   "support": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_support_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/support.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 36.829,
+   "score": 37.483,
    "covered": 150,
    "frames": 150
   },
   "srdtrans": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_srdtrans_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/srdtrans.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 35.506,
+   "score": 37.536,
    "covered": 150,
    "frames": 150
   },
   "fast": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_fast_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/fast.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 35.052,
+   "score": 37.12,
    "covered": 150,
    "frames": 150
   },
   "deepinterp": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepinterp_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/deepinterp.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 36.116,
+   "score": 36.475,
    "covered": 150,
    "frames": 150
   },
   "deepsemi": {
-   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepsemi_z30.npy",
-   "run": "archive",
+   "file": "sota_v4_opus56/runs/b_x4_heart/deepsemi.npy",
+   "run": "our run, four times as long",
    "measure": "psnr_full",
-   "score": 37.597,
+   "score": 37.727,
    "covered": 150,
    "frames": 150
   }

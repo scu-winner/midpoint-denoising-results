@@ -1,5 +1,5 @@
 {
- "version": "20261223vd8d73fa9f3",
+ "version": "20261223vf4aea20133",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5196,7 +5196,7 @@
   }
  },
  "audit": {
-  "runs": 259,
+  "runs": 265,
   "sets": 25,
   "rows": [
    {
@@ -5278,6 +5278,14 @@
     ],
     "before": 2.09,
     "after": 1.95
+   },
+   {
+    "name": [
+     "Beating zebrafish heart, 200 fps",
+     "跳动的斑马鱼心脏，200 帧/秒"
+    ],
+    "before": 0.53,
+    "after": 0.4
    },
    {
     "name": [
@@ -5582,7 +5590,7 @@
   ]
  },
  "heart200": {
-  "v": "76fcc945",
+  "v": "06e5a3c5",
   "n": 149
  },
  "replay": {

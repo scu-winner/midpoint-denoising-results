@@ -1272,35 +1272,35 @@
     "support",
     "SUPPORT",
     [
-     "36.83",
-     "31.45",
-     "0.915"
+     "37.48",
+     "32.39",
+     "0.917"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "35.51",
-     "29.78",
-     "0.899"
+     "37.54",
+     "32.39",
+     "0.917"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "35.05",
-     "28.87",
-     "0.907"
+     "37.12",
+     "31.46",
+     "0.915"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "36.12",
-     "29.48",
+     "36.48",
+     "30.27",
      "0.914"
     ]
    ],
@@ -1308,18 +1308,18 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "36.83",
-     "31.23",
-     "0.916"
+     "37.09",
+     "31.51",
+     "0.917"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "37.60",
-     "32.57",
-     "0.917"
+     "37.73",
+     "32.67",
+     "0.920"
     ]
    ],
    [
@@ -1347,8 +1347,8 @@
    1
   ],
   "note": [
-   "Means over five planes. Figure 4 shows one of them, plane 30, with its own values.",
-   "五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。"
   ],
   "trace": null,
   "status": "v4",
