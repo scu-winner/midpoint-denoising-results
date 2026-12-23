@@ -1,5 +1,5 @@
 {
- "version": "20261223vfbb0074b6b",
+ "version": "20261223v40810c0ab7",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4831,6 +4831,42 @@
    }
   ],
   "factor": 4
+ },
+ "overlap": {
+  "cell": "Q6a_Cell4",
+  "n": 15,
+  "measures": {
+   "snr": {
+    "best": "deepcad",
+    "gain": 47.1521,
+    "ci": [
+     24.453,
+     76.9046
+    ],
+    "p": 0.00012,
+    "cells_better": 14
+   },
+   "snr_std": {
+    "best": "deepcad",
+    "gain": 6.3888,
+    "ci": [
+     3.3181,
+     9.6753
+    ],
+    "p": 0.00031,
+    "cells_better": 13
+   },
+   "corr": {
+    "best": "srdtrans",
+    "gain": 0.0491,
+    "ci": [
+     0.009,
+     0.0961
+    ],
+    "p": 0.04791,
+    "cells_better": 12
+   }
+  }
  },
  "recheck": {
   "ids": [],

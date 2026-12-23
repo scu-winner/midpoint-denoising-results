@@ -840,8 +840,8 @@
   "cat": "volt",
   "en": "Voltage imaging at 1 kHz",
   "zh": "1 kHz 电压成像",
-  "desc_en": "One cell with simultaneous patch clamp, 32 action potentials. The panels show a single action potential in a single frame.",
-  "desc_zh": "同步膜片钳记录的单个细胞，32 个动作电位。图中为单个动作电位的单帧。",
+  "desc_en": "One cell with simultaneous patch clamp, 32 action potentials. It is also one of the sixteen cells of the next data set, so the two are not independent. The panels show a single action potential in a single frame.",
+  "desc_zh": "同步膜片钳记录的单个细胞，32 个动作电位。它也是下一个数据集 16 个细胞之一，因此两者并不独立。图中为单个动作电位的单帧。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
@@ -984,8 +984,8 @@
   "cat": "volt",
   "en": "Sixteen patch-clamped cells",
   "zh": "16 个膜片钳细胞",
-  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 16 cells.",
-  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 16 个细胞的平均。",
+  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 16 cells. One of them is the 1 kHz cell that is also listed on its own.",
+  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 16 个细胞的平均，其中一个就是单独列出的 1 kHz 细胞。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
