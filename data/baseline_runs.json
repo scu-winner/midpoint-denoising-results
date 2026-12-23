@@ -386,6 +386,24 @@
      "r": 0.9597,
      "frames": 940.0
     }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/support.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 15:58"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.388,
+     "ssim": 0.8245,
+     "r": 0.9613,
+     "frames": 940.0
+    }
    }
   },
   "srdtrans": {
@@ -423,8 +441,7 @@
      "ssim": 0.8946,
      "r": 0.9828,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "sota_v4_opus56/runs/b_x4_srd/srdtrans.npy": {
     "run": "our run, four times as long",
@@ -442,8 +459,7 @@
      "ssim": 0.8259,
      "r": 0.9671,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "srdtrans_official_repro/cfg1_code_default/srdtrans30/denoised_src00.npy": {
     "run": "official code, defaults",
@@ -461,8 +477,7 @@
      "ssim": 0.9225,
      "r": 0.9887,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "srdtrans_official_repro/cfg2_readme_cmd/srdtrans30/denoised_src00.npy": {
     "run": "official code, readme command",
@@ -480,8 +495,25 @@
      "ssim": 0.928,
      "r": 0.9897,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/srdtrans.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 17:44"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.282,
+     "ssim": 0.83,
+     "r": 0.9686,
+     "frames": 940.0
+    }
    }
   },
   "deepcad": {
@@ -501,8 +533,7 @@
      "ssim": 0.8923,
      "r": 0.982,
      "frames": 940.0
-    },
-    "scorer": "CPU"
+    }
    },
    "baselines_interim/deepcad/srdtrans30/denoised_src00.npy": {
     "run": "archive, second run",
@@ -520,8 +551,7 @@
      "ssim": 0.8829,
      "r": 0.9831,
      "frames": 940.0
-    },
-    "scorer": "CPU"
+    }
    },
    "sota_v4_opus56/runs/b_x4_srd/deepcad.npy": {
     "run": "our run, four times as long",
@@ -539,8 +569,25 @@
      "ssim": 0.7683,
      "r": 0.9449,
      "frames": 940.0
-    },
-    "scorer": "CPU"
+    }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/deepcad.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 16:03"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.494,
+     "ssim": 0.8309,
+     "r": 0.9622,
+     "frames": 940.0
+    }
    }
   },
   "fast": {
@@ -560,8 +607,7 @@
      "ssim": 0.7097,
      "r": 0.9433,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "baselines_interim/fast/srdtrans30/denoised_src00.npy": {
     "run": "archive, second run",
@@ -579,8 +625,7 @@
      "ssim": 0.7362,
      "r": 0.9296,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "sota_v4_opus56/runs/b_x4_srd/fast.npy": {
     "run": "our run, four times as long",
@@ -598,8 +643,25 @@
      "ssim": 0.8124,
      "r": 0.9673,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/fast.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 20:56"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.233,
+     "ssim": 0.8155,
+     "r": 0.9682,
+     "frames": 940.0
+    }
    }
   },
   "deepinterp": {
@@ -619,8 +681,7 @@
      "ssim": 0.658,
      "r": 0.8304,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "sota_v4_opus56/runs/b_x4_srd/deepinterp.npy": {
     "run": "our run, four times as long",
@@ -638,8 +699,25 @@
      "ssim": 0.7776,
      "r": 0.9471,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/deepinterp.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 20:08"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 29.166,
+     "ssim": 0.7825,
+     "r": 0.9483,
+     "frames": 940.0
+    }
    }
   },
   "deepsemi": {
@@ -659,8 +737,7 @@
      "ssim": 0.6978,
      "r": 0.9409,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
    },
    "sota_v4_opus56/runs/b_x4_srd/deepsemi.npy": {
     "run": "our run, four times as long",
@@ -678,8 +755,25 @@
      "ssim": 0.7958,
      "r": 0.9524,
      "frames": 940
-    },
-    "scorer": "GPU"
+    }
+   },
+   "sota_v4_opus56/runs/b_x16_srd/deepsemi.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 17:53"
+    ],
+    "frames": 1000,
+    "covered": 1000,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.285,
+     "ssim": 0.8274,
+     "r": 0.9603,
+     "frames": 940.0
+    }
    }
   }
  },

@@ -194,18 +194,18 @@
     "fast",
     "FAST",
     [
-     "31.11",
-     "0.8124",
-     "0.9673"
+     "31.23",
+     "0.8155",
+     "0.9682"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "29.07",
-     "0.7776",
-     "0.9471"
+     "29.17",
+     "0.7825",
+     "0.9483"
     ]
    ],
    [
@@ -221,9 +221,9 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "29.51",
-     "0.7958",
-     "0.9524"
+     "30.29",
+     "0.8274",
+     "0.9603"
     ]
    ],
    [
@@ -251,8 +251,8 @@
    1
   ],
   "note": [
-   "FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi r 0.953 (9 Dec.).",
-   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi r 0.953 （12 月 9 日）。"
+   "FAST, DeepInterp and DeepSeMi are listed with sixteen times the usual training, which scores higher here.",
+   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。"
   ],
   "trace": null,
   "status": "v4",
