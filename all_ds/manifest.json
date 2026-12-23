@@ -3292,8 +3292,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 3 models with 24,000 training steps, after scaling every electrode by its own noise level. Frames next to large deflections in the raw signal are drawn more often. This recipe was chosen on the raw recording alone, by the error on withheld samples next to such deflections; the error on all withheld samples only served as an upper limit. Each baseline is listed with the better of the two input scalings.",
-   "MidSpot v4 为 3 个模型的平均，各训练 24,000 步，并先按各电极自身的噪声水平缩放；原始信号中大幅偏转附近的帧被更多地抽取。该方案只依据原始录像选定：标准是大幅偏转附近被隐藏采样点的误差，全部被隐藏采样点的误差仅作为上限。每个基线取两种输入缩放中较好的结果。"
+   "MidSpot v4 is the average of 3 models with 24,000 training steps, after scaling every electrode by its own noise level. Frames next to large deflections in the raw signal are drawn more often. This recipe was chosen on the raw recording alone, by the error on withheld samples next to such deflections; the error on all withheld samples only served as an upper limit. A last step adds what the neighbouring electrodes show at the same sample beyond the prediction; the electrode itself is never used, and the step was accepted on the raw recording alone. Each baseline is listed with the best of three models per measure: two input scalings, and the better one trained again on 20 times more data with four times the steps.",
+   "MidSpot v4 为 3 个模型的平均，各训练 24,000 步，并先按各电极自身的噪声水平缩放；原始信号中大幅偏转附近的帧被更多地抽取。该方案只依据原始录像选定：标准是大幅偏转附近被隐藏采样点的误差，全部被隐藏采样点的误差仅作为上限。最后一步补上相邻电极在同一采样点显示、而预测中没有的部分；电极自身从不使用，这一步只依据原始录像被接受。每个基线在每项指标上取三个模型中最好的结果：两种输入缩放，以及较好的一种在 20 倍数据上以四倍步数重新训练。"
   ],
   "tuned": 1,
   "gain": null,
@@ -3333,16 +3333,16 @@
     [
      "7.8",
      "12.4",
-     "0.687"
+     "0.696"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "6.6",
-     "13.6",
-     "0.662"
+     "7.4",
+     "13.7",
+     "0.669"
     ]
    ],
    [
@@ -3359,8 +3359,8 @@
     "DeepInterp",
     [
      "7.9",
-     "10.9",
-     "0.741"
+     "11.1",
+     "0.747"
     ]
    ],
    [
@@ -3377,13 +3377,22 @@
     "DeepSeMi",
     [
      "8.8",
-     "12.1",
-     "0.724"
+     "12.3",
+     "0.735"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
+    [
+     "11.6",
+     "24.5",
+     "0.741"
+    ]
+   ],
+   [
+    "ours_ns",
+    "MidSpot v4, without the last step",
     [
      "11.2",
      "23.6",
