@@ -984,8 +984,8 @@
   "cat": "volt",
   "en": "Patch-clamped cells, sixteen recordings",
   "zh": "膜片钳细胞，16 段录像",
-  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 15 cells: two of the sixteen recordings very probably show the same neuron and are averaged first. One cell is the 1 kHz cell that is also listed on its own.",
-  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 15 个细胞的平均：16 段录像中有两段很可能是同一个神经元，先取平均。其中一个细胞就是单独列出的 1 kHz 细胞。",
+  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 15 analysis groups from 16 recordings: two recordings that look like the same neuron are averaged first; the archive does not state their identity. One recording is the 1 kHz cell that is also listed on its own.",
+  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 16 段录像归为 15 个分析组后的平均：其中两段看起来像同一个神经元，先取平均；原始档案没有说明其身份。其中一段就是单独列出的 1 kHz 细胞。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
