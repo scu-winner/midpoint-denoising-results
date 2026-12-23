@@ -2268,8 +2268,8 @@
   "desc_zh": "38 帧低剂量电影（EMPIAR-10025），总漂移约 11 像素。MidSpot 从原始帧估计漂移，再把其余帧对齐后融合。",
   "cols": [
    [
-    "FRC, independent half",
-    "独立另一半的 FRC"
+    "FRC, other half of the frames",
+    "另一半帧的 FRC"
    ],
    [
     "FRC, same frames",
@@ -2373,8 +2373,8 @@
    1
   ],
   "note": [
-   "The first column trains on one half of the movie and scores against the other, so no noise is shared; its raw row is the drift-corrected average. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
-   "第一列只用电影的一半训练，并与另一半比较，没有共享噪声；该列的原始数据一行为漂移校正后的平均。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
+   "The first column trains on the 19 even frames and scores against the 19 odd frames; its raw row is the drift-corrected average. Correction of 23 December: the two halves share no image, but the path of the drift that brings all frames into register, one smooth curve per axis, was estimated from all 38 frames. The halves are therefore not fully independent, for any method, because all use the same path. A repeat with the drift measured in the even frames only is running and will be listed whatever it shows. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
+   "第一列用 19 个偶数帧训练，并与 19 个奇数帧比较；该列的原始数据一行为漂移校正后的平均。12 月 23 日更正：两半之间没有共享图像，但把所有帧对齐的漂移轨迹（每个轴一条平滑曲线）由全部 38 帧估计得出，因此两半并非完全独立；所有方法使用同一轨迹，都受此影响。仅用偶数帧测量漂移的重复实验正在进行，结果无论如何都会列出。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
   ],
   "trace": null,
   "status": "v4",
