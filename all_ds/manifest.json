@@ -5,7 +5,7 @@
    "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
   ],
   "tuned": 1,
-  "gain": 5.289,
+  "gain": 4.824,
   "id": "motion_v16",
   "cat": "time",
   "en": "Neurons moving 16 px per frame",
@@ -35,39 +35,39 @@
     "support",
     "SUPPORT",
     [
-     "27.53",
-     "0.718"
+     "28.44",
+     "0.725"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "27.08",
-     "0.719"
+     "28.46",
+     "0.757"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.51",
-     "0.758"
+     "28.97",
+     "0.765"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "24.04",
-     "0.704"
+     "25.58",
+     "0.720"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "24.13",
+     "24.31",
      "0.721"
     ]
    ],
@@ -75,8 +75,8 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "28.29",
-     "0.704"
+     "28.91",
+     "0.766"
     ]
    ],
    [
@@ -101,8 +101,8 @@
    1
   ],
   "note": [
-   "Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
-   "在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
   ],
   "trace": null,
   "status": "v4",
@@ -171,44 +171,44 @@
     "srdtrans",
     "SRDTrans",
     [
-     "35.79",
-     "0.9239",
-     "0.9890"
+     "36.06",
+     "0.9280",
+     "0.9897"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "30.28",
-     "0.7993",
-     "0.9608"
+     "31.11",
+     "0.8124",
+     "0.9673"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "28.67",
-     "0.7573",
-     "0.9426"
+     "29.07",
+     "0.7776",
+     "0.9471"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "33.59",
-     "0.8915",
-     "0.9816"
+     "33.95",
+     "0.8923",
+     "0.9831"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "29.48",
-     "0.7799",
+     "29.51",
+     "0.7958",
      "0.9527"
     ]
    ],
@@ -237,8 +237,8 @@
    1
   ],
   "note": [
-   "The picture of SUPPORT comes from a retrained model (29.4 dB), because the movie of the listed run was not kept.",
-   "SUPPORT 的图像来自重新训练的模型（29.4 dB），因为表中那次运行的录像没有保存。"
+   "FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
+   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
   ],
   "trace": null,
   "status": "v4",
@@ -298,18 +298,18 @@
     "support",
     "SUPPORT",
     [
-     "15.21",
-     "0.211",
-     "23.76"
+     "17.54",
+     "0.282",
+     "23.41"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "17.38",
-     "0.295",
-     "27.55"
+     "22.35",
+     "0.619",
+     "27.45"
     ]
    ],
    [
@@ -418,8 +418,8 @@
   "cat": "time",
   "en": "Migrating neutrophils, 10 Hz",
   "zh": "迁移中的中性粒细胞，10 Hz",
-  "desc_en": "Paired two-photon recording of migrating cells. MidSpot and the baselines were trained on the whole raw recording; the baselines were also retrained on this clip, and the better value of each is listed.",
-  "desc_zh": "迁移细胞的配对双光子录像。MidSpot 与各基线都在整段原始录像上训练；基线还在本片段上重新训练过一次，表中取两者中较好的数值。",
+  "desc_en": "Paired two-photon recording of migrating cells. MidSpot was trained on the whole raw recording. Every baseline has several runs, trained on the whole recording or on this clip; each measure lists the best of them.",
+  "desc_zh": "迁移细胞的配对双光子录像。MidSpot 在整段原始录像上训练。每个基线都有多次运行，在整段录像或本片段上训练；每项指标列出其中最好的一次。",
   "cols": [
    [
     "Single frame, PSNR (dB)",
@@ -453,9 +453,9 @@
     "support",
     "SUPPORT",
     [
-     "19.60",
-     "0.217",
-     "24.98",
+     "19.81",
+     "0.240",
+     "28.59",
      "0.881"
     ]
    ],
@@ -463,10 +463,10 @@
     "srdtrans",
     "SRDTrans",
     [
-     "20.04",
-     "0.236",
-     "28.76",
-     "0.884"
+     "20.18",
+     "0.247",
+     "33.44",
+     "0.931"
     ]
    ],
    [
@@ -494,9 +494,9 @@
     "DeepCAD-RT",
     [
      "20.33",
-     "0.246",
+     "0.252",
      "32.60",
-     "0.913"
+     "0.924"
     ]
    ],
    [
@@ -625,8 +625,8 @@
     "deepinterp",
     "DeepInterp",
     [
-     "26.85",
-     "0.889",
+     "26.87",
+     "0.890",
      "30.97"
     ]
    ],
@@ -634,9 +634,9 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "27.27",
-     "0.900",
-     "31.59"
+     "28.54",
+     "0.926",
+     "33.37"
     ]
    ],
    [
@@ -644,7 +644,7 @@
     "DeepSeMi",
     [
      "20.39",
-     "0.282",
+     "0.281",
      "21.85"
     ]
    ],
@@ -673,8 +673,8 @@
    1
   ],
   "note": [
-   "The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (spines 17.08 against 16.98 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
-   "参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（树突棘 17.08 对 16.98 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
+   "DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (spines 17.08 against 16.98 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
+   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（树突棘 17.08 对 16.98 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
   ],
   "trace": null,
   "status": "v4",
@@ -761,18 +761,18 @@
     "deepinterp",
     "DeepInterp",
     [
-     "31.38",
-     "0.948",
-     "33.57"
+     "31.67",
+     "0.951",
+     "33.74"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "32.02",
-     "0.955",
-     "33.91"
+     "32.96",
+     "0.964",
+     "34.91"
     ]
    ],
    [
@@ -809,8 +809,8 @@
    1
   ],
   "note": [
-   "The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
-   "参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
+   "DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
+   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
   ],
   "trace": null,
   "status": "v4",
@@ -1163,8 +1163,8 @@
    1
   ],
   "note": [
-   "Six electrode spikes. Correlation with the electrode: 0.775 (DeepCAD-RT 0.574).",
-   "6 个电极尖峰。与电极的相关：0.775（DeepCAD-RT 0.574）。"
+   "Six electrode spikes. Correlation with the electrode: 0.775 (DeepCAD-RT 0.574). The baseline pictures on this card come from an earlier extraction and are being drawn again with the same interpolation for every method.",
+   "6 个电极尖峰。与电极的相关：0.775（DeepCAD-RT 0.574）。本卡片中基线的图像来自较早的一次提取，正在用对所有方法相同的插值重新绘制。"
   ],
   "trace": null,
   "status": "v4",
@@ -1212,7 +1212,7 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
      "35.91",
      "31.50",
@@ -1345,11 +1345,11 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
-     "21.79",
-     "0.2983",
-     "0.812"
+     "22.95",
+     "0.3431",
+     "0.838"
     ]
    ],
    [
@@ -1365,9 +1365,9 @@
     "srdtrans",
     "SRDTrans",
     [
-     "23.92",
-     "0.3551",
-     "0.872"
+     "24.27",
+     "0.4093",
+     "0.883"
     ]
    ],
    [
@@ -1383,9 +1383,9 @@
     "deepinterp",
     "DeepInterp",
     [
-     "24.13",
-     "0.3867",
-     "0.879"
+     "24.15",
+     "0.3944",
+     "0.880"
     ]
    ],
    [
@@ -1595,8 +1595,8 @@
     "raw",
     "Raw",
     [
-     "20.00",
-     "0.240"
+     "20.06",
+     "0.243"
     ]
    ],
    [
@@ -1604,7 +1604,7 @@
     "SUPPORT",
     [
      "20.12",
-     "0.230"
+     "0.243"
     ]
    ],
    [
@@ -1627,15 +1627,15 @@
     "deepinterp",
     "DeepInterp",
     [
-     "26.78",
-     "0.729"
+     "27.19",
+     "0.727"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "27.85",
+     "27.92",
      "0.808"
     ]
    ],
@@ -1644,7 +1644,7 @@
     "DeepSeMi",
     [
      "20.74",
-     "0.2144"
+     "0.214"
     ]
    ],
    [
@@ -1677,8 +1677,8 @@
    1
   ],
   "note": [
-   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately.",
-   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。"
+   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows; only the values of FAST and SUPPORT are still the older ones, because the movie of one of the two volumes was not kept. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 26.83 dB).",
+   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数；只有 FAST 与 SUPPORT 仍为旧数值，因为两个体积之一的录像没有保存。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 26.83 dB）。"
   ],
   "trace": null,
   "status": "v4",
@@ -1863,20 +1863,20 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
      "15.98",
      "0.038",
-     "0.025"
+     "0.028"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "16.05",
-     "0.038",
-     "0.125"
+     "16.07",
+     "0.044",
+     "0.129"
     ]
    ],
    [
@@ -1981,9 +1981,9 @@
     "support",
     "SUPPORT",
     [
-     "28.32",
-     "0.734",
-     "29.54"
+     "28.61",
+     "0.735",
+     "30.06"
     ]
    ],
    [
@@ -1992,15 +1992,15 @@
     [
      "28.70",
      "0.727",
-     "27.77"
+     "28.40"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.17",
-     "0.786",
+     "28.62",
+     "0.790",
      "29.08"
     ]
    ],
@@ -2008,27 +2008,27 @@
     "deepinterp",
     "DeepInterp",
     [
-     "29.91",
-     "0.731",
-     "30.87"
+     "29.98",
+     "0.733",
+     "30.91"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "29.46",
-     "0.740",
-     "29.58"
+     "29.91",
+     "0.743",
+     "29.88"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "30.40",
-     "0.780",
-     "30.80"
+     "30.46",
+     "0.787",
+     "30.84"
     ]
    ],
    [
@@ -2389,15 +2389,15 @@
     "support",
     "SUPPORT",
     [
-     "31.26",
-     "0.877"
+     "32.66",
+     "0.903"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "26.78",
+     "27.27",
      "0.823"
     ]
    ],
@@ -2405,15 +2405,15 @@
     "fast",
     "FAST",
     [
-     "29.13",
-     "0.876"
+     "29.58",
+     "0.881"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "27.45",
+     "27.59",
      "0.867"
     ]
    ],
@@ -2421,8 +2421,8 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "27.28",
-     "0.862"
+     "27.77",
+     "0.883"
     ]
    ],
    [
@@ -2437,8 +2437,8 @@
     "ours",
     "MidSpot v4",
     [
-     "40.83",
-     "0.973"
+     "40.86",
+     "0.972"
     ]
    ],
    [
@@ -2446,7 +2446,7 @@
     "MidSpot v4, released defaults",
     [
      "33.48",
-     "0.922"
+     "0.928"
     ]
    ]
   ],
@@ -2455,8 +2455,8 @@
    1
   ],
   "note": [
-   "Because each scene position returns many times, a method with a long time window profits from the repeats.",
-   "同一场景位置会多次重现，因此时间窗较长的方法会从中受益。"
+   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats.",
+   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。"
   ],
   "trace": null,
   "status": "v4",
@@ -2628,7 +2628,7 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
      "36.80",
      "0.961"
@@ -2750,10 +2750,10 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
-     "28.93",
-     "0.912"
+     "29.12",
+     "0.915"
     ]
    ],
    [
@@ -2826,8 +2826,8 @@
    1
   ],
   "note": [
-   "All rows use one scorer. The previous page mixed two PSNR definitions for this data set.",
-   "所有行使用同一评分方式。旧页面在这一数据集上混用了两种 PSNR 定义。"
+   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set.",
+   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。"
   ],
   "trace": null,
   "status": "v4",
@@ -2872,10 +2872,10 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
-     "22.29",
-     "0.697"
+     "22.77",
+     "0.709"
     ]
    ],
    [
@@ -2995,20 +2995,20 @@
   "rows": [
    [
     "raw",
-    "Raw",
+    "Raw, interpolated",
     [
-     "26.16",
-     "0.6790",
-     "0.9821"
+     "26.73",
+     "0.6923",
+     "0.9843"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "26.84",
+     "26.90",
      "0.6886",
-     "0.9847"
+     "0.9849"
     ]
    ],
    [
@@ -3024,7 +3024,7 @@
     "fast",
     "FAST",
     [
-     "26.35",
+     "26.34",
      "0.6903",
      "0.9828"
     ]
@@ -3033,27 +3033,27 @@
     "deepinterp",
     "DeepInterp",
     [
-     "27.00",
-     "0.6984",
-     "0.9853"
+     "27.05",
+     "0.6988",
+     "0.9854"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "25.91",
-     "0.6870",
-     "0.9806"
+     "26.27",
+     "0.6882",
+     "0.9826"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "26.08",
-     "0.6790",
-     "0.9818"
+     "26.27",
+     "0.6856",
+     "0.9825"
     ]
    ],
    [
