@@ -18,6 +18,9 @@
 <div class="kicker" data-i="study"></div>
 <h1 data-i="title"></h1>
 <p data-i="lede"></p>
+<div class="choices cohort" role="group" id="cohort" aria-label="Indicator">
+<button id="cohort8f" type="button" aria-pressed="true" data-i="firstGroup"></button>
+<button id="cohort8m" type="button" aria-pressed="false" data-i="secondGroup"></button></div>
 </section>
 <section id="viewer" aria-label="Image viewer">
 <div class="toolbar">
@@ -51,7 +54,7 @@
 <h2 data-i="head2"></h2>
 <p id="metricNote"></p>
 <div class="controlrow"><div class="choices"><button id="groupAll" data-i="all" aria-pressed="true"></button><button id="groupOne" data-i="one" aria-pressed="false"></button></div><span id="numFrames"></span></div>
-<div class="gridscroll"><table><thead><tr><th data-i="methodCol"></th><th>PSNR (dB) ↑</th><th data-i="correlation"></th><th data-i="rmse"></th></tr></thead><tbody id="scores"></tbody></table></div>
+<div class="gridscroll"><table><thead><tr><th data-i="methodCol"></th><th>PSNR (dB) ↑</th><th data-i="correlation"></th><th data-i="rmse"></th><th data-i="soma"></th><th data-i="rCell"></th></tr></thead><tbody id="scores"></tbody></table></div>
 <p class="micro" data-i="scorenote"></p>
 </section>
 <section class="protocol">
@@ -59,7 +62,8 @@
 <div class="columns"><div><h3 data-i="sampleTitle"></h3><p data-i="sampling"></p><h3 data-i="displayTitle"></h3><p data-i="display"></p></div>
 <div><h3 data-i="peakTitle"></h3><p data-i="peak"></p><h3 data-i="pilotTitle"></h3><p data-i="pilot"></p></div></div>
 <details><summary data-i="limitations"></summary><div class="extra"><p data-i="isolated"></p><p data-i="bursts"></p><p data-i="fitting"></p><p id="provenance"></p></div></details>
-<div id="downloads"><a href="measurements.csv" download data-i="csv"></a><a href="coverage.csv" download data-i="coverage"></a><a href="paired.json" download data-i="pairs"></a><a href="supplemental_modes.csv" download data-i="modesCsv"></a><a href="REPORT.md" download data-i="report"></a></div>
+<div id="downloads" class="links"><a href="measurements.csv" download data-i="csv"></a><a href="coverage.csv" download data-i="coverage"></a><a href="paired.json" download data-i="pairs"></a><a href="supplemental_modes.csv" download data-i="modesCsv"></a><a href="cell_traces.csv" download data-i="tracesFile"></a><a href="REPORT.md" download data-i="report"></a><a href="STEP_CONTROL.md" download data-i="duration"></a></div>
+<div id="transferDownloads" class="links" hidden><a href="8m_measurements.csv" download data-i="csv"></a><a href="8m_coverage.csv" download data-i="coverage"></a><a href="8m_paired.json" download data-i="pairs"></a><a href="8m_coprimary.csv" download data-i="primaryCsv"></a><a href="8m_REPORT.md" download data-i="report"></a><a href="8m_PROTOCOL.md" download data-i="protocol8m"></a></div>
 </section>
 </main>
 <footer><div class="wrap"><strong data-i="source"></strong>
@@ -67,5 +71,7 @@
 <p data-i="attribution"></p><p><span data-i="dev"></span> <a href="https://dandiarchive.org/dandiset/000048/draft">Ledochowitsch et al., DANDI 000048</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></footer>
 <script src="movies.js"></script>
 <script src="readouts.js"></script>
+<script src="transfer_movies.js"></script>
+<script src="transfer_readouts.js"></script>
 <script src="review.js"></script>
 </body></html>

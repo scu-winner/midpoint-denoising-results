@@ -1,0 +1,673 @@
+animal,type,endpoint,method,value,included_all,reason
+ANM472180,images,psnr,midspot,16.32080538571471,1,
+ANM472180,images,psnr,modes,16.325618904582818,1,
+ANM472180,images,psnr,raw_linear,15.765774126481489,1,
+ANM472180,images,psnr,raw_cubic,15.707591167105228,1,
+ANM472180,images,psnr,deepcad_linear,16.2755033660838,1,
+ANM472180,images,psnr,deepcad_cubic,16.275102896146706,1,
+ANM472180,images,psnr,support_linear,16.286717842605427,1,
+ANM472180,images,psnr,support_cubic,16.28551998189134,1,
+ANM472180,images,psnr,deepsemi_linear,16.257659572233763,1,
+ANM472180,images,psnr,deepsemi_cubic,16.24804146887839,1,
+ANM472180,images,psnr,srdtrans_linear,16.26460992707909,1,
+ANM472180,images,psnr,srdtrans_cubic,16.263771966086285,1,
+ANM472180,images,psnr,fast_linear,16.2640164530601,1,
+ANM472180,images,psnr,fast_cubic,16.263182266140376,1,
+ANM472180,images,psnr,deepinterp_linear,16.259855658767634,1,
+ANM472180,images,psnr,deepinterp_cubic,16.25659748012411,1,
+ANM472179,images,psnr,midspot,15.887659155770335,1,
+ANM472179,images,psnr,modes,15.895060392812137,1,
+ANM472179,images,psnr,raw_linear,15.495764006961018,1,
+ANM472179,images,psnr,raw_cubic,15.466687949934222,1,
+ANM472179,images,psnr,deepcad_linear,15.863079921721553,1,
+ANM472179,images,psnr,deepcad_cubic,15.862951737227014,1,
+ANM472179,images,psnr,support_linear,15.872697433565966,1,
+ANM472179,images,psnr,support_cubic,15.871519214022445,1,
+ANM472179,images,psnr,deepsemi_linear,15.84767002309571,1,
+ANM472179,images,psnr,deepsemi_cubic,15.838513788760942,1,
+ANM472179,images,psnr,srdtrans_linear,15.860182671403615,1,
+ANM472179,images,psnr,srdtrans_cubic,15.859706880005472,1,
+ANM472179,images,psnr,fast_linear,15.858838472020437,1,
+ANM472179,images,psnr,fast_cubic,15.858464168192207,1,
+ANM472179,images,psnr,deepinterp_linear,15.85795808524842,1,
+ANM472179,images,psnr,deepinterp_cubic,15.856339216454998,1,
+ANM479115,images,psnr,midspot,16.340467024355565,1,
+ANM479115,images,psnr,modes,16.343148108520907,1,
+ANM479115,images,psnr,raw_linear,15.625671168951678,1,
+ANM479115,images,psnr,raw_cubic,15.53063029211804,1,
+ANM479115,images,psnr,deepcad_linear,16.28618968816712,1,
+ANM479115,images,psnr,deepcad_cubic,16.285243507900443,1,
+ANM479115,images,psnr,support_linear,16.31223473052622,1,
+ANM479115,images,psnr,support_cubic,16.311183312064337,1,
+ANM479115,images,psnr,deepsemi_linear,16.28296003633629,1,
+ANM479115,images,psnr,deepsemi_cubic,16.271855892206087,1,
+ANM479115,images,psnr,srdtrans_linear,16.293430470195695,1,
+ANM479115,images,psnr,srdtrans_cubic,16.292388343944594,1,
+ANM479115,images,psnr,fast_linear,16.290776039037095,1,
+ANM479115,images,psnr,fast_cubic,16.29003928149746,1,
+ANM479115,images,psnr,deepinterp_linear,16.293213915109767,1,
+ANM479115,images,psnr,deepinterp_cubic,16.29074109993686,1,
+ANM472180,images,raw_rmse,midspot,313.121763136254,1,
+ANM472180,images,raw_rmse,modes,312.9486144805456,1,
+ANM472180,images,raw_rmse,raw_linear,382.17323000599316,1,
+ANM472180,images,raw_rmse,raw_cubic,413.5131609193125,1,
+ANM472180,images,raw_rmse,deepcad_linear,315.1195506747694,1,
+ANM472180,images,raw_rmse,deepcad_cubic,315.13432515281227,1,
+ANM472180,images,raw_rmse,support_linear,314.6765203920663,1,
+ANM472180,images,raw_rmse,support_cubic,314.7201501603827,1,
+ANM472180,images,raw_rmse,deepsemi_linear,316.02668787962244,1,
+ANM472180,images,raw_rmse,deepsemi_cubic,316.47767568090353,1,
+ANM472180,images,raw_rmse,srdtrans_linear,315.36276759075287,1,
+ANM472180,images,raw_rmse,srdtrans_cubic,315.39392008528176,1,
+ANM472180,images,raw_rmse,fast_linear,315.23269813118355,1,
+ANM472180,images,raw_rmse,fast_cubic,315.26031462080465,1,
+ANM472180,images,raw_rmse,deepinterp_linear,315.64925764762444,1,
+ANM472180,images,raw_rmse,deepinterp_cubic,315.7674921146238,1,
+ANM472179,images,raw_rmse,midspot,252.87138427081013,1,
+ANM472179,images,raw_rmse,modes,252.6573230361265,1,
+ANM472179,images,raw_rmse,raw_linear,308.5215212583104,1,
+ANM472179,images,raw_rmse,raw_cubic,333.8010909915899,1,
+ANM472179,images,raw_rmse,deepcad_linear,253.89995424950183,1,
+ANM472179,images,raw_rmse,deepcad_cubic,253.90375200751018,1,
+ANM472179,images,raw_rmse,support_linear,253.96334759481942,1,
+ANM472179,images,raw_rmse,support_cubic,253.99949077861217,1,
+ANM472179,images,raw_rmse,deepsemi_linear,254.42778662000768,1,
+ANM472179,images,raw_rmse,deepsemi_cubic,254.7774280546357,1,
+ANM472179,images,raw_rmse,srdtrans_linear,253.85842036156467,1,
+ANM472179,images,raw_rmse,srdtrans_cubic,253.87334279232368,1,
+ANM472179,images,raw_rmse,fast_linear,253.71178609129723,1,
+ANM472179,images,raw_rmse,fast_cubic,253.72196874020403,1,
+ANM472179,images,raw_rmse,deepinterp_linear,254.1038686203874,1,
+ANM472179,images,raw_rmse,deepinterp_cubic,254.1526039861384,1,
+ANM479115,images,raw_rmse,midspot,256.7891353364382,1,
+ANM479115,images,raw_rmse,modes,256.70993165866753,1,
+ANM479115,images,raw_rmse,raw_linear,313.6385180577849,1,
+ANM479115,images,raw_rmse,raw_cubic,339.34875424496954,1,
+ANM479115,images,raw_rmse,deepcad_linear,259.04110224686025,1,
+ANM479115,images,raw_rmse,deepcad_cubic,259.06974365158044,1,
+ANM479115,images,raw_rmse,support_linear,258.3458959499919,1,
+ANM479115,images,raw_rmse,support_cubic,258.3769711371211,1,
+ANM479115,images,raw_rmse,deepsemi_linear,258.89746611785586,1,
+ANM479115,images,raw_rmse,deepsemi_cubic,259.29626728306675,1,
+ANM479115,images,raw_rmse,srdtrans_linear,258.36372631185,1,
+ANM479115,images,raw_rmse,srdtrans_cubic,258.39653089185026,1,
+ANM479115,images,raw_rmse,fast_linear,258.28148693056875,1,
+ANM479115,images,raw_rmse,fast_cubic,258.30189731306126,1,
+ANM479115,images,raw_rmse,deepinterp_linear,258.6675059480843,1,
+ANM479115,images,raw_rmse,deepinterp_cubic,258.7431253443751,1,
+ANM472180,images,corr,midspot,0.031462520853401774,1,
+ANM472180,images,corr,modes,0.05839500886597383,1,
+ANM472180,images,corr,raw_linear,0.019471573346589287,1,
+ANM472180,images,corr,raw_cubic,0.01636550678544008,1,
+ANM472180,images,corr,deepcad_linear,0.02389403799107106,1,
+ANM472180,images,corr,deepcad_cubic,0.023861853549722742,1,
+ANM472180,images,corr,support_linear,0.026333289813125247,1,
+ANM472180,images,corr,support_cubic,0.02342836680815263,1,
+ANM472180,images,corr,deepsemi_linear,0.0275203986413505,1,
+ANM472180,images,corr,deepsemi_cubic,0.02517653988041483,1,
+ANM472180,images,corr,srdtrans_linear,0.023703878989112068,1,
+ANM472180,images,corr,srdtrans_cubic,0.02326992356464903,1,
+ANM472180,images,corr,fast_linear,0.02016490895905286,1,
+ANM472180,images,corr,fast_cubic,0.019589943534642624,1,
+ANM472180,images,corr,deepinterp_linear,0.0011518406009022966,1,
+ANM472180,images,corr,deepinterp_cubic,0.0003550289284169394,1,
+ANM472179,images,corr,midspot,0.06775895835222118,1,
+ANM472179,images,corr,modes,0.10457215563000899,1,
+ANM472179,images,corr,raw_linear,0.04042554965370682,1,
+ANM472179,images,corr,raw_cubic,0.034617284884332813,1,
+ANM472179,images,corr,deepcad_linear,0.04172272930219369,1,
+ANM472179,images,corr,deepcad_cubic,0.04176428024571785,1,
+ANM472179,images,corr,support_linear,0.06916306158172544,1,
+ANM472179,images,corr,support_cubic,0.06329902758155623,1,
+ANM472179,images,corr,deepsemi_linear,0.05940998161309709,1,
+ANM472179,images,corr,deepsemi_cubic,0.05494628737605257,1,
+ANM472179,images,corr,srdtrans_linear,0.04657636061248455,1,
+ANM472179,images,corr,srdtrans_cubic,0.04609209214740742,1,
+ANM472179,images,corr,fast_linear,0.04255356293107131,1,
+ANM472179,images,corr,fast_cubic,0.04177355959706953,1,
+ANM472179,images,corr,deepinterp_linear,0.026309229082305718,1,
+ANM472179,images,corr,deepinterp_cubic,0.02104948856943526,1,
+ANM479115,images,corr,midspot,0.02428914119687127,1,
+ANM479115,images,corr,modes,0.04049083306691046,1,
+ANM479115,images,corr,raw_linear,0.013531428846183007,1,
+ANM479115,images,corr,raw_cubic,0.011449811902196976,1,
+ANM479115,images,corr,deepcad_linear,0.01894873572385015,1,
+ANM479115,images,corr,deepcad_cubic,0.018336551449378565,1,
+ANM479115,images,corr,support_linear,0.017218335377659526,1,
+ANM479115,images,corr,support_cubic,0.014423072553020206,1,
+ANM479115,images,corr,deepsemi_linear,0.02167502836444079,1,
+ANM479115,images,corr,deepsemi_cubic,0.019540089827362453,1,
+ANM479115,images,corr,srdtrans_linear,0.021139362349347685,1,
+ANM479115,images,corr,srdtrans_cubic,0.02051562671880878,1,
+ANM479115,images,corr,fast_linear,0.01799935579821423,1,
+ANM479115,images,corr,fast_cubic,0.017208854658997106,1,
+ANM479115,images,corr,deepinterp_linear,0.0051704493319301185,1,
+ANM479115,images,corr,deepinterp_cubic,0.0038306219220107423,1,
+ANM472180,optical,centered_rmse,midspot,26.101541593140198,1,
+ANM472180,optical,centered_rmse,modes,26.583862037161218,1,
+ANM472180,optical,centered_rmse,raw_linear,29.731892467032647,1,
+ANM472180,optical,centered_rmse,raw_cubic,32.24976408765174,1,
+ANM472180,optical,centered_rmse,deepcad_linear,26.035095592909872,1,
+ANM472180,optical,centered_rmse,deepcad_cubic,26.04607378760211,1,
+ANM472180,optical,centered_rmse,support_linear,26.552448802362562,1,
+ANM472180,optical,centered_rmse,support_cubic,26.563615621565905,1,
+ANM472180,optical,centered_rmse,deepsemi_linear,27.54555106380425,1,
+ANM472180,optical,centered_rmse,deepsemi_cubic,27.68145927660748,1,
+ANM472180,optical,centered_rmse,srdtrans_linear,26.29696987260303,1,
+ANM472180,optical,centered_rmse,srdtrans_cubic,26.318639619927595,1,
+ANM472180,optical,centered_rmse,fast_linear,26.17884382173969,1,
+ANM472180,optical,centered_rmse,fast_cubic,26.190286806067686,1,
+ANM472180,optical,centered_rmse,deepinterp_linear,26.5678932332728,1,
+ANM472180,optical,centered_rmse,deepinterp_cubic,26.668174594003403,1,
+ANM472179,optical,centered_rmse,midspot,21.771699376172343,1,
+ANM472179,optical,centered_rmse,modes,28.059875320141153,1,
+ANM472179,optical,centered_rmse,raw_linear,24.722363735974042,1,
+ANM472179,optical,centered_rmse,raw_cubic,26.692217129930334,1,
+ANM472179,optical,centered_rmse,deepcad_linear,22.17186826659671,1,
+ANM472179,optical,centered_rmse,deepcad_cubic,22.150968896001476,1,
+ANM472179,optical,centered_rmse,support_linear,24.41590401158635,1,
+ANM472179,optical,centered_rmse,support_cubic,24.479407170358254,1,
+ANM472179,optical,centered_rmse,deepsemi_linear,22.803781249422553,1,
+ANM472179,optical,centered_rmse,deepsemi_cubic,22.858091390936046,1,
+ANM472179,optical,centered_rmse,srdtrans_linear,22.548370516725722,1,
+ANM472179,optical,centered_rmse,srdtrans_cubic,22.534570844842406,1,
+ANM472179,optical,centered_rmse,fast_linear,22.31273862295075,1,
+ANM472179,optical,centered_rmse,fast_cubic,22.29929959660131,1,
+ANM472179,optical,centered_rmse,deepinterp_linear,22.50222982989703,1,
+ANM472179,optical,centered_rmse,deepinterp_cubic,22.6273456382295,1,
+ANM479115,optical,centered_rmse,midspot,16.956635036148157,1,
+ANM479115,optical,centered_rmse,modes,17.447149765055254,1,
+ANM479115,optical,centered_rmse,raw_linear,19.57423891321541,1,
+ANM479115,optical,centered_rmse,raw_cubic,21.210058447594626,1,
+ANM479115,optical,centered_rmse,deepcad_linear,17.321523570539085,1,
+ANM479115,optical,centered_rmse,deepcad_cubic,17.33136403668602,1,
+ANM479115,optical,centered_rmse,support_linear,17.28121340549049,1,
+ANM479115,optical,centered_rmse,support_cubic,17.298849930761865,1,
+ANM479115,optical,centered_rmse,deepsemi_linear,17.553518988939796,1,
+ANM479115,optical,centered_rmse,deepsemi_cubic,17.645181966589234,1,
+ANM479115,optical,centered_rmse,srdtrans_linear,17.380559583594753,1,
+ANM479115,optical,centered_rmse,srdtrans_cubic,17.377897642444854,1,
+ANM479115,optical,centered_rmse,fast_linear,17.285123787117314,1,
+ANM479115,optical,centered_rmse,fast_cubic,17.2879552427698,1,
+ANM479115,optical,centered_rmse,deepinterp_linear,17.51277666657823,1,
+ANM479115,optical,centered_rmse,deepinterp_cubic,17.57644222205159,1,
+ANM472180,optical,trace_r,midspot,0.7801467461940822,1,
+ANM472180,optical,trace_r,modes,0.7723692618866936,1,
+ANM472180,optical,trace_r,raw_linear,0.7189057394841654,1,
+ANM472180,optical,trace_r,raw_cubic,0.6821451413907904,1,
+ANM472180,optical,trace_r,deepcad_linear,0.7778870079031704,1,
+ANM472180,optical,trace_r,deepcad_cubic,0.7777101261353089,1,
+ANM472180,optical,trace_r,support_linear,0.7675573191483613,1,
+ANM472180,optical,trace_r,support_cubic,0.7673534832049308,1,
+ANM472180,optical,trace_r,deepsemi_linear,0.757528395511984,1,
+ANM472180,optical,trace_r,deepsemi_cubic,0.7555794450825826,1,
+ANM472180,optical,trace_r,srdtrans_linear,0.772418363983888,1,
+ANM472180,optical,trace_r,srdtrans_cubic,0.7719790367499759,1,
+ANM472180,optical,trace_r,fast_linear,0.7760297120312469,1,
+ANM472180,optical,trace_r,fast_cubic,0.7757261236545545,1,
+ANM472180,optical,trace_r,deepinterp_linear,0.7670356478710242,1,
+ANM472180,optical,trace_r,deepinterp_cubic,0.7650681224254408,1,
+ANM472179,optical,trace_r,midspot,0.8548078649135074,1,
+ANM472179,optical,trace_r,modes,0.7685958728318697,1,
+ANM472179,optical,trace_r,raw_linear,0.8178911094985384,1,
+ANM472179,optical,trace_r,raw_cubic,0.7940172326522673,1,
+ANM472179,optical,trace_r,deepcad_linear,0.8485337781661431,1,
+ANM472179,optical,trace_r,deepcad_cubic,0.8488415008379249,1,
+ANM472179,optical,trace_r,support_linear,0.8127194551542009,1,
+ANM472179,optical,trace_r,support_cubic,0.8116095130277681,1,
+ANM472179,optical,trace_r,deepsemi_linear,0.8411799039160419,1,
+ANM472179,optical,trace_r,deepsemi_cubic,0.8406250363749537,1,
+ANM472179,optical,trace_r,srdtrans_linear,0.8429201749345419,1,
+ANM472179,optical,trace_r,srdtrans_cubic,0.8431206225074036,1,
+ANM472179,optical,trace_r,fast_linear,0.8465705025187056,1,
+ANM472179,optical,trace_r,fast_cubic,0.8467553513257496,1,
+ANM472179,optical,trace_r,deepinterp_linear,0.843683215144283,1,
+ANM472179,optical,trace_r,deepinterp_cubic,0.8417127949769757,1,
+ANM479115,optical,trace_r,midspot,0.7831708344181594,1,
+ANM479115,optical,trace_r,modes,0.7712726759385501,1,
+ANM479115,optical,trace_r,raw_linear,0.7142861416408186,1,
+ANM479115,optical,trace_r,raw_cubic,0.6787333591479758,1,
+ANM479115,optical,trace_r,deepcad_linear,0.7663649463176052,1,
+ANM479115,optical,trace_r,deepcad_cubic,0.766169131764446,1,
+ANM479115,optical,trace_r,support_linear,0.7666269979707272,1,
+ANM479115,optical,trace_r,support_cubic,0.7660057136499187,1,
+ANM479115,optical,trace_r,deepsemi_linear,0.763170399490263,1,
+ANM479115,optical,trace_r,deepsemi_cubic,0.7610373987778695,1,
+ANM479115,optical,trace_r,srdtrans_linear,0.7635135553743138,1,
+ANM479115,optical,trace_r,srdtrans_cubic,0.7636218122782402,1,
+ANM479115,optical,trace_r,fast_linear,0.7669253005807425,1,
+ANM479115,optical,trace_r,fast_cubic,0.7667727146172283,1,
+ANM479115,optical,trace_r,deepinterp_linear,0.7603283483565151,1,
+ANM479115,optical,trace_r,deepinterp_cubic,0.7585635951175719,1,
+ANM472180,isolated,peak_error,midspot,0.4916274168605065,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,modes,0.480073331711217,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,raw_linear,0.06764749062761044,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,raw_cubic,0.020785183220165537,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepcad_linear,0.5384840674515157,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepcad_cubic,0.5313961255601705,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,support_linear,0.8357667294119736,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,support_cubic,0.8326308800458652,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepsemi_linear,0.553895247697176,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepsemi_cubic,0.5332347715244273,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,srdtrans_linear,0.7113429726613016,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,srdtrans_cubic,0.7064529435894373,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,fast_linear,0.5944029186742534,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,fast_cubic,0.5867062069799933,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepinterp_linear,0.5550404367507569,0,fewer than ten isolated spikes
+ANM472180,isolated,peak_error,deepinterp_cubic,0.5434370215695327,0,fewer than ten isolated spikes
+ANM472179,isolated,peak_error,midspot,0.44706333634903694,1,
+ANM472179,isolated,peak_error,modes,0.4613860758808991,1,
+ANM472179,isolated,peak_error,raw_linear,0.001900838210474598,1,
+ANM472179,isolated,peak_error,raw_cubic,0.08741948106736808,1,
+ANM472179,isolated,peak_error,deepcad_linear,0.5735669659291018,1,
+ANM472179,isolated,peak_error,deepcad_cubic,0.5649035228458195,1,
+ANM472179,isolated,peak_error,support_linear,0.7740094321629807,1,
+ANM472179,isolated,peak_error,support_cubic,0.7632687468529816,1,
+ANM472179,isolated,peak_error,deepsemi_linear,0.40749931095799363,1,
+ANM472179,isolated,peak_error,deepsemi_cubic,0.39463305897449596,1,
+ANM472179,isolated,peak_error,srdtrans_linear,0.5750032685724651,1,
+ANM472179,isolated,peak_error,srdtrans_cubic,0.5641586182197188,1,
+ANM472179,isolated,peak_error,fast_linear,0.5301681826736866,1,
+ANM472179,isolated,peak_error,fast_cubic,0.5238805750281923,1,
+ANM472179,isolated,peak_error,deepinterp_linear,0.4679020854796654,1,
+ANM472179,isolated,peak_error,deepinterp_cubic,0.45540826237051324,1,
+ANM479115,isolated,peak_error,midspot,0.4928512992290285,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,modes,0.5047810684698217,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,raw_linear,0.15019073440648345,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,raw_cubic,0.08968593216877563,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepcad_linear,0.5197297436462467,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepcad_cubic,0.5133193345499119,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,support_linear,0.7793780085943145,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,support_cubic,0.7735753740448922,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepsemi_linear,0.5009460582848573,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepsemi_cubic,0.49219926766041544,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,srdtrans_linear,0.6761520425125793,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,srdtrans_cubic,0.671899601702747,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,fast_linear,0.6333405512336538,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,fast_cubic,0.62573110207254,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepinterp_linear,0.5716312254670252,0,fewer than ten isolated spikes
+ANM479115,isolated,peak_error,deepinterp_cubic,0.5625165291625869,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,midspot,0.943179214256131,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,modes,0.9441739870405182,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,raw_linear,0.973449557458634,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,raw_cubic,0.9647472722208396,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepcad_linear,0.8950570026458182,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepcad_cubic,0.8984736050526304,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,support_linear,0.7187730383775652,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,support_cubic,0.7133111654653796,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepsemi_linear,0.9465951850268371,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepsemi_cubic,0.95425863413859,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,srdtrans_linear,0.8601015284239802,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,srdtrans_cubic,0.8677503064821233,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,fast_linear,0.8905661583808425,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,fast_cubic,0.8961457829709529,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepinterp_linear,0.7748839544284989,0,fewer than ten isolated spikes
+ANM472180,isolated,waveform_corr,deepinterp_cubic,0.763936352370236,0,fewer than ten isolated spikes
+ANM472179,isolated,waveform_corr,midspot,0.9650244083634162,1,
+ANM472179,isolated,waveform_corr,modes,0.9428251245618599,1,
+ANM472179,isolated,waveform_corr,raw_linear,0.9841667864582168,1,
+ANM472179,isolated,waveform_corr,raw_cubic,0.9772021282921106,1,
+ANM472179,isolated,waveform_corr,deepcad_linear,0.9342514326771778,1,
+ANM472179,isolated,waveform_corr,deepcad_cubic,0.9387155182329874,1,
+ANM472179,isolated,waveform_corr,support_linear,0.8023474540317669,1,
+ANM472179,isolated,waveform_corr,support_cubic,0.7883853605838678,1,
+ANM472179,isolated,waveform_corr,deepsemi_linear,0.9762641397370644,1,
+ANM472179,isolated,waveform_corr,deepsemi_cubic,0.9801466254634446,1,
+ANM472179,isolated,waveform_corr,srdtrans_linear,0.9428391258099378,1,
+ANM472179,isolated,waveform_corr,srdtrans_cubic,0.9473467850973456,1,
+ANM472179,isolated,waveform_corr,fast_linear,0.9130451147484545,1,
+ANM472179,isolated,waveform_corr,fast_cubic,0.9164946975965215,1,
+ANM472179,isolated,waveform_corr,deepinterp_linear,0.8757453738389086,1,
+ANM472179,isolated,waveform_corr,deepinterp_cubic,0.8689708946276333,1,
+ANM479115,isolated,waveform_corr,midspot,0.8698916876560409,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,modes,0.8642296714986152,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,raw_linear,0.8874925551497694,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,raw_cubic,0.8873690549164137,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepcad_linear,0.8142634997730692,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepcad_cubic,0.8160945762208425,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,support_linear,0.7399394397031194,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,support_cubic,0.7439774578387125,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepsemi_linear,0.8224403270249822,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepsemi_cubic,0.8267173257921872,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,srdtrans_linear,0.773193849248929,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,srdtrans_cubic,0.7759963931165629,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,fast_linear,0.8118354268773925,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,fast_cubic,0.815876557179686,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepinterp_linear,0.7283710243731638,0,fewer than ten isolated spikes
+ANM479115,isolated,waveform_corr,deepinterp_cubic,0.7254909905267097,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,midspot,4.456726669551684,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,modes,2.1599509586685013,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,raw_linear,4.244983299638108,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,raw_cubic,5.43200438920779,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepcad_linear,0.8868777878378555,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepcad_cubic,0.4560326254064808,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,support_linear,,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,support_cubic,,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepsemi_linear,2.6277816995196783,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepsemi_cubic,1.3438499326943543,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,srdtrans_linear,7.701432212818004,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,srdtrans_cubic,6.912034656479799,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,fast_linear,6.863913585292002,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,fast_cubic,6.262492245607682,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepinterp_linear,,0,fewer than ten isolated spikes
+ANM472180,isolated,rise_error_ms,deepinterp_cubic,,0,fewer than ten isolated spikes
+ANM472179,isolated,rise_error_ms,midspot,2.9640717004556136,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,modes,7.514497377161153,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,raw_linear,2.108976721607458,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,raw_cubic,3.0817777046925636,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepcad_linear,2.2258764174833434,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepcad_cubic,1.6239352985353976,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,support_linear,,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,support_cubic,,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepsemi_linear,1.9128040061626326,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepsemi_cubic,1.435563334153036,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,srdtrans_linear,0.6281362983255692,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,srdtrans_cubic,0.058856327954539545,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,fast_linear,2.4007408395770113,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,fast_cubic,1.9714569495459848,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepinterp_linear,,0,unavailable in one or more methods
+ANM472179,isolated,rise_error_ms,deepinterp_cubic,,0,unavailable in one or more methods
+ANM479115,isolated,rise_error_ms,midspot,4.375936151668873,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,modes,4.786454358917155,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,raw_linear,1.3123604250479355,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,raw_cubic,2.877005784380324,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepcad_linear,3.8436035536523985,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepcad_cubic,3.744341709959068,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,support_linear,4.4480533743284845,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,support_cubic,3.7145577455997607,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepsemi_linear,0.8928689548597912,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepsemi_cubic,1.4873640608791012,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,srdtrans_linear,4.1073502961201935,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,srdtrans_cubic,3.4701935589512054,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,fast_linear,4.15090504354921,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,fast_cubic,3.3824326430522635,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepinterp_linear,4.047613557074227,0,fewer than ten isolated spikes
+ANM479115,isolated,rise_error_ms,deepinterp_cubic,4.684895990390142,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,midspot,0.21779920456014687,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,modes,0.2805110886450555,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,raw_linear,0.062482118785916765,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,raw_cubic,0.03583297732963235,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepcad_linear,0.3744960495346547,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepcad_cubic,0.36450434058158176,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,support_linear,0.5495799969621691,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,support_cubic,0.5665142638022455,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepsemi_linear,0.3522754635612624,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepsemi_cubic,0.30853286660087503,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,srdtrans_linear,0.47593284551879217,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,srdtrans_cubic,0.4574111082679699,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,fast_linear,0.46556225323355005,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,fast_cubic,0.453101875692668,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepinterp_linear,0.540363681263366,0,fewer than ten isolated spikes
+ANM472180,isolated,leakage,deepinterp_cubic,0.5603812091218622,0,fewer than ten isolated spikes
+ANM472179,isolated,leakage,midspot,0.2373442846691143,1,
+ANM472179,isolated,leakage,modes,0.14049714735399424,1,
+ANM472179,isolated,leakage,raw_linear,0.09120098151794062,1,
+ANM472179,isolated,leakage,raw_cubic,0.0075935777976330245,1,
+ANM472179,isolated,leakage,deepcad_linear,0.36505484736038446,1,
+ANM472179,isolated,leakage,deepcad_cubic,0.3496943665993164,1,
+ANM472179,isolated,leakage,support_linear,0.5150567076343979,1,
+ANM472179,isolated,leakage,support_cubic,0.533078680335351,1,
+ANM472179,isolated,leakage,deepsemi_linear,0.30380585851936204,1,
+ANM472179,isolated,leakage,deepsemi_cubic,0.2735255779110796,1,
+ANM472179,isolated,leakage,srdtrans_linear,0.33021650101886796,1,
+ANM472179,isolated,leakage,srdtrans_cubic,0.31083220638036285,1,
+ANM472179,isolated,leakage,fast_linear,0.3849375012269636,1,
+ANM472179,isolated,leakage,fast_cubic,0.37367941928021675,1,
+ANM472179,isolated,leakage,deepinterp_linear,0.513363048118981,1,
+ANM472179,isolated,leakage,deepinterp_cubic,0.5347057792333048,1,
+ANM479115,isolated,leakage,midspot,0.25717113898074867,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,modes,0.2475818388911653,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,raw_linear,0.2883905251973016,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,raw_cubic,0.24554654616612995,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepcad_linear,0.4481521704157021,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepcad_cubic,0.4468422234039622,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,support_linear,0.4515087934917055,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,support_cubic,0.439917826163938,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepsemi_linear,0.3390760191980361,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepsemi_cubic,0.31931878701775834,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,srdtrans_linear,0.45264709370822087,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,srdtrans_cubic,0.442250743404051,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,fast_linear,0.4469440819358164,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,fast_cubic,0.432574785445601,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepinterp_linear,0.47699544557578694,0,fewer than ten isolated spikes
+ANM479115,isolated,leakage,deepinterp_cubic,0.48345762624361777,0,fewer than ten isolated spikes
+ANM472180,train,relative_onset_mse,midspot,0.15808920629931011,1,
+ANM472180,train,relative_onset_mse,modes,0.15254189762799242,1,
+ANM472180,train,relative_onset_mse,raw_linear,0.0841347120944841,1,
+ANM472180,train,relative_onset_mse,raw_cubic,0.09331028793688985,1,
+ANM472180,train,relative_onset_mse,deepcad_linear,0.1779602016323569,1,
+ANM472180,train,relative_onset_mse,deepcad_cubic,0.17349624201016112,1,
+ANM472180,train,relative_onset_mse,support_linear,0.5830910536095996,1,
+ANM472180,train,relative_onset_mse,support_cubic,0.5814606617225817,1,
+ANM472180,train,relative_onset_mse,deepsemi_linear,0.1505702048652553,1,
+ANM472180,train,relative_onset_mse,deepsemi_cubic,0.14653487149884858,1,
+ANM472180,train,relative_onset_mse,srdtrans_linear,0.34904222928583023,1,
+ANM472180,train,relative_onset_mse,srdtrans_cubic,0.34455966467226207,1,
+ANM472180,train,relative_onset_mse,fast_linear,0.2118941235800362,1,
+ANM472180,train,relative_onset_mse,fast_cubic,0.2069134573283687,1,
+ANM472180,train,relative_onset_mse,deepinterp_linear,0.23226213111841945,1,
+ANM472180,train,relative_onset_mse,deepinterp_cubic,0.23038425478786165,1,
+ANM472179,train,relative_onset_mse,midspot,0.09651133594751238,1,
+ANM472179,train,relative_onset_mse,modes,0.11635249693566346,1,
+ANM472179,train,relative_onset_mse,raw_linear,0.05750534375001697,1,
+ANM472179,train,relative_onset_mse,raw_cubic,0.06187456563296007,1,
+ANM472179,train,relative_onset_mse,deepcad_linear,0.15333390199703492,1,
+ANM472179,train,relative_onset_mse,deepcad_cubic,0.14947204093850536,1,
+ANM472179,train,relative_onset_mse,support_linear,0.579331377341447,1,
+ANM472179,train,relative_onset_mse,support_cubic,0.5778938971403103,1,
+ANM472179,train,relative_onset_mse,deepsemi_linear,0.12649082771047696,1,
+ANM472179,train,relative_onset_mse,deepsemi_cubic,0.12133800064952166,1,
+ANM472179,train,relative_onset_mse,srdtrans_linear,0.19979707846412106,1,
+ANM472179,train,relative_onset_mse,srdtrans_cubic,0.1953289835474217,1,
+ANM472179,train,relative_onset_mse,fast_linear,0.14839085909904545,1,
+ANM472179,train,relative_onset_mse,fast_cubic,0.14464471948466465,1,
+ANM472179,train,relative_onset_mse,deepinterp_linear,0.14302923170641846,1,
+ANM472179,train,relative_onset_mse,deepinterp_cubic,0.141265484590365,1,
+ANM479115,train,relative_onset_mse,midspot,0.09412386224819735,1,
+ANM479115,train,relative_onset_mse,modes,0.09469010009948063,1,
+ANM479115,train,relative_onset_mse,raw_linear,0.06863814371093797,1,
+ANM479115,train,relative_onset_mse,raw_cubic,0.0762012680958554,1,
+ANM479115,train,relative_onset_mse,deepcad_linear,0.14406897274391217,1,
+ANM479115,train,relative_onset_mse,deepcad_cubic,0.14030429864473148,1,
+ANM479115,train,relative_onset_mse,support_linear,0.519726687255979,1,
+ANM479115,train,relative_onset_mse,support_cubic,0.5159267914669006,1,
+ANM479115,train,relative_onset_mse,deepsemi_linear,0.15749704062558895,1,
+ANM479115,train,relative_onset_mse,deepsemi_cubic,0.15125415273966933,1,
+ANM479115,train,relative_onset_mse,srdtrans_linear,0.2909121695394403,1,
+ANM479115,train,relative_onset_mse,srdtrans_cubic,0.28740828774768534,1,
+ANM479115,train,relative_onset_mse,fast_linear,0.218877539239753,1,
+ANM479115,train,relative_onset_mse,fast_cubic,0.21361607432788976,1,
+ANM479115,train,relative_onset_mse,deepinterp_linear,0.1956528137759153,1,
+ANM479115,train,relative_onset_mse,deepinterp_cubic,0.1933374766038564,1,
+ANM472180,train,peak_error,midspot,0.3721914172656372,1,
+ANM472180,train,peak_error,modes,0.375034452788073,1,
+ANM472180,train,peak_error,raw_linear,0.06383176443889627,1,
+ANM472180,train,peak_error,raw_cubic,0.0008463900707845751,1,
+ANM472180,train,peak_error,deepcad_linear,0.3618216793347986,1,
+ANM472180,train,peak_error,deepcad_cubic,0.3554776463001009,1,
+ANM472180,train,peak_error,support_linear,0.7456207847300158,1,
+ANM472180,train,peak_error,support_cubic,0.7456029907956511,1,
+ANM472180,train,peak_error,deepsemi_linear,0.3131064107414586,1,
+ANM472180,train,peak_error,deepsemi_cubic,0.3051037372700476,1,
+ANM472180,train,peak_error,srdtrans_linear,0.5633255001655,1,
+ANM472180,train,peak_error,srdtrans_cubic,0.558624395770613,1,
+ANM472180,train,peak_error,fast_linear,0.43050693124121797,1,
+ANM472180,train,peak_error,fast_cubic,0.42689906512134557,1,
+ANM472180,train,peak_error,deepinterp_linear,0.37703153863716143,1,
+ANM472180,train,peak_error,deepinterp_cubic,0.3664345074442549,1,
+ANM472179,train,peak_error,midspot,0.27431874482692986,1,
+ANM472179,train,peak_error,modes,0.22510434715466143,1,
+ANM472179,train,peak_error,raw_linear,0.0711039728952112,1,
+ANM472179,train,peak_error,raw_cubic,0.05432028078279161,1,
+ANM472179,train,peak_error,deepcad_linear,0.392443646906407,1,
+ANM472179,train,peak_error,deepcad_cubic,0.3882977753396085,1,
+ANM472179,train,peak_error,support_linear,0.7642940561387868,1,
+ANM472179,train,peak_error,support_cubic,0.7616008782397478,1,
+ANM472179,train,peak_error,deepsemi_linear,0.34709748711256283,1,
+ANM472179,train,peak_error,deepsemi_cubic,0.3403068485473866,1,
+ANM472179,train,peak_error,srdtrans_linear,0.4561940146591361,1,
+ANM472179,train,peak_error,srdtrans_cubic,0.452491125782836,1,
+ANM472179,train,peak_error,fast_linear,0.36399787428104435,1,
+ANM472179,train,peak_error,fast_cubic,0.3599530142312666,1,
+ANM472179,train,peak_error,deepinterp_linear,0.3209327950836829,1,
+ANM472179,train,peak_error,deepinterp_cubic,0.3126870894764755,1,
+ANM479115,train,peak_error,midspot,0.21383564577719316,1,
+ANM479115,train,peak_error,modes,0.21938046284764023,1,
+ANM479115,train,peak_error,raw_linear,0.07376668414463694,1,
+ANM479115,train,peak_error,raw_cubic,0.14344455438774517,1,
+ANM479115,train,peak_error,deepcad_linear,0.35769651006786873,1,
+ANM479115,train,peak_error,deepcad_cubic,0.34779104765952673,1,
+ANM479115,train,peak_error,support_linear,0.7379828113809338,1,
+ANM479115,train,peak_error,support_cubic,0.7341440363464681,1,
+ANM479115,train,peak_error,deepsemi_linear,0.37221203510883405,1,
+ANM479115,train,peak_error,deepsemi_cubic,0.3614879664098485,1,
+ANM479115,train,peak_error,srdtrans_linear,0.5451768726111346,1,
+ANM479115,train,peak_error,srdtrans_cubic,0.5384182350504796,1,
+ANM479115,train,peak_error,fast_linear,0.48376536034165063,1,
+ANM479115,train,peak_error,fast_cubic,0.47861886381974184,1,
+ANM479115,train,peak_error,deepinterp_linear,0.3930422030275096,1,
+ANM479115,train,peak_error,deepinterp_cubic,0.38160542560532085,1,
+ANM472180,train,waveform_corr,midspot,0.9791417666503106,1,
+ANM472180,train,waveform_corr,modes,0.9757028310748391,1,
+ANM472180,train,waveform_corr,raw_linear,0.9876584200180054,1,
+ANM472180,train,waveform_corr,raw_cubic,0.9864249786554804,1,
+ANM472180,train,waveform_corr,deepcad_linear,0.9349063128447173,1,
+ANM472180,train,waveform_corr,deepcad_cubic,0.9371965699204843,1,
+ANM472180,train,waveform_corr,support_linear,0.7835674258715344,1,
+ANM472180,train,waveform_corr,support_cubic,0.7822005605151124,1,
+ANM472180,train,waveform_corr,deepsemi_linear,0.952845996590497,1,
+ANM472180,train,waveform_corr,deepsemi_cubic,0.9570100946603955,1,
+ANM472180,train,waveform_corr,srdtrans_linear,0.8934262495765969,1,
+ANM472180,train,waveform_corr,srdtrans_cubic,0.8967137607875979,1,
+ANM472180,train,waveform_corr,fast_linear,0.9306869584344097,1,
+ANM472180,train,waveform_corr,fast_cubic,0.9331837100195777,1,
+ANM472180,train,waveform_corr,deepinterp_linear,0.883917474149227,1,
+ANM472180,train,waveform_corr,deepinterp_cubic,0.8798718538881825,1,
+ANM472179,train,waveform_corr,midspot,0.9833910026887277,1,
+ANM472179,train,waveform_corr,modes,0.9692110011640735,1,
+ANM472179,train,waveform_corr,raw_linear,0.9931550843849742,1,
+ANM472179,train,waveform_corr,raw_cubic,0.9922714823513126,1,
+ANM472179,train,waveform_corr,deepcad_linear,0.9663154337905757,1,
+ANM472179,train,waveform_corr,deepcad_cubic,0.9677273837140777,1,
+ANM472179,train,waveform_corr,support_linear,0.8672798020700399,1,
+ANM472179,train,waveform_corr,support_cubic,0.8625948998836624,1,
+ANM472179,train,waveform_corr,deepsemi_linear,0.9869050432243467,1,
+ANM472179,train,waveform_corr,deepsemi_cubic,0.9886191610479911,1,
+ANM472179,train,waveform_corr,srdtrans_linear,0.9726727432535924,1,
+ANM472179,train,waveform_corr,srdtrans_cubic,0.9744510046517981,1,
+ANM472179,train,waveform_corr,fast_linear,0.963894024651295,1,
+ANM472179,train,waveform_corr,fast_cubic,0.9651228847471979,1,
+ANM472179,train,waveform_corr,deepinterp_linear,0.9612879907298849,1,
+ANM472179,train,waveform_corr,deepinterp_cubic,0.9604361181181265,1,
+ANM479115,train,waveform_corr,midspot,0.9675765717095194,1,
+ANM479115,train,waveform_corr,modes,0.9675236914251677,1,
+ANM479115,train,waveform_corr,raw_linear,0.9746784561265178,1,
+ANM479115,train,waveform_corr,raw_cubic,0.9744538062782842,1,
+ANM479115,train,waveform_corr,deepcad_linear,0.9002704748007596,1,
+ANM479115,train,waveform_corr,deepcad_cubic,0.9012449392842296,1,
+ANM479115,train,waveform_corr,support_linear,0.8173171887785483,1,
+ANM479115,train,waveform_corr,support_cubic,0.8210796261646766,1,
+ANM479115,train,waveform_corr,deepsemi_linear,0.9422510906038654,1,
+ANM479115,train,waveform_corr,deepsemi_cubic,0.946855490256976,1,
+ANM479115,train,waveform_corr,srdtrans_linear,0.8798434369500301,1,
+ANM479115,train,waveform_corr,srdtrans_cubic,0.8829117624238537,1,
+ANM479115,train,waveform_corr,fast_linear,0.8983779398903027,1,
+ANM479115,train,waveform_corr,fast_cubic,0.9013525747316783,1,
+ANM479115,train,waveform_corr,deepinterp_linear,0.8423737394881107,1,
+ANM479115,train,waveform_corr,deepinterp_cubic,0.8387311267876418,1,
+ANM472180,train,rise_error_ms,midspot,0.48157287034565943,1,
+ANM472180,train,rise_error_ms,modes,0.1997179582548574,1,
+ANM472180,train,rise_error_ms,raw_linear,1.0872896405871497,1,
+ANM472180,train,rise_error_ms,raw_cubic,0.2581722430566771,1,
+ANM472180,train,rise_error_ms,deepcad_linear,0.08326591413740658,1,
+ANM472180,train,rise_error_ms,deepcad_cubic,0.1089146471566389,1,
+ANM472180,train,rise_error_ms,support_linear,6.1209229949373665,1,
+ANM472180,train,rise_error_ms,support_cubic,7.314298186377311,1,
+ANM472180,train,rise_error_ms,deepsemi_linear,3.0240462377988218,1,
+ANM472180,train,rise_error_ms,deepsemi_cubic,2.927433886831352,1,
+ANM472180,train,rise_error_ms,srdtrans_linear,5.879135240785233,1,
+ANM472180,train,rise_error_ms,srdtrans_cubic,5.620793143853485,1,
+ANM472180,train,rise_error_ms,fast_linear,5.054633467983992,1,
+ANM472180,train,rise_error_ms,fast_cubic,5.126992797358739,1,
+ANM472180,train,rise_error_ms,deepinterp_linear,2.6479042135769486,1,
+ANM472180,train,rise_error_ms,deepinterp_cubic,5.038921274949598,1,
+ANM472179,train,rise_error_ms,midspot,8.214480328657606,1,
+ANM472179,train,rise_error_ms,modes,11.725320883571136,1,
+ANM472179,train,rise_error_ms,raw_linear,0.07074225529812506,1,
+ANM472179,train,rise_error_ms,raw_cubic,0.4503155341719113,1,
+ANM472179,train,rise_error_ms,deepcad_linear,4.31928387560524,1,
+ANM472179,train,rise_error_ms,deepcad_cubic,4.3886686844276,1,
+ANM472179,train,rise_error_ms,support_linear,5.183146469852658,1,
+ANM472179,train,rise_error_ms,support_cubic,4.6011206440785095,1,
+ANM472179,train,rise_error_ms,deepsemi_linear,0.4894831379588847,1,
+ANM472179,train,rise_error_ms,deepsemi_cubic,0.35059709765327257,1,
+ANM472179,train,rise_error_ms,srdtrans_linear,0.37419977171256746,1,
+ANM472179,train,rise_error_ms,srdtrans_cubic,0.41424026875664866,1,
+ANM472179,train,rise_error_ms,fast_linear,0.8665829676012063,1,
+ANM472179,train,rise_error_ms,fast_cubic,0.8762643417437821,1,
+ANM472179,train,rise_error_ms,deepinterp_linear,1.3122337266767206,1,
+ANM472179,train,rise_error_ms,deepinterp_cubic,1.9226751197910668,1,
+ANM479115,train,rise_error_ms,midspot,2.3057005713022805,1,
+ANM479115,train,rise_error_ms,modes,2.471059002129171,1,
+ANM479115,train,rise_error_ms,raw_linear,0.28686890880385096,1,
+ANM479115,train,rise_error_ms,raw_cubic,1.7975230272918914,1,
+ANM479115,train,rise_error_ms,deepcad_linear,10.903600985826747,1,
+ANM479115,train,rise_error_ms,deepcad_cubic,10.944008991142002,1,
+ANM479115,train,rise_error_ms,support_linear,7.733977375941125,1,
+ANM479115,train,rise_error_ms,support_cubic,7.217256374052132,1,
+ANM479115,train,rise_error_ms,deepsemi_linear,1.9115512478687062,1,
+ANM479115,train,rise_error_ms,deepsemi_cubic,1.1130477248808575,1,
+ANM479115,train,rise_error_ms,srdtrans_linear,6.75775292791765,1,
+ANM479115,train,rise_error_ms,srdtrans_cubic,5.911361760535874,1,
+ANM479115,train,rise_error_ms,fast_linear,7.399770837323581,1,
+ANM479115,train,rise_error_ms,fast_cubic,6.984350624395271,1,
+ANM479115,train,rise_error_ms,deepinterp_linear,8.491424044592046,1,
+ANM479115,train,rise_error_ms,deepinterp_cubic,9.729332539064297,1,
+ANM472180,train,leakage,midspot,0.2684859509938709,1,
+ANM472180,train,leakage,modes,0.27507208478751377,1,
+ANM472180,train,leakage,raw_linear,0.1667202657304705,1,
+ANM472180,train,leakage,raw_cubic,0.08487302140349043,1,
+ANM472180,train,leakage,deepcad_linear,0.344515664817794,1,
+ANM472180,train,leakage,deepcad_cubic,0.3404371173351028,1,
+ANM472180,train,leakage,support_linear,0.4525752642202432,1,
+ANM472180,train,leakage,support_cubic,0.46613987928867195,1,
+ANM472180,train,leakage,deepsemi_linear,0.34816098551056895,1,
+ANM472180,train,leakage,deepsemi_cubic,0.332641964013042,1,
+ANM472180,train,leakage,srdtrans_linear,0.41796622430704616,1,
+ANM472180,train,leakage,srdtrans_cubic,0.4078745529921956,1,
+ANM472180,train,leakage,fast_linear,0.41254274921342216,1,
+ANM472180,train,leakage,fast_cubic,0.4092239902337617,1,
+ANM472180,train,leakage,deepinterp_linear,0.4278353237821336,1,
+ANM472180,train,leakage,deepinterp_cubic,0.44043853400297384,1,
+ANM472179,train,leakage,midspot,0.1490824926543838,1,
+ANM472179,train,leakage,modes,0.05541428935817857,1,
+ANM472179,train,leakage,raw_linear,0.10819192648919605,1,
+ANM472179,train,leakage,raw_cubic,0.05414905102690641,1,
+ANM472179,train,leakage,deepcad_linear,0.2669414531532534,1,
+ANM472179,train,leakage,deepcad_cubic,0.2599461900868868,1,
+ANM472179,train,leakage,support_linear,0.39739076258315303,1,
+ANM472179,train,leakage,support_cubic,0.41235716023728197,1,
+ANM472179,train,leakage,deepsemi_linear,0.22971939378209053,1,
+ANM472179,train,leakage,deepsemi_cubic,0.21192126991582416,1,
+ANM472179,train,leakage,srdtrans_linear,0.280722956834637,1,
+ANM472179,train,leakage,srdtrans_cubic,0.272784993707369,1,
+ANM472179,train,leakage,fast_linear,0.30909885334520043,1,
+ANM472179,train,leakage,fast_cubic,0.30444767391359556,1,
+ANM472179,train,leakage,deepinterp_linear,0.35313379984282295,1,
+ANM472179,train,leakage,deepinterp_cubic,0.3624454589810765,1,
+ANM479115,train,leakage,midspot,0.21052175208368334,1,
+ANM479115,train,leakage,modes,0.20341600468461635,1,
+ANM479115,train,leakage,raw_linear,0.20068654423799878,1,
+ANM479115,train,leakage,raw_cubic,0.14221499218253156,1,
+ANM479115,train,leakage,deepcad_linear,0.48910624383225904,1,
+ANM479115,train,leakage,deepcad_cubic,0.48961632428122587,1,
+ANM479115,train,leakage,support_linear,0.4426393947847839,1,
+ANM479115,train,leakage,support_cubic,0.4342627343998844,1,
+ANM479115,train,leakage,deepsemi_linear,0.31841138970573946,1,
+ANM479115,train,leakage,deepsemi_cubic,0.2912989267296678,1,
+ANM479115,train,leakage,srdtrans_linear,0.4334584935373828,1,
+ANM479115,train,leakage,srdtrans_cubic,0.4177560118939041,1,
+ANM479115,train,leakage,fast_linear,0.4396387366314327,1,
+ANM479115,train,leakage,fast_cubic,0.4311647673483651,1,
+ANM479115,train,leakage,deepinterp_linear,0.47837444296779813,1,
+ANM479115,train,leakage,deepinterp_cubic,0.4882556370857715,1,

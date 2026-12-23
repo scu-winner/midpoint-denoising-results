@@ -1,14 +1,16 @@
 'use strict';
 (() => {
 const $=id=>document.getElementById(id);
-const raw=window.MICROSCOPY_DATA,stats=window.FLUORESCENCE_READOUTS;
+const groups={f:[window.MICROSCOPY_DATA,window.FLUORESCENCE_READOUTS],m:[window.TRANSFER_DATA,window.TRANSFER_READOUTS]};
+let which=new URLSearchParams(location.search).get('indicator')==='8m'?'m':'f';
+let [raw,stats]=groups[which];
 const names={support:'SUPPORT',deepsemi:'DeepSeMi',deepinterp:'DeepInterp',fast:'FAST',srdtrans:'SRDTrans',deepcad:'DeepCAD-RT',midspot:'MidSpot'};
 const methods=['raw',...Object.keys(names).slice(0,-1)];
 const qs=new URLSearchParams(location.search);
 let zh=qs.has('lang') ? qs.get('lang')==='zh' : (document.documentElement.dataset.default==='zh'||navigator.language.startsWith('zh'));
 let selected=0,frame=raw.timeIndex,all=true,timer=null,token=0,buffer=null;
 const t=(a,b)=>zh?b:a;
-const labels={
+const initialLabels={
  lab:['Temporal fidelity','时间保真度'],
  study:['Independent recordings   /   jGCaMP8f','独立记录   /   jGCaMP8f'],
  title:['Two-photon calcium imaging at 122 Hz','122 Hz 双光子钙成像'],
@@ -38,6 +40,27 @@ const labels={
  attribution:['Raw movies and electrical timestamps are credited to the original authors. The fields, temporal splits, normalization, denoising and comparisons were prepared for this study.','原始视频和电生理时间戳来自原数据作者。裁剪、时序划分、亮度映射、去噪和对比由本研究完成。'],
  dev:['Optical development example','校正开发数据']
 };
+
+const general={
+ firstGroup:['jGCaMP8f · 6 mice','jGCaMP8f · 6 只小鼠'],secondGroup:['jGCaMP8m · 3 mice','jGCaMP8m · 3 只小鼠'],
+ duration:['Training budgets','训练步数'],tracesFile:['Cell traces','细胞曲线指标'],primaryCsv:['Two primary measures','两项主要指标'],protocol8m:['Transfer protocol','迁移验证方案'],
+ soma:['Cell RMSE ↓','胞体误差 ↓'],rCell:['Cell r ↑','胞体相关性 ↑'],rmse:['Image RMSE ↓','图像误差 ↓'],
+ scorenote:['Scores use every eligible withheld time in the selected group. PSNR fits one gain and offset per method and movie. Image and cell RMSE use recorded units. Cell RMSE removes the time mean. Change r measures spatial agreement of frame differences. Cell r compares fluorescence in the supplied cell mask over the full time series. Swipe horizontally for all columns.','所有数值来自所选组的全部合格留出时刻。PSNR 按方法和视频统一校准亮度。图像和胞体误差均为原始单位下的均方根误差，胞体曲线先减时间均值。变化相关性衡量帧差图的空间一致性，胞体相关性比较原标注区域的完整荧光曲线。可横向滑动查看全部列。'],
+ fitting:['The primary analysis uses one run per recording for each on-target implementation. MidSpot used 5,000 steps. SUPPORT, DeepCAD-RT and DeepInterp used 600 steps, DeepSeMi 450, FAST and SRDTrans 700. Both linear and natural cubic interpolation were applied to the recorded-time estimates. The comparison uses the best mean control per measure, reselected within each of 10,000 resamples of mice. The nominal intervals have no multiple-testing adjustment.','主要分析中每个方法在每段视频上训练一次。MidSpot 为 5,000 步，SUPPORT、DeepCAD-RT 和 DeepInterp 为 600 步，DeepSeMi 为 450 步，FAST 和 SRDTrans 为 700 步。对各基线统一使用线性插值和自然三次样条。每项指标取均值最高或误差最小的基线，在每次按小鼠配对重采样时重新选择，共 10,000 次。区间未经多重检验校正。']
+};
+const transferLabels={
+ study:['Indicator transfer   /   jGCaMP8m','跨指示剂验证   /   jGCaMP8m'],
+ lede:['Three different mice, 24,384 withheld frames. The correction was fixed before this test. It improved the spatial pattern of changes but increased cell-trace error in every recording.','另 3 只小鼠，共 24,384 个留出帧。校正方法在验证前已固定。它提高了帧间变化的空间相关性，但三段视频的胞体曲线误差均增大。'],
+ all:['All three mice','全部 3 只'],supplement:['4 modes (transfer)','四分量校正（迁移）'],
+ peakTitle:['When a sharper change misleads','图像和胞体信号的差异'],
+ peak:['The correction increased mean change correlation from 0.041 to 0.068. Centered cell error also rose, from 21.61 to 24.03 in recorded units. A more accurate change map can still distort the signal of one cell. The original model remains the default.','校正后帧间变化相关性平均从 0.041 提高到 0.068，胞体曲线误差也从 21.61 增至 24.03。帧差图更接近实测时，单个细胞的荧光信号仍可能失真。默认保留原始网络。'],
+ pilotTitle:['How the transfer was tested','迁移验证方法'],
+ pilot:['We used the smallest available recording of each jGCaMP8m mouse in this archive. These three animals were absent from the jGCaMP8f group. The correction was selected on a separate optical example and locked before this test. The two groups are summarized separately.','对该档案中每只 jGCaMP8m 小鼠取文件最小的一段记录。这 3 只动物均未出现在 jGCaMP8f 组。校正方案在独立的开发数据上选定，验证前固定。两组分别统计。'],
+ isolated:['The recordings had 17, 9 and 4 isolated spikes in animal ID order. Only one reached the ten-event rule. No animal had a measurable half-rise in every method. For bursts, the three mice supported 24, 11 and 6 qualifying onsets. Raw interpolation had lower mean peak error than the original model.','按动物编号排序，三段记录分别有 17、9 和 4 次孤立放电，只有一段达到 10 次要求。没有一段能比较所有方法的半上升时间。放电串起点分别有 24、11 和 6 个。原始插值的平均峰值误差比原始网络更低。'],
+ bursts:['As in the first group, we show the earlier middle onset in chronological order after at least 250 ms without a discharge. Timestamps come directly from the acquisition. The frame selection rule was fixed before viewing the new crops. No temporal shift was fitted.','沿用第一组规则，从此前至少 250 ms 没有放电的起点中，按时间顺序取中间一项，偶数个时取较早者。画面选取规则在查看新裁剪图前写定。时间来自原始采集记录，没有拟合时移。']
+};
+let labels={};
+
 const display=k=>k==='raw'?t('Raw blend','原始插值'):k==='recorded'?t('Recorded','实测帧'):k==='modes'?t('Four modes','四分量校正'):names[k];
 const current=()=>raw.animals[selected];
 const primary=()=>$('readout').value;
@@ -47,6 +70,11 @@ const option=(el,val,name)=>{const o=document.createElement('option');o.value=va
 const signed=(x,dp=1)=>(x>0?'+':'')+x.toFixed(dp).replace('-','−');
 const text=(id,s)=>{$(id).textContent=s};
 function language(){
+ labels={...initialLabels,...general,...(which==='m'?transferLabels:{})};
+ $('cohort').setAttribute('aria-label',t('Calcium indicator','钙指示剂'));
+ for(const g of ['f','m'])$('cohort8'+g).setAttribute('aria-pressed',String(which===g));
+ $('downloads').hidden=which!=='f';$('transferDownloads').hidden=which!=='m';
+ try{const u=new URL(location.href);u.searchParams.set('lang',zh?'zh':'en');if(which==='m')u.searchParams.set('indicator','8m');else u.searchParams.delete('indicator');history.replaceState(null,'',u)}catch{}
  document.documentElement.lang=zh?'zh-CN':'en';
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=labels[el.dataset.i][zh?1:0];
  text('language',zh?'EN':'中文');
@@ -62,7 +90,7 @@ function language(){
  methods.forEach(k=>option($('comparator'),k,display(k)));
  $('comparator').value=p;
  const result=stats.endpoints.image_psnr;
- text('metricNote',t('The mean PSNR gain over the strongest learned baseline was '+result.gain.toFixed(3)+' dB. The paired 95% interval was '+result.interval.map(x=>x.toFixed(3)).join(' to ')+' dB. This is a small difference across six animals.', '与最强学习型基线相比，原始网络平均提高 '+result.gain.toFixed(3)+' dB，配对 95% 区间为 '+result.interval.map(x=>x.toFixed(3)).join(' 至 ')+' dB。六只小鼠上的差距很小。'));
+ text('metricNote',t('The mean PSNR gain over the strongest learned baseline was '+result.gain.toFixed(3)+' dB. The paired 95% interval was '+result.interval.map(x=>x.toFixed(3)).join(' to ')+' dB. This difference is small across the selected animals.', '与最强学习型基线相比，原始网络平均提高 '+result.gain.toFixed(3)+' dB，配对 95% 区间为 '+result.interval.map(x=>x.toFixed(3)).join(' 至 ')+' dB。所选组内的差距很小。'));
  playerLabel(); structure(); draw();
 }
 function structure(){
@@ -89,6 +117,7 @@ function structure(){
  });
  $('warning').hidden=primary()==='midspot';
  text('warning',t('Exploratory correction selected on a separate optical example. The original scores are retained below.','探索性校正由独立开发视频选定。原始网络的结果仍保留在下表。'));
+ if(which==='m' && primary()==='modes')text('warning',t('The four-mode correction increased the cell-trace error for all three animals in this group.','该校正增大了本组全部 3 只小鼠的胞体曲线误差。'));
  table()
 }
 function table(){
@@ -103,6 +132,8 @@ function table(){
   if(k==='midspot')tr.className='primary';if(k==='modes')tr.className='explore';
   const group=animals.map(a=>a.measuredScores[arm(k)]);
   const cells=[k==='modes'?t('MidSpot + 4 modes','MidSpot + 四分量校正'):display(k),...['psnr','corr','raw_rmse'].map((q,i)=>(group.reduce((x,y)=>x+y[q],0)/group.length).toFixed(i===1?4:3))];
+  const cell=animals.map(a=>window.SOMA_METRICS[a.key][arm(k)]);
+  for(const i of [0,1])cells.push((cell.reduce((v,r)=>v+r[i],0)/cell.length).toFixed(i===0?3:4));
   for(const output of cells){const td=document.createElement('td');td.textContent=output;tr.append(td)}root.append(tr);
  })
 }
@@ -184,7 +215,18 @@ function toggle(){
 function reset(){
  stop();frame=raw.timeIndex;$('comparator').value='support';$('interpolation').value='linear';$('readout').value='midspot';all=true;structure();draw()
 }
-raw.animals.forEach((a,i)=>option($('animal'),String(i),a.key));
+function setAnimals(){
+ $('animal').replaceChildren();
+ raw.animals.forEach((a,i)=>option($('animal'),String(i),a.key));
+}
+function changeGroup(next){
+ if(which===next)return;
+ stop();which=next;[raw,stats]=groups[which];selected=0;frame=raw.timeIndex;all=true;buffer=null;
+ setAnimals();language();load()
+}
+$('cohort8f').onclick=()=>changeGroup('f');
+$('cohort8m').onclick=()=>changeGroup('m');
+setAnimals();
 $('language').onclick=()=>{zh=!zh;language()};
 $('animal').onchange=()=>{stop();selected=Number($('animal').value);frame=raw.timeIndex;load()};
 for(const id of ['comparator','interpolation','readout'])$(id).onchange=()=>{stop();structure();draw()};
