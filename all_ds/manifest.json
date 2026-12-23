@@ -526,6 +526,16 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of 65 frames, blur 1 px",
+    [
+     "20.31",
+     "0.245",
+     "33.73",
+     "0.928"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -613,8 +623,8 @@
    1
   ],
   "note": [
-   "The reference is itself noisy, which compresses the scores of single frames. With the noise of the reference subtracted, the error is 4.6 % of the signal variance for MidSpot and 6.9 % for DeepCAD-RT, the best baseline.",
-   "参考本身带噪，会压缩单帧得分。扣除参考自身的噪声后，MidSpot 的误差为信号方差的 4.6%，最好的基线 DeepCAD-RT 为 6.9%。"
+   "The reference is itself noisy, which compresses the scores of single frames. With the noise of the reference subtracted, the error is 4.6 % of the signal variance for MidSpot and 6.9 % for DeepCAD-RT, the best baseline. The row “Raw, simple filter” is the best of 50 combinations of a running mean (1 to 129 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi.",
+   "参考本身带噪，会压缩单帧得分。扣除参考自身的噪声后，MidSpot 的误差为信号方差的 4.6%，最好的基线 DeepCAD-RT 为 6.9%。“原始数据，简单滤波”一行是 50 种组合中最好的一种（1 至 129 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi。"
   ],
   "trace": null,
   "status": "v4",
@@ -626,6 +636,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "mean of 65 frames, blur 1 px",
+   "65 帧平均，模糊 1 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -674,6 +688,15 @@
      "20.18",
      "0.180",
      "21.43"
+    ]
+   ],
+   [
+    "filt",
+    "Raw, simple filter: mean of 33 frames, blur 1.5 px",
+    [
+     "28.67",
+     "0.929",
+     "33.97"
     ]
    ],
    [
@@ -755,8 +778,8 @@
    1
   ],
   "note": [
-   "DeepCAD-RT is listed with four times the usual training, which scores higher here. DeepInterp is listed with sixteen times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (spines 17.08 against 16.98 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
-   "DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。DeepInterp 列出的是训练量为通常 16 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（树突棘 17.08 对 16.98 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
+   "DeepCAD-RT is listed with four times the usual training, which scores higher here. DeepInterp is listed with sixteen times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (spines 17.08 against 16.98 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row “Raw, simple filter” is the best of 45 combinations of a running mean (1 to 65 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.43 dB below MidSpot.",
+   "DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。DeepInterp 列出的是训练量为通常 16 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（树突棘 17.08 对 16.98 dB，DeepCAD-RT）；那张表的基线录像没有保存。“原始数据，简单滤波”一行是 45 种组合中最好的一种（1 至 65 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.43 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -768,6 +791,10 @@
    "runs": 3,
    "more": null
   },
+  "filt": [
+   "mean of 33 frames, blur 1.5 px",
+   "33 帧平均，模糊 1.5 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -2431,6 +2458,16 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of 46 frames, blur 0.5 px",
+    [
+     "38.55",
+     "0.908",
+     "–",
+     "–"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -2508,13 +2545,17 @@
    1
   ],
   "note": [
-   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. Correction of 23 December: missing pixels (0.24 % of the picture) used to be filled from medians over all 92 frames, so the halves were not strictly independent. Now the even frames are filled from the even frames only, every method was trained again (baselines with up to four times their usual training), and only pixels that were measured in every frame count. The filled values changed by 0.0016 DN/s on average. Under the same scoring the former MidSpot models reach 38.60 dB and the new ones 38.55 dB. A plain average of all offset-corrected even frames reaches 37.82 dB. The pictures show this test: one of the even frames and, as reference, the average of the odd ones. Offsets were removed before every method. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 33.15 dB, SSIM 0.865 (9 Dec., offsets not removed).",
-   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。12 月 23 日更正：缺失像素（占图像的 0.24%）此前由全部 92 帧的中位数填补，因此两半并非严格独立。现在偶数帧只用偶数帧填补，所有方法重新训练（基线为至多 4 倍的通常训练量），且只对每一帧都有测量值的像素评分。填补值平均改变 0.0016 DN/s。同样的评分方式下，此前的 MidSpot 模型为 38.60 dB，新模型为 38.55 dB。对去偏移后的偶数帧直接平均可达 37.82 dB。图中展示的就是这一检验：其中一个偶数帧，参考为奇数帧的平均。所有方法之前都先去除偏移。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 33.15 dB, SSIM 0.865 （12 月 9 日，未去除偏移）。"
+   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. Correction of 23 December: missing pixels (0.24 % of the picture) used to be filled from medians over all 92 frames, so the halves were not strictly independent. Now the even frames are filled from the even frames only, every method was trained again (baselines with up to four times their usual training), and only pixels that were measured in every frame count. The filled values changed by 0.0016 DN/s on average. Under the same scoring the former MidSpot models reach 38.60 dB and the new ones 38.55 dB. A plain average of all offset-corrected even frames reaches 37.82 dB. The pictures show this test: one of the even frames and, as reference, the average of the odd ones. Offsets were removed before every method. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 33.15 dB, SSIM 0.865 (9 Dec., offsets not removed). The row “Raw, simple filter” is the best of 56 combinations of a running mean (1 to 46 frames) and a Gaussian blur (0 to 2 pixels), chosen with the reference, so it is an upper limit for such filters. It equals MidSpot in PSNR.",
+   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。12 月 23 日更正：缺失像素（占图像的 0.24%）此前由全部 92 帧的中位数填补，因此两半并非严格独立。现在偶数帧只用偶数帧填补，所有方法重新训练（基线为至多 4 倍的通常训练量），且只对每一帧都有测量值的像素评分。填补值平均改变 0.0016 DN/s。同样的评分方式下，此前的 MidSpot 模型为 38.60 dB，新模型为 38.55 dB。对去偏移后的偶数帧直接平均可达 37.82 dB。图中展示的就是这一检验：其中一个偶数帧，参考为奇数帧的平均。所有方法之前都先去除偏移。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 33.15 dB, SSIM 0.865 （12 月 9 日，未去除偏移）。“原始数据，简单滤波”一行是 56 种组合中最好的一种（1 至 46 帧滑动平均加 0 至 2 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。其 PSNR 与 MidSpot 相同。"
   ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "filt": [
+   "mean of 46 frames, blur 0.5 px",
+   "46 帧平均，模糊 0.5 像素"
+  ],
   "panels": [
    "raw",
    "support",

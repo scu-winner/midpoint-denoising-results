@@ -1,5 +1,5 @@
 {
- "version": "20261223v4286a2877d",
+ "version": "20261223v9f0b430856",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4904,8 +4904,7 @@
     ],
     "better": 72,
     "s": "better"
-   },
-   "blur": null
+   }
   },
   {
    "name": [
@@ -4945,8 +4944,7 @@
     ],
     "better": 73,
     "s": "better"
-   },
-   "blur": null
+   }
   },
   {
    "name": [
@@ -4986,8 +4984,7 @@
     ],
     "better": 70,
     "s": "better"
-   },
-   "blur": null
+   }
   },
   {
    "name": [
@@ -5027,8 +5024,7 @@
     ],
     "better": 79,
     "s": "better"
-   },
-   "blur": null
+   }
   },
   {
    "name": [
@@ -5037,10 +5033,10 @@
    ],
    "psnr": {
     "raw_who": [
-     "optical flow",
-     "光流"
+     "cubic, blur 0.7 px",
+     "三次插值，模糊 0.7 像素"
     ],
-    "raw": 23.429,
+    "raw": 23.684,
     "best": "DeepCAD-RT",
     "best_value": 23.388,
     "ours": 23.794,
@@ -5054,10 +5050,10 @@
    },
    "ssim": {
     "raw_who": [
-     "optical flow",
-     "光流"
+     "cubic, blur 0.7 px",
+     "三次插值，模糊 0.7 像素"
     ],
-    "raw": 0.691,
+    "raw": 0.694,
     "best": "DeepSeMi",
     "best_value": 0.683,
     "ours": 0.698,
@@ -5068,16 +5064,6 @@
     ],
     "better": 63,
     "s": "better"
-   },
-   "blur": {
-    "psnr": 23.68,
-    "ssim": 0.694,
-    "blur": 0.7,
-    "base": [
-     "cubic",
-     "三次插值"
-    ],
-    "ahead": -0.11
    }
   },
   {
@@ -5118,8 +5104,7 @@
     ],
     "better": 70,
     "s": "better"
-   },
-   "blur": null
+   }
   }
  ],
  "kpis": [
@@ -5740,62 +5725,7 @@
   ]
  },
  "figdiff": {
-  "5": [
-   {
-    "panel": "e",
-    "study": "ultrasound_cardiac",
-    "method": "DeepInterp",
-    "old": "27.17",
-    "new": "27.20"
-   },
-   {
-    "panel": "e",
-    "study": "mri_3d",
-    "method": "raw",
-    "old": "30.98",
-    "new": "31.05"
-   },
-   {
-    "panel": "e",
-    "study": "ct_3d",
-    "method": "raw",
-    "old": "36.80",
-    "new": "36.82"
-   },
-   {
-    "panel": "f",
-    "study": "mri_3d1",
-    "name": [
-     "Brain MRI, second subject",
-     "脑部 MRI，第二位受试者"
-    ],
-    "method": "raw",
-    "old": "32.29",
-    "new": "32.37"
-   },
-   {
-    "panel": "f",
-    "study": "mri_3d2",
-    "name": [
-     "Brain MRI, third subject",
-     "脑部 MRI，第三位受试者"
-    ],
-    "method": "raw",
-    "old": "32.44",
-    "new": "32.58"
-   },
-   {
-    "panel": "f",
-    "study": "mri_3d3",
-    "name": [
-     "Brain MRI, fourth subject",
-     "脑部 MRI，第四位受试者"
-    ],
-    "method": "raw",
-    "old": "32.34",
-    "new": "32.43"
-   }
-  ]
+  "5": []
  },
  "heart200": {
   "v": "64e72d42",
