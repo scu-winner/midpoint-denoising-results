@@ -3668,6 +3668,29 @@
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/deepcad.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 16:06"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 28.3811,
+     "psnr_raw": 16.2417,
+     "error_share": 0.1464,
+     "r": 0.9238,
+     "r_raw": 0.5124,
+     "mean_image_psnr": 32.9915,
+     "gain": 9.3951,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -3713,6 +3736,29 @@
      "r_raw": 0.1839,
      "mean_image_psnr": 22.2283,
      "gain": 1.4252,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/support.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 15:58"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 20.372,
+     "psnr_raw": 15.0187,
+     "error_share": 0.9257,
+     "r": 0.2745,
+     "r_raw": 0.1523,
+     "mean_image_psnr": 21.8662,
+     "gain": 1.0151,
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"
@@ -3764,6 +3810,29 @@
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/srdtrans.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 18:16"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 23.6466,
+     "psnr_raw": 15.7469,
+     "error_share": 0.4355,
+     "r": 0.7521,
+     "r_raw": 0.4172,
+     "mean_image_psnr": 27.6423,
+     "gain": 6.6084,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -3809,6 +3878,29 @@
      "r_raw": 0.3589,
      "mean_image_psnr": 25.5375,
      "gain": 4.9106,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/fast.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 19:58"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 22.2446,
+     "psnr_raw": 15.4865,
+     "error_share": 0.6015,
+     "r": 0.6321,
+     "r_raw": 0.3507,
+     "mean_image_psnr": 25.1762,
+     "gain": 4.6644,
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"
@@ -3860,6 +3952,29 @@
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/deepinterp.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 20:48"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.8908,
+     "psnr_raw": 16.1343,
+     "error_share": 0.2063,
+     "r": 0.8902,
+     "r_raw": 0.4938,
+     "mean_image_psnr": 30.9396,
+     "gain": 9.2917,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -3905,6 +4020,29 @@
      "r_raw": 0.1353,
      "mean_image_psnr": 21.6781,
      "gain": 0.7519,
+     "reference_noise_share": 0.6923
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_sp/deepsemi.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 21:36"
+    ],
+    "frames": 640,
+    "covered": 640,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 20.2611,
+     "psnr_raw": 14.9861,
+     "error_share": 0.9496,
+     "r": 0.2262,
+     "r_raw": 0.1255,
+     "mean_image_psnr": 21.5901,
+     "gain": 0.6488,
      "reference_noise_share": 0.6923
     },
     "scorer": "at the end of the run"

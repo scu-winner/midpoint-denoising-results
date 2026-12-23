@@ -283,10 +283,10 @@
    "frames": 640
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_sp/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_sp/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 26.8741,
+   "score": 26.8908,
    "covered": 640,
    "frames": 640
   },

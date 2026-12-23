@@ -1,5 +1,5 @@
 {
- "version": "20261223v29a3fbef8c",
+ "version": "20261223vacb0292b2a",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4904,7 +4904,8 @@
     ],
     "better": 72,
     "s": "better"
-   }
+   },
+   "blur": null
   },
   {
    "name": [
@@ -4944,7 +4945,8 @@
     ],
     "better": 73,
     "s": "better"
-   }
+   },
+   "blur": null
   },
   {
    "name": [
@@ -4984,7 +4986,8 @@
     ],
     "better": 70,
     "s": "better"
-   }
+   },
+   "blur": null
   },
   {
    "name": [
@@ -5024,7 +5027,8 @@
     ],
     "better": 79,
     "s": "better"
-   }
+   },
+   "blur": null
   },
   {
    "name": [
@@ -5064,7 +5068,8 @@
     ],
     "better": 63,
     "s": "better"
-   }
+   },
+   "blur": null
   },
   {
    "name": [
@@ -5104,7 +5109,8 @@
     ],
     "better": 70,
     "s": "better"
-   }
+   },
+   "blur": null
   }
  ],
  "kpis": [
@@ -5244,7 +5250,7 @@
   }
  },
  "audit": {
-  "runs": 277,
+  "runs": 283,
   "sets": 25,
   "rows": [
    {
@@ -5643,7 +5649,22 @@
   ]
  },
  "figdiff": {
-  "5": []
+  "5": [
+   {
+    "panel": "e",
+    "study": "mri_3d",
+    "method": "raw",
+    "old": "30.98",
+    "new": "31.05"
+   },
+   {
+    "panel": "e",
+    "study": "ct_3d",
+    "method": "raw",
+    "old": "36.80",
+    "new": "36.82"
+   }
+  ]
  },
  "heart200": {
   "v": "64e72d42",
