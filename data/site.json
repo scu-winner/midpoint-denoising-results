@@ -1,5 +1,5 @@
 {
- "version": "20261223v553d507c46",
+ "version": "20261223v1c3d9b66f1",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5104,8 +5104,8 @@
     "每秒 5,000 帧下保留的振动"
    ],
    "c": [
-    "50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %",
-    "50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%"
+    "Real movie with simulated camera noise; 50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %",
+    "真实录像叠加模拟相机噪声；50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%"
    ]
   },
   {

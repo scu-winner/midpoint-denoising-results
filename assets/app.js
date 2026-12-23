@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223v553d507c46', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223v1c3d9b66f1', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -183,7 +183,11 @@ $('#notes-list').replaceChildren(...NOTES().map(([t, p]) => h('div', {}, h('h3',
 const rowOf = (c, k) => c.rows.find(r => r[0] === k), val = (c, k, j) => { const r = rowOf(c, k); return r ? num(r[2][j]) : NaN; }, unit = t => /dB/.test(t) ? ' dB' : /σ/.test(t) ? ' σ' : '';
 function best(c, j) { let b = null; for (const r of c.rows) if (!['raw', 'smooth', 'ours', 'ours2', 'oursd', 'oursd3', 'ours_ns'].includes(r[0]) && !r[0].endsWith('_r')) { const v = num(r[2][j]); if (Number.isFinite(v) && (!b || v > b.v)) b = {k: r[0], v, s: r[2][j]}; } return b; }
 const img = (c, m) => `all_ds/${c.id}_${m}.webp${V}`, score = (c, m, j = c.cmp) => { const r = c.cols.length && rowOf(c, m); return r && r[2][j] !== '–' ? r[2][j] + unit(c.cols[j][0]) : ''; };
-{ const c = byId.motion_v16; compare($('#hero-cmp'), {methods: c.panels, left: 'raw', right: 'ours', src: m => img(c, m), name: mname, score: m => score(c, m)}); }
+{ const c = byId.motion_v16; compare($('#hero-cmp'), {methods: c.panels, left: 'raw', right: 'ours', src: m => img(c, m), name: mname, score: m => score(c, m)});
+  // synchronized 100-frame viewer (reviewer, assets/motion.js); it refuses to start when a score of the table has changed, and the still comparison above stays
+  const hero = $('#hero-cmp'); import('./motion.js' + V).then(({enhanceMotion}) => enhanceMotion(hero, m => score(c, m))).then(() => { if (!hero.classList.contains('motion-ready')) return; const cap = hero.nextElementSibling;
+    cap.querySelector('[lang=zh]').textContent = 'NAOMi 双光子钙成像模拟，平均每帧位移 16 像素。拖动白线或慢放，对照同一时刻。各方法均在这段模拟序列上训练，PSNR 按第 30–129 帧计算。';
+    cap.querySelector('[lang=en]').textContent = 'Simulated two-photon calcium imaging in NAOMi with a mean displacement of 16 pixels per frame. Drag the divider or play in slow motion. Each method was fitted to this simulation. PSNR covers frames 30–129.'; }).catch(() => { /* still comparison and its caption stay */ }); }
 
 /* ---- numbers under correction: one list, one text (site.recheck) */
 const RC = site.recheck || {ids: [], timing: [], text: ['', '']}, under = id => RC.ids.includes(id), fixNote = () => h('p', {class: 'note fix'}, bi(RC.text));
