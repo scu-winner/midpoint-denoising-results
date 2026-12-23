@@ -691,7 +691,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Xinyang Li (2022), DeepCAD-RT dataset: mouse dendritic spines",
+   "https://doi.org/10.5281/zenodo.6275571",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": [
@@ -827,7 +832,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Xinyang Li (2022), DeepCAD-RT dataset: ATP release in the mouse brain",
+   "https://doi.org/10.5281/zenodo.6298010",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": [
@@ -971,7 +981,12 @@
    "deepsemi_r",
    "ours"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Minho Eom and others (2023), voltage imaging with paQuasAr6a",
+   "https://doi.org/10.5281/zenodo.8176722",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": [
@@ -1350,7 +1365,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Xinyuan Zhang (2023), 4D light-sheet imaging of cardiac contractility in zebrafish larvae",
+   "https://doi.org/10.5281/zenodo.7953887",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": [
@@ -2391,7 +2411,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "EMPIAR-10025, T20S proteasome",
+   "https://www.ebi.ac.uk/empiar/EMPIAR-10025/",
+   "CC0"
+  ]
  },
  {
   "how": [
@@ -2513,7 +2538,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Huanjing Yue and others (2020), CRVD",
+   "https://github.com/cao-cong/RViDeNet",
+   "CC BY-NC-SA 4.0, academic use"
+  ]
  },
  {
   "how": [
@@ -2640,7 +2670,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Domen Gorjup, Klemen Zaletelj, Janko Slavič (2026), Printer-bed dataset",
+   "https://doi.org/10.5281/zenodo.22770610",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": [
@@ -3139,7 +3174,12 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "src": [
+   "Sarah Leclerc and others (2019), CAMUS",
+   "https://doi.org/10.1109/TMI.2019.2900516",
+   "CC BY-NC-SA 4.0"
+  ]
  },
  {
   "how": [
@@ -3331,7 +3371,12 @@
     "ours",
     "gt"
    ]
-  }
+  },
+  "src": [
+   "Lonike K. Faes and others, OpenNeuro ds004928",
+   "https://openneuro.org/datasets/ds004928",
+   "CC0"
+  ]
  },
  {
   "how": [
@@ -3456,7 +3501,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
-  "panels": []
+  "panels": [],
+  "src": [
+   "Hayder Amin and others (2024), Dataset of large-scale neural recordings",
+   "https://doi.org/10.5281/zenodo.13284452",
+   "CC BY 4.0"
+  ]
  },
  {
   "how": null,

@@ -318,7 +318,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 @media (max-width: 1020px) {
   .hero-grid, .duo, .code, .sheet-top, .figs { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .figs .side { position: static; order: -1; }
+  .figs { gap: 22px; } .figs .side { position: static; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { border-left: 0; padding: 18px 18px 18px 0; border-top: 1px solid var(--line); }
   .kpi:nth-child(-n + 2) { border-top: 0; }

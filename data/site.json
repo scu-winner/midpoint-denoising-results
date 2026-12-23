@@ -1,5 +1,5 @@
 {
- "version": "20261223vd9a4f5e3f0",
+ "version": "20261223v553d507c46",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5064,8 +5064,8 @@
    "v": "+4.8",
    "u": "dB",
    "k": [
-    "Fast-moving neurons",
-    "高速运动的神经元"
+    "Neurons in fast simulated motion",
+    "模拟高速运动的神经元"
    ],
    "c": [
     "33.8 against 29.0 dB for FAST, trained on the same clip four times as long as usual",
@@ -5076,8 +5076,8 @@
    "v": "37.6",
    "u": "dB",
    "k": [
-    "NAOMi calcium imaging",
-    "NAOMi 钙成像"
+    "NAOMi, simulated calcium imaging",
+    "NAOMi 模拟钙成像"
    ],
    "c": [
     "SRDTrans reaches 36.1 dB",
