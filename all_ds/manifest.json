@@ -2233,8 +2233,8 @@
    1
   ],
   "note": [
-   "The usual reference is the trimmed mean of the same 92 frames, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the even frames and score against the mean of the odd frames. A plain average of all offset-corrected even frames reaches 37.83 dB. Each baseline is listed with the better of two inputs, as recorded or offset-corrected.",
-   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用偶数帧训练，并以奇数帧的平均为参考。对去偏移后的偶数帧直接平均可达 37.83 dB。每个基线取两种输入（原样或去偏移后）中较好的结果。"
+   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. The position of the picture in the detector and the values of missing pixels (0.24 % of the picture) were set earlier from medians over the whole series. A plain average of all offset-corrected even frames reaches 37.83 dB. Each baseline is listed with the better of two inputs, as recorded or offset-corrected.",
+   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。图像在探测器上的位置以及缺失像素的值（占图像的 0.24%）此前由整段序列的中位数确定。对去偏移后的偶数帧直接平均可达 37.83 dB。每个基线取两种输入（原样或去偏移后）中较好的结果。"
   ],
   "trace": null,
   "status": "v4",
