@@ -1,5 +1,5 @@
 {
- "version": "20261223vf4aea20133",
+ "version": "20261223v8c97042a6b",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5418,10 +5418,15 @@
  },
  "recheck": {
   "ids": [],
-  "timing": [],
+  "timing": [
+   "motion4",
+   "motion8",
+   "motion12",
+   "hela"
+  ],
   "text": [
-   "",
-   ""
+   "In these rows the baselines have their usual training only; runs with four times the steps exist for 16 pixels per frame and for the other recordings without an official run. Read the leads in these rows as upper limits.",
+   "这些行中基线只有通常的训练量；四倍步数的训练只在每帧 16 像素的录像以及其他没有官方运行的录像上完成。这些行的领先应视为上限。"
   ]
  },
  "voltfix": {

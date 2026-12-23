@@ -89,9 +89,17 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "33.65",
+     "0.886"
+    ]
+   ],
+   [
+    "oursc",
+    "MidSpot v4, archived program without options, 23 December (2,000 steps)",
+    [
+     "33.67",
      "0.886"
     ]
    ]
@@ -101,13 +109,19 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. The two rows of single MidSpot runs come from different versions of the program (23 December, early morning, and the archived version of that evening); both used 2,000 steps on this clip. Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。两行 MidSpot 单次运行来自程序的不同版本（12 月 23 日凌晨，以及当晚的存档版本）；两者都在该录像上训练 2,000 步。在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
   ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -123,8 +137,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 5 models trained two to four times longer than the default.",
-   "MidSpot v4 为 5 个模型的平均，训练时间是默认设置的 2 到 4 倍。"
+   "MidSpot v4 is the average of 5 models trained with 16,000 to 30,000 steps.",
+   "MidSpot v4 为 5 个模型的平均，训练 16,000 至 30,000 步。"
   ],
   "tuned": 1,
   "gain": null,
@@ -223,7 +237,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (8,000 steps)",
     [
      "37.34",
      "0.9499",
@@ -244,6 +258,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 8000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -359,11 +379,20 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (8,000 steps; trained on the whole recording as well)",
     [
      "28.65",
      "0.830",
      "29.85"
+    ]
+   ],
+   [
+    "oursc",
+    "MidSpot v4, archived program without options, 23 December (2,000 steps)",
+    [
+     "28.12",
+     "0.807",
+     "29.31"
     ]
    ]
   ],
@@ -373,13 +402,22 @@
    1
   ],
   "note": [
-   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing: our own released defaults, which smooth more, score 0.3 dB higher on it but follow the activity less well.",
-   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑：我们自己的默认设置平滑更强，此项得分高 0.3 dB，但对活动的跟随较差。"
+   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing: an earlier run of ours with the default settings of 22 December (8,000 steps, trained on the test clip, a second clip and the whole recording), which smooths more, scores 0.3 dB higher on it but follows the activity less well. The archived program, run without options on 23 December, is a later version with 2,000 steps and saw only the 500 frames of the test clip: 28.12 dB. The two rows are different runs and cannot stand for each other.",
+   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑：我们较早的一次运行使用 12 月 22 日的默认设置（8,000 步，在测试片段、另一片段和整段录像上训练），平滑更强，此项得分高 0.3 dB，但对活动的跟随较差。12 月 23 日不加任何选项运行的存档程序是更晚的版本，训练 2,000 步，只看到测试片段的 500 帧，得 28.12 dB。这两行是不同的运行，不能互相代替。"
   ],
   "trace": "zebrafish_ot_trace",
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 8000,
+   "runs": 1,
+   "more": [
+    "trained on the whole recording as well",
+    "同时在整段录像上训练"
+   ]
+  },
   "panels": [
    "raw",
    "support",
@@ -521,7 +559,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (2,000 steps)",
     [
      "20.35",
      "0.254",
@@ -544,6 +582,12 @@
   "status": "v4",
   "cmp": 2,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -659,7 +703,7 @@
    ],
    [
     "oursd3",
-    "MidSpot v4, defaults",
+    "MidSpot v4, three earlier runs, default settings of 23 December (2,457 steps)",
     [
      "29.19",
      "0.937",
@@ -680,6 +724,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2457,
+   "runs": 3,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -800,7 +850,7 @@
    ],
    [
     "oursd3",
-    "MidSpot v4, defaults",
+    "MidSpot v4, three earlier runs, default settings of 23 December (2,457 steps)",
     [
      "37.68",
      "0.987",
@@ -821,6 +871,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2457,
+   "runs": 3,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -1333,7 +1389,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (8,000 steps)",
     [
      "38.05",
      "33.76",
@@ -1354,6 +1410,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 8000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -1474,7 +1536,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (7,680 steps)",
     [
      "24.36",
      "0.4231",
@@ -1492,6 +1554,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 7680,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -1595,7 +1663,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (2,075 steps)",
     [
      "28.74",
      "0.921"
@@ -1622,12 +1690,18 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "dflt": {
+   "day": 22,
+   "steps": 2075,
+   "runs": 1,
+   "more": null
+  }
  },
  {
   "how": [
-   "MidSpot v4 is the average of 3 models trained two to three times longer than the default.",
-   "MidSpot v4 为 3 个模型的平均，训练时间是默认设置的 2 到 3 倍。"
+   "MidSpot v4 is the average of 3 models trained with 5,000 to 8,000 steps on both volumes.",
+   "MidSpot v4 为 3 个模型的平均，在两个体积上训练 5,000 至 8,000 步。"
   ],
   "tuned": 1,
   "gain": null,
@@ -1722,10 +1796,18 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 22 December (2,668 steps; one model for both volumes)",
     [
      "28.59",
      "0.863"
+    ]
+   ],
+   [
+    "oursc",
+    "MidSpot v4, archived program without options, 23 December (2,000 steps)",
+    [
+     "28.26",
+     "0.743"
     ]
    ]
   ],
@@ -1734,13 +1816,22 @@
    1
   ],
   "note": [
-   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB). Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked (still in the table and in figure 2, to be replaced by the best stored runs): SRDTrans 21.39 dB, SSIM 0.271 (9 Dec.); SRDTrans SSIM 0.291 (8 Dec.); FAST 25.93 dB, SSIM 0.565 (8 Dec., batch size 16); DeepInterp 27.19 dB, SSIM 0.727 (9 Dec.); DeepInterp SSIM 0.729 (previous page, source not found); DeepSeMi 20.74 dB (9 Dec.).",
-   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对（目前仍在表格和图 2 中，将替换为已保存的最好运行）：SRDTrans 21.39 dB, SSIM 0.271 （12 月 9 日）；SRDTrans SSIM 0.291 （12 月 8 日）；FAST 25.93 dB, SSIM 0.565 （12 月 8 日，批大小 16）；DeepInterp 27.19 dB, SSIM 0.727 （12 月 9 日）；DeepInterp SSIM 0.729 （旧页面，来源未找到）；DeepSeMi 20.74 dB （12 月 9 日）。"
+   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows. The archived program, run without options on 23 December, fits one model per volume with 2,000 steps. For the second volume it switched on the branch that reads the target plane itself; the SSIM there is only 0.60, against 0.89 for the first volume. The row of 22 December comes from an earlier version of the program; the two are different runs. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB). Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked (still in the table and in figure 2, to be replaced by the best stored runs): SRDTrans 21.39 dB, SSIM 0.271 (9 Dec.); SRDTrans SSIM 0.291 (8 Dec.); FAST 25.93 dB, SSIM 0.565 (8 Dec., batch size 16); DeepInterp 27.19 dB, SSIM 0.727 (9 Dec.); DeepInterp SSIM 0.729 (previous page, source not found); DeepSeMi 20.74 dB (9 Dec.).",
+   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数。12 月 23 日不加任何选项运行的存档程序对每个体积各训练一个模型，2,000 步。在第二个体积上，它打开了读取目标层自身的分支，该体积的 SSIM 只有 0.60，第一个体积为 0.89。12 月 22 日一行来自程序的较早版本；两行是不同的运行。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对（目前仍在表格和图 2 中，将替换为已保存的最好运行）：SRDTrans 21.39 dB, SSIM 0.271 （12 月 9 日）；SRDTrans SSIM 0.291 （12 月 8 日）；FAST 25.93 dB, SSIM 0.565 （12 月 8 日，批大小 16）；DeepInterp 27.19 dB, SSIM 0.727 （12 月 9 日）；DeepInterp SSIM 0.729 （旧页面，来源未找到）；DeepSeMi 20.74 dB （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 22,
+   "steps": 2668,
+   "runs": 1,
+   "more": [
+    "one model for both volumes",
+    "两个体积共用一个模型"
+   ]
+  },
   "panels": [
    "raw",
    "support",
@@ -2019,8 +2110,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 2 models, one with the released defaults and one trained longer.",
-   "MidSpot v4 为 2 个模型的平均，其中一个使用发布的默认设置，另一个训练更久。"
+   "MidSpot v4 is the average of 2 models, one with the default settings of 23 December (2,000 steps) and one with 5,000 steps.",
+   "MidSpot v4 为 2 个模型的平均，其中一个使用 12 月 23 日的默认设置（2,000 步），另一个训练 5,000 步。"
   ],
   "tuned": 1,
   "gain": null,
@@ -2119,7 +2210,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "34.31",
      "0.902",
@@ -2140,6 +2231,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -2155,8 +2252,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 2 models trained two to four times longer than the default, after removing the median offset of every frame.",
-   "MidSpot v4 先去除每帧的中位偏移，再取 2 个模型的平均，训练时间是默认设置的 2 到 4 倍。"
+   "MidSpot v4 is the average of 2 models trained with 4,000 to 8,000 steps, after removing the median offset of every frame.",
+   "MidSpot v4 先去除每帧的中位偏移，再取 2 个模型的平均，训练 4,000 至 8,000 步。"
   ],
   "tuned": 1,
   "gain": null,
@@ -2450,8 +2547,8 @@
  },
  {
   "how": [
-   "MidSpot v4 uses one model, trained three times longer than the default, with the in-plane branch switched on.",
-   "MidSpot v4 使用 一个模型，训练时间是默认设置的 3 倍，并打开平面内分支。"
+   "MidSpot v4 uses one model, trained with 6,000 steps, with the in-plane branch switched on.",
+   "MidSpot v4 使用 一个模型，训练 6,000 步，并打开平面内分支。"
   ],
   "tuned": 1,
   "gain": null,
@@ -2538,7 +2635,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "33.48",
      "0.928"
@@ -2557,6 +2654,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -2797,7 +2900,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "35.32",
      "0.947"
@@ -2809,13 +2912,19 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with its released defaults; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.).",
+   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.).",
    "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -2919,7 +3028,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "30.55",
      "0.928"
@@ -2938,6 +3047,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -3041,7 +3156,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "23.05",
      "0.706"
@@ -3060,6 +3175,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
@@ -3175,7 +3296,7 @@
    ],
    [
     "oursd",
-    "MidSpot v4, released defaults",
+    "MidSpot v4, one earlier run, default settings of 23 December (2,000 steps)",
     [
      "27.58",
      "0.7061",
@@ -3196,6 +3317,12 @@
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "dflt": {
+   "day": 23,
+   "steps": 2000,
+   "runs": 1,
+   "more": null
+  },
   "panels": [
    "raw",
    "support",
