@@ -5297,6 +5297,124 @@
      "ssim": 0.0444,
      "r": 0.1289
     }
+   },
+   "sota_v4_opus56/runs/b_fly/srdtrans.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:19"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 16.05,
+     "ssim": 0.0385,
+     "r": 0.1306
+    },
+    "scorer": "at the end of the run"
+   }
+  },
+  "deepcad": {
+   "sota_v4_opus56/runs/b_fly/deepcad.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:11"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 16.063,
+     "ssim": 0.0453,
+     "r": 0.116
+    },
+    "scorer": "at the end of the run"
+   }
+  },
+  "support": {
+   "sota_v4_opus56/runs/b_fly/support.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:14"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 16.002,
+     "ssim": 0.0405,
+     "r": 0.0569
+    },
+    "scorer": "at the end of the run"
+   }
+  },
+  "fast": {
+   "sota_v4_opus56/runs/b_fly/fast.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:20"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 16.046,
+     "ssim": 0.0382,
+     "r": 0.1248
+    },
+    "scorer": "at the end of the run"
+   }
+  },
+  "deepinterp": {
+   "sota_v4_opus56/runs/b_fly/deepinterp.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:34"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 15.998,
+     "ssim": 0.039,
+     "r": 0.0582
+    },
+    "scorer": "at the end of the run"
+   }
+  },
+  "deepsemi": {
+   "sota_v4_opus56/runs/b_fly/deepsemi.npy": {
+    "run": "our run, 23 December",
+    "how": {},
+    "time": [
+     "2026-12-23 19:34"
+    ],
+    "frames": 24,
+    "covered": 24,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 16.033,
+     "ssim": 0.0431,
+     "r": 0.0905
+    },
+    "scorer": "at the end of the run"
    }
   }
  },

@@ -1928,12 +1928,21 @@
     ]
    ],
    [
+    "support",
+    "SUPPORT",
+    [
+     "16.00",
+     "0.041",
+     "0.057"
+    ]
+   ],
+   [
     "srdtrans",
     "SRDTrans",
     [
      "16.07",
      "0.044",
-     "0.129"
+     "0.131"
     ]
    ],
    [
@@ -1942,25 +1951,34 @@
     [
      "16.05",
      "0.038",
-     "0.124"
+     "0.125"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "15.99",
+     "16.00",
      "0.039",
-     "0.055"
+     "0.058"
+    ]
+   ],
+   [
+    "deepcad",
+    "DeepCAD-RT",
+    [
+     "16.06",
+     "0.045",
+     "0.116"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "16.06",
-     "0.041",
-     "0.124"
+     "16.03",
+     "0.043",
+     "0.090"
     ]
    ],
    [
@@ -1979,8 +1997,8 @@
    1
   ],
   "note": [
-   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here; no movie, picture or log of such a run has been found, so it is reported here as unresolved.",
-   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值；没有找到这次运行的录像、图片或日志，因此仅在此注明，来源未明。"
+   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here. No movie, picture or log of such a run has been found, and a new run of 23 December gives 16.06 dB, so the old value is reported here as unresolved. All six baselines were trained again on that day with their usual training. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 16.06 dB, r 0.124 (9 Dec.).",
+   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值。没有找到这次运行的录像、图片或日志，12 月 23 日的重新训练为 16.06 dB，因此旧值仅在此注明，来源未明。六个基线均于当日以通常的训练量重新训练。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 16.06 dB, r 0.124 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -1988,9 +2006,11 @@
   "show": true,
   "panels": [
    "raw",
+   "support",
    "srdtrans",
    "fast",
    "deepinterp",
+   "deepcad",
    "deepsemi",
    "ours",
    "gt"

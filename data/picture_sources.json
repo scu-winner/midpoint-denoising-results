@@ -700,6 +700,22 @@
   }
  },
  "flywing_3d": {
+  "deepcad": {
+   "file": "sota_v4_opus56/runs/b_fly/deepcad.npy",
+   "run": "our run, 23 December",
+   "measure": "psnr",
+   "score": 16.063,
+   "covered": 24,
+   "frames": 24
+  },
+  "support": {
+   "file": "sota_v4_opus56/runs/b_fly/support.npy",
+   "run": "our run, 23 December",
+   "measure": "psnr",
+   "score": 16.002,
+   "covered": 24,
+   "frames": 24
+  },
   "srdtrans": {
    "file": "srdtrans_official_repro/cfg1_code_default/flywing_half/denoised_src00.npy",
    "run": "official code, defaults",
@@ -709,22 +725,28 @@
    "frames": 25
   },
   "fast": {
-   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
-   "run": "9 December",
+   "file": "sota_v4_opus56/runs/b_fly/fast.npy",
+   "run": "our run, 23 December",
    "measure": "psnr",
-   "score": 16.045
+   "score": 16.046,
+   "covered": 24,
+   "frames": 24
   },
   "deepinterp": {
-   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
-   "run": "9 December",
+   "file": "sota_v4_opus56/runs/b_fly/deepinterp.npy",
+   "run": "our run, 23 December",
    "measure": "psnr",
-   "score": 15.995
+   "score": 15.998,
+   "covered": 24,
+   "frames": 24
   },
   "deepsemi": {
-   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
-   "run": "9 December",
+   "file": "sota_v4_opus56/runs/b_fly/deepsemi.npy",
+   "run": "our run, 23 December",
    "measure": "psnr",
-   "score": 16.058
+   "score": 16.033,
+   "covered": 24,
+   "frames": 24
   }
  },
  "tribolium48": {
