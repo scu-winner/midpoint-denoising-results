@@ -810,5 +810,105 @@
    "measure": "psnr",
    "score": 25.932
   }
+ },
+ "zebrafish_heart_4d": {
+  "deepcad": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepcad_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 36.828,
+   "covered": 150,
+   "frames": 150
+  },
+  "support": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_support_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 36.829,
+   "covered": 150,
+   "frames": 150
+  },
+  "srdtrans": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_srdtrans_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 35.506,
+   "covered": 150,
+   "frames": 150
+  },
+  "fast": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_fast_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 35.052,
+   "covered": 150,
+   "frames": 150
+  },
+  "deepinterp": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepinterp_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 36.116,
+   "covered": 150,
+   "frames": 150
+  },
+  "deepsemi": {
+   "file": "../../datasets/zebrafish_heart_4d/results_full_5z/pred_deepsemi_z30.npy",
+   "run": "archive",
+   "measure": "psnr_full",
+   "score": 37.597,
+   "covered": 150,
+   "frames": 150
+  }
+ },
+ "jwst_wasp39": {
+  "deepcad": {
+   "file": "sota_v4_opus56/runs/b_jwlev/deepcad.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 37.128,
+   "covered": 92,
+   "frames": 92
+  },
+  "support": {
+   "file": "sota_v4_opus56/runs/b_jwlev/support.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 33.624,
+   "covered": 92,
+   "frames": 92
+  },
+  "srdtrans": {
+   "file": "sota_v4_opus56/runs/b_jwlev/srdtrans.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 36.556,
+   "covered": 92,
+   "frames": 92
+  },
+  "fast": {
+   "file": "sota_v4_opus56/runs/b_jwlev/fast.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 36.985,
+   "covered": 92,
+   "frames": 92
+  },
+  "deepinterp": {
+   "file": "sota_v4_opus56/runs/b_jwlev/deepinterp.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 38.192,
+   "covered": 92,
+   "frames": 92
+  },
+  "deepsemi": {
+   "file": "sota_v4_opus56/runs/b_jwlev/deepsemi.npy",
+   "run": "our run",
+   "measure": "psnr",
+   "score": 33.032,
+   "covered": 92,
+   "frames": 92
+  }
  }
 }

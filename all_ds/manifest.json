@@ -840,8 +840,8 @@
   "cat": "volt",
   "en": "Voltage imaging at 1 kHz",
   "zh": "1 kHz 电压成像",
-  "desc_en": "One cell with simultaneous patch clamp, 32 action potentials. It is also one of the sixteen cells of the next data set, so the two are not independent. The panels show a single action potential in a single frame.",
-  "desc_zh": "同步膜片钳记录的单个细胞，32 个动作电位。它也是下一个数据集 16 个细胞之一，因此两者并不独立。图中为单个动作电位的单帧。",
+  "desc_en": "One cell with simultaneous patch clamp, 32 action potentials. It is also one of the sixteen recordings of the next data set, so the two are not independent. The panels show a single action potential in a single frame.",
+  "desc_zh": "同步膜片钳记录的单个细胞，32 个动作电位。它也是下一个数据集 16 段录像之一，因此两者并不独立。图中为单个动作电位的单帧。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
@@ -1080,8 +1080,8 @@
    1
   ],
   "note": [
-   "Every baseline is scored on every cell; where several runs exist, the best one counts for each measure. DeepSeMi was trained on every full recording on 23 December; its former row (0.7 σ, r 0.034) used only the first 4,000 frames. MidSpot has the highest robust SNR in 15 of the 16 recordings. Counted as sixteen separate recordings, its gain over the best baseline is +6.37 [3.51, 9.69] in SNR by the s.d. and +0.043 [0.008, 0.084] in correlation.",
-   "每个基线都在每个细胞上评分；有多次运行时，每项指标取最好的一次。DeepSeMi 于 12 月 23 日在每段完整录像上训练；此前的数值（0.7 σ，r 0.034）只用了前 4,000 帧。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。若按 16 段独立录像计，相对最好的基线，标准差信噪比提高 +6.37 [3.51, 9.69]，相关提高 +0.043 [0.008, 0.084]。"
+   "Every baseline is scored on every recording; where several runs exist, the best one counts for each measure. DeepSeMi was trained on every full recording on 23 December; its former row (0.7 σ, r 0.034) used only the first 4,000 frames. MidSpot has the highest robust SNR in 15 of the 16 recordings. Counted as sixteen separate recordings, its gain over the best baseline is +6.37 [3.51, 9.69] in SNR by the s.d. and +0.043 [0.008, 0.084] in correlation. If the best baseline is chosen again in every resampling of the 15 groups, the intervals are [3.5, 9.9] and [0.004, 0.078].",
+   "每个基线都在每段录像上评分；有多次运行时，每项指标取最好的一次。DeepSeMi 于 12 月 23 日在每段完整录像上训练；此前的数值（0.7 σ，r 0.034）只用了前 4,000 帧。MidSpot 在 16 段录像中的 15 段取得最高的稳健信噪比。若按 16 段独立录像计，相对最好的基线，标准差信噪比提高 +6.37 [3.51, 9.69]，相关提高 +0.043 [0.008, 0.084]。若在 15 组的每次重抽样中都重新选出最好的基线，区间为 [3.5, 9.9] 与 [0.004, 0.078]。"
   ],
   "trace": null,
   "status": "v4",
