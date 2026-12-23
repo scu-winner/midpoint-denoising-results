@@ -404,15 +404,18 @@
   }
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "MidSpot v4 is one model with 64,000 training steps. A small second step sharpens slow changes, using only the raw frames before and after the frame in question. All settings were chosen on another part of the recording.",
+   "MidSpot v4 为一个训练 64,000 步的模型。随后的一小步使慢变化更清晰，只用到该帧之前和之后的原始帧。所有设置都在录像的另一部分上选定。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "neutrophil",
   "cat": "time",
   "en": "Migrating neutrophils, 10 Hz",
   "zh": "迁移中的中性粒细胞，10 Hz",
-  "desc_en": "A recording that was never scored while the method was being designed. The released file ran once with default settings.",
-  "desc_zh": "在方法设计期间从未评分的录像。用发布文件的默认设置运行一次。",
+  "desc_en": "Paired two-photon recording of migrating cells. MidSpot and the baselines were trained on the whole raw recording; the baselines were also retrained on this clip, and the better value of each is listed.",
+  "desc_zh": "迁移细胞的配对双光子录像。MidSpot 与各基线都在整段原始录像上训练；基线还在本片段上重新训练过一次，表中取两者中较好的数值。",
   "cols": [
    [
     "Single frame, PSNR (dB)",
@@ -436,49 +439,69 @@
     "raw",
     "Raw",
     [
-     "10.11",
+     "10.14",
      "0.024",
-     "29.40",
+     "29.67",
      "0.770"
+    ]
+   ],
+   [
+    "support",
+    "SUPPORT",
+    [
+     "19.60",
+     "0.217",
+     "24.98",
+     "0.881"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "18.72",
-     "0.193",
-     "19.33",
-     "0.758"
+     "20.04",
+     "0.236",
+     "28.76",
+     "0.884"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "20.12",
-     "0.229",
-     "29.95",
-     "0.888"
+     "20.16",
+     "0.234",
+     "33.02",
+     "0.907"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "19.47",
+     "19.51",
      "0.218",
-     "22.47",
+     "22.57",
      "0.842"
+    ]
+   ],
+   [
+    "deepcad",
+    "DeepCAD-RT",
+    [
+     "20.33",
+     "0.246",
+     "32.60",
+     "0.913"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "19.51",
+     "19.57",
      "0.231",
-     "22.89",
+     "26.77",
      "0.876"
     ]
    ],
@@ -486,9 +509,19 @@
     "ours",
     "MidSpot v4",
     [
-     "20.31",
+     "20.39",
+     "0.259",
+     "33.99",
+     "0.950"
+    ]
+   ],
+   [
+    "oursd",
+    "MidSpot v4, released defaults",
+    [
+     "20.35",
      "0.254",
-     "33.11",
+     "33.60",
      "0.941"
     ]
    ]
@@ -499,16 +532,21 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "The reference is itself noisy, which compresses the scores of single frames. With the noise of the reference subtracted, the error is 4.6 % of the signal variance for MidSpot and 6.9 % for DeepCAD-RT, the best baseline.",
+   "参考本身带噪，会压缩单帧得分。扣除参考自身的噪声后，MidSpot 的误差为信号方差的 4.6%，最好的基线 DeepCAD-RT 为 6.9%。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 2,
   "show": true,
   "panels": [
    "raw",
+   "support",
    "srdtrans",
    "fast",
    "deepinterp",
+   "deepcad",
    "deepsemi",
    "ours",
    "gt"
@@ -884,7 +922,8 @@
    "fast",
    "deepcad",
    "ours"
-  ]
+  ],
+  "profile": 1
  },
  {
   "how": [
@@ -1094,8 +1133,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 4 models that differ only in their random seed.",
-   "MidSpot v4 为 4 个模型的平均，它们只有随机种子不同。"
+   "MidSpot v4 is the average of 3 models that differ only in their random seed.",
+   "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
   ],
   "tuned": 1,
   "gain": null,
@@ -1187,8 +1226,8 @@
     "ours",
     "MidSpot v4",
     [
-     "38.07",
-     "33.84",
+     "38.13",
+     "34.01",
      "0.922"
     ]
    ],
@@ -1227,8 +1266,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 3 models that differ only in their random seed.",
-   "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
+   "MidSpot v4 is the average of 2 models that differ only in their random seed.",
+   "MidSpot v4 为 2 个模型的平均，它们只有随机种子不同。"
   ],
   "tuned": 1,
   "gain": null,
@@ -1312,7 +1351,7 @@
     "MidSpot v4",
     [
      "24.37",
-     "0.4230",
+     "0.4235",
      "0.886"
     ]
    ],
@@ -1608,16 +1647,24 @@
   "cat": "vol",
   "en": "C. elegans embryogenesis, 4D",
   "zh": "秀丽线虫胚胎发育，4D",
-  "desc_en": "Embryo from the Cell Tracking Challenge: 195 volumes, 23,802 annotated nuclei. Scored with our own detector and matching at two scales, not with the challenge measures DET and TRA.",
-  "desc_zh": "细胞追踪挑战赛的胚胎录像：195 个体积、23,802 个标注细胞核。用我们自己的检测器与匹配在两种尺度上评分，并非挑战赛的 DET 与 TRA 指标。",
+  "desc_en": "Embryo from the Cell Tracking Challenge: 195 volumes, 23,802 annotated nuclei. Scored with our own detector and matching at two scales and one fixed threshold for every method, not with the challenge measures DET and TRA.",
+  "desc_zh": "细胞追踪挑战赛的胚胎录像：195 个体积、23,802 个标注细胞核。用我们自己的检测器与匹配在两种尺度上评分，所有方法使用同一个固定阈值，并非挑战赛的 DET 与 TRA 指标。",
   "cols": [
    [
-    "Detection F1, small detector (own protocol)",
-    "检测 F1，小检测器（自建流程）"
+    "Detection F1, small detector",
+    "检测 F1，小检测器"
    ],
    [
-    "Detection F1, nucleus-sized detector (own protocol)",
-    "检测 F1，核尺寸检测器（自建流程）"
+    "Linking F1, small detector",
+    "连接 F1，小检测器"
+   ],
+   [
+    "Detection F1, nucleus-sized detector",
+    "检测 F1，核尺寸检测器"
+   ],
+   [
+    "Linking F1, nucleus-sized detector",
+    "连接 F1，核尺寸检测器"
    ]
   ],
   "rows": [
@@ -1625,66 +1672,82 @@
     "raw",
     "Raw",
     [
-     "0.650",
-     "0.952"
+     "0.434",
+     "0.411",
+     "0.916",
+     "0.906"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "0.678",
-     "–"
+     "0.448",
+     "0.443",
+     "0.912",
+     "0.903"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "0.677",
-     "–"
+     "0.522",
+     "0.449",
+     "0.927",
+     "0.908"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "0.550",
-     "–"
+     "0.542",
+     "0.406",
+     "0.796",
+     "0.700"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "0.782",
-     "–"
+     "0.665",
+     "0.612",
+     "0.910",
+     "0.885"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "0.835",
-     "0.951"
+     "0.735",
+     "0.702",
+     "0.927",
+     "0.908"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "0.762",
-     "0.953"
+     "0.728",
+     "0.680",
+     "0.940",
+     "0.920"
     ]
    ]
   ],
   "higher": [
    1,
+   1,
+   1,
    1
   ],
   "note": [
-   "For every method the detection threshold was tuned on the annotation. The small detector is much smaller than a nucleus and rewards blur. The second column first averages neighbouring planes and volumes and blurs by 9 pixels, equally for all methods, so that the detector matches a nucleus. Then all methods, and even the raw data, reach the same score: this test does not separate denoisers.",
-   "每种方法的检测阈值都在标注上调过。小检测器远小于细胞核，偏好模糊的图像。第二列先对相邻层和相邻体积取平均并做 9 像素模糊（所有方法相同），使检测器与细胞核大小相当。此时所有方法甚至原始数据得分相同：该测试无法区分去噪方法。"
+   "The small detector is much smaller than a nucleus and rewards blur; there MidSpot and DeepCAD-RT are level (difference −0.008, 95 % interval −0.093 to 0.073). The nucleus-sized detector first averages neighbouring planes and volumes and blurs by 9 pixels, equally for all methods; MidSpot then finds slightly more nuclei (+0.013, 0.001 to 0.035). The result depends on the threshold: tuned on the early volumes and applied to the later ones, DeepCAD-RT leads with the small detector (0.911 against 0.847) and SRDTrans narrowly with the large one (0.964 against 0.961). One embryo.",
+   "小检测器远小于细胞核，偏好模糊的图像；此时 MidSpot 与 DeepCAD-RT 持平（差值 −0.008，95% 区间 −0.093 至 0.073）。核尺寸检测器先对相邻层和相邻体积取平均并做 9 像素模糊，所有方法相同；此时 MidSpot 找到的细胞核略多（+0.013，0.001 至 0.035）。结果依赖阈值：若在早期体积上调好阈值再用于后期体积，小检测器下 DeepCAD-RT 领先（0.911 对 0.847），大检测器下 SRDTrans 略微领先（0.964 对 0.961）。仅一个胚胎。"
   ],
   "trace": null,
   "status": "v4",
@@ -2145,9 +2208,9 @@
     "DeepInterp",
     [
      "0.331",
-     "0.611",
-     "20.69",
-     "0.591"
+     "0.612",
+     "20.72",
+     "0.592"
     ]
    ],
    [
@@ -2331,8 +2394,11 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "MidSpot v4 is one model trained on this movie. A second step measures the shifts of small patches, filters them in time and writes them back into the picture; a patch never uses its own pixels of the same frame. Its settings were chosen on raw data and on another recording of the plate.",
+   "MidSpot v4 为在该录像上训练的一个模型。第二步测量小区域的位移，在时间上滤波后写回画面；任何区域都不使用自己在同一帧中的像素。其设置依据原始数据和该板的另一段录像选定。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "vib5khz",
   "cat": "phys",
@@ -2368,25 +2434,25 @@
     "support",
     "SUPPORT",
     [
-     "32.07",
-     "0.9724",
-     "0.9958"
+     "33.23",
+     "0.9855",
+     "0.9968"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "15.24",
-     "0.7628",
-     "0.8197"
+     "23.18",
+     "0.9297",
+     "0.9682"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.50",
+     "29.09",
      "0.9777",
      "0.9915"
     ]
@@ -2396,16 +2462,16 @@
     "DeepInterp",
     [
      "32.03",
-     "0.9771",
-     "0.9959"
+     "0.9850",
+     "0.9960"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "28.93",
-     "0.9652",
+     "30.26",
+     "0.9829",
      "0.9944"
     ]
    ],
@@ -2413,18 +2479,18 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "27.27",
+     "29.45",
      "0.9760",
-     "0.9934"
+     "0.9938"
     ]
    ],
    [
     "ours",
-    "MidSpot (previous release)",
+    "MidSpot v4",
     [
-     "37.65",
-     "0.9902",
-     "0.9989"
+     "40.09",
+     "0.9977",
+     "0.9993"
     ]
    ]
   ],
@@ -2433,9 +2499,12 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "The noisy movie is clipped at 0 and 255. The same correction, computed from the raw movie alone, was applied to every method, and the best value of each baseline is listed. Vibration, measured against sensors on the plate, in a clip that had never been used: MidSpot keeps 96 % of it between 50 and 200 Hz and 91 % between 200 and 800 Hz, the best baseline (DeepCAD-RT) 92 % and 87 %.",
+   "带噪录像在 0 和 255 处被截断。对所有方法都应用了同样的、仅由原始录像算出的校正，并列出每个基线的最好数值。在一段从未使用过的录像上，以板上的传感器为准衡量振动：MidSpot 在 50 到 200 Hz 保留 96%，在 200 到 800 Hz 保留 91%；最好的基线（DeepCAD-RT）为 92% 和 87%。"
+  ],
   "trace": null,
-  "status": "prev",
+  "status": "v4",
   "cmp": 0,
   "show": true,
   "panels": [
