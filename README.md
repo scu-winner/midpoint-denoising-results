@@ -1,5 +1,16 @@
-# 中点去噪结果总览
+# MidSpot: project page
 
-Ours（MidSpot v4：带显式中点状态和可训练对齐 H 的自监督去噪）与 SUPPORT、DeepCAD-RT、SRDTrans、FAST（官方参数在同一录像上跑出的去噪结果）在斑马鱼 OT、双光子电压、FAST 单细胞电压、中性粒细胞四个数据集上的对比：并排视频、静帧、ROI 曲线与逐项指标。
+Self-supervised denoising of microscopy movies and volumes from the noisy recording alone. Each frame is restored from the frames before and after it, aligned to their common midpoint.
 
-在线页面：https://scu-winner.github.io/midpoint-denoising-results/
+Page: https://scu-winner.github.io/midpoint-denoising-results/
+
+| Path | Content |
+| --- | --- |
+| `index.html`, `assets/` | the page (plain HTML, CSS and one JavaScript module, no build step) |
+| `data/site.json` | numbers behind the charts and the ablation tables |
+| `all_ds/manifest.json`, `all_ds/*.webp` | results table, dataset sheets and method panels |
+| `proofs/` | visual comparisons of the ablation section |
+| `paper_figs/`, `si_figs/`, `videos/` | manuscript figures, supplementary figures, comparison videos |
+| `explorer.html` | region-by-region traces for four recordings, with earlier versions of the model |
+
+All methods were trained on the recording they are scored on. References are used for scoring only.

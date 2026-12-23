@@ -1,0 +1,2275 @@
+{
+ "version": "20261223v44",
+ "methods": {
+  "raw": "Raw",
+  "support": "SUPPORT",
+  "srdtrans": "SRDTrans",
+  "fast": "FAST",
+  "deepinterp": "DeepInterp",
+  "deepcad": "DeepCAD-RT",
+  "deepsemi": "DeepSeMi",
+  "ours": "MidSpot v4",
+  "gt": "Reference"
+ },
+ "speed": {
+  "x": [
+   4,
+   8,
+   12,
+   16
+  ],
+  "y": {
+   "raw": [
+    20.41,
+    21.96,
+    21.16,
+    21.6
+   ],
+   "support": [
+    22.96,
+    23.36,
+    22.14,
+    22.15
+   ],
+   "srdtrans": [
+    23.41,
+    23.66,
+    22.25,
+    22.3
+   ],
+   "fast": [
+    25.79,
+    25.46,
+    24.27,
+    24.48
+   ],
+   "deepinterp": [
+    21.25,
+    22.06,
+    20.95,
+    21.32
+   ],
+   "deepcad": [
+    24.64,
+    24.75,
+    23.63,
+    23.83
+   ],
+   "deepsemi": [
+    26.2,
+    26.57,
+    26.06,
+    26.16
+   ],
+   "ours": [
+    33.25,
+    34.87,
+    33.34,
+    33.37
+   ]
+  },
+  "note": [
+   "Here the baselines were trained on the static recording. Retrained on the moving clip, the best of them reaches 28.6 dB at 16 pixels per frame, 6.2 dB below MidSpot.",
+   "此图中的基线在静止录像上训练。在运动录像上重新训练后，最好的基线在每帧 16 像素时达到 28.6 dB，比 MidSpot 低 6.2 dB。"
+  ]
+ },
+ "cohort": {
+  "cells": [
+   {
+    "name": "paQuasAr6a Cell1",
+    "raw": {
+     "snr": 29.104,
+     "snr_std": 28.32,
+     "corr": 0.839
+    },
+    "deepcad": {
+     "snr": 38.713,
+     "snr_std": 37.16,
+     "corr": 0.889
+    },
+    "ours": {
+     "snr": 109.227,
+     "snr_std": 60.01,
+     "corr": 0.934
+    }
+   },
+   {
+    "name": "paQuasAr6a Cell2",
+    "raw": {
+     "snr": 17.377,
+     "snr_std": 15.42,
+     "corr": 0.926
+    },
+    "deepcad": {
+     "snr": 47.781,
+     "snr_std": 21.27,
+     "corr": 0.929
+    },
+    "ours": {
+     "snr": 113.073,
+     "snr_std": 25.15,
+     "corr": 0.935
+    }
+   },
+   {
+    "name": "paQuasAr6a Cell3",
+    "raw": {
+     "snr": 12.586,
+     "snr_std": 11.5,
+     "corr": 0.91
+    },
+    "deepcad": {
+     "snr": 33.501,
+     "snr_std": 15.57,
+     "corr": 0.947
+    },
+    "ours": {
+     "snr": 81.944,
+     "snr_std": 15.76,
+     "corr": 0.949
+    }
+   },
+   {
+    "name": "paQuasAr6a Cell4",
+    "raw": {
+     "snr": 14.128,
+     "snr_std": 14.22,
+     "corr": 0.928
+    },
+    "deepcad": {
+     "snr": 27.262,
+     "snr_std": 19.66,
+     "corr": 0.953
+    },
+    "ours": {
+     "snr": 69.638,
+     "snr_std": 27.74,
+     "corr": 0.959
+    }
+   },
+   {
+    "name": "paQuasAr6a Cell5",
+    "raw": {
+     "snr": 9.051,
+     "snr_std": 8.75,
+     "corr": 0.846
+    },
+    "deepcad": {
+     "snr": 14.573,
+     "snr_std": 13.03,
+     "corr": 0.916
+    },
+    "ours": {
+     "snr": 52.115,
+     "snr_std": 25.5,
+     "corr": 0.94
+    }
+   },
+   {
+    "name": "paQuasAr6a Cell6",
+    "raw": {
+     "snr": 11.427,
+     "snr_std": 10.84,
+     "corr": 0.91
+    },
+    "deepcad": {
+     "snr": 15.988,
+     "snr_std": 13.82,
+     "corr": 0.94
+    },
+    "ours": {
+     "snr": 40.198,
+     "snr_std": 19.26,
+     "corr": 0.948
+    }
+   },
+   {
+    "name": "Voltron Cell1",
+    "raw": {
+     "snr": 10.431,
+     "snr_std": 2.39,
+     "corr": 0.134
+    },
+    "deepcad": {
+     "snr": 13.087,
+     "snr_std": 1.21,
+     "corr": 0.095
+    },
+    "ours": {
+     "snr": 53.434,
+     "snr_std": 2.26,
+     "corr": 0.125
+    }
+   },
+   {
+    "name": "Voltron Cell2",
+    "raw": {
+     "snr": 17.079,
+     "snr_std": 13.16,
+     "corr": 0.614
+    },
+    "deepcad": {
+     "snr": 22.811,
+     "snr_std": 12.28,
+     "corr": 0.686
+    },
+    "ours": {
+     "snr": 117.617,
+     "snr_std": 24.04,
+     "corr": 0.792
+    }
+   },
+   {
+    "name": "Voltron Cell3",
+    "raw": {
+     "snr": 19.774,
+     "snr_std": 5.3,
+     "corr": 0.303
+    },
+    "deepcad": {
+     "snr": 27.818,
+     "snr_std": 2.7,
+     "corr": 0.226
+    },
+    "ours": {
+     "snr": 223.522,
+     "snr_std": 5.08,
+     "corr": 0.28
+    }
+   },
+   {
+    "name": "Voltron part3",
+    "raw": {
+     "snr": 20.226,
+     "snr_std": 15.68,
+     "corr": 0.821
+    },
+    "deepcad": {
+     "snr": 18.804,
+     "snr_std": 13.01,
+     "corr": 0.757
+    },
+    "ours": {
+     "snr": 92.486,
+     "snr_std": 25.46,
+     "corr": 0.875
+    }
+   },
+   {
+    "name": "Janelia 454597",
+    "raw": {
+     "snr": 5.657,
+     "snr_std": 5.66,
+     "corr": 0.706
+    },
+    "deepcad": {
+     "snr": 1.732,
+     "snr_std": 1.71,
+     "corr": 0.404
+    },
+    "ours": {
+     "snr": 20.328,
+     "snr_std": 10.87,
+     "corr": 0.798
+    }
+   },
+   {
+    "name": "Janelia 456462",
+    "raw": {
+     "snr": 1.255,
+     "snr_std": 1.14,
+     "corr": 0.267
+    },
+    "deepcad": {
+     "snr": 1.244,
+     "snr_std": 1.22,
+     "corr": 0.294
+    },
+    "ours": {
+     "snr": 2.041,
+     "snr_std": 1.32,
+     "corr": 0.296
+    }
+   },
+   {
+    "name": "Janelia 462149",
+    "raw": {
+     "snr": 4.343,
+     "snr_std": 4.35,
+     "corr": 0.332
+    },
+    "deepcad": {
+     "snr": 2.939,
+     "snr_std": 2.89,
+     "corr": 0.342
+    },
+    "ours": {
+     "snr": 10.029,
+     "snr_std": 10.62,
+     "corr": 0.429
+    }
+   },
+   {
+    "name": "Janelia 463291",
+    "raw": {
+     "snr": 1.562,
+     "snr_std": 1.56,
+     "corr": 0.199
+    },
+    "deepcad": {
+     "snr": 2.474,
+     "snr_std": 2.52,
+     "corr": 0.426
+    },
+    "ours": {
+     "snr": 4.233,
+     "snr_std": 3.49,
+     "corr": 0.443
+    }
+   },
+   {
+    "name": "Janelia 466769",
+    "raw": {
+     "snr": 1.092,
+     "snr_std": 1.09,
+     "corr": 0.085
+    },
+    "deepcad": {
+     "snr": 0.801,
+     "snr_std": 0.85,
+     "corr": 0.067
+    },
+    "ours": {
+     "snr": 4.081,
+     "snr_std": 4.05,
+     "corr": 0.257
+    }
+   },
+   {
+    "name": "Janelia 466774",
+    "raw": {
+     "snr": 0.516,
+     "snr_std": 0.52,
+     "corr": 0.036
+    },
+    "deepcad": {
+     "snr": 1.033,
+     "snr_std": 1.05,
+     "corr": 0.129
+    },
+    "ours": {
+     "snr": 0.683,
+     "snr_std": 0.63,
+     "corr": 0.048
+    }
+   }
+  ],
+  "means": {
+   "raw": {
+    "snr": 10.975,
+    "snr_std": 8.744,
+    "corr": 0.553
+   },
+   "deepcad": {
+    "snr": 16.91,
+    "snr_std": 9.997,
+    "corr": 0.562
+   },
+   "ours": {
+    "snr": 62.166,
+    "snr_std": 16.328,
+    "corr": 0.625
+   }
+  },
+  "test": {
+   "snr": {
+    "wins": 15,
+    "n": 16,
+    "wilcoxon_p": 6.103515625e-05
+   },
+   "snr_std": {
+    "wins": 15,
+    "n": 16,
+    "wilcoxon_p": 0.000152587890625
+   },
+   "corr": {
+    "wins": 15,
+    "n": 16,
+    "wilcoxon_p": 0.001678466796875
+   },
+   "sub_r": {
+    "wins": 9,
+    "n": 16,
+    "wilcoxon_p": 0.433197021484375
+   }
+  }
+ },
+ "ablation": [
+  {
+   "id": "I",
+   "name": [
+    "Millisecond voltage",
+    "毫秒级电压"
+   ],
+   "charts": [
+    {
+     "id": "fast1k_half_network",
+     "title": [
+      "1 kHz cell, withheld frames",
+      "1 kHz 细胞，被抽掉的帧"
+     ],
+     "metric": [
+      "Correlation with the electrode",
+      "与电极的相关"
+     ],
+     "dec": 3,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 0.889,
+       "sd": 0.0025,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 0.6856,
+       "sd": 0.032,
+       "n": 3
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 0.7895,
+       "sd": 0.0013,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 0.3792,
+       "sd": 0.0004,
+       "n": 3
+      },
+      {
+       "k": "single",
+       "name": [
+        "one parity",
+        "单一奇偶"
+       ],
+       "mean": 0.9108,
+       "sd": 0.0033,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "fast1k_full_blind_stage",
+     "title": [
+      "1 kHz cell, all frames, frame-blind stage",
+      "1 kHz 细胞，全部帧，盲估计阶段"
+     ],
+     "metric": [
+      "Correlation with the electrode",
+      "与电极的相关"
+     ],
+     "dec": 3,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 0.8762,
+       "sd": 0.0156,
+       "n": 2
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 0.7016,
+       "sd": 0.008,
+       "n": 2
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 0.8094,
+       "sd": 0.008,
+       "n": 2
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 0.6046,
+       "sd": 0.0085,
+       "n": 2
+      },
+      {
+       "k": "single",
+       "name": [
+        "one parity",
+        "单一奇偶"
+       ],
+       "mean": 0.8789,
+       "sd": 0.004,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "table": [
+    {
+     "data": [
+      "1 kHz cell, withheld frames",
+      "1 kHz 细胞，被抽掉的帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "0.889 ± 0.003",
+     "ctrl": "0.686 ± 0.032",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, withheld frames",
+      "1 kHz 细胞，被抽掉的帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "0.889 ± 0.003",
+     "ctrl": "0.789 ± 0.001",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, withheld frames",
+      "1 kHz 细胞，被抽掉的帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "0.889 ± 0.003",
+     "ctrl": "0.379 ± 0.000",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, withheld frames",
+      "1 kHz 细胞，被抽掉的帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "one parity",
+      "单一奇偶"
+     ],
+     "full": "0.889 ± 0.003",
+     "ctrl": "0.911 ± 0.003",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, all frames",
+      "1 kHz 细胞，全部帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "0.876 ± 0.016",
+     "ctrl": "0.702 ± 0.008",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, all frames",
+      "1 kHz 细胞，全部帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "0.876 ± 0.016",
+     "ctrl": "0.809 ± 0.008",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, all frames",
+      "1 kHz 细胞，全部帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "0.876 ± 0.016",
+     "ctrl": "0.605 ± 0.009",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "1 kHz cell, all frames",
+      "1 kHz 细胞，全部帧"
+     ],
+     "metric": [
+      "correlation with the electrode",
+      "与电极的相关"
+     ],
+     "control": [
+      "one parity",
+      "单一奇偶"
+     ],
+     "full": "0.876 ± 0.016",
+     "ctrl": "0.879 ± 0.004",
+     "gain": null,
+     "win": null,
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "name": [
+    "Low-light calcium",
+    "弱光钙成像"
+   ],
+   "charts": [
+    {
+     "id": "zebrafish_ot",
+     "title": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 28.4253,
+       "sd": 0.0746,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 26.982,
+       "sd": 0.0586,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 28.466,
+       "sd": 0.1139,
+       "n": 3
+      },
+      {
+       "k": "single",
+       "name": [
+        "one parity",
+        "单一奇偶"
+       ],
+       "mean": 28.4687,
+       "sd": 0.013,
+       "n": 3
+      },
+      {
+       "k": "nomid",
+       "name": [
+        "no neighbours",
+        "不用相邻帧"
+       ],
+       "mean": 15.195,
+       "sd": 0.0026,
+       "n": 3
+      },
+      {
+       "k": "nopsi",
+       "name": [
+        "1-px hole",
+        "1 像素盲区"
+       ],
+       "mean": 15.1933,
+       "sd": 0.0015,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "srdtrans30",
+     "title": [
+      "NAOMi, 30 Hz",
+      "NAOMi，30 Hz"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 36.9595,
+       "sd": 0.0219,
+       "n": 2
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 34.5725,
+       "sd": 0.0346,
+       "n": 2
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 37.074,
+       "sd": 0.0071,
+       "n": 2
+      },
+      {
+       "k": "single",
+       "name": [
+        "one parity",
+        "单一奇偶"
+       ],
+       "mean": 36.572,
+       "sd": 0.0071,
+       "n": 2
+      },
+      {
+       "k": "nomid",
+       "name": [
+        "no neighbours",
+        "不用相邻帧"
+       ],
+       "mean": 27.0745,
+       "sd": 0.0573,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "table": [
+    {
+     "data": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "28.43 ± 0.07",
+     "ctrl": "26.98 ± 0.06",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "28.43 ± 0.07",
+     "ctrl": "28.47 ± 0.11",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "one parity",
+      "单一奇偶"
+     ],
+     "full": "28.43 ± 0.07",
+     "ctrl": "28.47 ± 0.01",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no neighbours",
+      "不用相邻帧"
+     ],
+     "full": "28.43 ± 0.07",
+     "ctrl": "15.20 ± 0.00",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "Zebrafish optic tectum",
+      "斑马鱼视顶盖"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "1-px hole",
+      "1 像素盲区"
+     ],
+     "full": "28.43 ± 0.07",
+     "ctrl": "15.19 ± 0.00",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "NAOMi, 30 Hz",
+      "NAOMi，30 Hz"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "36.96 ± 0.02",
+     "ctrl": "34.57 ± 0.03",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "NAOMi, 30 Hz",
+      "NAOMi，30 Hz"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "36.96 ± 0.02",
+     "ctrl": "37.07 ± 0.01",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "NAOMi, 30 Hz",
+      "NAOMi，30 Hz"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "one parity",
+      "单一奇偶"
+     ],
+     "full": "36.96 ± 0.02",
+     "ctrl": "36.57 ± 0.01",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "NAOMi, 30 Hz",
+      "NAOMi，30 Hz"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no neighbours",
+      "不用相邻帧"
+     ],
+     "full": "36.96 ± 0.02",
+     "ctrl": "27.07 ± 0.06",
+     "gain": null,
+     "win": null,
+     "p": null
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "name": [
+    "Fast motion",
+    "快速运动"
+   ],
+   "charts": [
+    {
+     "id": "motion16",
+     "title": [
+      "Neurons, 16 px per frame",
+      "神经元，每帧 16 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 33.2957,
+       "sd": 0.0647,
+       "n": 3
+      },
+      {
+       "k": "noalign",
+       "name": [
+        "no alignment",
+        "不做对齐"
+       ],
+       "mean": 31.611,
+       "sd": 0.0382,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 31.5357,
+       "sd": 0.1115,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 31.487,
+       "sd": 0.1403,
+       "n": 3
+      },
+      {
+       "k": "nomid",
+       "name": [
+        "no neighbours",
+        "不用相邻帧"
+       ],
+       "mean": 31.1033,
+       "sd": 0.2821,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "heart_half",
+     "title": [
+      "Beating heart, nuclei",
+      "跳动的心脏，细胞核区域"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 34.7025,
+       "sd": 0.0035,
+       "n": 2
+      },
+      {
+       "k": "noalign",
+       "name": [
+        "no alignment",
+        "不做对齐"
+       ],
+       "mean": 34.488,
+       "sd": 0.0099,
+       "n": 2
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 32.0485,
+       "sd": 0.0191,
+       "n": 2
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 31.999,
+       "sd": 0.017,
+       "n": 2
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 21.7815,
+       "sd": 0.2355,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "hydra_half",
+     "title": [
+      "Contracting Hydra",
+      "收缩中的水螅"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 24.3439,
+       "sd": 0.0031,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 24.2062,
+       "sd": 0.0076,
+       "n": 3
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 24.2067,
+       "sd": 0.0079,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 23.6968,
+       "sd": 0.0082,
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "table": [
+    {
+     "data": [
+      "Neurons, 4 px per frame",
+      "神经元，每帧 4 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no alignment",
+      "不做对齐"
+     ],
+     "full": "33.15 ± 0.02",
+     "ctrl": "30.65 ± 0.15",
+     "gain": 2.48,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 4 px per frame",
+      "神经元，每帧 4 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "33.15 ± 0.02",
+     "ctrl": "32.13 ± 0.06",
+     "gain": 0.96,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 4 px per frame",
+      "神经元，每帧 4 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "33.15 ± 0.02",
+     "ctrl": "29.96 ± 0.29",
+     "gain": 3.19,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 8 px per frame",
+      "神经元，每帧 8 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no alignment",
+      "不做对齐"
+     ],
+     "full": "34.69 ± 0.07",
+     "ctrl": "31.95 ± 0.09",
+     "gain": 2.75,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 8 px per frame",
+      "神经元，每帧 8 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "34.69 ± 0.07",
+     "ctrl": "33.29 ± 0.07",
+     "gain": 1.37,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 8 px per frame",
+      "神经元，每帧 8 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "34.69 ± 0.07",
+     "ctrl": "31.59 ± 0.13",
+     "gain": 3.11,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 12 px per frame",
+      "神经元，每帧 12 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no alignment",
+      "不做对齐"
+     ],
+     "full": "33.33 ± 0.07",
+     "ctrl": "30.85 ± 0.17",
+     "gain": 2.48,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 12 px per frame",
+      "神经元，每帧 12 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "33.33 ± 0.07",
+     "ctrl": "31.44 ± 0.04",
+     "gain": 1.89,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 12 px per frame",
+      "神经元，每帧 12 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "33.33 ± 0.07",
+     "ctrl": "30.59 ± 0.25",
+     "gain": 2.74,
+     "win": 100.0,
+     "p": 3.896559845095909e-18
+    },
+    {
+     "data": [
+      "Neurons, 16 px per frame",
+      "神经元，每帧 16 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no alignment",
+      "不做对齐"
+     ],
+     "full": "33.30 ± 0.06",
+     "ctrl": "31.61 ± 0.04",
+     "gain": 1.76,
+     "win": 94.0,
+     "p": 5.6400705686949925e-14
+    },
+    {
+     "data": [
+      "Neurons, 16 px per frame",
+      "神经元，每帧 16 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "33.30 ± 0.06",
+     "ctrl": "31.54 ± 0.11",
+     "gain": 1.82,
+     "win": 94.0,
+     "p": 3.841009775346632e-15
+    },
+    {
+     "data": [
+      "Neurons, 16 px per frame",
+      "神经元，每帧 16 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "33.30 ± 0.06",
+     "ctrl": "31.49 ± 0.14",
+     "gain": 1.88,
+     "win": 94.0,
+     "p": 3.9478812837561016e-15
+    },
+    {
+     "data": [
+      "Neurons, 16 px per frame",
+      "神经元，每帧 16 像素"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "no neighbours",
+      "不用相邻帧"
+     ],
+     "full": "33.30 ± 0.06",
+     "ctrl": "31.10 ± 0.28",
+     "gain": 2.28,
+     "win": 94.0,
+     "p": 1.1832715745334615e-17
+    },
+    {
+     "data": [
+      "Beating heart",
+      "跳动的心脏"
+     ],
+     "metric": [
+      "PSNR of the nuclei (dB)",
+      "细胞核区域 PSNR (dB)"
+     ],
+     "control": [
+      "no alignment",
+      "不做对齐"
+     ],
+     "full": "34.70 ± 0.00",
+     "ctrl": "34.49 ± 0.01",
+     "gain": 0.16,
+     "win": 75.6,
+     "p": 3.161724250779087e-39
+    },
+    {
+     "data": [
+      "Beating heart",
+      "跳动的心脏"
+     ],
+     "metric": [
+      "PSNR of the nuclei (dB)",
+      "细胞核区域 PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "34.70 ± 0.00",
+     "ctrl": "32.05 ± 0.02",
+     "gain": 1.91,
+     "win": 100.0,
+     "p": 1.3032145613754456e-123
+    },
+    {
+     "data": [
+      "Beating heart",
+      "跳动的心脏"
+     ],
+     "metric": [
+      "PSNR of the nuclei (dB)",
+      "细胞核区域 PSNR (dB)"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "34.70 ± 0.00",
+     "ctrl": "32.00 ± 0.02",
+     "gain": 1.97,
+     "win": 100.0,
+     "p": 1.3032145613754456e-123
+    },
+    {
+     "data": [
+      "Beating heart",
+      "跳动的心脏"
+     ],
+     "metric": [
+      "PSNR of the nuclei (dB)",
+      "细胞核区域 PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "34.70 ± 0.00",
+     "ctrl": "21.78 ± 0.24",
+     "gain": 10.4,
+     "win": 100.0,
+     "p": 1.3032145613754456e-123
+    },
+    {
+     "data": [
+      "Contracting Hydra",
+      "收缩中的水螅"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "24.34 ± 0.00",
+     "ctrl": "24.21 ± 0.01",
+     "gain": 0.13,
+     "win": 99.0,
+     "p": 2.4468517806846476e-82
+    },
+    {
+     "data": [
+      "Contracting Hydra",
+      "收缩中的水螅"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "24.34 ± 0.00",
+     "ctrl": "24.21 ± 0.01",
+     "gain": 0.14,
+     "win": 99.8,
+     "p": 1.853113026346977e-83
+    },
+    {
+     "data": [
+      "Contracting Hydra",
+      "收缩中的水螅"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "24.34 ± 0.00",
+     "ctrl": "23.70 ± 0.01",
+     "gain": 0.62,
+     "win": 100.0,
+     "p": 1.8419872873646416e-83
+    }
+   ]
+  },
+  {
+   "id": "IV",
+   "name": [
+    "Volumes and lineage",
+    "体积与谱系"
+   ],
+   "charts": [
+    {
+     "id": "tribolium_half",
+     "title": [
+      "Tribolium, withheld planes",
+      "赤拟谷盗，被抽掉的层"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 27.0183,
+       "sd": 0.0163,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 24.7365,
+       "sd": 0.0163,
+       "n": 3
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 24.778,
+       "sd": 0.0615,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 26.575,
+       "sd": 0.0368,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "hela_half",
+     "title": [
+      "HeLa nuclei, withheld frames",
+      "HeLa 细胞核，被抽掉的帧"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "dec": 2,
+     "rows": [
+      {
+       "k": "none",
+       "name": [
+        "Full midpoint",
+        "完整中点"
+       ],
+       "mean": 28.8171,
+       "sd": 0.0119,
+       "n": 3
+      },
+      {
+       "k": "causal",
+       "name": [
+        "past only",
+        "只用过去帧"
+       ],
+       "mean": 27.3776,
+       "sd": 0.0045,
+       "n": 3
+      },
+      {
+       "k": "anticausal",
+       "name": [
+        "future only",
+        "只用未来帧"
+       ],
+       "mean": 27.3367,
+       "sd": 0.0027,
+       "n": 3
+      },
+      {
+       "k": "wide",
+       "name": [
+        "unaligned box mean",
+        "未对齐的平均"
+       ],
+       "mean": 25.6826,
+       "sd": 0.02,
+       "n": 3
+      }
+     ]
+    }
+   ],
+   "table": [
+    {
+     "data": [
+      "Tribolium planes",
+      "赤拟谷盗切层"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "27.02 ± 0.02",
+     "ctrl": "24.74 ± 0.02",
+     "gain": 2.31,
+     "win": 100.0,
+     "p": 2.3283064365386963e-10
+    },
+    {
+     "data": [
+      "Tribolium planes",
+      "赤拟谷盗切层"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "27.02 ± 0.02",
+     "ctrl": "24.78 ± 0.06",
+     "gain": 2.27,
+     "win": 100.0,
+     "p": 2.3283064365386963e-10
+    },
+    {
+     "data": [
+      "Tribolium planes",
+      "赤拟谷盗切层"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "27.02 ± 0.02",
+     "ctrl": "26.57 ± 0.04",
+     "gain": 0.46,
+     "win": 100.0,
+     "p": 2.3283064365386963e-10
+    },
+    {
+     "data": [
+      "HeLa nuclei",
+      "HeLa 细胞核"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "28.82 ± 0.01",
+     "ctrl": "27.38 ± 0.00",
+     "gain": 1.58,
+     "win": 95.6,
+     "p": 2.8421709430404007e-13
+    },
+    {
+     "data": [
+      "HeLa nuclei",
+      "HeLa 细胞核"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "28.82 ± 0.01",
+     "ctrl": "27.34 ± 0.00",
+     "gain": 1.56,
+     "win": 100.0,
+     "p": 5.684341886080802e-14
+    },
+    {
+     "data": [
+      "HeLa nuclei",
+      "HeLa 细胞核"
+     ],
+     "metric": [
+      "PSNR (dB)",
+      "PSNR (dB)"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "28.82 ± 0.01",
+     "ctrl": "25.68 ± 0.02",
+     "gain": 3.32,
+     "win": 100.0,
+     "p": 5.684341886080802e-14
+    },
+    {
+     "data": [
+      "C. elegans volumes",
+      "线虫体积"
+     ],
+     "metric": [
+      "detection F1, nuclear-scale detector",
+      "检测 F1，核尺度检测器"
+     ],
+     "control": [
+      "past only",
+      "只用过去帧"
+     ],
+     "full": "0.908 ± 0.000",
+     "ctrl": "0.825 ± 0.008",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "C. elegans volumes",
+      "线虫体积"
+     ],
+     "metric": [
+      "detection F1, nuclear-scale detector",
+      "检测 F1，核尺度检测器"
+     ],
+     "control": [
+      "future only",
+      "只用未来帧"
+     ],
+     "full": "0.908 ± 0.000",
+     "ctrl": "0.827 ± 0.000",
+     "gain": null,
+     "win": null,
+     "p": null
+    },
+    {
+     "data": [
+      "C. elegans volumes",
+      "线虫体积"
+     ],
+     "metric": [
+      "detection F1, nuclear-scale detector",
+      "检测 F1，核尺度检测器"
+     ],
+     "control": [
+      "unaligned box mean",
+      "未对齐的平均"
+     ],
+     "full": "0.908 ± 0.000",
+     "ctrl": "0.875 ± 0.001",
+     "gain": null,
+     "win": null,
+     "p": null
+    }
+   ]
+  }
+ ],
+ "tests": [
+  {
+   "data": [
+    "Neurons, 4 px per frame",
+    "神经元，每帧 4 像素"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 0.96,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 4 px per frame",
+    "神经元，每帧 4 像素"
+   ],
+   "control": [
+    "no alignment",
+    "不做对齐"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 2.48,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 4 px per frame",
+    "神经元，每帧 4 像素"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 3.19,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 8 px per frame",
+    "神经元，每帧 8 像素"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 1.37,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 8 px per frame",
+    "神经元，每帧 8 像素"
+   ],
+   "control": [
+    "no alignment",
+    "不做对齐"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 2.75,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 8 px per frame",
+    "神经元，每帧 8 像素"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 3.11,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 12 px per frame",
+    "神经元，每帧 12 像素"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 1.89,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 12 px per frame",
+    "神经元，每帧 12 像素"
+   ],
+   "control": [
+    "no alignment",
+    "不做对齐"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 2.48,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 12 px per frame",
+    "神经元，每帧 12 像素"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 2.74,
+   "win": 100.0,
+   "p": 3.896559845095909e-18
+  },
+  {
+   "data": [
+    "Neurons, 16 px per frame",
+    "神经元，每帧 16 像素"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 1.82,
+   "win": 94.0,
+   "p": 3.841009775346632e-15
+  },
+  {
+   "data": [
+    "Neurons, 16 px per frame",
+    "神经元，每帧 16 像素"
+   ],
+   "control": [
+    "no alignment",
+    "不做对齐"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 1.76,
+   "win": 94.0,
+   "p": 5.6400705686949925e-14
+  },
+  {
+   "data": [
+    "Neurons, 16 px per frame",
+    "神经元，每帧 16 像素"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 1.88,
+   "win": 94.0,
+   "p": 3.9478812837561016e-15
+  },
+  {
+   "data": [
+    "Neurons, 16 px per frame",
+    "神经元，每帧 16 像素"
+   ],
+   "control": [
+    "no neighbours",
+    "不用相邻帧"
+   ],
+   "seeds": 3,
+   "frames": 100,
+   "gain": 2.28,
+   "win": 94.0,
+   "p": 1.1832715745334615e-17
+  },
+  {
+   "data": [
+    "Beating heart",
+    "跳动的心脏"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 2,
+   "frames": 745,
+   "gain": 1.91,
+   "win": 100.0,
+   "p": 1.3032145613754456e-123
+  },
+  {
+   "data": [
+    "Beating heart",
+    "跳动的心脏"
+   ],
+   "control": [
+    "future only",
+    "只用未来帧"
+   ],
+   "seeds": 2,
+   "frames": 745,
+   "gain": 1.97,
+   "win": 100.0,
+   "p": 1.3032145613754456e-123
+  },
+  {
+   "data": [
+    "Beating heart",
+    "跳动的心脏"
+   ],
+   "control": [
+    "no alignment",
+    "不做对齐"
+   ],
+   "seeds": 2,
+   "frames": 745,
+   "gain": 0.16,
+   "win": 75.6,
+   "p": 3.161724250779087e-39
+  },
+  {
+   "data": [
+    "Beating heart",
+    "跳动的心脏"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 2,
+   "frames": 745,
+   "gain": 10.4,
+   "win": 100.0,
+   "p": 1.3032145613754456e-123
+  },
+  {
+   "data": [
+    "Contracting Hydra",
+    "收缩中的水螅"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 499,
+   "gain": 0.13,
+   "win": 99.0,
+   "p": 2.4468517806846476e-82
+  },
+  {
+   "data": [
+    "Contracting Hydra",
+    "收缩中的水螅"
+   ],
+   "control": [
+    "future only",
+    "只用未来帧"
+   ],
+   "seeds": 3,
+   "frames": 499,
+   "gain": 0.14,
+   "win": 99.8,
+   "p": 1.853113026346977e-83
+  },
+  {
+   "data": [
+    "Contracting Hydra",
+    "收缩中的水螅"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 499,
+   "gain": 0.62,
+   "win": 100.0,
+   "p": 1.8419872873646416e-83
+  },
+  {
+   "data": [
+    "Tribolium planes",
+    "赤拟谷盗切层"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 33,
+   "gain": 2.31,
+   "win": 100.0,
+   "p": 2.3283064365386963e-10
+  },
+  {
+   "data": [
+    "Tribolium planes",
+    "赤拟谷盗切层"
+   ],
+   "control": [
+    "future only",
+    "只用未来帧"
+   ],
+   "seeds": 3,
+   "frames": 33,
+   "gain": 2.27,
+   "win": 100.0,
+   "p": 2.3283064365386963e-10
+  },
+  {
+   "data": [
+    "Tribolium planes",
+    "赤拟谷盗切层"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 33,
+   "gain": 0.46,
+   "win": 100.0,
+   "p": 2.3283064365386963e-10
+  },
+  {
+   "data": [
+    "HeLa nuclei",
+    "HeLa 细胞核"
+   ],
+   "control": [
+    "past only",
+    "只用过去帧"
+   ],
+   "seeds": 3,
+   "frames": 45,
+   "gain": 1.58,
+   "win": 95.6,
+   "p": 2.8421709430404007e-13
+  },
+  {
+   "data": [
+    "HeLa nuclei",
+    "HeLa 细胞核"
+   ],
+   "control": [
+    "future only",
+    "只用未来帧"
+   ],
+   "seeds": 3,
+   "frames": 45,
+   "gain": 1.56,
+   "win": 100.0,
+   "p": 5.684341886080802e-14
+  },
+  {
+   "data": [
+    "HeLa nuclei",
+    "HeLa 细胞核"
+   ],
+   "control": [
+    "unaligned box mean",
+    "未对齐的平均"
+   ],
+   "seeds": 3,
+   "frames": 45,
+   "gain": 3.32,
+   "win": 100.0,
+   "p": 5.684341886080802e-14
+  }
+ ]
+}
