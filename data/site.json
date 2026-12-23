@@ -1,5 +1,5 @@
 {
- "version": "20261223ve02f386385",
+ "version": "20261223vb6ab33117b",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -13,6 +13,8 @@
  },
  "speed": {
   "x": [
+   0,
+   2,
    4,
    8,
    12,
@@ -20,48 +22,64 @@
   ],
   "y": {
    "raw": [
+    20.99,
+    21.64,
     20.41,
     21.96,
     21.16,
     21.6
    ],
    "support": [
+    32.09,
+    28.98,
     26.48,
     28.13,
     26.89,
     27.53
    ],
    "srdtrans": [
+    31.74,
+    29.08,
     26.65,
     26.85,
     26.75,
     27.08
    ],
    "fast": [
+    32.13,
+    29.56,
     27.22,
     28.39,
     27.8,
     28.51
    ],
    "deepinterp": [
+    30.79,
+    29.08,
     26.38,
     26.71,
     24.58,
     24.04
    ],
    "deepcad": [
+    31.41,
+    29.6,
     26.73,
     26.34,
     23.87,
     24.13
    ],
    "deepsemi": [
+    30.85,
+    29.81,
     27.53,
     28.64,
     27.78,
     28.29
    ],
    "ours": [
+    37.54,
+    35.21,
     33.25,
     34.87,
     33.34,
@@ -69,8 +87,8 @@
    ]
   },
   "note": [
-   "Every method was trained on the moving clip it is scored on.",
-   "每种方法都在被评分的那段运动录像上训练。"
+   "Every method was trained on the clip it is scored on. MidSpot leads the best baseline by 5.3 to 6.2 dB. On four further clips at 16 pixels per frame, with other paths and other noise, one MidSpot model leads by 4.7 to 5.4 dB.",
+   "每种方法都在被评分的录像上训练。MidSpot 比最好的基线高 5.3 到 6.2 dB。在另外四段每帧 16 像素、路径与噪声都不同的录像上，单个 MidSpot 模型高出 4.7 到 5.4 dB。"
   ]
  },
  "cohort": {
