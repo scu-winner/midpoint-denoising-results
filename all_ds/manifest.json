@@ -5,13 +5,13 @@
    "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
   ],
   "tuned": 1,
-  "gain": 6.207,
+  "gain": 5.289,
   "id": "motion_v16",
   "cat": "time",
   "en": "Neurons moving 16 px per frame",
   "zh": "每帧移动 16 像素的神经元",
-  "desc_en": "Two-photon neurons that jump 16 pixels between frames. Every method was trained on this moving clip itself. Averaging over time smears the cells; the aligned midpoint keeps each ring.",
-  "desc_zh": "双光子神经元每帧跳动 16 像素。所有方法都直接在这段运动录像上训练。沿时间平均会抹掉细胞，对齐后的中点则保留每一个环状胞体。",
+  "desc_en": "Two-photon neurons that jump 16 pixels per frame on average and up to 32. Every method was trained on this moving clip itself. Averaging over time smears the cells; the aligned midpoint keeps them.",
+  "desc_zh": "双光子神经元平均每帧跳动 16 像素，最多 32 像素。所有方法都直接在这段运动录像上训练。沿时间平均会抹掉细胞，对齐后的中点则能保留它们。",
   "cols": [
    [
     "PSNR (dB)",
@@ -27,56 +27,72 @@
     "raw",
     "Raw",
     [
-     "22.54",
-     "0.459"
+     "21.60",
+     "0.435"
+    ]
+   ],
+   [
+    "support",
+    "SUPPORT",
+    [
+     "27.53",
+     "0.718"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "27.33",
-     "0.704"
+     "27.08",
+     "0.719"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.64",
-     "0.740"
+     "28.51",
+     "0.758"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "28.16",
-     "0.725"
+     "24.04",
+     "0.704"
+    ]
+   ],
+   [
+    "deepcad",
+    "DeepCAD-RT",
+    [
+     "24.13",
+     "0.721"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "28.57",
-     "0.743"
+     "28.29",
+     "0.704"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "34.84",
-     "0.898"
+     "33.80",
+     "0.889"
     ]
    ],
    [
     "oursd",
     "MidSpot v4, released defaults",
     [
-     "34.60",
-     "0.893"
+     "33.65",
+     "0.886"
     ]
    ]
   ],
@@ -85,8 +101,8 @@
    1
   ],
   "note": [
-   "Simulated motion on NAOMi two-photon data with a noise-free reference. In this model version the search for the displacement stopped at 40 pixels, so the neighbours of the largest jumps (11 of 158 frame pairs in the companion clip) were misaligned and those frames are blurred. A corrected model is in training.",
-   "在 NAOMi 双光子数据上模拟的运动，有无噪参考。此版模型的位移搜索只到 40 像素，跳动最大的帧（配套录像 158 对中的 11 对）对齐有误，因而模糊。修正后的模型正在训练。"
+   "Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
+   "在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
   ],
   "trace": null,
   "status": "v4",
@@ -94,9 +110,11 @@
   "show": true,
   "panels": [
    "raw",
+   "support",
    "srdtrans",
    "fast",
    "deepinterp",
+   "deepcad",
    "deepsemi",
    "ours",
    "gt"
