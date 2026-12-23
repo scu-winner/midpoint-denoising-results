@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223v8163fa9fd6', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223ve6e40d5cf2', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -150,7 +150,13 @@ const FIG_NEW = {
     ['a', ['Zebrafish optic tectum in vivo, two-photon calcium imaging. Top, the same single frame of every method and the mean of 420 high-dose frames. Bottom, 13.3 seconds along the cyan line.', '在体斑马鱼视顶盖，双光子钙成像。上排为各方法的同一单帧，以及 420 帧高剂量图像的平均。下排为沿青色线的 13.3 秒。']],
     ['b', ['Tribolium embryo, 48 light-sheet planes, as matched 3D views and as XY and XZ sections. The picture of DeepInterp comes from a run with 26.83 dB, because the movie of its best run (27.19 dB) was not kept.', '赤拟谷盗胚胎，48 层光片，以相同视角的 3D 图和 XY、XZ 截面显示。DeepInterp 的图像来自 26.83 dB 的一次运行，因为其最好一次（27.19 dB）的录像没有保存。']],
     ['c', ['One action potential at 971 Hz, the same frame for every method. Right, the mean of 32 spikes with the electrode. The pictures of DeepSeMi and DeepInterp are repeat runs; DeepSeMi did not repeat its best score.', '971 Hz 下的单个动作电位，所有方法为同一帧。右侧为 32 个尖峰的平均与电极记录。DeepSeMi 与 DeepInterp 的图像来自重复训练；DeepSeMi 未能重现其最好得分。']],
-    ['d', ['Best stored score of every method, and the gain of MidSpot over the strongest one. Spike SNR is measured against the standard deviation of the baseline.', '每种方法已存结果中的最好得分，以及 MidSpot 相对其中最强者的提升。尖峰信噪比以基线的标准差计。']]]}};
+    ['d', ['Best stored score of every method, and the gain of MidSpot over the strongest one. Spike SNR is measured against the standard deviation of the baseline.', '每种方法已存结果中的最好得分，以及 MidSpot 相对其中最强者的提升。尖峰信噪比以基线的标准差计。']]]},
+  3: {file: 'Fig3_v44', panels: [
+    ['a', ['One action potential recorded with BeRST1: measured above, rebuilt below. The underlined times were withheld from every method.', 'BeRST1 记录的单个动作电位：上为实测，下为重建。带下划线的时刻对所有方法都被抽掉。']],
+    ['b', ['One withheld frame, and a line through the cell over time, with the same linear interpolation for every method. On the withheld frames the correlation with the electrode is 0.636 for MidSpot and 0.632 for DeepSeMi: no clear difference in timing.', '被抽掉的一帧，以及穿过细胞的一条线随时间的变化；所有方法使用相同的线性插值。仅在被抽掉的帧上，与电极的相关为 MidSpot 0.636、DeepSeMi 0.632：时间上没有明显差别。']],
+    ['c', ['Single spikes with three voltage indicators from different laboratories.', '来自不同实验室的三种电压探针所记录的单个尖峰。']],
+    ['d', ['Sixteen cells: gain of MidSpot over each baseline, mean and 95 % interval across cells. The strongest baseline is marked in red. The panel was drawn before the official SRDTrans runs on nine of these cells were added. With them SRDTrans is the strongest baseline on correlation, and the gain there is +0.047 [+0.011, +0.090] instead of +0.056; the gain in SNR is unchanged.', '16 个细胞：MidSpot 相对每个基线的提升，细胞间的平均值与 95% 区间。最强的基线以红色标出。该分图绘制于加入 SRDTrans 官方代码在其中 9 个细胞上的运行之前。加入之后，SRDTrans 成为相关性上最强的基线，提升为 +0.047 [+0.011, +0.090]，而非 +0.056；信噪比的提升不变。']],
+    ['e', ['What the neighbouring frames contribute, before and after the voltage readout. After the readout the differences are small.', '相邻帧的贡献，电压读出之前与之后。读出之后差别很小。']]]}};
 for (const n in FIG_NEW) if (FIG_NEW[n].panels) FIGS[n - 1][1] = FIG_NEW[n].panels;
 { const L = FIGS.map(([t], i) => ({src: `paper_figs/${(FIG_NEW[i + 1] || {}).file || 'Fig' + (i + 1)}.png${V}`, title: [`Figure ${i + 1}. ${t[0]}`, `图 ${i + 1}　${t[1]}`]})); let k = 0;
   const N = Object.keys(FIG_NEW), en = N.length > 1 ? N.slice(0, -1).join(', ') + ' and ' + N.at(-1) : N[0]; if (N.length) $('#fig-sub').replaceChildren(bi([`Figure${N.length > 1 ? 's' : ''} ${en} show${N.length > 1 ? '' : 's'} the current model, MidSpot v4. The other figures are the manuscript version with the previous release; the tables on this page give the current results.`, `图 ${N.join('、')} 为当前模型 MidSpot v4 的结果。其余各图为投稿版，数值来自上一版模型；本页表格给出最新结果。`]));
