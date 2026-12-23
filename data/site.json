@@ -1,5 +1,5 @@
 {
- "version": "20261223va0cb236820",
+ "version": "20261223vd9a4f5e3f0",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5197,7 +5197,7 @@
  },
  "audit": {
   "runs": 253,
-  "sets": 26,
+  "sets": 25,
   "rows": [
    {
     "name": [
@@ -5324,7 +5324,45 @@
     "gain": 0.12
    }
   ],
-  "factor": 4
+  "factor": 4,
+  "official": [
+   {
+    "name": [
+     "Tribolium embryo, 48 light-sheet planes",
+     "赤拟谷盗胚胎，48 层光片"
+    ],
+    "own": 20.88,
+    "official": 20.44,
+    "diff": 0.44
+   },
+   {
+    "name": [
+     "Migrating neutrophils, 10 Hz",
+     "迁移中的中性粒细胞，10 Hz"
+    ],
+    "own": 19.93,
+    "official": 19.76,
+    "diff": 0.17
+   },
+   {
+    "name": [
+     "Contracting Hydra, half frame rate",
+     "收缩中的水螅，半帧率"
+    ],
+    "own": 24.07,
+    "official": 24.27,
+    "diff": -0.2
+   },
+   {
+    "name": [
+     "NAOMi calcium imaging, 30 Hz",
+     "NAOMi 钙成像，30 Hz"
+    ],
+    "own": 31.09,
+    "official": 36.06,
+    "diff": -4.97
+   }
+  ]
  },
  "overlap": {
   "cell": "Q6a_Cell4",
