@@ -2309,7 +2309,7 @@
     "raw",
     "Raw",
     [
-     "0.417",
+     "0.416",
      "0.510",
      "19.53",
      "0.503"
@@ -2329,7 +2329,7 @@
     "srdtrans",
     "SRDTrans",
     [
-     "0.311",
+     "0.310",
      "0.615",
      "21.17",
      "0.617"
@@ -2339,7 +2339,7 @@
     "fast",
     "FAST",
     [
-     "0.234",
+     "0.235",
      "0.298",
      "18.34",
      "0.339"
@@ -2379,7 +2379,7 @@
     "ours",
     "MidSpot v4",
     [
-     "0.439",
+     "0.440",
      "0.879",
      "24.80",
      "0.822"
@@ -2393,8 +2393,8 @@
    1
   ],
   "note": [
-   "The first column trains on the 19 even frames and scores against the 19 odd frames; its raw row is the drift-corrected average. Correction of 23 December: the two halves share no image, but the path of the drift that brings all frames into register, one smooth curve per axis, was estimated from all 38 frames. The halves are therefore not fully independent, for any method, because all use the same path. A repeat with the drift measured in the even frames only is running and will be listed whatever it shows. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
-   "第一列用 19 个偶数帧训练，并与 19 个奇数帧比较；该列的原始数据一行为漂移校正后的平均。12 月 23 日更正：两半之间没有共享图像，但把所有帧对齐的漂移轨迹（每个轴一条平滑曲线）由全部 38 帧估计得出，因此两半并非完全独立；所有方法使用同一轨迹，都受此影响。仅用偶数帧测量漂移的重复实验正在进行，结果无论如何都会列出。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
+   "The first column trains on the 19 even frames and scores against the 19 odd frames; its raw row is the drift-corrected average. Correction of 23 December: the path of the drift, one smooth curve per axis that brings all frames into register, used to be estimated from all 38 frames, so the two halves were not independent. It is now measured in the even frames only, which moves it by 0.12 pixels on average, and the three MidSpot models were trained again; the odd frames serve for scoring only. MidSpot 0.439 → 0.440, DeepCAD-RT 0.419 → 0.419. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
+   "第一列用 19 个偶数帧训练，并与 19 个奇数帧比较；该列的原始数据一行为漂移校正后的平均。12 月 23 日更正：漂移轨迹（每个轴一条平滑曲线，用于对齐所有帧）此前由全部 38 帧估计，因此两半并不独立。现在只用偶数帧测量该轨迹（平均移动 0.12 像素），并重新训练了三个 MidSpot 模型；奇数帧只用于评分。MidSpot 0.439 → 0.440，DeepCAD-RT 0.419 → 0.419。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
   ],
   "trace": null,
   "status": "v4",
