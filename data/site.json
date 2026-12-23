@@ -1,5 +1,5 @@
 {
- "version": "20261223v8420dc30ee",
+ "version": "20261223vbff632dbec",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4872,7 +4872,11 @@
     "脑部 MRI，第二位受试者"
    ],
    "psnr": {
-    "raw": 30.428,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 32.294,
     "best": "DeepSeMi",
     "best_value": 30.58,
     "ours": 32.605,
@@ -4885,7 +4889,11 @@
     "s": "better"
    },
    "ssim": {
-    "raw": 0.922,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 0.941,
     "best": "DeepSeMi",
     "best_value": 0.924,
     "ours": 0.945,
@@ -4904,7 +4912,11 @@
     "脑部 MRI，第三位受试者"
    ],
    "psnr": {
-    "raw": 30.009,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 32.436,
     "best": "DeepSeMi",
     "best_value": 30.224,
     "ours": 32.862,
@@ -4917,7 +4929,11 @@
     "s": "better"
    },
    "ssim": {
-    "raw": 0.921,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 0.945,
     "best": "DeepSeMi",
     "best_value": 0.924,
     "ours": 0.948,
@@ -4936,7 +4952,11 @@
     "脑部 MRI，第四位受试者"
    ],
    "psnr": {
-    "raw": 30.12,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 32.343,
     "best": "DeepSeMi",
     "best_value": 30.299,
     "ours": 32.561,
@@ -4949,7 +4969,11 @@
     "s": "better"
    },
    "ssim": {
-    "raw": 0.912,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 0.936,
     "best": "DeepSeMi",
     "best_value": 0.914,
     "ours": 0.938,
@@ -4968,7 +4992,11 @@
     "第二个 CT 体积"
    ],
    "psnr": {
-    "raw": 41.504,
+    "raw_who": [
+     "cubic",
+     "三次插值"
+    ],
+    "raw": 44.161,
     "best": "DeepSeMi",
     "best_value": 39.065,
     "ours": 42.466,
@@ -4981,7 +5009,11 @@
     "s": "better"
    },
    "ssim": {
-    "raw": 0.974,
+    "raw_who": [
+     "cubic",
+     "三次插值"
+    ],
+    "raw": 0.983,
     "best": "DeepSeMi",
     "best_value": 0.94,
     "ours": 0.968,
@@ -5000,7 +5032,11 @@
     "FIB-SEM，另一区域"
    ],
    "psnr": {
-    "raw": 23.132,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 23.428,
     "best": "DeepCAD-RT",
     "best_value": 23.388,
     "ours": 23.794,
@@ -5013,7 +5049,11 @@
     "s": "better"
    },
    "ssim": {
-    "raw": 0.682,
+    "raw_who": [
+     "optical flow",
+     "光流"
+    ],
+    "raw": 0.691,
     "best": "DeepSeMi",
     "best_value": 0.683,
     "ours": 0.698,
@@ -5032,6 +5072,10 @@
     "夜间录像，ISO 12800"
    ],
    "psnr": {
+    "raw_who": [
+     "recorded frame",
+     "原始帧"
+    ],
     "raw": 29.099,
     "best": "DeepSeMi",
     "best_value": 38.847,
@@ -5045,6 +5089,10 @@
     "s": "better"
    },
    "ssim": {
+    "raw_who": [
+     "recorded frame",
+     "原始帧"
+    ],
     "raw": 0.696,
     "best": "DeepSeMi",
     "best_value": 0.965,
@@ -5602,6 +5650,20 @@
     "method": "SRDTrans",
     "old": "35.58",
     "new": "36.24"
+   },
+   {
+    "panel": "e",
+    "study": "fibsem_3d",
+    "method": "raw",
+    "old": "22.77",
+    "new": "23.10"
+   },
+   {
+    "panel": "e",
+    "study": "mri_3d",
+    "method": "raw",
+    "old": "29.12",
+    "new": "30.98"
    }
   ]
  },

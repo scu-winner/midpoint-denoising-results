@@ -1325,6 +1325,15 @@
     ]
    ],
    [
+    "flow",
+    "Raw, optical flow",
+    [
+     "37.41",
+     "33.09",
+     "0.908"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -1403,8 +1412,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values.",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.09 dB in systole (DeepSeMi, the best baseline there, 32.67 dB).",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.09 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。"
   ],
   "trace": null,
   "status": "v4",
@@ -1469,6 +1478,15 @@
      "22.95",
      "0.3431",
      "0.838"
+    ]
+   ],
+   [
+    "flow",
+    "Raw, optical flow",
+    [
+     "23.38",
+     "0.3447",
+     "0.855"
     ]
    ],
    [
@@ -2016,6 +2034,15 @@
      "15.98",
      "0.038",
      "0.028"
+    ]
+   ],
+   [
+    "flow",
+    "Raw, optical flow",
+    [
+     "15.98",
+     "0.038",
+     "0.041"
     ]
    ],
    [
@@ -2843,6 +2870,14 @@
     ]
    ],
    [
+    "flow",
+    "Raw, optical flow",
+    [
+     "36.66",
+     "0.959"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -2912,8 +2947,8 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.).",
-   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。"
+   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.). Plain interpolation, which needs no training, reaches 36.80 dB. That is more than every baseline (DeepSeMi 36.49 dB) and 0.54 dB below MidSpot.",
+   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。直接插值无需任何训练，即可达到 36.80 dB，高于全部基线（DeepSeMi 36.49 dB），比 MidSpot 低 0.54 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -2968,6 +3003,14 @@
     [
      "29.12",
      "0.915"
+    ]
+   ],
+   [
+    "flow",
+    "Raw, optical flow",
+    [
+     "30.98",
+     "0.937"
     ]
    ],
    [
@@ -3040,8 +3083,8 @@
    1
   ],
   "note": [
-   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.).",
-   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。"
+   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 30.98 dB. That is more than every baseline (DeepSeMi 29.10 dB) and 0.37 dB below MidSpot.",
+   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 30.98 dB，高于全部基线（DeepSeMi 29.10 dB），比 MidSpot 低 0.37 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -3096,6 +3139,14 @@
     [
      "22.77",
      "0.709"
+    ]
+   ],
+   [
+    "flow",
+    "Raw, optical flow",
+    [
+     "23.10",
+     "0.716"
     ]
    ],
    [
@@ -3168,8 +3219,8 @@
    1
   ],
   "note": [
-   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.).",
-   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。"
+   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 23.10 dB. That is more than every baseline (DeepSeMi 22.99 dB) and 0.29 dB below MidSpot.",
+   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 23.10 dB，高于全部基线（DeepSeMi 22.99 dB），比 MidSpot 低 0.29 dB。"
   ],
   "trace": null,
   "status": "v4",
