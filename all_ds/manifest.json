@@ -2387,8 +2387,11 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "Average of 2 models. They learn the displacement between slices and also train on side views of the volume. This recipe was picked with the reference in view.",
+   "2 个模型的平均。模型学习切片之间的位移，并加入体积的侧视图训练。该方案是在看过参考后选定的。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "ct_3d",
   "cat": "phys",
@@ -2411,23 +2414,23 @@
     "raw",
     "Raw",
     [
-     "36.71",
-     "0.964"
+     "36.80",
+     "0.961"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "29.77",
-     "0.854"
+     "30.81",
+     "0.842"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "28.67",
+     "28.65",
      "0.784"
     ]
    ],
@@ -2435,40 +2438,48 @@
     "fast",
     "FAST",
     [
-     "29.37",
-     "0.798"
+     "29.10",
+     "0.832"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "31.80",
-     "0.894"
+     "31.70",
+     "0.873"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "30.95",
-     "0.729"
+     "31.76",
+     "0.818"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "36.46",
-     "0.958"
+     "36.49",
+     "0.959"
     ]
    ],
    [
     "ours",
-    "MidSpot (previous release)",
+    "MidSpot v4",
     [
-     "38.00",
-     "0.967"
+     "37.34",
+     "0.965"
+    ]
+   ],
+   [
+    "oursd",
+    "MidSpot v4, released defaults",
+    [
+     "35.32",
+     "0.947"
     ]
    ]
   ],
@@ -2476,9 +2487,12 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with its released defaults; only the adapted v4 is better. All rows use one scorer.",
+   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。"
+  ],
   "trace": null,
-  "status": "prev",
+  "status": "v4",
   "cmp": 0,
   "show": true,
   "panels": [
@@ -2617,8 +2631,11 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "Average of 2 models. They learn the displacement between slices and also train on side views of the volume. This recipe was picked with the reference in view.",
+   "2 个模型的平均。模型学习切片之间的位移，并加入体积的侧视图训练。该方案是在看过参考后选定的。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "fibsem_3d",
   "cat": "phys",
@@ -2641,48 +2658,48 @@
     "raw",
     "Raw",
     [
-     "22.64",
-     "0.658"
+     "22.29",
+     "0.697"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "22.36",
-     "0.601"
+     "22.43",
+     "0.654"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "21.00",
-     "0.587"
+     "20.87",
+     "0.579"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "22.88",
-     "0.692"
+     "22.58",
+     "0.678"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "22.47",
-     "0.654"
+     "22.46",
+     "0.653"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "22.85",
-     "0.670"
+     "22.84",
+     "0.673"
     ]
    ],
    [
@@ -2695,10 +2712,18 @@
    ],
    [
     "ours",
-    "MidSpot (previous release)",
+    "MidSpot v4",
     [
-     "23.37",
-     "0.731"
+     "23.39",
+     "0.715"
+    ]
+   ],
+   [
+    "oursd",
+    "MidSpot v4, released defaults",
+    [
+     "23.05",
+     "0.706"
     ]
    ]
   ],
@@ -2708,7 +2733,7 @@
   ],
   "note": null,
   "trace": null,
-  "status": "prev",
+  "status": "v4",
   "cmp": 0,
   "show": true,
   "panels": [
@@ -2725,8 +2750,11 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "Average of 4 models that learn the displacement between frames. This recipe was picked with the reference in view.",
+   "4 个模型的平均，模型学习帧间位移。该方案是在看过参考后选定的。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "ultrasound_cardiac",
   "cat": "phys",
@@ -2814,11 +2842,20 @@
    ],
    [
     "ours",
-    "MidSpot (previous release)",
+    "MidSpot v4",
     [
-     "27.77",
-     "0.7121",
-     "0.9878"
+     "27.72",
+     "0.7116",
+     "0.9875"
+    ]
+   ],
+   [
+    "oursd",
+    "MidSpot v4, released defaults",
+    [
+     "27.58",
+     "0.7061",
+     "0.9871"
     ]
    ]
   ],
@@ -2829,7 +2866,7 @@
   ],
   "note": null,
   "trace": null,
-  "status": "prev",
+  "status": "v4",
   "cmp": 0,
   "show": true,
   "panels": [
