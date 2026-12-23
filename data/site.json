@@ -1,5 +1,5 @@
 {
- "version": "20261223vcd671de984",
+ "version": "20261223v084556d619",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -2147,8 +2147,8 @@
     "每帧移动 16 像素的神经元，五段录像"
    ],
    "sub": [
-    "Unit: clip. The published clip with three seeds, four further clips with one. Intervals: t distribution over clips; an exact test over five clips cannot go below p = 0.06.",
-    "以录像片段为单位：已发表片段用三个随机种子，另外四段各用一个。区间由片段间的 t 分布得出；五个片段的精确检验最低只能到 p = 0.06。"
+    "Unit: clip. 4 of the 9 rows use three seeds in every clip, averaged first: displacement correction; both sides instead of the past only; both sides instead of the past only, equal channels, no long-range context; long-range context. The other rows use three seeds in the published clip and one in the four further clips. Intervals: t distribution over clips; an exact test over five clips cannot go below p = 0.06.",
+    "以录像片段为单位。9 行中有 4 行在每段录像上都用三个随机种子并先取平均：位移校正；两侧而非仅过去；两侧而非仅过去，通道数相同、无长程上下文；长程上下文。其余各行在已发表片段用三个种子，另外四段各用一个。区间由片段间的 t 分布得出；五个片段的精确检验最低只能到 p = 0.06。"
    ],
    "cols": [
     [
@@ -2177,40 +2177,40 @@
      "cells": [
       {
        "s": "better",
-       "d": 2.06,
+       "d": 2.16,
        "ci": [
-        1.94,
-        2.19
+        1.96,
+        2.35
        ],
        "dec": 2,
        "u": "5/5"
       },
       {
        "s": "better",
-       "d": 0.025,
+       "d": 0.027,
        "ci": [
-        0.017,
-        0.033
+        0.019,
+        0.035
        ],
        "dec": 3,
        "u": "5/5"
       },
       {
        "s": "better",
-       "d": 0.004,
+       "d": 0.005,
        "ci": [
         0.001,
-        0.007
+        0.009
        ],
        "dec": 3,
        "u": "5/5"
       },
       {
        "s": "better",
-       "d": 0.074,
+       "d": 0.079,
        "ci": [
-        0.062,
-        0.087
+        0.065,
+        0.092
        ],
        "dec": 3,
        "u": "5/5"
@@ -2321,10 +2321,10 @@
      "cells": [
       {
        "s": "better",
-       "d": 2.04,
+       "d": 2.07,
        "ci": [
-        1.7,
-        2.38
+        1.86,
+        2.27
        ],
        "dec": 2,
        "u": "5/5"
@@ -2333,18 +2333,18 @@
        "s": "better",
        "d": 0.026,
        "ci": [
-        0.018,
-        0.034
+        0.019,
+        0.032
        ],
        "dec": 3,
        "u": "5/5"
       },
       {
        "s": "equal",
-       "d": 0.002,
+       "d": 0.001,
        "ci": [
         -0.003,
-        0.006
+        0.005
        ],
        "dec": 3,
        "u": "3/5"
@@ -2353,8 +2353,8 @@
        "s": "better",
        "d": 0.075,
        "ci": [
-        0.059,
-        0.091
+        0.064,
+        0.086
        ],
        "dec": 3,
        "u": "5/5"
@@ -2417,39 +2417,39 @@
      "cells": [
       {
        "s": "better",
-       "d": 2.11,
+       "d": 2.15,
        "ci": [
-        1.91,
-        2.3
+        1.95,
+        2.35
        ],
        "dec": 2,
        "u": "5/5"
       },
       {
        "s": "better",
-       "d": 0.026,
+       "d": 0.027,
        "ci": [
-        0.021,
-        0.032
+        0.022,
+        0.031
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.002,
+       "ci": [
+        -0.0,
+        0.004
        ],
        "dec": 3,
        "u": "5/5"
       },
       {
        "s": "better",
-       "d": 0.003,
+       "d": 0.078,
        "ci": [
-        0.001,
-        0.005
-       ],
-       "dec": 3,
-       "u": "5/5"
-      },
-      {
-       "s": "better",
-       "d": 0.077,
-       "ci": [
-        0.068,
+        0.07,
         0.086
        ],
        "dec": 3,
@@ -2513,10 +2513,10 @@
      "cells": [
       {
        "s": "equal",
-       "d": -0.04,
+       "d": -0.06,
        "ci": [
-        -0.13,
-        0.04
+        -0.15,
+        0.03
        ],
        "dec": 2,
        "u": "1/5"
@@ -2525,7 +2525,7 @@
        "s": "equal",
        "d": -0.0,
        "ci": [
-        -0.002,
+        -0.001,
         0.001
        ],
        "dec": 3,
@@ -2535,7 +2535,7 @@
        "s": "equal",
        "d": -0.0,
        "ci": [
-        -0.002,
+        -0.001,
         0.001
        ],
        "dec": 3,
@@ -2543,9 +2543,9 @@
       },
       {
        "s": "equal",
-       "d": -0.001,
+       "d": -0.002,
        "ci": [
-        -0.004,
+        -0.005,
         0.002
        ],
        "dec": 3,

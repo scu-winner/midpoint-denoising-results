@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223vcd671de984', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223v084556d619', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -148,7 +148,7 @@ plateSwitch('#si-list', '#si-btn', '#si-img', '#si-cap', SI, f => `si_figs/${f}.
 const FIG_NEW = {
   2: {file: 'Fig2_v44', panels: [
     ['a', ['Zebrafish optic tectum in vivo, two-photon calcium imaging. Top, the same single frame of every method and the mean of 420 high-dose frames. Bottom, 13.3 seconds along the cyan line.', '在体斑马鱼视顶盖，双光子钙成像。上排为各方法的同一单帧，以及 420 帧高剂量图像的平均。下排为沿青色线的 13.3 秒。']],
-    ['b', ['Tribolium embryo, 48 light-sheet planes, as matched 3D views and as XY and XZ sections. The picture of DeepInterp comes from a run with 26.83 dB, because the movie of its best run (27.19 dB) was not kept.', '赤拟谷盗胚胎，48 层光片，以相同视角的 3D 图和 XY、XZ 截面显示。DeepInterp 的图像来自 26.83 dB 的一次运行，因为其最好一次（27.19 dB）的录像没有保存。']],
+    ['b', ['Tribolium embryo, 48 light-sheet planes, as matched 3D views and as XY and XZ sections. The picture of DeepInterp comes from a run with 27.12 dB, because the movie of its best run (27.19 dB) was not kept.', '赤拟谷盗胚胎，48 层光片，以相同视角的 3D 图和 XY、XZ 截面显示。DeepInterp 的图像来自 27.12 dB 的一次运行，因为其最好一次（27.19 dB）的录像没有保存。']],
     ['c', ['One action potential at 971 Hz, the same frame for every method. Right, the mean of 32 spikes with the electrode. The pictures of DeepSeMi and DeepInterp are repeat runs; DeepSeMi did not repeat its best score.', '971 Hz 下的单个动作电位，所有方法为同一帧。右侧为 32 个尖峰的平均与电极记录。DeepSeMi 与 DeepInterp 的图像来自重复训练；DeepSeMi 未能重现其最好得分。']],
     ['d', ['Best stored score of every method, and the gain of MidSpot over the strongest one. Spike SNR is measured against the standard deviation of the baseline.', '每种方法已存结果中的最好得分，以及 MidSpot 相对其中最强者的提升。尖峰信噪比以基线的标准差计。']]]},
   3: {file: 'Fig3_v44', panels: [
