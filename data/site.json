@@ -1,5 +1,5 @@
 {
- "version": "20261223v8055f2b55a",
+ "version": "20261223v6badf1e2b6",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4398,6 +4398,470 @@
       }
      ]
     }
+   ]
+  },
+  {
+   "id": "mri",
+   "title": [
+    "Brain MRI, four subjects, withheld slices",
+    "脑部 MRI，四位受试者，被抽掉的切片"
+   ],
+   "sub": [
+    "Unit: subject. Past and future stand for the two sides of a slice. Every rule was trained once per subject with the same steps and seed; the rule with the plain average never corrects a displacement. Intervals: t distribution over the subjects; with four subjects an exact test cannot go below p = 0.13. The step without long-range context is slightly better in all four; it was fixed before and is not changed because of this test.",
+    "以受试者为单位。“过去”与“未来”指切片的两侧。每种规则在每位受试者上以相同的步数和种子各训练一次；直接平均的规则从不校正位移。区间由受试者间的 t 分布得出；四位受试者的精确检验最低只能到 p = 0.13。不使用长程上下文在四位受试者上都略好；该设置事先已固定，不因此次检验而改动。"
+   ],
+   "cols": [
+    [
+     "PSNR (dB)",
+     "PSNR (dB)"
+    ],
+    [
+     "SSIM",
+     "SSIM"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Both sides instead of the past only",
+      "两侧而非仅过去"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.83,
+       "ci": [
+        2.58,
+        3.08
+       ],
+       "dec": 2,
+       "u": "4/4"
+      },
+      {
+       "s": "better",
+       "d": 0.031,
+       "ci": [
+        0.026,
+        0.036
+       ],
+       "dec": 3,
+       "u": "4/4"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the future only",
+      "两侧而非仅未来"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.68,
+       "ci": [
+        1.87,
+        3.49
+       ],
+       "dec": 2,
+       "u": "4/4"
+      },
+      {
+       "s": "better",
+       "d": 0.028,
+       "ci": [
+        0.023,
+        0.034
+       ],
+       "dec": 3,
+       "u": "4/4"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Single frames instead of their plain average",
+      "逐帧输入而非直接平均"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": 0.09,
+       "ci": [
+        -0.3,
+        0.49
+       ],
+       "dec": 2,
+       "u": "3/4"
+      },
+      {
+       "s": "better",
+       "d": 0.003,
+       "ci": [
+        0.001,
+        0.005
+       ],
+       "dec": 3,
+       "u": "4/4"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Displacement correction",
+      "位移校正"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": 0.39,
+       "ci": [
+        -0.33,
+        1.11
+       ],
+       "dec": 2,
+       "u": "4/4"
+      },
+      {
+       "s": "better",
+       "d": 0.006,
+       "ci": [
+        0.0,
+        0.011
+       ],
+       "dec": 3,
+       "u": "4/4"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, equal channels, no long-range context",
+      "两侧而非仅过去，通道数相同、无长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.86,
+       "ci": [
+        2.76,
+        2.95
+       ],
+       "dec": 2,
+       "u": "4/4"
+      },
+      {
+       "s": "better",
+       "d": 0.032,
+       "ci": [
+        0.024,
+        0.04
+       ],
+       "dec": 3,
+       "u": "4/4"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Long-range context",
+      "长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": -0.12,
+       "ci": [
+        -0.26,
+        0.03
+       ],
+       "dec": 2,
+       "u": "0/4"
+      },
+      {
+       "s": "worse",
+       "d": -0.002,
+       "ci": [
+        -0.003,
+        -0.001
+       ],
+       "dec": 3,
+       "u": "0/4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "single",
+   "title": [
+    "Six single recordings, difference in PSNR (dB)",
+    "六段单独的录像，PSNR 差值 (dB)"
+   ],
+   "cols": [
+    [
+     "ATP sensor",
+     "ATP 探针"
+    ],
+    [
+     "Dendritic spines",
+     "树突棘"
+    ],
+    [
+     "Hydra",
+     "水螅"
+    ],
+    [
+     "JWST, same frames",
+     "JWST，相同帧"
+    ],
+    [
+     "Night video, ISO 25600",
+     "夜间视频，ISO 25600"
+    ],
+    [
+     "Night video, ISO 12800",
+     "夜间视频，ISO 12800"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Both sides instead of the past only",
+      "两侧而非仅过去"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": 4.3,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 1.21,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.13,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 5.85,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": -0.26,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 2.15,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the future only",
+      "两侧而非仅未来"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": 4.3,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 1.25,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.13,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 5.73,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": -0.19,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 1.96,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, equal channels, no long-range context",
+      "两侧而非仅过去，通道数相同、无长程上下文"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": 0.06,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.37,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "name": [
+      "Single frames instead of their plain average",
+      "逐帧输入而非直接平均"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": -0.08,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.14,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.01,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": -1.02,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.02,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 0.06,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      }
+     ]
+    },
+    {
+     "name": [
+      "Calibrated blind region instead of a single pixel",
+      "标定的盲区而非单个像素"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": 15.5,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 8.87,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      null,
+      {
+       "s": null,
+       "d": 14.79,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      null,
+      null
+     ]
+    },
+    {
+     "name": [
+      "Distant frames as well, not only the 16 nearest",
+      "同时使用远处的帧，而非仅最近的 16 帧"
+     ],
+     "cells": [
+      {
+       "s": null,
+       "d": 4.24,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      {
+       "s": null,
+       "d": 1.36,
+       "ci": null,
+       "dec": 2,
+       "u": ""
+      },
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ],
+   "sub": [
+    "One recording each, so there is no interval and no general claim. Mean of two seeds for ATP and spines, one seed for the others. A one-sided rule also loses the average over the whole recording. Where the scene hardly changes, this average explains the gain: on ATP two sides are worth almost nothing once both rules have the same channels, and on JWST the plain average is better than single frames. On the night video at ISO 25600 the past alone was slightly better than both sides, at ISO 12800 both sides were clearly better.",
+    "每种只有一段录像，因此不给区间，也不作普遍性结论。ATP 与树突棘为两个种子的平均，其余为一个种子。只用一侧的规则同时失去了整段录像的平均。在几乎不变的场景中，提升主要来自这一平均：对 ATP，当两种规则通道数相同时，使用两侧几乎没有额外收益；对 JWST，直接平均优于逐帧输入。夜间视频在 ISO 25600 下仅用过去帧略好于两侧，在 ISO 12800 下两侧明显更好。"
    ]
   }
  ],
