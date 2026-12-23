@@ -1,5 +1,5 @@
 {
- "version": "20261223vbff632dbec",
+ "version": "20261223v806cfb4e18",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5643,29 +5643,7 @@
   ]
  },
  "figdiff": {
-  "5": [
-   {
-    "panel": "d",
-    "study": "jwst_wasp39",
-    "method": "SRDTrans",
-    "old": "35.58",
-    "new": "36.24"
-   },
-   {
-    "panel": "e",
-    "study": "fibsem_3d",
-    "method": "raw",
-    "old": "22.77",
-    "new": "23.10"
-   },
-   {
-    "panel": "e",
-    "study": "mri_3d",
-    "method": "raw",
-    "old": "29.12",
-    "new": "30.98"
-   }
-  ]
+  "5": []
  },
  "heart200": {
   "v": "06e5a3c5",
