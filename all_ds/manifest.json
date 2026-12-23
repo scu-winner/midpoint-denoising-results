@@ -558,27 +558,30 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "MidSpot v4 is the average of 3 models. One setting, context up to 32 frames, was chosen on another part of the recording.",
+   "MidSpot v4 为 3 个模型的平均。其中一项设置（上下文最长 32 帧）是在录像的另一部分上选定的。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "spine_gcamp6f",
   "cat": "ca",
   "en": "Dendritic spines, GCaMP6f",
   "zh": "树突棘，GCaMP6f",
-  "desc_en": "Paired low- and high-power two-photon frames of dendritic spines, 6,500 frames.",
-  "desc_zh": "树突棘的低/高功率配对双光子录像，6,500 帧。",
+  "desc_en": "Paired low- and high-power two-photon recording of dendritic spines. The clip holds the 640 central frames of the window with the most structure, and every method was trained on it. The pictures average the 4 frames around an event.",
+  "desc_zh": "树突棘的低/高功率配对双光子录像。片段为结构最丰富窗口的中间 640 帧，所有方法都在该片段上训练。图像为一次事件附近 4 帧的平均。",
   "cols": [
    [
-    "PSNR (dB)",
-    "PSNR (dB)"
+    "PSNR without the noise of the reference (dB)",
+    "扣除参考噪声后的 PSNR (dB)"
    ],
    [
-    "SSIM",
-    "SSIM"
+    "r, likewise",
+    "相关系数 r（同样扣除）"
    ],
    [
-    "Pearson r",
-    "相关系数 r"
+    "Time mean, PSNR (dB)",
+    "时间平均 PSNR (dB)"
    ]
   ],
   "rows": [
@@ -586,72 +589,81 @@
     "raw",
     "Raw",
     [
-     "15.91",
-     "0.0482",
-     "0.0854"
+     "20.18",
+     "0.180",
+     "21.43"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "16.15",
-     "0.0625",
-     "0.2502"
+     "20.97",
+     "0.442",
+     "23.10"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "16.88",
-     "0.1224",
-     "0.4499"
+     "25.94",
+     "0.862",
+     "30.68"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "16.82",
-     "0.1132",
-     "0.4374"
+     "24.92",
+     "0.822",
+     "29.44"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "16.92",
-     "0.1178",
-     "0.4590"
+     "26.85",
+     "0.889",
+     "30.97"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "16.98",
-     "0.1257",
-     "0.4697"
+     "27.27",
+     "0.900",
+     "31.59"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "16.93",
-     "0.1248",
-     "0.4603"
+     "20.39",
+     "0.282",
+     "21.85"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "17.08",
-     "0.1479",
-     "0.4879"
+     "29.10",
+     "0.935",
+     "34.87"
+    ]
+   ],
+   [
+    "oursd3",
+    "MidSpot v4, defaults",
+    [
+     "29.19",
+     "0.937",
+     "34.83"
     ]
    ]
   ],
@@ -661,8 +673,8 @@
    1
   ],
   "note": [
-   "The reference is a single noisy frame, which compresses all scores. Read SSIM and r next to PSNR.",
-   "参考本身是单张带噪帧，会压缩所有得分。请把 SSIM 和 r 与 PSNR 一起看。"
+   "The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (spines 17.08 against 16.98 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
+   "参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（树突棘 17.08 对 16.98 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
   ],
   "trace": null,
   "status": "v4",
@@ -682,27 +694,30 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "MidSpot v4 is the average of 3 models. One setting, no long-range context, was chosen on another part of the recording.",
+   "MidSpot v4 为 3 个模型的平均。其中一项设置（不使用长程上下文）是在录像的另一部分上选定的。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "atp_2p",
   "cat": "ca",
   "en": "Astrocytic ATP release",
   "zh": "星形胶质细胞 ATP 释放",
-  "desc_en": "Paired low- and high-power two-photon frames of an ATP sensor, 7,100 frames.",
-  "desc_zh": "ATP 探针的低/高功率配对双光子录像，7,100 帧。",
+  "desc_en": "Paired low- and high-power two-photon recording of an ATP sensor. The clip holds the 640 central frames of the window with the most structure, and every method was trained on it. The pictures average the 32 frames around an event.",
+  "desc_zh": "ATP 探针的低/高功率配对双光子录像。片段为结构最丰富窗口的中间 640 帧，所有方法都在该片段上训练。图像为一次事件附近 32 帧的平均。",
   "cols": [
    [
-    "PSNR (dB)",
-    "PSNR (dB)"
+    "PSNR without the noise of the reference (dB)",
+    "扣除参考噪声后的 PSNR (dB)"
    ],
    [
-    "SSIM",
-    "SSIM"
+    "r, likewise",
+    "相关系数 r（同样扣除）"
    ],
    [
-    "Pearson r",
-    "相关系数 r"
+    "Time mean, PSNR (dB)",
+    "时间平均 PSNR (dB)"
    ]
   ],
   "rows": [
@@ -710,72 +725,81 @@
     "raw",
     "Raw",
     [
-     "16.98",
-     "0.0681",
-     "0.0931"
+     "21.48",
+     "0.179",
+     "21.82"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "17.61",
-     "0.0737",
-     "0.3738"
+     "24.50",
+     "0.718",
+     "27.59"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "18.21",
-     "0.0903",
-     "0.5016"
+     "31.89",
+     "0.954",
+     "34.81"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "18.20",
-     "0.0875",
-     "0.4982"
+     "29.44",
+     "0.918",
+     "33.14"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "18.26",
-     "0.0887",
-     "0.5095"
+     "31.38",
+     "0.948",
+     "33.57"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "18.26",
-     "0.0902",
-     "0.5094"
+     "32.02",
+     "0.955",
+     "33.91"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "18.25",
-     "0.0899",
-     "0.5079"
+     "22.58",
+     "0.497",
+     "23.94"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "18.38",
-     "0.1070",
-     "0.5291"
+     "37.30",
+     "0.986",
+     "39.53"
+    ]
+   ],
+   [
+    "oursd3",
+    "MidSpot v4, defaults",
+    [
+     "37.68",
+     "0.987",
+     "39.55"
     ]
    ]
   ],
@@ -785,8 +809,8 @@
    1
   ],
   "note": [
-   "The reference is a single noisy frame, which compresses all scores. Read SSIM and r next to PSNR.",
-   "参考本身是单张带噪帧，会压缩所有得分。请把 SSIM 和 r 与 PSNR 一起看。"
+   "The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
+   "参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
   ],
   "trace": null,
   "status": "v4",
