@@ -1331,7 +1331,10 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "Means over five planes. Figure 4 shows one of them, plane 30, with its own values.",
+   "五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
