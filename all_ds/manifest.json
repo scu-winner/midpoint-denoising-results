@@ -2784,23 +2784,23 @@
     "support",
     "SUPPORT",
     [
-     "35.87",
-     "0.941"
+     "37.06",
+     "0.951"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "30.65",
-     "0.871"
+     "34.85",
+     "0.927"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "34.23",
+     "34.78",
      "0.920"
     ]
    ],
@@ -2808,24 +2808,24 @@
     "deepinterp",
     "DeepInterp",
     [
-     "30.83",
-     "0.904"
+     "33.04",
+     "0.919"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "27.77",
-     "0.887"
+     "27.94",
+     "0.892"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "37.43",
-     "0.951"
+     "37.47",
+     "0.959"
     ]
    ],
    [
@@ -2850,8 +2850,8 @@
    1
   ],
   "note": [
-   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. The row “Raw, simple filter” is the best of 42 combinations of a running mean (1 to 33 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans, DeepInterp and DeepCAD-RT.",
-   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。“原始数据，简单滤波”一行是 42 种组合中最好的一种（1 至 33 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans、DeepInterp、DeepCAD-RT。"
+   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with sixteen times the usual training, which scores higher here. The row “Raw, simple filter” is the best of 42 combinations of a running mean (1 to 33 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above DeepInterp and DeepCAD-RT.",
+   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。“原始数据，简单滤波”一行是 42 种组合中最好的一种（1 至 33 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 DeepInterp、DeepCAD-RT。"
   ],
   "trace": null,
   "status": "v4",

@@ -73,7 +73,7 @@ article,#inputBlock{min-width:0}
 .finding #win{font-size:17px;line-height:1.55;font-weight:550;margin-bottom:9px}
 .more,.protocol{border-top:1px solid var(--hair);padding:32px 0 36px}
 .more p{margin-top:10px}
-#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin-top:18px}
+#grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin-top:18px}
 #grid button{display:block;min-width:0;font-size:13px;text-align:center}
 #grid button>span{display:block;margin:3px 0 6px;min-height:19px;white-space:nowrap}
 #grid canvas{border-radius:4px}

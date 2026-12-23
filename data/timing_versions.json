@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23 21:54 UTC",
+ "made": "2026-12-23 22:12 UTC",
  "events": 20261223,
  "events_sha256": "2b7944522020c9060b246929911bf52077b5cc7e3494c4fdf036cf03b43fecbc",
  "evaluator_sha256": {
@@ -1625,13 +1625,21 @@
    "methods": {
     "deepcad": [
      {
+      "file": "runs/b_x16_crvd/deepcad.npy",
+      "sha256": "a9bd00d3511ff045a6995c7fc589ae9b2c6c0c2cb09ddcb185324d6c39d03f1a",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 15:49"
+     }
+    ],
+    "deepcad_r1": [
+     {
       "file": "runs/b_crvd/deepcad.npy",
       "sha256": "d5055355a03774dc56768c6fe2bddaeeabdf2c233fee611aa497d704133f5bbb",
       "bytes": 73400448,
       "time_utc": "2026-12-23 07:32"
      }
     ],
-    "deepcad_r1": [
+    "deepcad_r2": [
      {
       "file": "runs/b_x4_crvd/deepcad.npy",
       "sha256": "62c7d0c6042b4065455f20d4c5b933813d178e2dac35b18390ba873e9c547c8d",
@@ -1641,10 +1649,10 @@
     ],
     "support": [
      {
-      "file": "runs/b_x4_crvd/support.npy",
-      "sha256": "b0580563137583959c76dd8d03e4ad97fed0a9a180f2b3fd47f98b6f78ce1ca4",
+      "file": "runs/b_x16_crvd/support.npy",
+      "sha256": "2250fe46b8d8aa674f6678266b957e95c68b849bc9c138fca3e91736d98419b1",
       "bytes": 73400448,
-      "time_utc": "2026-12-23 13:40"
+      "time_utc": "2026-12-23 15:56"
      }
     ],
     "support_r1": [
@@ -1655,12 +1663,20 @@
       "time_utc": "2026-12-23 07:32"
      }
     ],
+    "support_r2": [
+     {
+      "file": "runs/b_x4_crvd/support.npy",
+      "sha256": "b0580563137583959c76dd8d03e4ad97fed0a9a180f2b3fd47f98b6f78ce1ca4",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 13:40"
+     }
+    ],
     "srdtrans": [
      {
-      "file": "runs/b_x4_crvd/srdtrans.npy",
-      "sha256": "1492cbe7bf6fac36ae76657d63e69e78959782cc42c5119b40e06842f3283466",
+      "file": "runs/b_x16_crvd/srdtrans.npy",
+      "sha256": "ec8a7384cc1d1739946a8716d2d44b149f524d7454d12e85bfd2acbf816e278d",
       "bytes": 73400448,
-      "time_utc": "2026-12-23 14:29"
+      "time_utc": "2026-12-23 18:28"
      }
     ],
     "srdtrans_r1": [
@@ -1671,12 +1687,20 @@
       "time_utc": "2026-12-23 07:32"
      }
     ],
+    "srdtrans_r2": [
+     {
+      "file": "runs/b_x4_crvd/srdtrans.npy",
+      "sha256": "1492cbe7bf6fac36ae76657d63e69e78959782cc42c5119b40e06842f3283466",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 14:29"
+     }
+    ],
     "fast": [
      {
-      "file": "runs/b_x4_crvd/fast.npy",
-      "sha256": "8e7ad5187aa78fe161bc893591739a8a1049a67a1389c4af6cf316ef5f7eabb6",
+      "file": "runs/b_x16_crvd/fast.npy",
+      "sha256": "3972682cfaf16c4d0bc90b869e52ad1febdead7b8344c2408be7856390cb7cc4",
       "bytes": 73400448,
-      "time_utc": "2026-12-23 14:16"
+      "time_utc": "2026-12-23 19:49"
      }
     ],
     "fast_r1": [
@@ -1687,12 +1711,20 @@
       "time_utc": "2026-12-23 07:32"
      }
     ],
+    "fast_r2": [
+     {
+      "file": "runs/b_x4_crvd/fast.npy",
+      "sha256": "8e7ad5187aa78fe161bc893591739a8a1049a67a1389c4af6cf316ef5f7eabb6",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 14:16"
+     }
+    ],
     "deepinterp": [
      {
-      "file": "runs/b_x4_crvd/deepinterp.npy",
-      "sha256": "15eec6d64da07fd4addb9847c4cbba4a9f567c02085e451c68210e3facbcc0f3",
+      "file": "runs/b_x16_crvd/deepinterp.npy",
+      "sha256": "95f7a6874624355108a145a435106c94519694a6607177a661adff4c9530e8e8",
       "bytes": 73400448,
-      "time_utc": "2026-12-23 14:38"
+      "time_utc": "2026-12-23 22:07"
      }
     ],
     "deepinterp_r1": [
@@ -1703,12 +1735,20 @@
       "time_utc": "2026-12-23 07:32"
      }
     ],
+    "deepinterp_r2": [
+     {
+      "file": "runs/b_x4_crvd/deepinterp.npy",
+      "sha256": "15eec6d64da07fd4addb9847c4cbba4a9f567c02085e451c68210e3facbcc0f3",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 14:38"
+     }
+    ],
     "deepsemi": [
      {
-      "file": "runs/b_x4_crvd/deepsemi.npy",
-      "sha256": "358aaad33fd8823a28c424c8e1e3bcee1f762fd4cb6f75f4d97f5cd5c210fa94",
+      "file": "runs/b_x16_crvd/deepsemi.npy",
+      "sha256": "950315848de02f4ca1e8ccdb418438e563260465cceb93c1b7a3888aea7b0308",
       "bytes": 73400448,
-      "time_utc": "2026-12-23 14:46"
+      "time_utc": "2026-12-23 18:38"
      }
     ],
     "deepsemi_r1": [
@@ -1717,6 +1757,14 @@
       "sha256": "74055104903f7a97c7daee04be7d1f14e914c42c53f4812057ecb7adcb66ef2d",
       "bytes": 73400448,
       "time_utc": "2026-12-23 07:32"
+     }
+    ],
+    "deepsemi_r2": [
+     {
+      "file": "runs/b_x4_crvd/deepsemi.npy",
+      "sha256": "358aaad33fd8823a28c424c8e1e3bcee1f762fd4cb6f75f4d97f5cd5c210fa94",
+      "bytes": 73400448,
+      "time_utc": "2026-12-23 14:46"
      }
     ],
     "ours": [

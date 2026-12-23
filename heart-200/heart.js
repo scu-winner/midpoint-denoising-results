@@ -1,7 +1,7 @@
 /* One sensor series. Every displayed image is drawn by integer index into a lossless display sheet. */
 const by=id=>document.getElementById(id),root=document.documentElement;
 const zh=()=>root.lang==='zh',say=(en,cn)=>zh()?cn:en;
-const names={raw_linear:['Linear','线性插值'],raw_dis:['Raw + flow','光流插值'],raw:['Cubic','三次插值'],support:['SUPPORT'],deepsemi:['DeepSeMi'],deepinterp:['DeepInterp'],fast:['FAST'],srdtrans:['SRDTrans'],deepcad:['DeepCAD-RT'],ours:['MidSpot'],gt:['Measured','实测中间帧']};
+const names={raw_linear:['Linear','线性插值'],raw_dis:['Raw + flow','光流插值'],raw_filtered:['Flow + blur','光流加平滑'],raw:['Cubic','三次插值'],support:['SUPPORT'],deepsemi:['DeepSeMi'],deepinterp:['DeepInterp'],fast:['FAST'],srdtrans:['SRDTrans'],deepcad:['DeepCAD-RT'],ours:['MidSpot'],gt:['Measured','实测中间帧']};
 const name=m=>names[m][zh()?1:0]||names[m][0];
 const mark=(el,value)=>el.setAttribute('aria-label',value);
 const route=new URL(location.href);
@@ -186,7 +186,7 @@ function spectrum(){
  by('sec').options[1].textContent=say('29 · adjacent','29 · 相邻面');
  by('support').options[0].textContent=say('All 149','全部 149 帧');
  by('support').options[1].textContent=say('Inner 117','中间 117 帧');
- mark(by('spectralTable'),say('Frequency errors of ten methods','十种方法的频带相对误差'));
+ mark(by('spectralTable'),say('Frequency errors of eleven methods','十一种方法的频带相对误差'));
  const body=by('bandRows');body.replaceChildren();
  for(const key of d.order.slice(0,-1)){
   const row=make('tr');row.dataset.key=key;
@@ -219,7 +219,7 @@ async function main(){
  const resp=await fetch(link);
  if(!resp.ok)throw Error('No measurements');
  d=await resp.json();
- if(d.n!==149||d.t0!==29||d.order.length!==11||d.lut.length!==256||!d.assets.overview)throw Error('Incomplete data');
+ if(d.n!==149||d.t0!==29||d.order.length!==12||d.lut.length!==256||!d.assets.overview)throw Error('Incomplete data');
  const params=refs(),f=Number(params.get('frame'));
  if(Number.isInteger(f)&&f%2===1&&f<=297)t=(f-1)/2;
  if(params.get('view')==='original')win='original';

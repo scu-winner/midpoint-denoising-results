@@ -6,7 +6,7 @@
 <title>MidSpot · 200 Hz cardiac imaging</title>
 <meta name="description" content="Compare intermediate estimates with 149 withheld images from a 200 Hz light-sheet recording of a zebrafish heart.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="heart.css?v=af8c54100ebe55">
+<link rel="stylesheet" href="heart.css?v=5637618bf5e6f2">
 <script>
 const state=new URLSearchParams(location.search);
 document.documentElement.lang=state.get('lang')==='zh'?'zh':'en';
@@ -127,13 +127,13 @@ document.documentElement.dataset.theme=state.get('theme')==='dark'?'dark':'light
     </div>
     <div>
      <b lang="en">Shared timing and controls</b><b lang="zh">统一的时间点与对照组</b>
-     <p lang="en">Each section shows a vertical line averaged over five columns. Its marker follows the selected time. The menu contains six trained methods, linear and cubic interpolation, and flow between adjacent inputs. Each method uses the better full-sequence PSNR from its original and fourfold training schedules. Each of the six benefited from the longer schedule.</p>
-     <p lang="zh">时空切片在中心纵线两侧共取五列平均，标记随时间移动。对照包含六种学习方法、线性和三次插值，以及相邻帧的光流插值。每种方法按整段全视野 PSNR 在原训练量与四倍训练量中选定一次。六种学习方法增加训练量后均有所改善。</p>
+     <p lang="en">Each section shows a vertical line averaged over five columns. Its marker follows the selected time. The menu contains six trained methods, linear and cubic interpolation, and flow between adjacent inputs, with and without a 0.7-pixel Gaussian blur. The blur was selected using the measured target images across five planes. Each method uses the better full-sequence PSNR from its original and fourfold training schedules. Each of the six benefited from the longer schedule.</p>
+     <p lang="zh">时空切片在中心纵线两侧共取五列平均，标记随时间移动。对照包含六种学习方法、线性和三次插值，以及光流插值和加平滑的光流插值。高斯平滑的标准差为 0.7 像素，使用五个切面的实测目标图像选取。每种方法按整段全视野 PSNR 在原训练量与四倍训练量中选定一次。六种学习方法增加训练量后均有所改善。</p>
     </div>
    </div>
    <div class="links"><a href="measurements.csv" download><span lang="en">Frame measurements · CSV</span><span lang="zh">逐帧测量值 · CSV</span> ↓</a><a href="../paper_figs/Fig4_v44.pdf"><span lang="en">Figure 4 · PDF</span><span lang="zh">图 4 · PDF</span> ↗</a><a id="calcium" href="../calcium-122/"><span lang="en">122 Hz calcium imaging</span><span lang="zh">122 Hz 钙成像</span> ↗</a></div>
  </section>
  <footer><span lang="en">Cropped and mapped from Xinyuan Zhang (2023), </span><span lang="zh">图像经裁剪和亮度映射，原始数据来自 Xinyuan Zhang（2023），</span><a href="https://doi.org/10.5281/zenodo.7953887">4D Light-Sheet Imaging and Interactive Analysis of Cardiac Contractility in Zebrafish Larvae</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 </main>
-<script type="module" src="heart.js?v=af8c54100ebe55"></script>
+<script type="module" src="heart.js?v=5637618bf5e6f2"></script>
 </body></html>

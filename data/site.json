@@ -1,5 +1,5 @@
 {
- "version": "20261223v0bafd0eb05",
+ "version": "20261223vbd1ab8de10",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5283,7 +5283,7 @@
     "暗室 RAW 视频"
    ],
    "simple": 33.98,
-   "base": 37.43,
+   "base": 37.47,
    "ours": 40.86,
    "short": [
     "night video",
@@ -6054,7 +6054,7 @@
   }
  },
  "audit": {
-  "runs": 301,
+  "runs": 307,
   "sets": 25,
   "rows": [
    {
@@ -6087,7 +6087,7 @@
      "暗室 RAW 视频，ISO 25600"
     ],
     "before": 4.55,
-    "after": 3.43
+    "after": 3.39
    },
    {
     "name": [
@@ -6167,7 +6167,7 @@
      "Dark-room raw video, ISO 25600",
      "暗室 RAW 视频，ISO 25600"
     ],
-    "gain": 1.38
+    "gain": 1.42
    },
    {
     "name": [
@@ -6456,7 +6456,7 @@
   "5": []
  },
  "heart200": {
-  "v": "64e72d42",
+  "v": "15b20ef4",
   "n": 149
  },
  "replay": {
