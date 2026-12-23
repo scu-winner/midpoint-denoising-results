@@ -1,5 +1,5 @@
 {
- "version": "20261223v1b6d061b88",
+ "version": "20261223v76149d19d8",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -322,9 +322,9 @@
      "corr": 0.342
     },
     "ours": {
-     "snr": 10.058,
-     "snr_std": 10.424,
-     "corr": 0.428
+     "snr": 9.857,
+     "snr_std": 10.222,
+     "corr": 0.424
     }
    },
    {
@@ -340,9 +340,9 @@
      "corr": 0.426
     },
     "ours": {
-     "snr": 4.149,
-     "snr_std": 3.416,
-     "corr": 0.441
+     "snr": 3.961,
+     "snr_std": 3.301,
+     "corr": 0.434
     }
    },
    {
@@ -358,9 +358,9 @@
      "corr": 0.067
     },
     "ours": {
-     "snr": 4.195,
-     "snr_std": 4.086,
-     "corr": 0.261
+     "snr": 3.254,
+     "snr_std": 3.194,
+     "corr": 0.201
     }
    },
    {
@@ -376,44 +376,44 @@
      "corr": 0.129
     },
     "ours": {
-     "snr": 0.677,
-     "snr_std": 0.646,
-     "corr": 0.05
+     "snr": 0.672,
+     "snr_std": 0.639,
+     "corr": 0.047
     }
    }
   ],
   "means": {
    "raw": {
-    "snr": 10.98,
-    "snr_std": 8.743,
-    "corr": 0.554
+    "snr": 10.713,
+    "snr_std": 8.429,
+    "corr": 0.529
    },
    "deepcad": {
-    "snr": 16.921,
-    "snr_std": 9.998,
-    "corr": 0.563
+    "snr": 15.339,
+    "snr_std": 9.436,
+    "corr": 0.538
    },
    "ours": {
-    "snr": 64.012,
-    "snr_std": 16.448,
-    "corr": 0.625
+    "snr": 61.989,
+    "snr_std": 16.061,
+    "corr": 0.598
    }
   },
   "test": {
    "snr": {
-    "wins": 15,
-    "n": 16,
-    "wilcoxon_p": 6e-05
+    "wins": 14,
+    "n": 15,
+    "wilcoxon_p": 0.00012
    },
    "snr_std": {
-    "wins": 14,
-    "n": 16,
-    "wilcoxon_p": 0.00015
+    "wins": 13,
+    "n": 15,
+    "wilcoxon_p": 0.00031
    },
    "corr": {
-    "wins": 14,
-    "n": 16,
-    "wilcoxon_p": 0.00919
+    "wins": 13,
+    "n": 15,
+    "wilcoxon_p": 0.01245
    }
   }
  },
@@ -4864,50 +4864,46 @@
  },
  "overlap": {
   "cell": "Q6a_Cell4",
-  "n": 15,
+  "n": 14,
   "measures": {
    "snr": {
     "best": "deepcad",
-    "gain": 47.1521,
+    "gain": 46.684,
     "ci": [
-     24.453,
-     76.9046
+     21.8946,
+     76.9604
     ],
-    "p": 0.00012,
-    "cells_better": 14
+    "p": 0.00024,
+    "cells_better": 13
    },
    "snr_std": {
     "best": "deepcad",
-    "gain": 6.3888,
+    "gain": 6.5718,
     "ci": [
-     3.3181,
-     9.6753
+     3.3383,
+     10.1676
     ],
-    "p": 0.00031,
-    "cells_better": 13
+    "p": 0.00061,
+    "cells_better": 12
    },
    "corr": {
     "best": "srdtrans",
-    "gain": 0.0491,
+    "gain": 0.0466,
     "ci": [
-     0.009,
-     0.0961
+     0.0071,
+     0.0939
     ],
-    "p": 0.04791,
-    "cells_better": 12
+    "p": 0.05798,
+    "cells_better": 11
    }
   }
  },
  "recheck": {
-  "ids": [
-   "voltage_cohort16"
-  ],
-  "timing": [
-   "cohort"
-  ],
+  "ids": [],
+  "timing": [],
   "text": [
-   "§ Being corrected since 23 December, 16:29 UTC. In four of the sixteen recordings only 40 of 96 image rows are real; the rows above and below are mirrored copies, added earlier as padding. The voltage readout uses other pixels of the same frame and could therefore see a pixel again in its mirror image. The network and the baselines are not affected. The numbers of the sixteen recordings after the readout are therefore superseded until the readout of these four has been repeated on the real rows. In addition, two recordings (paQuasAr6a cells 2 and 3) look like the same neuron; the new results will be given for all sixteen recordings and with these two grouped (n = 15).",
-   "§ 自 12 月 23 日 16:29 UTC 起更正中。16 段录像中有 4 段的 96 行里只有 40 行是真实数据，上下各行是早先填充的镜像副本。电压读出会使用同一帧的其他像素，因此可能通过镜像再次看到该像素自身。网络与各基线不受影响。因此，在这 4 段录像用真实行重新计算完成之前，16 段录像经读出后的数字均已作废。另外，其中两段录像（paQuasAr6a 第 2、3 号）看起来像同一个神经元；新结果将同时给出全部 16 段录像的统计，以及将这两段合为一组（n = 15）的统计。"
+   "",
+   ""
   ]
  },
  "voltfix": {
@@ -4944,6 +4940,135 @@
   "change": [
    0.0003,
    0.002
+  ]
+ },
+ "voltfix2": {
+  "before": {
+   "snr": {
+    "gain": 47.091,
+    "ci": [
+     25.621,
+     74.063
+    ],
+    "p": 6e-05,
+    "cells_better": 15,
+    "of": 16,
+    "best": "DeepCAD-RT",
+    "v4": 64.012,
+    "base": 16.921
+   },
+   "snr_std": {
+    "gain": 6.45,
+    "ci": [
+     3.562,
+     9.739
+    ],
+    "p": 0.00015,
+    "cells_better": 14,
+    "of": 16,
+    "best": "DeepCAD-RT",
+    "v4": 16.448,
+    "base": 9.998
+   },
+   "corr": {
+    "gain": 0.047,
+    "ci": [
+     0.011,
+     0.09
+    ],
+    "p": 0.03864,
+    "cells_better": 13,
+    "of": 16,
+    "best": "SRDTrans",
+    "v4": 0.625,
+    "base": 0.578
+   }
+  },
+  "after16": {
+   "snr": {
+    "gain": 47.007,
+    "ci": [
+     25.515,
+     74.041
+    ],
+    "p": 6e-05,
+    "cells_better": 15,
+    "of": 16,
+    "best": "DeepCAD-RT",
+    "v4": 63.929,
+    "base": 16.921
+   },
+   "snr_std": {
+    "gain": 6.374,
+    "ci": [
+     3.506,
+     9.689
+    ],
+    "p": 0.00015,
+    "cells_better": 14,
+    "of": 16,
+    "best": "DeepCAD-RT",
+    "v4": 16.372,
+    "base": 9.998
+   },
+   "corr": {
+    "gain": 0.043,
+    "ci": [
+     0.008,
+     0.084
+    ],
+    "p": 0.03864,
+    "cells_better": 13,
+    "of": 16,
+    "best": "SRDTrans",
+    "v4": 0.62,
+    "base": 0.578
+   }
+  },
+  "after15": {
+   "snr": {
+    "gain": 46.65,
+    "ci": [
+     24.191,
+     75.039
+    ],
+    "p": 0.00012,
+    "cells_better": 14,
+    "of": 15,
+    "best": "DeepCAD-RT",
+    "v4": 61.989,
+    "base": 15.339
+   },
+   "snr_std": {
+    "gain": 6.625,
+    "ci": [
+     3.681,
+     10.105
+    ],
+    "p": 0.00031,
+    "cells_better": 13,
+    "of": 15,
+    "best": "DeepCAD-RT",
+    "v4": 16.061,
+    "base": 9.436
+   },
+   "corr": {
+    "gain": 0.045,
+    "ci": [
+     0.008,
+     0.088
+    ],
+    "p": 0.04791,
+    "cells_better": 12,
+    "of": 15,
+    "best": "SRDTrans",
+    "v4": 0.598,
+    "base": 0.554
+   }
+  },
+  "leak": [
+   0.16,
+   1.94
   ]
  }
 }
