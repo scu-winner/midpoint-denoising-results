@@ -910,5 +910,61 @@
    "covered": 92,
    "frames": 92
   }
+ },
+ "vib5khz": {
+  "deepcad": {
+   "run": "our run, b_vib",
+   "version": "plain",
+   "measure": "psnr",
+   "score": 30.26,
+   "file": "sota_v4_opus56/runs/b_vib/deepcad.npy",
+   "frame": 320,
+   "frame_sha256": "ddb5f0110c3647b95fc496a90308baf29974fc205e89974115f1ef38f8cb66a5"
+  },
+  "support": {
+   "run": "our run, b_vib",
+   "version": "plain",
+   "measure": "psnr",
+   "score": 33.23,
+   "file": "sota_v4_opus56/runs/b_vib/support.npy",
+   "frame": 320,
+   "frame_sha256": "fcbaf58df5e43ca3a30b6119711770e24b66d719881a5136f61ccc9e273ff3ba"
+  },
+  "srdtrans": {
+   "run": "our run, b_vib_uc2",
+   "version": "plain",
+   "measure": "psnr",
+   "score": 23.175,
+   "file": "sota_v4_opus56/runs/b_vib_uc2/srdtrans.npy",
+   "frame": 320,
+   "frame_sha256": "8f3767a2c6c866d10ee5ac8e1536aed050080c4f487db1cc6e252c7f633ea046"
+  },
+  "fast": {
+   "run": "our run, b_vib",
+   "version": "corrected",
+   "measure": "psnr",
+   "score": 29.088,
+   "file": "sota_v4_opus56/runs/b_vib/fast.npy",
+   "frame": 320,
+   "frame_sha256": "eba4a99012c877b5e6a5fe3de2e9268f4e005b8975636730bdcd0b8e18efcace"
+  },
+  "deepinterp": {
+   "run": "our run, b_vib",
+   "version": "plain",
+   "measure": "psnr",
+   "score": 31.969,
+   "file": "sota_v4_opus56/runs/b_vib/deepinterp.npy",
+   "frame": 320,
+   "frame_sha256": "6a8452c30826464ae2bf0ac74545c2b41b919a4caa47ae2959f631df99c92770"
+  },
+  "deepsemi": {
+   "run": "our run, b_vib_uc2",
+   "version": "plain",
+   "measure": "psnr",
+   "score": 29.447,
+   "file": "sota_v4_opus56/runs/b_vib_uc2/deepsemi.npy",
+   "frame": 320,
+   "frame_sha256": "90c772a51ecefb8b318ebc67f2608299b13842762eaf7c346aca7778e2cc5e95"
+  }
  }
 }

@@ -209,7 +209,7 @@
     [
      "29.51",
      "0.7958",
-     "0.9527"
+     "0.9524"
     ]
    ],
    [
@@ -237,8 +237,8 @@
    1
   ],
   "note": [
-   "FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
-   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+   "FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi r 0.953 (9 Dec.).",
+   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi r 0.953 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -1734,8 +1734,8 @@
    1
   ],
   "note": [
-   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows; only the values of FAST and SUPPORT are still the older ones, because the movie of one of the two volumes was not kept. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB).",
-   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数；只有 FAST 与 SUPPORT 仍为旧数值，因为两个体积之一的录像没有保存。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。"
+   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB). Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked (still in the table and in figure 2, to be replaced by the best stored runs): SRDTrans 21.39 dB, SSIM 0.271 (9 Dec.); SRDTrans SSIM 0.291 (8 Dec.); FAST 25.93 dB, SSIM 0.565 (8 Dec., batch size 16); DeepInterp 27.19 dB, SSIM 0.727 (9 Dec.); DeepInterp SSIM 0.729 (previous page, source not found); DeepSeMi 20.74 dB (9 Dec.).",
+   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对（目前仍在表格和图 2 中，将替换为已保存的最好运行）：SRDTrans 21.39 dB, SSIM 0.271 （12 月 9 日）；SRDTrans SSIM 0.291 （12 月 8 日）；FAST 25.93 dB, SSIM 0.565 （12 月 8 日，批大小 16）；DeepInterp 27.19 dB, SSIM 0.727 （12 月 9 日）；DeepInterp SSIM 0.729 （旧页面，来源未找到）；DeepSeMi 20.74 dB （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -1979,8 +1979,8 @@
    1
   ],
   "note": [
-   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier value of 16.85 dB could not be reproduced and has been removed.",
-   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前的 16.85 dB 无法复现，已移除。"
+   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here; no movie, picture or log of such a run has been found, so it is reported here as unresolved.",
+   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值；没有找到这次运行的录像、图片或日志，因此仅在此注明，来源未明。"
   ],
   "trace": null,
   "status": "v4",
@@ -2048,7 +2048,7 @@
     "SRDTrans",
     [
      "28.73",
-     "0.727",
+     "0.718",
      "29.21"
     ]
    ],
@@ -2113,8 +2113,8 @@
    1
   ],
   "note": [
-   "Defective pixels are repaired in input and reference with one mask: the calibration of the camera and 1,567 further pixels (1.2 %) found in 2,048 binary frames at the start of the clip. No scored image uses any of these frames. On the pixels that no mask touches, MidSpot reaches 35.21 dB in the car region and the best baseline 32.26 dB. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
-   "输入与参考中的缺陷像素用同一个掩模修补：相机自带的标定，加上在片段开头 2,048 个二值帧中找到的另外 1,567 个像素（1.2%）。参与评分的图像均未使用这些帧。在任何掩模都未触及的像素上，车身区域 MidSpot 为 35.21 dB，最好的基线为 32.26 dB。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+   "Defective pixels are repaired in input and reference with one mask: the calibration of the camera and 1,567 further pixels (1.2 %) found in 2,048 binary frames at the start of the clip. No scored image uses any of these frames. On the pixels that no mask touches, MidSpot reaches 35.21 dB in the car region and the best baseline 32.26 dB. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.727 (7 Dec., trained on this recording).",
+   "输入与参考中的缺陷像素用同一个掩模修补：相机自带的标定，加上在片段开头 2,048 个二值帧中找到的另外 1,567 个像素（1.2%）。参与评分的图像均未使用这些帧。在任何掩模都未触及的像素上，车身区域 MidSpot 为 35.21 dB，最好的基线为 32.26 dB。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.727 （12 月 7 日，在该录像上训练）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2176,11 +2176,21 @@
     ]
    ],
    [
+    "smooth",
+    "Plain average of the 46 frames",
+    [
+     "37.82",
+     "0.895",
+     "–",
+     "–"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
-     "32.96",
-     "0.779",
+     "33.06",
+     "0.777",
      "33.62",
      "0.824"
     ]
@@ -2189,7 +2199,7 @@
     "srdtrans",
     "SRDTrans",
     [
-     "35.60",
+     "35.58",
      "0.856",
      "36.56",
      "0.884"
@@ -2199,8 +2209,8 @@
     "fast",
     "FAST",
     [
-     "35.75",
-     "0.855",
+     "35.68",
+     "0.856",
      "36.98",
      "0.886"
     ]
@@ -2209,8 +2219,8 @@
     "deepinterp",
     "DeepInterp",
     [
-     "36.51",
-     "0.866",
+     "36.60",
+     "0.867",
      "38.19",
      "0.911"
     ]
@@ -2219,8 +2229,8 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "35.92",
-     "0.863",
+     "36.16",
+     "0.865",
      "37.13",
      "0.891"
     ]
@@ -2229,17 +2239,17 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "33.00",
-     "0.776",
-     "33.15",
-     "0.865"
+     "32.43",
+     "0.757",
+     "33.03",
+     "0.795"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "38.60",
+     "38.55",
      "0.910",
      "46.17",
      "0.986"
@@ -2253,8 +2263,8 @@
    1
   ],
   "note": [
-   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. No frame is shared, but the values of missing pixels (0.24 % of the picture) were filled from medians over the whole series, so the halves are not strictly independent. Filled from the even frames alone they change by 0.0016 DN/s on average (the picture spans about 0.8). A repeat with this strict filling, for every method, is running and will replace these numbers. A plain average of all offset-corrected even frames reaches 37.83 dB. Each baseline is listed with the better of two inputs, as recorded or offset-corrected.",
-   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。两半没有共享任何一帧，但缺失像素的值（占图像的 0.24%）由整段序列的中位数填补，因此两半并非严格独立。若只用偶数帧填补，这些值平均改变 0.0016 DN/s（图像范围约为 0.8）。对所有方法采用这种严格填补的重复实验正在进行，并将替换这些数值。对去偏移后的偶数帧直接平均可达 37.83 dB。每个基线取两种输入（原样或去偏移后）中较好的结果。"
+   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. Correction of 23 December: missing pixels (0.24 % of the picture) used to be filled from medians over all 92 frames, so the halves were not strictly independent. Now the even frames are filled from the even frames only, every method was trained again (baselines with their usual training), and only pixels that were measured in every frame count. The filled values changed by 0.0016 DN/s on average. Under the same scoring the former MidSpot models reach 38.60 dB and the new ones 38.55 dB. A plain average of all offset-corrected even frames reaches 37.82 dB. Offsets were removed before every method. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 33.15 dB, SSIM 0.865 (9 Dec., offsets not removed).",
+   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。12 月 23 日更正：缺失像素（占图像的 0.24%）此前由全部 92 帧的中位数填补，因此两半并非严格独立。现在偶数帧只用偶数帧填补，所有方法重新训练（基线为通常的训练量），且只对每一帧都有测量值的像素评分。填补值平均改变 0.0016 DN/s。同样的评分方式下，此前的 MidSpot 模型为 38.60 dB，新模型为 38.55 dB。对去偏移后的偶数帧直接平均可达 37.82 dB。所有方法之前都先去除偏移。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 33.15 dB, SSIM 0.865 （12 月 9 日，未去除偏移）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2320,9 +2330,9 @@
     "SUPPORT",
     [
      "0.396",
-     "0.649",
-     "21.41",
-     "0.633"
+     "0.648",
+     "21.33",
+     "0.631"
     ]
    ],
    [
@@ -2340,7 +2350,7 @@
     "FAST",
     [
      "0.235",
-     "0.298",
+     "0.297",
      "18.34",
      "0.339"
     ]
@@ -2360,9 +2370,9 @@
     "DeepCAD-RT",
     [
      "0.419",
-     "0.585",
-     "20.32",
-     "0.554"
+     "0.580",
+     "20.26",
+     "0.541"
     ]
    ],
    [
@@ -2393,8 +2403,8 @@
    1
   ],
   "note": [
-   "The first column trains on the 19 even frames and scores against the 19 odd frames; its raw row is the drift-corrected average. Correction of 23 December: the path of the drift, one smooth curve per axis that brings all frames into register, used to be estimated from all 38 frames, so the two halves were not independent. It is now measured in the even frames only, which moves it by 0.12 pixels on average, and the three MidSpot models were trained again; the odd frames serve for scoring only. MidSpot 0.439 → 0.440, DeepCAD-RT 0.419 → 0.419. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
-   "第一列用 19 个偶数帧训练，并与 19 个奇数帧比较；该列的原始数据一行为漂移校正后的平均。12 月 23 日更正：漂移轨迹（每个轴一条平滑曲线，用于对齐所有帧）此前由全部 38 帧估计，因此两半并不独立。现在只用偶数帧测量该轨迹（平均移动 0.12 像素），并重新训练了三个 MidSpot 模型；奇数帧只用于评分。MidSpot 0.439 → 0.440，DeepCAD-RT 0.419 → 0.419。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
+   "The first column trains on the 19 even frames and scores against the 19 odd frames; its raw row is the drift-corrected average. Correction of 23 December: the path of the drift, one smooth curve per axis that brings all frames into register, used to be estimated from all 38 frames, so the two halves were not independent. It is now measured in the even frames only, which moves it by 0.12 pixels on average, and the three MidSpot models were trained again; the odd frames serve for scoring only. MidSpot 0.439 → 0.440, DeepCAD-RT 0.419 → 0.419. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepCAD-RT FRC 0.585, 20.32 dB, SSIM 0.554 (9 Dec.); SUPPORT FRC 0.649, 21.41 dB, SSIM 0.633 (9 Dec.).",
+   "第一列用 19 个偶数帧训练，并与 19 个奇数帧比较；该列的原始数据一行为漂移校正后的平均。12 月 23 日更正：漂移轨迹（每个轴一条平滑曲线，用于对齐所有帧）此前由全部 38 帧估计，因此两半并不独立。现在只用偶数帧测量该轨迹（平均移动 0.12 像素），并重新训练了三个 MidSpot 模型；奇数帧只用于评分。MidSpot 0.439 → 0.440，DeepCAD-RT 0.419 → 0.419。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepCAD-RT FRC 0.585, 20.32 dB, SSIM 0.554 （12 月 9 日）；SUPPORT FRC 0.649, 21.41 dB, SSIM 0.633 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2547,8 +2557,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is one model trained on this movie. A second step measures the shifts of small patches, filters them in time and writes them back into the picture; a patch never uses its own pixels of the same frame. Its settings were chosen on raw data and on another recording of the plate.",
-   "MidSpot v4 为在该录像上训练的一个模型。第二步测量小区域的位移，在时间上滤波后写回画面；任何区域都不使用自己在同一帧中的像素。其设置依据原始数据和该板的另一段录像选定。"
+   "MidSpot v4 is one model trained on this movie. A second step measures the shifts of small patches, filters them in time and writes them back into the picture; a patch never uses its own pixels of the same frame. Its settings were chosen on raw data and on a second camera view of the plate.",
+   "MidSpot v4 为在该录像上训练的一个模型。第二步测量小区域的位移，在时间上滤波后写回画面；任何区域都不使用自己在同一帧中的像素。其设置依据原始数据和该板的第二个相机视角选定。"
   ],
   "tuned": 1,
   "gain": null,
@@ -2605,15 +2615,15 @@
     "FAST",
     [
      "29.09",
-     "0.9777",
-     "0.9915"
+     "0.9695",
+     "0.9912"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "32.03",
+     "31.97",
      "0.9850",
      "0.9960"
     ]
@@ -2624,7 +2634,7 @@
     [
      "30.26",
      "0.9829",
-     "0.9944"
+     "0.9935"
     ]
    ],
    [
@@ -2632,7 +2642,7 @@
     "DeepSeMi",
     [
      "29.45",
-     "0.9760",
+     "0.9758",
      "0.9938"
     ]
    ],
@@ -2652,8 +2662,8 @@
    1
   ],
   "note": [
-   "The noisy movie is clipped at 0 and 255. The same correction, computed from the raw movie alone, was applied to every method, and the best value of each baseline is listed. Vibration, measured against sensors on the plate, in a clip that had never been used: MidSpot keeps 96 % of it between 50 and 200 Hz and 91 % between 200 and 800 Hz, the best baseline (DeepCAD-RT) 92 % and 87 %.",
-   "带噪录像在 0 和 255 处被截断。对所有方法都应用了同样的、仅由原始录像算出的校正，并列出每个基线的最好数值。在一段从未使用过的录像上，以板上的传感器为准衡量振动：MidSpot 在 50 到 200 Hz 保留 96%，在 200 到 800 Hz 保留 91%；最好的基线（DeepCAD-RT）为 92% 和 87%。"
+   "The noisy movie is clipped at 0 and 255. The same correction, computed from the raw movie alone, was applied to every method, and the best value of each baseline is listed. Vibration, measured against sensors on the plate, in another 128 ms of the same recording (frames 2,300 to 2,939, none of them in the ten scored blocks; opened once, with all settings fixed): MidSpot keeps 96 % of it between 50 and 200 Hz and 91 % between 200 and 800 Hz, the best baseline (DeepCAD-RT) 92 % and 87 %. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: FAST SSIM 0.978, r 0.992 (10 Dec.); DeepInterp 32.03 dB (10 Dec.); DeepCAD-RT r 0.994 (10 Dec.); DeepSeMi SSIM 0.976 (10 Dec.).",
+   "带噪录像在 0 和 255 处被截断。对所有方法都应用了同样的、仅由原始录像算出的校正，并列出每个基线的最好数值。以板上的传感器为准衡量振动，取自同一录像的另一段 128 毫秒（第 2,300 至 2,939 帧，与评分用的十个片段没有重叠；在所有设置固定后只打开一次）：MidSpot 在 50 到 200 Hz 保留 96%，在 200 到 800 Hz 保留 91%；最好的基线（DeepCAD-RT）为 92% 和 87%。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：FAST SSIM 0.978, r 0.992 （12 月 10 日）；DeepInterp 32.03 dB （12 月 10 日）；DeepCAD-RT r 0.994 （12 月 10 日）；DeepSeMi SSIM 0.976 （12 月 10 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2779,8 +2789,8 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with its released defaults; only the adapted v4 is better. All rows use one scorer.",
-   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。"
+   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with its released defaults; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.).",
+   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2901,8 +2911,8 @@
    1
   ],
   "note": [
-   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set.",
-   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。"
+   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.).",
+   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -3022,7 +3032,10 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.).",
+   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
@@ -3082,7 +3095,7 @@
     "SUPPORT",
     [
      "26.90",
-     "0.6886",
+     "0.6861",
      "0.9849"
     ]
    ],
@@ -3156,8 +3169,8 @@
    1
   ],
   "note": [
-   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here.",
-   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.689 (9 Dec.).",
+   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.689 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -3339,8 +3352,8 @@
    1
   ],
   "note": [
-   "v4 leads the six baselines when the response map is smoothed by 1 or 2 pixels; unsmoothed, its lead over SRDTrans is within the uncertainty. It keeps the response that is in the raw data but does not add to it, and plain smoothing finds the responding voxels better, at the price of blurred anatomy. Temporal SNR rewards averaging over time, which erases a response that repeats every six volumes. On the split-half score every method is at chance.",
-   "在反应图平滑 1 或 2 像素时，v4 优于六个基线；不平滑时，它相对 SRDTrans 的优势在不确定范围内。v4 保留了原始数据中已有的反应，但没有使其增强；直接做平滑能更好地找到有反应的体素，代价是解剖结构变模糊。时间信噪比偏向时间平均，而每 6 个时间点重复一次的反应会因此被抹掉。在折半指标上所有方法都处于随机水平。"
+   "v4 leads the six baselines when the response map is smoothed by 1 or 2 pixels; unsmoothed, its lead over SRDTrans is within the uncertainty. It keeps the response that is in the raw data but does not add to it, and plain smoothing finds the responding voxels better, at the price of blurred anatomy. Temporal SNR rewards averaging over time, which erases a response that repeats every six volumes. On the split-half score every method is at chance. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT tSNR 10.2 (9 Dec.); SRDTrans tSNR 14.4 (9 Dec.); FAST tSNR 13.6 (9 Dec.); DeepInterp 30.24 dB, split-half AUC 0.493 (9 Dec.).",
+   "在反应图平滑 1 或 2 像素时，v4 优于六个基线；不平滑时，它相对 SRDTrans 的优势在不确定范围内。v4 保留了原始数据中已有的反应，但没有使其增强；直接做平滑能更好地找到有反应的体素，代价是解剖结构变模糊。时间信噪比偏向时间平均，而每 6 个时间点重复一次的反应会因此被抹掉。在折半指标上所有方法都处于随机水平。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT tSNR 10.2 （12 月 9 日）；SRDTrans tSNR 14.4 （12 月 9 日）；FAST tSNR 13.6 （12 月 9 日）；DeepInterp 30.24 dB, split-half AUC 0.493 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",

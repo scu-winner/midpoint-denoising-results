@@ -1,5 +1,5 @@
 {
- "version": "20261223v0b0b63ccf1",
+ "version": "20261223v8e2e30ebb1",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5270,6 +5270,14 @@
     ],
     "before": 0.24,
     "after": 0.1
+   },
+   {
+    "name": [
+     "JWST NIRCam, WASP-39",
+     "JWST 近红外相机，WASP-39"
+    ],
+    "before": 2.09,
+    "after": 1.95
    },
    {
     "name": [
