@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223vc8467c708f', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223vaff5c0bfab', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };

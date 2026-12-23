@@ -1,5 +1,5 @@
 {
- "version": "20261223vc8467c708f",
+ "version": "20261223vaff5c0bfab",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4899,11 +4899,15 @@
   }
  },
  "recheck": {
-  "ids": [],
-  "timing": [],
+  "ids": [
+   "voltage_cohort16"
+  ],
+  "timing": [
+   "cohort"
+  ],
   "text": [
-   "",
-   ""
+   "§ Being corrected since 23 December, 16:29 UTC. In four of the sixteen recordings only 40 of 96 image rows are real; the rows above and below are mirrored copies, added earlier as padding. The voltage readout uses other pixels of the same frame and could therefore see a pixel again in its mirror image. The network and the baselines are not affected. The readout of these four recordings is being repeated on the real rows, and two recordings of the same neuron will be averaged, so that the unit is the neuron (n = 15).",
+   "§ 自 12 月 23 日 16:29 UTC 起更正中。16 段录像中有 4 段的 96 行里只有 40 行是真实数据，上下各行是早先填充的镜像副本。电压读出会使用同一帧的其他像素，因此可能通过镜像再次看到该像素自身。网络与各基线不受影响。这 4 段录像的读出正在只用真实行重新计算；另外，同一神经元的两段录像将取平均，以神经元为单位（n = 15）。"
   ]
  },
  "voltfix": {
