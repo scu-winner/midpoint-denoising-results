@@ -78,234 +78,234 @@
    {
     "name": "paQuasAr6a Cell1",
     "raw": {
-     "snr": 29.104,
-     "snr_std": 28.32,
+     "snr": 29.115,
+     "snr_std": 28.316,
      "corr": 0.839
     },
     "deepcad": {
-     "snr": 38.713,
-     "snr_std": 37.16,
+     "snr": 38.752,
+     "snr_std": 37.156,
      "corr": 0.889
     },
     "ours": {
-     "snr": 109.227,
-     "snr_std": 60.01,
+     "snr": 109.312,
+     "snr_std": 58.652,
      "corr": 0.934
     }
    },
    {
     "name": "paQuasAr6a Cell2",
     "raw": {
-     "snr": 17.377,
+     "snr": 17.379,
      "snr_std": 15.42,
      "corr": 0.926
     },
     "deepcad": {
-     "snr": 47.781,
+     "snr": 47.831,
      "snr_std": 21.27,
      "corr": 0.929
     },
     "ours": {
-     "snr": 113.073,
-     "snr_std": 25.15,
-     "corr": 0.935
+     "snr": 112.101,
+     "snr_std": 25.932,
+     "corr": 0.944
     }
    },
    {
     "name": "paQuasAr6a Cell3",
     "raw": {
-     "snr": 12.586,
-     "snr_std": 11.5,
-     "corr": 0.91
+     "snr": 12.604,
+     "snr_std": 11.501,
+     "corr": 0.911
     },
     "deepcad": {
-     "snr": 33.501,
-     "snr_std": 15.57,
+     "snr": 33.47,
+     "snr_std": 15.574,
      "corr": 0.947
     },
     "ours": {
-     "snr": 81.944,
-     "snr_std": 15.76,
-     "corr": 0.949
+     "snr": 73.691,
+     "snr_std": 16.134,
+     "corr": 0.954
     }
    },
    {
     "name": "paQuasAr6a Cell4",
     "raw": {
-     "snr": 14.128,
-     "snr_std": 14.22,
+     "snr": 14.124,
+     "snr_std": 14.221,
      "corr": 0.928
     },
     "deepcad": {
-     "snr": 27.262,
-     "snr_std": 19.66,
-     "corr": 0.953
+     "snr": 27.296,
+     "snr_std": 19.659,
+     "corr": 0.954
     },
     "ours": {
-     "snr": 69.638,
-     "snr_std": 27.74,
-     "corr": 0.959
+     "snr": 73.479,
+     "snr_std": 27.025,
+     "corr": 0.965
     }
    },
    {
     "name": "paQuasAr6a Cell5",
     "raw": {
-     "snr": 9.051,
-     "snr_std": 8.75,
-     "corr": 0.846
+     "snr": 9.076,
+     "snr_std": 8.745,
+     "corr": 0.847
     },
     "deepcad": {
-     "snr": 14.573,
-     "snr_std": 13.03,
-     "corr": 0.916
+     "snr": 14.621,
+     "snr_std": 13.034,
+     "corr": 0.917
     },
     "ours": {
-     "snr": 52.115,
-     "snr_std": 25.5,
-     "corr": 0.94
+     "snr": 52.276,
+     "snr_std": 26.382,
+     "corr": 0.937
     }
    },
    {
     "name": "paQuasAr6a Cell6",
     "raw": {
      "snr": 11.427,
-     "snr_std": 10.84,
+     "snr_std": 10.842,
      "corr": 0.91
     },
     "deepcad": {
-     "snr": 15.988,
+     "snr": 16.0,
      "snr_std": 13.82,
      "corr": 0.94
     },
     "ours": {
-     "snr": 40.198,
-     "snr_std": 19.26,
-     "corr": 0.948
+     "snr": 41.421,
+     "snr_std": 18.308,
+     "corr": 0.95
+    }
+   },
+   {
+    "name": "Voltron part3",
+    "raw": {
+     "snr": 20.231,
+     "snr_std": 15.678,
+     "corr": 0.821
+    },
+    "deepcad": {
+     "snr": 18.811,
+     "snr_std": 13.013,
+     "corr": 0.757
+    },
+    "ours": {
+     "snr": 99.583,
+     "snr_std": 27.653,
+     "corr": 0.886
     }
    },
    {
     "name": "Voltron Cell1",
     "raw": {
-     "snr": 10.431,
-     "snr_std": 2.39,
+     "snr": 10.428,
+     "snr_std": 2.393,
      "corr": 0.134
     },
     "deepcad": {
-     "snr": 13.087,
-     "snr_std": 1.21,
+     "snr": 13.085,
+     "snr_std": 1.207,
      "corr": 0.095
     },
     "ours": {
-     "snr": 53.434,
-     "snr_std": 2.26,
-     "corr": 0.125
+     "snr": 58.964,
+     "snr_std": 2.421,
+     "corr": 0.135
     }
    },
    {
     "name": "Voltron Cell2",
     "raw": {
-     "snr": 17.079,
-     "snr_std": 13.16,
+     "snr": 17.071,
+     "snr_std": 13.159,
      "corr": 0.614
     },
     "deepcad": {
-     "snr": 22.811,
-     "snr_std": 12.28,
+     "snr": 22.828,
+     "snr_std": 12.278,
      "corr": 0.686
     },
     "ours": {
-     "snr": 117.617,
-     "snr_std": 24.04,
-     "corr": 0.792
+     "snr": 119.566,
+     "snr_std": 20.275,
+     "corr": 0.749
     }
    },
    {
     "name": "Voltron Cell3",
     "raw": {
      "snr": 19.774,
-     "snr_std": 5.3,
+     "snr_std": 5.299,
      "corr": 0.303
     },
     "deepcad": {
-     "snr": 27.818,
-     "snr_std": 2.7,
+     "snr": 27.822,
+     "snr_std": 2.704,
      "corr": 0.226
     },
     "ours": {
-     "snr": 223.522,
-     "snr_std": 5.08,
-     "corr": 0.28
-    }
-   },
-   {
-    "name": "Voltron part3",
-    "raw": {
-     "snr": 20.226,
-     "snr_std": 15.68,
-     "corr": 0.821
-    },
-    "deepcad": {
-     "snr": 18.804,
-     "snr_std": 13.01,
-     "corr": 0.757
-    },
-    "ours": {
-     "snr": 92.486,
-     "snr_std": 25.46,
-     "corr": 0.875
+     "snr": 233.639,
+     "snr_std": 5.302,
+     "corr": 0.293
     }
    },
    {
     "name": "Janelia 454597",
     "raw": {
-     "snr": 5.657,
+     "snr": 5.654,
      "snr_std": 5.66,
      "corr": 0.706
     },
     "deepcad": {
-     "snr": 1.732,
-     "snr_std": 1.71,
+     "snr": 1.73,
+     "snr_std": 1.706,
      "corr": 0.404
     },
     "ours": {
-     "snr": 20.328,
-     "snr_std": 10.87,
-     "corr": 0.798
+     "snr": 29.024,
+     "snr_std": 15.327,
+     "corr": 0.799
     }
    },
    {
     "name": "Janelia 456462",
     "raw": {
-     "snr": 1.255,
-     "snr_std": 1.14,
+     "snr": 1.254,
+     "snr_std": 1.139,
      "corr": 0.267
     },
     "deepcad": {
-     "snr": 1.244,
-     "snr_std": 1.22,
-     "corr": 0.294
+     "snr": 1.242,
+     "snr_std": 1.224,
+     "corr": 0.293
     },
     "ours": {
-     "snr": 2.041,
-     "snr_std": 1.32,
-     "corr": 0.296
+     "snr": 2.175,
+     "snr_std": 1.191,
+     "corr": 0.27
     }
    },
    {
     "name": "Janelia 462149",
     "raw": {
      "snr": 4.343,
-     "snr_std": 4.35,
+     "snr_std": 4.349,
      "corr": 0.332
     },
     "deepcad": {
-     "snr": 2.939,
-     "snr_std": 2.89,
+     "snr": 2.938,
+     "snr_std": 2.886,
      "corr": 0.342
     },
     "ours": {
-     "snr": 10.029,
-     "snr_std": 10.62,
+     "snr": 10.064,
+     "snr_std": 10.432,
      "corr": 0.429
     }
    },
@@ -313,94 +313,89 @@
     "name": "Janelia 463291",
     "raw": {
      "snr": 1.562,
-     "snr_std": 1.56,
+     "snr_std": 1.561,
      "corr": 0.199
     },
     "deepcad": {
-     "snr": 2.474,
-     "snr_std": 2.52,
+     "snr": 2.472,
+     "snr_std": 2.524,
      "corr": 0.426
     },
     "ours": {
-     "snr": 4.233,
-     "snr_std": 3.49,
-     "corr": 0.443
+     "snr": 4.144,
+     "snr_std": 3.417,
+     "corr": 0.436
     }
    },
    {
     "name": "Janelia 466769",
     "raw": {
-     "snr": 1.092,
-     "snr_std": 1.09,
+     "snr": 1.126,
+     "snr_std": 1.087,
      "corr": 0.085
     },
     "deepcad": {
-     "snr": 0.801,
-     "snr_std": 0.85,
+     "snr": 0.807,
+     "snr_std": 0.848,
      "corr": 0.067
     },
     "ours": {
-     "snr": 4.081,
-     "snr_std": 4.05,
-     "corr": 0.257
+     "snr": 4.221,
+     "snr_std": 4.112,
+     "corr": 0.263
     }
    },
    {
     "name": "Janelia 466774",
     "raw": {
      "snr": 0.516,
-     "snr_std": 0.52,
+     "snr_std": 0.522,
      "corr": 0.036
     },
     "deepcad": {
      "snr": 1.033,
-     "snr_std": 1.05,
+     "snr_std": 1.048,
      "corr": 0.129
     },
     "ours": {
-     "snr": 0.683,
-     "snr_std": 0.63,
-     "corr": 0.048
+     "snr": 0.678,
+     "snr_std": 0.648,
+     "corr": 0.047
     }
    }
   ],
   "means": {
    "raw": {
-    "snr": 10.975,
-    "snr_std": 8.744,
-    "corr": 0.553
+    "snr": 10.98,
+    "snr_std": 8.743,
+    "corr": 0.554
    },
    "deepcad": {
-    "snr": 16.91,
+    "snr": 16.921,
     "snr_std": 9.997,
-    "corr": 0.562
+    "corr": 0.563
    },
    "ours": {
-    "snr": 62.166,
-    "snr_std": 16.328,
-    "corr": 0.625
+    "snr": 64.021,
+    "snr_std": 16.451,
+    "corr": 0.624
    }
   },
   "test": {
    "snr": {
     "wins": 15,
     "n": 16,
-    "wilcoxon_p": 6.103515625e-05
+    "wilcoxon_p": 6e-05
    },
    "snr_std": {
-    "wins": 15,
+    "wins": 14,
     "n": 16,
-    "wilcoxon_p": 0.000152587890625
+    "wilcoxon_p": 0.00015
    },
    "corr": {
-    "wins": 15,
+    "wins": 14,
     "n": 16,
-    "wilcoxon_p": 0.001678466796875
-   },
-   "sub_r": {
-    "wins": 9,
-    "n": 16,
-    "wilcoxon_p": 0.433197021484375
+    "wilcoxon_p": 0.00919
    }
   }
  },
@@ -1740,8 +1735,8 @@
       "线虫体积"
      ],
      "metric": [
-      "detection F1, nuclear-scale detector",
-      "检测 F1，核尺度检测器"
+      "detection F1, nucleus-sized detector (own protocol)",
+      "检测 F1，核尺寸检测器（自建流程）"
      ],
      "control": [
       "past only",
@@ -1759,8 +1754,8 @@
       "线虫体积"
      ],
      "metric": [
-      "detection F1, nuclear-scale detector",
-      "检测 F1，核尺度检测器"
+      "detection F1, nucleus-sized detector (own protocol)",
+      "检测 F1，核尺寸检测器（自建流程）"
      ],
      "control": [
       "future only",
@@ -1778,8 +1773,8 @@
       "线虫体积"
      ],
      "metric": [
-      "detection F1, nuclear-scale detector",
-      "检测 F1，核尺度检测器"
+      "detection F1, nucleus-sized detector (own protocol)",
+      "检测 F1，核尺寸检测器（自建流程）"
      ],
      "control": [
       "unaligned box mean",

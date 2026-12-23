@@ -255,8 +255,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 3 models that differ only in their random seed.",
-   "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
+   "MidSpot v4 is the average of 3 models trained on the whole recording, plus a pooled estimate of the slow signal. All settings were chosen on another part of the recording.",
+   "MidSpot v4 为 3 个在整段录像上训练的模型的平均，再加上对慢信号的汇总估计。所有设置都在录像的另一部分上选定。"
   ],
   "tuned": 1,
   "gain": null,
@@ -285,17 +285,26 @@
     "raw",
     "Raw",
     [
-     "16.63",
-     "0.058",
+     "15.16",
+     "0.218",
      "22.05"
+    ]
+   ],
+   [
+    "support",
+    "SUPPORT",
+    [
+     "15.21",
+     "0.211",
+     "23.76"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "16.88",
-     "0.079",
+     "17.38",
+     "0.295",
      "27.55"
     ]
    ],
@@ -303,9 +312,18 @@
     "fast",
     "FAST",
     [
-     "16.89",
-     "0.066",
+     "18.07",
+     "0.293",
      "23.18"
+    ]
+   ],
+   [
+    "deepinterp",
+    "DeepInterp",
+    [
+     "23.96",
+     "0.658",
+     "26.07"
     ]
    ],
    [
@@ -318,12 +336,21 @@
     ]
    ],
    [
+    "deepsemi",
+    "DeepSeMi",
+    [
+     "16.20",
+     "0.216",
+     "24.28"
+    ]
+   ],
+   [
     "ours",
     "MidSpot v4",
     [
-     "28.75",
-     "0.834",
-     "29.92"
+     "28.35",
+     "0.846",
+     "30.49"
     ]
    ],
    [
@@ -342,8 +369,8 @@
    1
   ],
   "note": [
-   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing.",
-   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑。"
+   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing: our own released defaults, which smooth more, score 0.3 dB higher on it but follow the activity less well.",
+   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑：我们自己的默认设置平滑更强，此项得分高 0.3 dB，但对活动的跟随较差。"
   ],
   "trace": "zebrafish_ot_trace",
   "status": "v4",
@@ -737,7 +764,10 @@
   "profile": 1
  },
  {
-  "how": null,
+  "how": [
+   "MidSpot v4 is the average of 2 models. A second step returns the part of a spike that the neighbouring frames cannot predict, estimated from other pixels of the cell. The strength of that step is set on the raw movie.",
+   "MidSpot v4 为 2 个模型的平均。第二步把相邻帧无法预测的那部分尖峰补回来，由细胞的其他像素估计；其强度只由原始录像确定。"
+  ],
   "tuned": 0,
   "gain": null,
   "id": "fast1k",
@@ -828,9 +858,9 @@
     "ours",
     "MidSpot v4",
     [
-     "81.3",
-     "28.2",
-     "0.963"
+     "84.3",
+     "27.9",
+     "0.966"
     ]
    ]
   ],
@@ -840,8 +870,8 @@
    1
   ],
   "note": [
-   "Every baseline is listed with its strongest variant on this cell. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it. This readout also lowers the spike peak by 9 % (DeepCAD-RT 3 %) and widens it slightly; a readout that keeps the spike shape is being validated.",
-   "每个基线都取其在该细胞上最好的变体。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。此读出还会使尖峰峰值降低 9%（DeepCAD-RT 为 3%）并略微变宽；保持尖峰形状的读出正在验证。"
+   "Every baseline is listed with its strongest variant on this cell. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it. The same output keeps 96 % of the spike height (DeepCAD-RT 97 %).",
+   "每个基线都取其在该细胞上最好的变体。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。同一输出保留了 96% 的尖峰高度（DeepCAD-RT 为 97%）。"
   ],
   "trace": "fast1k_trace",
   "status": "v4",
@@ -857,7 +887,10 @@
   ]
  },
  {
-  "how": null,
+  "how": [
+   "MidSpot v4 is the average of 2 models. A second step returns the part of a spike that the neighbouring frames cannot predict, estimated from other pixels of the cell. The strength of that step is set on the raw movie.",
+   "MidSpot v4 为 2 个模型的平均。第二步把相邻帧无法预测的那部分尖峰补回来，由细胞的其他像素估计；其强度只由原始录像确定。"
+  ],
   "tuned": 0,
   "gain": null,
   "id": "voltage_cohort16",
@@ -887,7 +920,7 @@
     [
      "11.0",
      "8.7",
-     "0.553"
+     "0.554"
     ]
    ],
    [
@@ -895,7 +928,7 @@
     "SUPPORT",
     [
      "11.3",
-     "–",
+     "8.7",
      "0.569"
     ]
    ],
@@ -903,8 +936,8 @@
     "srdtrans",
     "SRDTrans",
     [
-     "12.8",
-     "–",
+     "12.9",
+     "9.2",
      "0.500"
     ]
    ],
@@ -913,7 +946,7 @@
     "FAST",
     [
      "11.3",
-     "–",
+     "7.8",
      "0.413"
     ]
    ],
@@ -921,8 +954,8 @@
     "deepinterp",
     "DeepInterp",
     [
-     "10.2",
-     "–",
+     "10.1",
+     "6.4",
      "0.458"
     ]
    ],
@@ -932,7 +965,7 @@
     [
      "16.9",
      "10.0",
-     "0.562"
+     "0.563"
     ]
    ],
    [
@@ -948,9 +981,9 @@
     "ours",
     "MidSpot v4",
     [
-     "62.2",
-     "16.3",
-     "0.625"
+     "64.0",
+     "16.5",
+     "0.624"
     ]
    ]
   ],
@@ -960,8 +993,8 @@
    1
   ],
   "note": [
-   "DeepCAD-RT: the better of two variants per cell. MidSpot leads in 15 of 16 cells; the exception (Janelia 466774) has no detectable spikes in the raw trace.",
-   "DeepCAD-RT 每个细胞取两种变体中较好的一个。MidSpot 在 16 个细胞中的 15 个领先；例外的 Janelia 466774 在原始轨迹中没有可检出的尖峰。"
+   "Every baseline is scored on every cell; where two variants exist, the one with the higher SNR counts. DeepSeMi has no stored traces, its published means are shown. MidSpot has the highest robust SNR in 15 of 16 cells.",
+   "每个基线都在每个细胞上评分；有两种变体时取信噪比较高者。DeepSeMi 没有保存轨迹，列出的是其已发表的平均值。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。"
   ],
   "trace": null,
   "status": "v4",
@@ -1575,16 +1608,16 @@
   "cat": "vol",
   "en": "C. elegans embryogenesis, 4D",
   "zh": "秀丽线虫胚胎发育，4D",
-  "desc_en": "Cell Tracking Challenge embryo: 195 volumes, 23,802 annotated nuclei. Nuclear detection is scored with two detector scales.",
-  "desc_zh": "细胞追踪挑战赛胚胎：195 个体积、23,802 个标注细胞核。用两种尺度的检测器评分。",
+  "desc_en": "Embryo from the Cell Tracking Challenge: 195 volumes, 23,802 annotated nuclei. Scored with our own detector and matching at two scales, not with the challenge measures DET and TRA.",
+  "desc_zh": "细胞追踪挑战赛的胚胎录像：195 个体积、23,802 个标注细胞核。用我们自己的检测器与匹配在两种尺度上评分，并非挑战赛的 DET 与 TRA 指标。",
   "cols": [
    [
-    "Detection F1, official detector",
-    "检测 F1，官方检测器"
+    "Detection F1, small detector (own protocol)",
+    "检测 F1，小检测器（自建流程）"
    ],
    [
-    "Detection F1, nuclear-scale detector",
-    "检测 F1，核尺度检测器"
+    "Detection F1, nucleus-sized detector (own protocol)",
+    "检测 F1，核尺寸检测器（自建流程）"
    ]
   ],
   "rows": [
@@ -1594,6 +1627,38 @@
     [
      "0.650",
      "0.952"
+    ]
+   ],
+   [
+    "support",
+    "SUPPORT",
+    [
+     "0.678",
+     "–"
+    ]
+   ],
+   [
+    "srdtrans",
+    "SRDTrans",
+    [
+     "0.677",
+     "–"
+    ]
+   ],
+   [
+    "fast",
+    "FAST",
+    [
+     "0.550",
+     "–"
+    ]
+   ],
+   [
+    "deepinterp",
+    "DeepInterp",
+    [
+     "0.782",
+     "–"
     ]
    ],
    [
@@ -1618,8 +1683,8 @@
    1
   ],
   "note": [
-   "The official detector is much smaller than a nucleus and therefore rewards blur. With a detector of nuclear size all methods, and even the raw data, reach the same score: this benchmark does not separate denoisers.",
-   "官方检测器远小于细胞核，因此偏好模糊的图像。换成核尺度检测器后，所有方法甚至原始数据得分相同：这个基准无法区分去噪方法。"
+   "For every method the detection threshold was tuned on the annotation. The small detector is much smaller than a nucleus and rewards blur. The second column first averages neighbouring planes and volumes and blurs by 9 pixels, equally for all methods, so that the detector matches a nucleus. Then all methods, and even the raw data, reach the same score: this test does not separate denoisers.",
+   "每种方法的检测阈值都在标注上调过。小检测器远小于细胞核，偏好模糊的图像。第二列先对相邻层和相邻体积取平均并做 9 像素模糊（所有方法相同），使检测器与细胞核大小相当。此时所有方法甚至原始数据得分相同：该测试无法区分去噪方法。"
   ],
   "trace": null,
   "status": "v4",
@@ -2123,8 +2188,8 @@
    1
   ],
   "note": [
-   "The first column trains on one half of the movie and scores against the other, so no noise is shared; its raw row is the drift-corrected average. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
-   "第一列只用电影的一半训练，并与另一半比较，没有共享噪声；该列的原始数据一行为漂移校正后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
+   "The first column trains on one half of the movie and scores against the other, so no noise is shared; its raw row is the drift-corrected average. The pictures show this test: for every method the average of its 19 output frames, in register. The other columns use the usual reference, an average of the same 38 frames, which rewards averaging.",
+   "第一列只用电影的一半训练，并与另一半比较，没有共享噪声；该列的原始数据一行为漂移校正后的平均。图中展示的就是这一检验：每种方法取其 19 帧输出对齐后的平均。其余各列使用常用参考，即同样 38 帧的平均，偏向做平均。"
   ],
   "trace": null,
   "status": "v4",
@@ -3076,8 +3141,8 @@
  },
  {
   "how": [
-   "MidSpot v4 is the average of 3 models trained three times longer than the default, after scaling every electrode by its own noise level. Each baseline is listed with the better of the two input scalings.",
-   "MidSpot v4 为 3 个模型的平均，训练时间是默认设置的 3 倍，并先按各电极自身的噪声水平缩放。每个基线取两种输入缩放中较好的结果。"
+   "MidSpot v4 is the average of 3 models with 24,000 training steps, after scaling every electrode by its own noise level. Frames next to large deflections in the raw signal are drawn more often. This recipe was chosen on the raw recording, by the error on withheld samples. Each baseline is listed with the better of the two input scalings.",
+   "MidSpot v4 为 3 个模型的平均，各训练 24,000 步，并先按各电极自身的噪声水平缩放；原始信号中大幅偏转附近的帧被更多地抽取。该方案只依据原始录像上被隐藏采样点的误差选定。每个基线取两种输入缩放中较好的结果。"
   ],
   "tuned": 1,
   "gain": null,
@@ -3169,9 +3234,9 @@
     "ours",
     "MidSpot v4",
     [
-     "10.2",
-     "21.0",
-     "0.758"
+     "11.2",
+     "23.6",
+     "0.747"
     ]
    ]
   ],

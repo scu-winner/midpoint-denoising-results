@@ -58,7 +58,7 @@
     <div class="kpi"><div class="v">37.6<small>dB</small></div><div class="k"><span lang="zh">NAOMi 钙成像</span><span lang="en">NAOMi calcium imaging</span></div><div class="c"><span lang="zh">SRDTrans 为 35.8 dB</span><span lang="en">SRDTrans reaches 35.8 dB</span></div></div>
     <div class="kpi"><div class="v">62.2<small>σ</small></div><div class="k"><span lang="zh">16 个膜片钳细胞的平均尖峰信噪比</span><span lang="en">Mean spike SNR, 16 patch-clamped cells</span></div><div class="c"><span lang="zh">DeepCAD-RT 为 16.9 σ；按标准差计为 16.3 对 10.0 σ</span><span lang="en">DeepCAD-RT: 16.9 σ. Against the s.d.: 16.3 and 10.0 σ</span></div></div>
     <div class="kpi"><div class="v">33.1<small>dB</small></div><div class="k"><span lang="zh">设计期间从未评分的录像</span><span lang="en">A recording kept unseen</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均；FAST 为 30.0 dB</span><span lang="en">Neutrophils, time mean. FAST reaches 30.0 dB</span></div></div>
-    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">对盲区的最大梯度</span><span lang="en">Largest gradient into the blind region</span></div><div class="c"><span lang="zh">336 个模型逐一用自动微分检验</span><span lang="en">Checked by automatic differentiation in 336 models</span></div></div>
+    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">对盲区的最大梯度</span><span lang="en">Largest gradient into the blind region</span></div><div class="c"><span lang="zh">336 个模型逐一用自动微分检验；录像级常数（均值、标准差、标定）视为固定</span><span lang="en">Checked by automatic differentiation in 336 models, with the constants of the recording (mean, s.d., calibration) held fixed</span></div></div>
   </div>
 </div></section>
 
@@ -80,7 +80,7 @@
   <div class="steps">
     <div><h3><span lang="zh">用两侧，不用一侧</span><span lang="en">Both sides, not one</span></h3><p><span lang="zh">只看过去，估计就会落后于运动。前后对称地取帧，滞后会相互抵消。</span><span lang="en">Looking only at the past, an estimate trails behind the motion. With symmetric neighbours the lag cancels.</span></p></div>
     <div><h3><span lang="zh">在中间会合</span><span lang="en">Meet in the middle</span></h3><p><span lang="zh">两侧各移动一半位移，在目标时刻重合。对静止、整体漂移和局部形变的场景，对齐方式由原始数据自动选择。</span><span lang="en">Each side moves half the displacement and the two coincide at the target time. The kind of alignment, none, rigid or local, is chosen from the raw data.</span></p></div>
-    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run.</span></p></div>
+    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants.</span></p></div>
   </div>
 </div></section>
 
@@ -105,7 +105,7 @@
   <div class="tm-key" id="tm-key"></div>
   <div class="scroll"><table class="t-rule tm-table" id="tm-table"></table></div>
   <p class="small" id="tm-note" style="margin-top:14px"></p>
-  <h3 style="margin-top:44px"><span lang="zh">不在表中的两组数据</span><span lang="en">Two recordings outside the table</span></h3>
+  <h3 style="margin-top:44px"><span lang="zh">表格之外</span><span lang="en">Outside the table</span></h3>
   <div class="notes" id="tm-out" style="margin-top:14px"></div>
   <div class="duo" style="margin-top:56px" id="tm-spikes"></div>
 </div></section>
