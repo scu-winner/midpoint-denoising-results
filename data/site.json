@@ -1,5 +1,5 @@
 {
- "version": "20261223v0c58d346e4",
+ "version": "20261223v70fa9eb8f3",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -2120,5 +2120,83 @@
    "win": 100.0,
    "p": 5.684341886080802e-14
   }
- ]
+ ],
+ "matched": [],
+ "kpis": [
+  {
+   "v": "+5.3",
+   "u": "dB",
+   "k": [
+    "Fast-moving neurons",
+    "高速运动的神经元"
+   ],
+   "c": [
+    "33.8 against 28.5 dB for FAST, retrained on the same clip",
+    "33.8 对 28.5 dB（FAST，在同一录像上重新训练）"
+   ]
+  },
+  {
+   "v": "37.6",
+   "u": "dB",
+   "k": [
+    "NAOMi calcium imaging",
+    "NAOMi 钙成像"
+   ],
+   "c": [
+    "SRDTrans reaches 35.8 dB",
+    "SRDTrans 为 35.8 dB"
+   ]
+  },
+  {
+   "v": "+3.0",
+   "u": "dB",
+   "k": [
+    "Six untouched stretches of one recording",
+    "同一录像中六段从未使用过的片段"
+   ],
+   "c": [
+    "Neutrophils, time mean: 35.4 against 32.4 dB for DeepCAD-RT, better in all six",
+    "中性粒细胞，时间平均：35.4 对 32.4 dB（DeepCAD-RT），六段全部更好"
+   ]
+  },
+  {
+   "v": "96",
+   "u": "%",
+   "k": [
+    "Vibration kept at 5,000 frames per second",
+    "每秒 5,000 帧下保留的振动"
+   ],
+   "c": [
+    "50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %",
+    "50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%"
+   ]
+  },
+  {
+   "v": "0.0",
+   "u": "",
+   "k": [
+    "Gradient of the network into the blind region",
+    "网络对盲区的最大梯度"
+   ],
+   "c": [
+    "Automatic differentiation in 622 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately",
+    "对 622 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验"
+   ]
+  }
+ ],
+ "recheck": {
+  "ids": [
+   "fast1k",
+   "voltage_cohort16",
+   "berst500"
+  ],
+  "timing": [
+   "fast1k",
+   "cohort"
+  ],
+  "text": [
+   "Being corrected, 23 December 2026. These numbers come from a readout step that follows the network. Through this step the measured value of a pixel could return to its own estimate, with a weight of up to 0.003 in the recordings tested. The network itself is not affected. The step has been corrected and the numbers are being computed again; they may change.",
+   "正在更正（2026 年 12 月 23 日）。这些数字经过网络之后的读出步骤，像素自身的测量值可能经由该步骤回到它自己的估计中，在已检验的录像里权重至多为 0.003。网络本身不受影响。该步骤已经更正，数字正在重新计算，可能会有变化。"
+  ]
+ }
 }

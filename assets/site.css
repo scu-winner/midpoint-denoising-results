@@ -57,6 +57,7 @@ html[data-lang="zh"] .measure { max-width: 46em; }
 .sub { color: var(--ink-2); margin-top: 14px; }
 .cap { font-size: .875rem; line-height: 1.62; color: var(--ink-2); }
 .cap b, .cap strong { color: var(--ink); font-weight: 600; }
+.note.fix { border-left: 3px solid var(--ours); padding-left: 14px; }
 .small { font-size: .84rem; color: var(--ink-3); line-height: 1.6; }
 section { padding: 92px 0 0; }
 section > .wrap > header { margin-bottom: 34px; }
@@ -159,6 +160,10 @@ section > .wrap > header { margin-bottom: 34px; }
 .tm-table td.better b { font-weight: 600; color: var(--ours-text); }
 .tm-table td.worse b { font-weight: 600; }
 .tm-table td.none { color: var(--ink-3); }
+.match caption { text-align: left; padding: 0 0 12px; line-height: 1.5; }
+.match caption b { display: block; font-weight: 600; font-size: 1.02rem; }
+.match td:first-child { min-width: 260px; max-width: 360px; font-weight: 500; line-height: 1.45; }
+.match td .who { white-space: nowrap; }
 
 /* ---------- tables */
 .scroll { overflow-x: auto; }

@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261223v0c58d346e4">
+<link rel="stylesheet" href="assets/site.css?v=20261223v70fa9eb8f3">
 </head>
 <body>
 <a class="vh" href="#results">Skip to results</a>
@@ -41,7 +41,7 @@
   <div class="hero-grid">
     <div>
       <h1><span lang="zh">MidSpot：<br>从前后两侧恢复每一帧</span><span lang="en">MidSpot: denoising from both sides</span></h1>
-      <p class="lead"><span lang="zh">MidSpot 只用带噪录像本身学习。每个像素由它之前和之后的帧估计：两侧先对齐到共同的中点，再融合，从不读取该像素自身的测量值。因此快速移动的细胞保持清晰，毫秒级的动作电位停留在原来的时刻。</span><span lang="en">MidSpot learns from the noisy recording alone. It estimates each pixel from the frames before and after it, aligned to their common midpoint, and never from that pixel’s own measurement. Fast cells stay sharp, and millisecond spikes stay where they happened.</span></p>
+      <p class="lead"><span lang="zh">MidSpot 只用带噪录像本身学习。它的网络用每个像素之前和之后的帧来估计该像素：两侧先对齐到共同的中点，再融合，从不读取该像素自身的测量值。因此快速移动的细胞保持清晰，毫秒级的动作电位停留在原来的时刻。</span><span lang="en">MidSpot learns from the noisy recording alone. Its network estimates each pixel from the frames before and after it, aligned to their common midpoint, and never from that pixel’s own measurement. Fast cells stay sharp, and millisecond spikes stay where they happened.</span></p>
       <div class="cta">
         <a class="btn solid" href="#results"><span lang="zh">查看结果</span><span lang="en">See the results</span></a>
         <a class="btn" href="#gallery"><span lang="zh">浏览 30 个数据集</span><span lang="en">Browse 30 data sets</span></a>
@@ -56,9 +56,9 @@
   <div class="kpis">
     <div class="kpi"><div class="v">+5.3<small>dB</small></div><div class="k"><span lang="zh">高速运动的神经元</span><span lang="en">Fast-moving neurons</span></div><div class="c"><span lang="zh">33.8 对 28.5 dB（FAST，在同一录像上重新训练）</span><span lang="en">33.8 against 28.5 dB for FAST, retrained on the same clip</span></div></div>
     <div class="kpi"><div class="v">37.6<small>dB</small></div><div class="k"><span lang="zh">NAOMi 钙成像</span><span lang="en">NAOMi calcium imaging</span></div><div class="c"><span lang="zh">SRDTrans 为 35.8 dB</span><span lang="en">SRDTrans reaches 35.8 dB</span></div></div>
-    <div class="kpi"><div class="v">62.2<small>σ</small></div><div class="k"><span lang="zh">16 个膜片钳细胞的平均尖峰信噪比</span><span lang="en">Mean spike SNR, 16 patch-clamped cells</span></div><div class="c"><span lang="zh">DeepCAD-RT 为 16.9 σ；按标准差计为 16.3 对 10.0 σ</span><span lang="en">DeepCAD-RT: 16.9 σ. Against the s.d.: 16.3 and 10.0 σ</span></div></div>
-    <div class="kpi"><div class="v">33.1<small>dB</small></div><div class="k"><span lang="zh">设计期间从未评分的录像</span><span lang="en">A recording kept unseen</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均；FAST 为 30.0 dB</span><span lang="en">Neutrophils, time mean. FAST reaches 30.0 dB</span></div></div>
-    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">对盲区的最大梯度</span><span lang="en">Largest gradient into the blind region</span></div><div class="c"><span lang="zh">336 个模型逐一用自动微分检验；录像级常数（均值、标准差、标定）视为固定</span><span lang="en">Checked by automatic differentiation in 336 models, with the constants of the recording (mean, s.d., calibration) held fixed</span></div></div>
+    <div class="kpi"><div class="v">+3.0<small>dB</small></div><div class="k"><span lang="zh">同一录像中六段从未使用过的片段</span><span lang="en">Six untouched stretches of one recording</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均：35.4 对 32.4 dB（DeepCAD-RT），六段全部更好</span><span lang="en">Neutrophils, time mean: 35.4 against 32.4 dB for DeepCAD-RT, better in all six</span></div></div>
+    <div class="kpi"><div class="v">96<small>%</small></div><div class="k"><span lang="zh">每秒 5,000 帧下保留的振动</span><span lang="en">Vibration kept at 5,000 frames per second</span></div><div class="c"><span lang="zh">50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%</span><span lang="en">50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %</span></div></div>
+    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">网络对盲区的最大梯度</span><span lang="en">Gradient of the network into the blind region</span></div><div class="c"><span lang="zh">对 622 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验</span><span lang="en">Automatic differentiation in 622 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately</span></div></div>
   </div>
 </div></section>
 
@@ -80,7 +80,7 @@
   <div class="steps">
     <div><h3><span lang="zh">用两侧，不用一侧</span><span lang="en">Both sides, not one</span></h3><p><span lang="zh">只看过去，估计就会落后于运动。前后对称地取帧，滞后会相互抵消。</span><span lang="en">Looking only at the past, an estimate trails behind the motion. With symmetric neighbours the lag cancels.</span></p></div>
     <div><h3><span lang="zh">在中间会合</span><span lang="en">Meet in the middle</span></h3><p><span lang="zh">两侧各移动一半位移，在目标时刻重合。对静止、整体漂移和局部形变的场景，对齐方式由原始数据自动选择。</span><span lang="en">Each side moves half the displacement and the two coincide at the target time. The kind of alignment, none, rigid or local, is chosen from the raw data.</span></p></div>
-    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants.</span></p></div>
+    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。这一保证只针对网络本身；电压成像在网络之后还有一步读出，见页末说明。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants. The guarantee covers the network. Voltage imaging adds a readout step after it, see the notes at the end.</span></p></div>
   </div>
 </div></section>
 
@@ -118,6 +118,11 @@
   <div class="abl" id="abl-charts"></div>
   <div class="scroll" style="margin-top:40px"><table class="t-rule" id="abl-table"></table></div>
   <p class="small" style="margin-top:12px"><span lang="zh">均值 ± 标准差来自不同的训练种子。逐帧增益先对种子取平均，再做双侧 Wilcoxon 符号秩检验。</span><span lang="en">Means ± s.d. are over training seeds. Gains per frame are averaged over seeds, then tested with a two-sided Wilcoxon signed-rank test.</span></p>
+  <div id="match" hidden>
+    <h3 style="margin-top:56px"><span lang="zh">逐项配对的对照</span><span lang="en">Matched controls on independent units</span></h3>
+    <p class="measure" style="margin:10px 0 24px"><span lang="zh">每一行只改变一件事，并在相互独立的录像、细胞或片段上重复。数字为前者减后者的差值（正值表示前者更好）、95% 区间，以及前者更好的单位数。</span><span lang="en">Every row changes one thing and is repeated on independent clips, cells or segments. The numbers are the difference between the two versions (positive: the first one is better), its 95 % interval, and the number of units in which the first one is better.</span></p>
+    <div id="match-tables"></div>
+  </div>
   <div class="proof">
     <div class="vlist" id="proof-list" role="tablist" aria-orientation="vertical"></div>
     <figure class="plate"><button class="frame" type="button" id="proof-btn"><img id="proof-img" alt="" loading="lazy"></button><figcaption class="cap" id="proof-cap"></figcaption></figure>
@@ -174,7 +179,7 @@
         <tr><td><b><span lang="zh">对齐方式</span><span lang="en">Alignment</span></b></td><td><span lang="zh">不对齐、刚性或局部，取原始中点残差最小者</span><span lang="en">None, rigid or local, whichever leaves the smallest raw midpoint residual</span></td></tr>
         <tr><td><b><span lang="zh">时间窗</span><span lang="en">Window</span></b></td><td><span lang="zh">每侧 2 到 8 帧，外加长程平均</span><span lang="en">2 to 8 frames per side, plus long-range means</span></td></tr>
         <tr><td><b><span lang="zh">何时停止</span><span lang="en">When to stop</span></b></td><td><span lang="zh">留出的原始数据块上误差最小时</span><span lang="en">At the lowest error on raw blocks held out from training</span></td></tr>
-        <tr><td><b><span lang="zh">自检</span><span lang="en">Self-check</span></b></td><td><span lang="zh">训练前后检验对 Ψ 的梯度，不为 0 即中止</span><span lang="en">Gradient into Ψ before and after training; it aborts unless the result is exactly 0</span></td></tr>
+        <tr><td><b><span lang="zh">自检</span><span lang="en">Self-check</span></b></td><td><span lang="zh">训练前后检验网络对 Ψ 的梯度，不为 0 即中止</span><span lang="en">Gradient of the network into Ψ before and after training; it aborts unless the result is exactly 0</span></td></tr>
       </tbody></table>
       <p class="small" style="margin-top:16px"><span lang="zh">代码仓库公开后，这里会给出链接。</span><span lang="en">The repository will be linked here once it is public.</span></p>
     </div>
@@ -218,6 +223,6 @@
   <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
   <div class="lb-cap" id="lb-cap"></div>
 </div></dialog>
-<script type="module" src="assets/app.js?v=20261223v0c58d346e4"></script>
+<script type="module" src="assets/app.js?v=20261223v70fa9eb8f3"></script>
 </body>
 </html>
