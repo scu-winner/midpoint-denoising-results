@@ -5,7 +5,7 @@
    "MidSpot v4 为 3 个模型的平均，它们只有随机种子不同。"
   ],
   "tuned": 1,
-  "gain": 4.824,
+  "gain": 4.361,
   "id": "motion_v16",
   "cat": "time",
   "en": "Neurons moving 16 px per frame",
@@ -32,6 +32,14 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: blur 2 px",
+    [
+     "28.17",
+     "0.740"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -43,24 +51,24 @@
     "srdtrans",
     "SRDTrans",
     [
-     "28.46",
-     "0.757"
+     "28.92",
+     "0.777"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.97",
-     "0.765"
+     "29.44",
+     "0.784"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "25.58",
-     "0.720"
+     "26.90",
+     "0.735"
     ]
    ],
    [
@@ -109,8 +117,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. The two rows of single MidSpot runs come from different versions of the program (23 December, early morning, and the archived version of that evening); both used 2,000 steps on this clip. Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range.",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。两行 MidSpot 单次运行来自程序的不同版本（12 月 23 日凌晨，以及当晚的存档版本）；两者都在该录像上训练 2,000 步。在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。"
+   "SUPPORT, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. SRDTrans, FAST and DeepInterp are listed with sixteen times the usual training, which scores higher here. The two rows of single MidSpot runs come from different versions of the program (23 December, early morning, and the archived version of that evening); both used 2,000 steps on this clip. Simulated motion on NAOMi two-photon data with a noise-free reference. Correction of 23 December: this entry used to show a clip that moves 7 pixels per frame although it was labelled 16 (34.8 against 28.6 dB). It now shows the clip that does move 16. The picture is the middle frame of the scored range. The row “Raw, simple filter” is the best of 42 combinations of a running mean (1 to 33 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above DeepInterp and DeepCAD-RT.",
+   "SUPPORT、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。SRDTrans、FAST、DeepInterp 列出的是训练量为通常 16 倍的结果，在此处得分更高。两行 MidSpot 单次运行来自程序的不同版本（12 月 23 日凌晨，以及当晚的存档版本）；两者都在该录像上训练 2,000 步。在 NAOMi 双光子数据上模拟的运动，有无噪参考。12 月 23 日更正：此前展示的录像标为每帧 16 像素，实际只移动 7 像素（34.8 对 28.6 dB）；现已换成确实移动 16 像素的录像。图中为评分区间的中间一帧。“原始数据，简单滤波”一行是 42 种组合中最好的一种（1 至 33 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 DeepInterp、DeepCAD-RT。"
   ],
   "trace": null,
   "status": "v4",
@@ -122,6 +130,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "blur 2 px",
+   "模糊 2 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -315,6 +327,15 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of 129 frames, blur 1.5 px",
+    [
+     "26.30",
+     "0.741",
+     "28.07"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -402,8 +423,8 @@
    1
   ],
   "note": [
-   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing: an earlier run of ours with the default settings of 22 December (8,000 steps, trained on the test clip, a second clip and the whole recording), which smooths more, scores 0.3 dB higher on it but follows the activity less well. The archived program, run without options on 23 December, is a later version with 2,000 steps and saw only the 500 frames of the test clip: 28.12 dB. The two rows are different runs and cannot stand for each other.",
-   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑：我们较早的一次运行使用 12 月 22 日的默认设置（8,000 步，在测试片段、另一片段和整段录像上训练），平滑更强，此项得分高 0.3 dB，但对活动的跟随较差。12 月 23 日不加任何选项运行的存档程序是更晚的版本，训练 2,000 步，只看到测试片段的 500 帧，得 28.12 dB。这两行是不同的运行，不能互相代替。"
+   "The single-frame score compares with the mean of 420 reference frames, so it favours temporal smoothing: an earlier run of ours with the default settings of 22 December (8,000 steps, trained on the test clip, a second clip and the whole recording), which smooths more, scores 0.3 dB higher on it but follows the activity less well. The archived program, run without options on 23 December, is a later version with 2,000 steps and saw only the 500 frames of the test clip: 28.12 dB. The two rows are different runs and cannot stand for each other. The row “Raw, simple filter” is the best of 50 combinations of a running mean (1 to 257 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi.",
+   "单帧得分是与 420 帧参考的平均图相比，因此偏向时间平滑：我们较早的一次运行使用 12 月 22 日的默认设置（8,000 步，在测试片段、另一片段和整段录像上训练），平滑更强，此项得分高 0.3 dB，但对活动的跟随较差。12 月 23 日不加任何选项运行的存档程序是更晚的版本，训练 2,000 步，只看到测试片段的 500 帧，得 28.12 dB。这两行是不同的运行，不能互相代替。“原始数据，简单滤波”一行是 50 种组合中最好的一种（1 至 257 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi。"
   ],
   "trace": "zebrafish_ot_trace",
   "status": "v4",
@@ -418,6 +439,10 @@
     "同时在整段录像上训练"
    ]
   },
+  "filt": [
+   "mean of 129 frames, blur 1.5 px",
+   "129 帧平均，模糊 1.5 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -816,18 +841,18 @@
     "deepinterp",
     "DeepInterp",
     [
-     "31.67",
-     "0.951",
-     "33.74"
+     "31.75",
+     "0.952",
+     "33.78"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "32.96",
-     "0.964",
-     "34.91"
+     "33.27",
+     "0.966",
+     "35.24"
     ]
    ],
    [
@@ -873,8 +898,8 @@
    1
   ],
   "note": [
-   "DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row for the whole recording is the average of six networks trained on all 7,100 frames, three with and three without distant frames. This choice was made on other frames of the recording, by rules fixed beforehand; it was then measured once, after the scores of this clip had been known. The baselines of this table saw only the clip.",
-   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。“整段录像”一行为六个网络的平均，在全部 7,100 帧上训练，其中三个使用远处帧、三个不使用。该方案按事先固定的规则在录像的其他帧上选定，随后只测量一次，而本片段的得分此前已知。本表的基线只看到该片段。"
+   "DeepInterp and DeepCAD-RT are listed with sixteen times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row for the whole recording is the average of six networks trained on all 7,100 frames, three with and three without distant frames. This choice was made on other frames of the recording, by rules fixed beforehand; it was then measured once, after the scores of this clip had been known. The baselines of this table saw only the clip.",
+   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 16 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。“整段录像”一行为六个网络的平均，在全部 7,100 帧上训练，其中三个使用远处帧、三个不使用。该方案按事先固定的规则在录像的其他帧上选定，随后只测量一次，而本片段的得分此前已知。本表的基线只看到该片段。"
   ],
   "trace": null,
   "status": "v4",
@@ -2639,6 +2664,14 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: blur 1 px",
+    [
+     "33.98",
+     "0.907"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -2708,8 +2741,8 @@
    1
   ],
   "note": [
-   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
-   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. The row “Raw, simple filter” is the best of 42 combinations of a running mean (1 to 33 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans, DeepInterp and DeepCAD-RT.",
+   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。“原始数据，简单滤波”一行是 42 种组合中最好的一种（1 至 33 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans、DeepInterp、DeepCAD-RT。"
   ],
   "trace": null,
   "status": "v4",
@@ -2721,6 +2754,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "blur 1 px",
+   "模糊 1 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -3390,9 +3427,9 @@
     "deepinterp",
     "DeepInterp",
     [
-     "27.17",
-     "0.6996",
-     "0.9858"
+     "27.20",
+     "0.7052",
+     "0.9860"
     ]
    ],
    [
@@ -3447,8 +3484,8 @@
    1
   ],
   "note": [
-   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.689 (9 Dec.). The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans, FAST, DeepCAD-RT and DeepSeMi. The motion step was tried after the scores of this sequence were known: its rules were fixed first and passed on four spare sequences, then it was measured once. It moves the two neighbouring frames half way towards each other with optical flow and adds the fine detail where both directions agree, with a weight of at most one half. The row of optical flow uses the raw frames alone. The held-out four-chamber recording and one development recording are different views of the same participant, so this is not a validation on a new patient.",
-   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.689 （12 月 9 日）。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans、FAST、DeepCAD-RT、DeepSeMi。运动步骤是在已知本序列得分之后才尝试的：先固定规则，并在四个备用序列上通过检验，然后只测量一次。它用光流把前后两帧各移动一半，在两个方向一致处以至多一半的权重加入细节。“光流插值”一行只使用原始帧。留出的四腔心录像与其中一段开发用录像是同一受试者的不同切面，因此这不是在新患者上的验证。"
+   "SRDTrans, FAST and DeepCAD-RT are listed with four times the usual training, which scores higher here. DeepInterp is listed with sixteen times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.689 (9 Dec.). The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans, FAST, DeepCAD-RT and DeepSeMi. The motion step was tried after the scores of this sequence were known: its rules were fixed first and passed on four spare sequences, then it was measured once. It moves the two neighbouring frames half way towards each other with optical flow and adds the fine detail where both directions agree, with a weight of at most one half. The row of optical flow uses the raw frames alone. The held-out four-chamber recording and one development recording are different views of the same participant, so this is not a validation on a new patient.",
+   "SRDTrans、FAST、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。DeepInterp 列出的是训练量为通常 16 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.689 （12 月 9 日）。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans、FAST、DeepCAD-RT、DeepSeMi。运动步骤是在已知本序列得分之后才尝试的：先固定规则，并在四个备用序列上通过检验，然后只测量一次。它用光流把前后两帧各移动一半，在两个方向一致处以至多一半的权重加入细节。“光流插值”一行只使用原始帧。留出的四腔心录像与其中一段开发用录像是同一受试者的不同切面，因此这不是在新患者上的验证。"
   ],
   "trace": null,
   "status": "v4",

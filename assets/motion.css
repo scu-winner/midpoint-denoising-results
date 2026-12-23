@@ -60,3 +60,7 @@
 @media(max-width:349px){.hero .cta .btn{font-size:12px;padding-inline:5px}}
 @media(max-width:416px){html[data-lang=en] .hero .cta .btn{font-size:12px;padding-inline:6px}}
 @media(max-width:349px){html[data-lang=en] .hero .cta{grid-template-columns:1fr 1fr}html[data-lang=en] .hero .cta .btn:nth-child(2){grid-column:1/-1;grid-row:2}}
+@media(max-width:425px){
+ html[data-lang=zh] .hero h1{font-size:clamp(25px,8.4vw,34px);letter-spacing:-.017em}
+ html[data-lang=zh] .hero .lead{line-break:strict;text-wrap:pretty}
+}

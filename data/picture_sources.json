@@ -17,26 +17,26 @@
    "frames": 160
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_x4_m16/srdtrans.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_m16/srdtrans.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 28.457,
+   "score": 28.92,
    "covered": 160,
    "frames": 160
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_x4_m16/fast.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_m16/fast.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 28.973,
+   "score": 29.436,
    "covered": 160,
    "frames": 160
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_m16/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_m16/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 25.577,
+   "score": 26.904,
    "covered": 160,
    "frames": 160
   },
@@ -301,10 +301,10 @@
  },
  "atp_2p": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_x4_atp/deepcad.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_atp/deepcad.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 32.962,
+   "score": 33.2703,
    "covered": 640,
    "frames": 640
   },
@@ -333,10 +333,10 @@
    "frames": 640
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_atp/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_atp/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 31.6656,
+   "score": 31.753,
    "covered": 640,
    "frames": 640
   },
@@ -683,10 +683,10 @@
    "frames": 11
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_us/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_us/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 27.17,
+   "score": 27.204,
    "covered": 11,
    "frames": 11
   },
