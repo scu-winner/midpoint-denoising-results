@@ -851,6 +851,15 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of 129 frames, blur 1.5 px",
+    [
+     "34.41",
+     "0.974",
+     "36.22"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -938,8 +947,8 @@
    1
   ],
   "note": [
-   "DeepInterp and DeepCAD-RT are listed with sixteen times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row for the whole recording is the average of six networks trained on all 7,100 frames, three with and three without distant frames. This choice was made on other frames of the recording, by rules fixed beforehand; it was then measured once, after the scores of this clip had been known. The baselines of this table saw only the clip.",
-   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 16 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。“整段录像”一行为六个网络的平均，在全部 7,100 帧上训练，其中三个使用远处帧、三个不使用。该方案按事先固定的规则在录像的其他帧上选定，随后只测量一次，而本片段的得分此前已知。本表的基线只看到该片段。"
+   "DeepInterp and DeepCAD-RT are listed with sixteen times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row for the whole recording is the average of six networks trained on all 7,100 frames, three with and three without distant frames. This choice was made on other frames of the recording, by rules fixed beforehand; it was then measured once, after the scores of this clip had been known. The baselines of this table saw only the clip. The row “Raw, simple filter” is the best of 51 combinations of a running mean (1 to 257 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 2.89 dB below MidSpot.",
+   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 16 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。“整段录像”一行为六个网络的平均，在全部 7,100 帧上训练，其中三个使用远处帧、三个不使用。该方案按事先固定的规则在录像的其他帧上选定，随后只测量一次，而本片段的得分此前已知。本表的基线只看到该片段。“原始数据，简单滤波”一行是 51 种组合中最好的一种（1 至 257 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 2.89 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -951,6 +960,10 @@
    "runs": 3,
    "more": null
   },
+  "filt": [
+   "mean of 129 frames, blur 1.5 px",
+   "129 帧平均，模糊 1.5 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -1393,9 +1406,9 @@
     "raw",
     "Raw, interpolated",
     [
-     "35.91",
-     "31.50",
-     "0.874"
+     "36.32",
+     "31.39",
+     "0.889"
     ]
    ],
    [
@@ -1403,8 +1416,17 @@
     "Raw, optical flow",
     [
      "37.41",
-     "33.09",
+     "33.15",
      "0.908"
+    ]
+   ],
+   [
+    "filt",
+    "Raw, simple filter: symmetric optical flow, blur 0.7 px",
+    [
+     "37.78",
+     "33.39",
+     "0.917"
     ]
    ],
    [
@@ -1486,8 +1508,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. The linked viewer also compares changes by frequency on planes 29 and 30. From 10 to 50 Hz MidSpot has the smallest error in all eight variants of that test. From 1 to 10 Hz DeepSeMi is slightly better on plane 30 (0.0428 against 0.0431). Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.09 dB in systole (DeepSeMi, the best baseline there, 32.67 dB).",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。所链接的查看器还按频率比较了第 29 和第 30 个平面的变化。在 10 至 50 Hz，MidSpot 在该检验的八种变体中误差都最小；在 1 至 10 Hz，DeepSeMi 在第 30 个平面上略好（0.0428 对 0.0431）。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.09 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. The linked viewer also compares changes by frequency on planes 29 and 30. From 10 to 50 Hz MidSpot has the smallest error in all eight variants of that test. From 1 to 10 Hz DeepSeMi is slightly better on plane 30 (0.0428 against 0.0431). Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.15 dB in systole (DeepSeMi, the best baseline there, 32.67 dB). The row “Raw, simple filter” is the best of 19 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 1.5 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.35 dB below MidSpot.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。所链接的查看器还按频率比较了第 29 和第 30 个平面的变化。在 10 至 50 Hz，MidSpot 在该检验的八种变体中误差都最小；在 1 至 10 Hz，DeepSeMi 在第 30 个平面上略好（0.0428 对 0.0431）。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.15 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。“原始数据，简单滤波”一行是 19 种组合中最好的一种（平均、三次或光流插值加 0 至 1.5 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.35 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -1499,6 +1521,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "symmetric optical flow, blur 0.7 px",
+   "对称光流插值，模糊 0.7 像素"
+  ],
   "panels": [
    "raw",
    "support",

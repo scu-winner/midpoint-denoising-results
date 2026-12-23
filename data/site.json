@@ -1,5 +1,5 @@
 {
- "version": "20261223v9f0b430856",
+ "version": "20261223v0bafd0eb05",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5073,10 +5073,10 @@
    ],
    "psnr": {
     "raw_who": [
-     "recorded frame",
-     "原始帧"
+     "blur 0.7 px",
+     "模糊 0.7 像素"
     ],
-    "raw": 29.099,
+    "raw": 35.531,
     "best": "DeepSeMi",
     "best_value": 38.847,
     "ours": 44.196,
@@ -5090,10 +5090,10 @@
    },
    "ssim": {
     "raw_who": [
-     "recorded frame",
-     "原始帧"
+     "blur 0.7 px",
+     "模糊 0.7 像素"
     ],
-    "raw": 0.696,
+    "raw": 0.916,
     "best": "DeepSeMi",
     "best_value": 0.965,
     "ours": 0.988,
@@ -5105,6 +5105,734 @@
     "better": 70,
     "s": "better"
    }
+  }
+ ],
+ "simple": [
+  {
+   "id": "motion_v16",
+   "name": [
+    "Neurons moving 16 px per frame",
+    "每帧移动 16 像素的神经元"
+   ],
+   "simple": 28.17,
+   "base": 29.44,
+   "ours": 33.8,
+   "short": [
+    "moving neurons",
+    "运动神经元"
+   ]
+  },
+  {
+   "id": "srdtrans30",
+   "name": [
+    "NAOMi calcium imaging",
+    "NAOMi 钙成像"
+   ],
+   "simple": 32.05,
+   "base": 36.06,
+   "ours": 37.56,
+   "short": [
+    "NAOMi",
+    "NAOMi"
+   ]
+  },
+  {
+   "id": "zebrafish_ot",
+   "name": [
+    "Zebrafish optic tectum",
+    "在体斑马鱼视顶盖"
+   ],
+   "simple": 26.3,
+   "base": 26.68,
+   "ours": 28.35,
+   "short": [
+    "optic tectum",
+    "视顶盖"
+   ]
+  },
+  {
+   "id": "neutrophil",
+   "name": [
+    "Migrating neutrophils",
+    "迁移中的中性粒细胞"
+   ],
+   "simple": 20.31,
+   "base": 20.33,
+   "ours": 20.39,
+   "short": [
+    "neutrophils",
+    "中性粒细胞"
+   ]
+  },
+  {
+   "id": "spine_gcamp6f",
+   "name": [
+    "Dendritic spines",
+    "树突棘"
+   ],
+   "simple": 28.67,
+   "base": 28.54,
+   "ours": 29.1,
+   "short": [
+    "spines",
+    "树突棘"
+   ]
+  },
+  {
+   "id": "atp_2p",
+   "name": [
+    "Astrocytic ATP release",
+    "星形胶质细胞 ATP 释放"
+   ],
+   "simple": 34.41,
+   "base": 33.27,
+   "ours": 37.3,
+   "short": [
+    "ATP",
+    "ATP"
+   ]
+  },
+  {
+   "id": "zebrafish_heart_4d",
+   "name": [
+    "Beating zebrafish heart",
+    "跳动的斑马鱼心脏"
+   ],
+   "simple": 37.78,
+   "base": 37.73,
+   "ours": 38.13,
+   "short": [
+    "heart",
+    "心脏"
+   ]
+  },
+  {
+   "id": "hydra_half",
+   "name": [
+    "Contracting Hydra",
+    "收缩中的水螅"
+   ],
+   "simple": 23.7,
+   "base": 24.27,
+   "ours": 24.37,
+   "short": [
+    "Hydra",
+    "水螅"
+   ]
+  },
+  {
+   "id": "tribolium48",
+   "name": [
+    "Tribolium embryo",
+    "赤拟谷盗胚胎"
+   ],
+   "simple": 26.17,
+   "base": 27.92,
+   "ours": 28.75,
+   "short": [
+    "Tribolium",
+    "赤拟谷盗"
+   ]
+  },
+  {
+   "id": "flywing_3d",
+   "name": [
+    "Fly wing",
+    "果蝇翅盘"
+   ],
+   "simple": 16.04,
+   "base": 16.07,
+   "ours": 16.08,
+   "short": [
+    "fly wing",
+    "果蝇翅盘"
+   ]
+  },
+  {
+   "id": "spad_car",
+   "name": [
+    "Single-photon camera",
+    "单光子相机"
+   ],
+   "simple": 29.5,
+   "base": 33.33,
+   "ours": 35.12,
+   "short": [
+    "photon camera",
+    "单光子相机"
+   ]
+  },
+  {
+   "id": "jwst_wasp39",
+   "name": [
+    "JWST NIRCam",
+    "JWST 近红外相机"
+   ],
+   "simple": 38.55,
+   "base": 36.6,
+   "ours": 38.55,
+   "short": [
+    "JWST NIRCam",
+    "JWST NIRCam"
+   ]
+  },
+  {
+   "id": "crvd_iso",
+   "name": [
+    "Dark-room raw video",
+    "暗室 RAW 视频"
+   ],
+   "simple": 33.98,
+   "base": 37.43,
+   "ours": 40.86,
+   "short": [
+    "night video",
+    "夜间视频"
+   ]
+  },
+  {
+   "id": "vib5khz",
+   "name": [
+    "High-speed camera",
+    "高速相机"
+   ],
+   "simple": 28.81,
+   "base": 33.23,
+   "ours": 40.09,
+   "short": [
+    "5 kHz camera",
+    "5 kHz 相机"
+   ]
+  },
+  {
+   "id": "ct_3d",
+   "name": [
+    "Abdominal CT",
+    "腹部 CT"
+   ],
+   "simple": 36.82,
+   "base": 36.49,
+   "ours": 37.34,
+   "short": [
+    "CT 1",
+    "CT 1"
+   ]
+  },
+  {
+   "id": "mri_3d",
+   "name": [
+    "Brain MRI",
+    "脑部 T1 加权 MRI"
+   ],
+   "simple": 31.05,
+   "base": 29.1,
+   "ours": 31.35,
+   "short": [
+    "brain MRI 1",
+    "脑 MRI 1"
+   ]
+  },
+  {
+   "id": "fibsem_3d",
+   "name": [
+    "FIB-SEM of a HeLa cell",
+    "HeLa 细胞 FIB-SEM"
+   ],
+   "simple": 23.34,
+   "base": 22.99,
+   "ours": 23.39,
+   "short": [
+    "FIB-SEM 1",
+    "FIB-SEM 1"
+   ]
+  },
+  {
+   "id": "ultrasound_cardiac",
+   "name": [
+    "Cardiac ultrasound",
+    "心脏超声"
+   ],
+   "simple": 26.77,
+   "base": 27.2,
+   "ours": 27.71,
+   "short": [
+    "ultrasound",
+    "超声"
+   ]
+  },
+  {
+   "id": "mri_3d1",
+   "name": [
+    "Brain MRI, second subject",
+    "脑部 MRI，第二位受试者"
+   ],
+   "simple": 32.37,
+   "base": 30.58,
+   "ours": 32.6,
+   "short": [
+    "brain MRI 2",
+    "脑 MRI 2"
+   ]
+  },
+  {
+   "id": "mri_3d2",
+   "name": [
+    "Brain MRI, third subject",
+    "脑部 MRI，第三位受试者"
+   ],
+   "simple": 32.58,
+   "base": 30.22,
+   "ours": 32.86,
+   "short": [
+    "brain MRI 3",
+    "脑 MRI 3"
+   ]
+  },
+  {
+   "id": "mri_3d3",
+   "name": [
+    "Brain MRI, fourth subject",
+    "脑部 MRI，第四位受试者"
+   ],
+   "simple": 32.43,
+   "base": 30.3,
+   "ours": 32.56,
+   "short": [
+    "brain MRI 4",
+    "脑 MRI 4"
+   ]
+  },
+  {
+   "id": "ct_3dB",
+   "name": [
+    "Second CT volume",
+    "第二个 CT 体积"
+   ],
+   "simple": 44.16,
+   "base": 39.06,
+   "ours": 42.47,
+   "short": [
+    "CT 2",
+    "CT 2"
+   ]
+  },
+  {
+   "id": "fibsem_3dB",
+   "name": [
+    "FIB-SEM, another block",
+    "FIB-SEM，另一区域"
+   ],
+   "simple": 23.68,
+   "base": 23.39,
+   "ours": 23.79,
+   "short": [
+    "FIB-SEM 2",
+    "FIB-SEM 2"
+   ]
+  },
+  {
+   "id": "crvd12",
+   "name": [
+    "Night video, ISO 12800",
+    "夜间录像，ISO 12800"
+   ],
+   "simple": 35.53,
+   "base": 38.85,
+   "ours": 44.2,
+   "short": [
+    "night video 2",
+    "夜间视频 2"
+   ]
+  }
+ ],
+ "simple_t": [
+  {
+   "id": "spineclip",
+   "name": [
+    "Dendritic spines",
+    "树突棘"
+   ],
+   "n": 240,
+   "filt": [
+    "mean of 33",
+    1.5
+   ],
+   "psnr": [
+    28.67,
+    29.1
+   ],
+   "r": [
+    0.3,
+    0.71,
+    "better"
+   ],
+   "width": [
+    110,
+    2,
+    "better"
+   ],
+   "peak": [
+    41,
+    102,
+    "better"
+   ],
+   "error": [
+    0.45,
+    0.4,
+    "better"
+   ]
+  },
+  {
+   "id": "atpclip",
+   "name": [
+    "Astrocytic ATP release",
+    "星形胶质细胞 ATP 释放"
+   ],
+   "n": 28,
+   "filt": [
+    "mean of 129",
+    1.5
+   ],
+   "psnr": [
+    34.41,
+    37.3
+   ],
+   "r": [
+    0.56,
+    0.61,
+    "better"
+   ],
+   "width": [
+    48,
+    14,
+    "equal"
+   ],
+   "peak": [
+    38,
+    58,
+    "better"
+   ],
+   "error": [
+    0.26,
+    0.21,
+    "better"
+   ]
+  },
+  {
+   "id": "srdtrans30",
+   "name": [
+    "NAOMi calcium imaging",
+    "NAOMi 钙成像"
+   ],
+   "n": 154,
+   "filt": [
+    "mean of 33",
+    1
+   ],
+   "psnr": [
+    32.05,
+    37.56
+   ],
+   "r": [
+    0.87,
+    0.96,
+    "better"
+   ],
+   "width": [
+    55,
+    10,
+    "better"
+   ],
+   "peak": [
+    35,
+    86,
+    "better"
+   ],
+   "error": [
+    0.34,
+    0.12,
+    "better"
+   ]
+  },
+  {
+   "id": "neutrophil",
+   "name": [
+    "Migrating neutrophils",
+    "迁移中的中性粒细胞"
+   ],
+   "n": 103,
+   "filt": [
+    "mean of 65",
+    1
+   ],
+   "psnr": [
+    20.31,
+    20.39
+   ],
+   "r": [
+    0.5,
+    0.74,
+    "better"
+   ],
+   "width": [
+    38,
+    0,
+    "better"
+   ],
+   "peak": [
+    52,
+    89,
+    "better"
+   ],
+   "error": [
+    0.24,
+    0.18,
+    "better"
+   ]
+  },
+  {
+   "id": "motion16",
+   "name": [
+    "Neurons moving 16 px per frame",
+    "每帧移动 16 像素的神经元"
+   ],
+   "n": 240,
+   "filt": [
+    "",
+    2
+   ],
+   "psnr": [
+    28.17,
+    33.8
+   ],
+   "r": [
+    0.88,
+    0.97,
+    "better"
+   ],
+   "width": [
+    4,
+    1,
+    "equal"
+   ],
+   "peak": [
+    77,
+    94,
+    "better"
+   ],
+   "error": [
+    0.5,
+    0.26,
+    "better"
+   ]
+  },
+  {
+   "id": "ultrasound",
+   "name": [
+    "Cardiac ultrasound",
+    "心脏超声"
+   ],
+   "n": 20,
+   "filt": [
+    "mean of two",
+    0.5
+   ],
+   "psnr": [
+    26.77,
+    27.71
+   ],
+   "r": [
+    0.67,
+    0.72,
+    "better"
+   ],
+   "width": [
+    81,
+    76,
+    "equal"
+   ],
+   "peak": [
+    53,
+    49,
+    "worse"
+   ],
+   "error": [
+    0.4,
+    0.37,
+    "better"
+   ]
+  },
+  {
+   "id": "hydra",
+   "name": [
+    "Contracting Hydra",
+    "收缩中的水螅"
+   ],
+   "n": 240,
+   "filt": [
+    "mean of two",
+    0.7
+   ],
+   "psnr": [
+    23.7,
+    24.37
+   ],
+   "r": [
+    0.24,
+    0.34,
+    "better"
+   ],
+   "width": [
+    117,
+    96,
+    "better"
+   ],
+   "peak": [
+    61,
+    62,
+    "equal"
+   ],
+   "error": [
+    0.3,
+    0.26,
+    "better"
+   ]
+  },
+  {
+   "id": "crvd",
+   "name": [
+    "Dark-room raw video",
+    "暗室 RAW 视频"
+   ],
+   "n": 194,
+   "filt": [
+    "",
+    1
+   ],
+   "psnr": [
+    33.98,
+    40.86
+   ],
+   "r": [
+    0.99,
+    1.0,
+    "better"
+   ],
+   "width": [
+    1,
+    0,
+    "equal"
+   ],
+   "peak": [
+    94,
+    99,
+    "better"
+   ],
+   "error": [
+    0.15,
+    0.09,
+    "better"
+   ]
+  },
+  {
+   "id": "spad",
+   "name": [
+    "Single-photon camera",
+    "单光子相机"
+   ],
+   "n": 240,
+   "filt": [
+    "",
+    1
+   ],
+   "psnr": [
+    29.5,
+    35.12
+   ],
+   "r": [
+    0.85,
+    0.97,
+    "better"
+   ],
+   "width": [
+    12,
+    2,
+    "better"
+   ],
+   "peak": [
+    90,
+    96,
+    "better"
+   ],
+   "error": [
+    0.23,
+    0.1,
+    "better"
+   ]
+  },
+  {
+   "id": "zebrafish_ot",
+   "name": [
+    "Zebrafish optic tectum",
+    "在体斑马鱼视顶盖"
+   ],
+   "n": 113,
+   "filt": [
+    "mean of 129",
+    1.5
+   ],
+   "psnr": [
+    26.3,
+    28.35
+   ],
+   "r": [
+    0.34,
+    0.52,
+    "better"
+   ],
+   "width": null,
+   "peak": [
+    41,
+    54,
+    "better"
+   ],
+   "error": null
+  },
+  {
+   "id": "heart",
+   "name": [
+    "Beating zebrafish heart",
+    "跳动的斑马鱼心脏"
+   ],
+   "n": 240,
+   "filt": [
+    "optical flow",
+    0.7
+   ],
+   "psnr": [
+    37.78,
+    38.13
+   ],
+   "r": [
+    0.98,
+    0.98,
+    "equal"
+   ],
+   "width": [
+    6,
+    3,
+    "better"
+   ],
+   "peak": [
+    94,
+    96,
+    "better"
+   ],
+   "error": [
+    0.1,
+    0.1,
+    "better"
+   ]
   }
  ],
  "kpis": [
