@@ -1,5 +1,5 @@
 {
- "version": "20261223vb740e6113b",
+ "version": "20261223vff67f44ce0",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5580,6 +5580,10 @@
    0.16,
    1.94
   ]
+ },
+ "heart200": {
+  "v": "76fcc945",
+  "n": 149
  },
  "replay": {
   "file": "checks/MidSpot-default-validation-20261223.zip",

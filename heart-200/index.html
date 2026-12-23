@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MidSpot · 200 Hz cardiac imaging</title>
+<meta name="description" content="Compare intermediate estimates with 149 withheld images from a 200 Hz light-sheet recording of a zebrafish heart.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="heart.css?v=509be61c8805fd">
+<script>
+const state=new URLSearchParams(location.search);
+document.documentElement.lang=state.get('lang')==='zh'?'zh':'en';
+document.documentElement.dataset.theme=state.get('theme')==='dark'?'dark':'light';
+</script>
+</head>
+<body>
+<header class="wrap topline">
+ <a id="home" class="brand" href="../" aria-label="MidSpot">Mid<span>Spot</span></a>
+ <a id="return" class="back" href="../#figures"><span lang="en">Project</span><span lang="zh">项目主页</span> ↗</a>
+ <button id="language" type="button">中文</button>
+ <button id="theme" type="button" aria-label="Change theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button>
+</header>
+<main class="wrap">
+ <section class="intro">
+   <div><div class="kicker"><span lang="en">Fig. 4a–b  /  Zebrafish heart</span><span lang="zh">图 4a–b　/　斑马鱼心脏</span></div>
+    <h1><span lang="en">Between two heart images</span><span lang="zh">两帧之间，细胞核移到了哪里？</span></h1>
+   </div>
+   <p><span lang="en">A light-sheet microscope recorded one plane every 5 ms. We kept every other image as input, estimated the intervening frames and compared each estimate with the recorded exposure.</span><span lang="zh">光片显微镜每 5 毫秒记录一次同一平面。只给模型偶数帧，估计两帧之间的图像，再与当时实测的奇数帧逐一对照。</span></p>
+ </section>
+ <div id="load" role="status"><span lang="en">Loading matched images…</span><span lang="zh">正在载入配对图像…</span></div>
+ <div id="error" role="alert" hidden></div>
+ <section id="viewer" aria-label="Paired exposures" hidden>
+   <div class="toolbar">
+     <div id="windows"><button id="center" type="button"><span lang="en">Fig. 4 crop</span><span lang="zh">图 4 视野</span></button><button id="original" type="button"><span lang="en">Original crop</span><span lang="zh">原始视野</span></button></div>
+     <div class="where"><span id="time">295 ms</span><span id="sample"></span></div>
+   </div>
+   <div class="group" id="mainGrid">
+    <div id="inputBlock">
+     <div class="panelLabel"><span lang="en">Observed pair</span><span lang="zh">相邻输入帧</span></div>
+     <div class="inputImages"><div class="imgbox"><canvas width="96" height="96" id="before"></canvas><span class="timeTag">−5 ms</span></div>
+      <div class="imgbox"><canvas width="96" height="96" id="after"></canvas><span class="timeTag">+5 ms</span></div></div>
+    </div>
+    <article>
+      <div class="panelLabel"><select id="method" aria-label="Comparator"></select></div>
+      <div class="imgbox"><canvas class="tile" width="96" height="96" id="base"></canvas></div>
+    </article>
+    <article>
+      <div class="panelLabel accent">MidSpot</div>
+      <div class="imgbox"><canvas class="tile" width="96" height="96" id="ours"></canvas></div>
+    </article>
+    <article>
+      <div class="panelLabel"><span lang="en">Measured</span><span lang="zh">实测中间帧</span></div>
+      <div class="imgbox"><canvas class="tile" width="96" height="96" id="gt"></canvas><span class="bar"></span></div>
+    </article>
+   </div>
+   <div class="group kymos">
+     <div id="cutLabel"><span lang="en">Vertical section <br>over 1.48 s →</span><span lang="zh">中心纵切线 <br>1.48 秒 →</span></div>
+     <div class="cut"><canvas width="149" height="96" id="baseCut"></canvas></div>
+     <div class="cut"><canvas width="149" height="96" id="oursCut"></canvas></div>
+     <div class="cut"><canvas width="149" height="96" id="gtCut"></canvas></div>
+   </div>
+   <div class="transport">
+    <button id="play" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M5 3 17 10 5 17Z"/></svg><span id="playName"></span></button>
+    <button id="prev" type="button"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m13 4-6 6 6 6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+    <input type="range" id="clock" min="0" max="148" step="1" value="29" aria-label="Time">
+    <button id="next" type="button"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7 4 6 6-6 6" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+    <output id="index" for="clock"></output>
+    <button type="button" id="reset"><span lang="en">Fig. 4 frame</span><span lang="zh">图 4 时刻</span></button>
+   </div>
+   <div class="cap"><span lang="en">Each step moves 10 ms. The center columns show one time. Click a section or drag the time slider. Playback runs 20× slower than acquisition. Scale bar, 20 pixels.</span><span lang="zh">每步前进 10 毫秒。三列主图对应同一时刻。点击下方时空切片或拖动滑块选帧。播放速度为实际时间的 1/20。白色标尺长 20 像素。</span></div>
+   <section class="numbers">
+     <div class="field"><canvas width="128" height="128" id="overview"></canvas><span id="box"></span></div>
+     <div class="summary">
+       <h2><span lang="en">Does the estimate match the recording?</span><span lang="zh">估计值与实测帧有多接近？</span></h2>
+       <div id="metricGrid" class="matrix">
+        <span></span><b id="baseName"></b><b class="accent">MidSpot</b>
+        <span><span lang="en">Crop RMSE now ↓</span><span lang="zh">当前视野 RMSE ↓</span></span><span id="localBase"></span><span id="localOurs"></span>
+        <span><span lang="en">All frames, PSNR ↑</span><span lang="zh">全序列 PSNR ↑</span></span><span id="fieldBase"></span><span id="fieldOurs"></span>
+       </div>
+     </div>
+     <div class="finding">
+       <p id="win"></p><p class="cap"><span lang="en">RMSE compares the selected 96 × 96 pixels in camera units. PSNR pools errors across all 149 withheld frames in the 512 × 512 field. Changing the crop leaves PSNR fixed.</span><span lang="zh">RMSE 按当前 96 × 96 像素视野计算，单位为相机读数。PSNR 汇总 149 帧完整 512 × 512 视野的误差，不随局部选区变化。</span></p>
+     </div>
+   </section>
+   <section class="more" id="all">
+    <h2><span lang="en">All comparisons at this instant</span><span lang="zh">同一时刻的全部对照</span></h2>
+    <p class="cap"><span lang="en">Select a tile for the larger view. The values below each crop are errors at the displayed time, in camera units.</span><span lang="zh">点击下方任一方法，可切换上方主图。每张图下标出这个时刻的局部 RMSE。</span></p>
+    <div id="grid" aria-label="Comparisons"></div>
+   </section>
+ </section>
+ <section class="protocol">
+   <h2><span lang="en">How to read this comparison</span><span lang="zh">如何解读这组对照</span></h2>
+   <div class="notes">
+    <div>
+     <b lang="en">One plane, 300 exposures</b><b lang="zh">一个平面，300 次曝光</b>
+     <p lang="en">Nuclear GFP was imaged at 200 Hz. From recording index 0, the 150 even exposures form a 100 Hz input. The target clock runs from index 1 to 297. Index 299 has no later input, so it is excluded. These within-movie comparisons describe one heart.</p>
+     <p lang="zh">核定位 GFP 以 200 Hz 采集。帧号从 0 开始，150 张偶数帧构成 100 Hz 输入。中间帧取第 1 至 297 帧中的奇数帧。第 299 帧缺少后续输入，因此未纳入。所有帧均来自同一颗心脏。</p>
+    </div>
+    <div>
+     <b lang="en">Two ways to inspect the field</b><b lang="zh">两个固定视野</b>
+     <p lang="en">The original crop shows the preselected event. The Fig. 4 crop centers the brightest smoothed nucleus in measured frame 59 after the first crop was inspected. Both crops stay fixed over time. All methods share one brightness scale set from the input. The overview averages groups of 4 × 4 pixels.</p>
+     <p lang="zh">原始视野是预先选定的事件区域。检查后，为了看清运动，图 4 视野以第 59 帧实测图像平滑后的最亮细胞核为中心。两个范围全程固定，所有方法共用输入帧确定的亮度映射。概览图按 4 × 4 像素取均值。</p>
+    </div>
+    <div>
+     <b lang="en">Shared timing and controls</b><b lang="zh">统一的时间点与对照组</b>
+     <p lang="en">Each section shows a vertical line averaged over five columns. Its marker follows the selected time. The menu contains six trained methods, linear and cubic interpolation, and flow between adjacent inputs. A method is selected for the full sequence by full-field PSNR.</p>
+     <p lang="zh">时空切片在中心纵线两侧共取五列平均，标记随时间移动。对照包含六种学习方法、线性和三次插值，以及相邻帧的光流插值。每种方法按整段全视野 PSNR 选定一次，不按单帧切换。</p>
+    </div>
+   </div>
+   <div class="links"><a href="measurements.csv" download><span lang="en">Frame measurements · CSV</span><span lang="zh">逐帧测量值 · CSV</span> ↓</a><a href="../paper_figs/Fig4_v44.pdf"><span lang="en">Figure 4 · PDF</span><span lang="zh">图 4 · PDF</span> ↗</a><a id="calcium" href="../calcium-122/"><span lang="en">122 Hz calcium imaging</span><span lang="zh">122 Hz 钙成像</span> ↗</a></div>
+ </section>
+ <footer><span lang="en">Cropped and mapped from Xinyuan Zhang (2023), </span><span lang="zh">图像经裁剪和亮度映射，原始数据来自 Xinyuan Zhang（2023），</span><a href="https://doi.org/10.5281/zenodo.7953887">4D Light-Sheet Imaging and Interactive Analysis of Cardiac Contractility in Zebrafish Larvae</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</main>
+<script type="module" src="heart.js?v=509be61c8805fd"></script>
+</body></html>
