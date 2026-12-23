@@ -1,5 +1,5 @@
 {
- "version": "20261223v70fa9eb8f3",
+ "version": "20261223v1e35691b0d",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -2121,7 +2121,471 @@
    "p": 5.684341886080802e-14
   }
  ],
- "matched": [],
+ "matched": [
+  {
+   "id": "motion",
+   "title": [
+    "Neurons moving 16 pixels per frame, five clips",
+    "每帧移动 16 像素的神经元，五段录像"
+   ],
+   "sub": [
+    "Unit: clip. The published clip with three seeds, four further clips with one. Intervals: t distribution over clips; an exact test over five clips cannot go below p = 0.06.",
+    "以录像片段为单位：已发表片段用三个随机种子，另外四段各用一个。区间由片段间的 t 分布得出；五个片段的精确检验最低只能到 p = 0.06。"
+   ],
+   "cols": [
+    [
+     "PSNR (dB)",
+     "PSNR (dB)"
+    ],
+    [
+     "Follows the change, r",
+     "跟随变化 r"
+    ],
+    [
+     "Width error (share)",
+     "宽度误差（占比）"
+    ],
+    [
+     "Picture error",
+     "画面误差"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Displacement correction",
+      "位移校正"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.06,
+       "ci": [
+        1.94,
+        2.19
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.025,
+       "ci": [
+        0.017,
+        0.033
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.004,
+       "ci": [
+        0.001,
+        0.007
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.074,
+       "ci": [
+        0.062,
+        0.087
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Neighbouring frames, both without correction",
+      "相邻帧（均不校正位移）"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.66,
+       "ci": [
+        0.24,
+        1.09
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.012,
+       "ci": [
+        0.005,
+        0.019
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.001,
+       "ci": [
+        -0.002,
+        0.004
+       ],
+       "dec": 3,
+       "u": "3/5"
+      },
+      {
+       "s": "better",
+       "d": 0.028,
+       "ci": [
+        0.013,
+        0.044
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Single frames instead of their plain average, both without correction",
+      "逐帧输入而非直接平均（均不校正位移）"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": 0.12,
+       "ci": [
+        -0.03,
+        0.26
+       ],
+       "dec": 2,
+       "u": "4/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.001,
+       "ci": [
+        -0.002,
+        0.004
+       ],
+       "dec": 3,
+       "u": "4/5"
+      },
+      {
+       "s": "worse",
+       "d": -0.005,
+       "ci": [
+        -0.007,
+        -0.002
+       ],
+       "dec": 3,
+       "u": "0/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.004,
+       "ci": [
+        -0.002,
+        0.009
+       ],
+       "dec": 3,
+       "u": "4/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only",
+      "两侧而非仅过去"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.04,
+       "ci": [
+        1.7,
+        2.38
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.026,
+       "ci": [
+        0.018,
+        0.034
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.002,
+       "ci": [
+        -0.003,
+        0.006
+       ],
+       "dec": 3,
+       "u": "3/5"
+      },
+      {
+       "s": "better",
+       "d": 0.075,
+       "ci": [
+        0.059,
+        0.091
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the future only",
+      "两侧而非仅未来"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.11,
+       "ci": [
+        1.7,
+        2.51
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.027,
+       "ci": [
+        0.019,
+        0.035
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.003,
+       "ci": [
+        0.001,
+        0.005
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.078,
+       "ci": [
+        0.066,
+        0.09
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, equal channels, no long-range context",
+      "两侧而非仅过去，通道数相同、无长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.11,
+       "ci": [
+        1.91,
+        2.3
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.026,
+       "ci": [
+        0.021,
+        0.032
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.003,
+       "ci": [
+        0.001,
+        0.005
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.077,
+       "ci": [
+        0.068,
+        0.086
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, both without correction",
+      "两侧而非仅过去（均不校正位移）"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.14,
+       "ci": [
+        0.01,
+        0.27
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.003,
+       "ci": [
+        -0.001,
+        0.007
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "worse",
+       "d": -0.002,
+       "ci": [
+        -0.003,
+        -0.001
+       ],
+       "dec": 3,
+       "u": "0/5"
+      },
+      {
+       "s": "better",
+       "d": 0.007,
+       "ci": [
+        0.0,
+        0.014
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Long-range context",
+      "长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": -0.04,
+       "ci": [
+        -0.13,
+        0.04
+       ],
+       "dec": 2,
+       "u": "1/5"
+      },
+      {
+       "s": "equal",
+       "d": -0.0,
+       "ci": [
+        -0.002,
+        0.001
+       ],
+       "dec": 3,
+       "u": "1/5"
+      },
+      {
+       "s": "equal",
+       "d": -0.0,
+       "ci": [
+        -0.002,
+        0.001
+       ],
+       "dec": 3,
+       "u": "3/5"
+      },
+      {
+       "s": "equal",
+       "d": -0.001,
+       "ci": [
+        -0.004,
+        0.002
+       ],
+       "dec": 3,
+       "u": "1/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Neighbouring frames and correction together",
+      "相邻帧与位移校正合计"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.73,
+       "ci": [
+        2.23,
+        3.22
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.037,
+       "ci": [
+        0.022,
+        0.052
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.005,
+       "ci": [
+        -0.001,
+        0.012
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.103,
+       "ci": [
+        0.075,
+        0.13
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    }
+   ]
+  }
+ ],
  "kpis": [
   {
    "v": "+5.3",
