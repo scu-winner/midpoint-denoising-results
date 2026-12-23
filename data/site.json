@@ -1,5 +1,5 @@
 {
- "version": "20261223v4881cac155",
+ "version": "20261223v9dda1f03a8",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4882,6 +4882,7 @@
    "mean": 31.86,
    "gain": 0.1,
    "flow": 31.56,
+   "rel": 0.935,
    "base": 31.63,
    "who": "DeepSeMi",
    "bw": 0.13,
@@ -4903,6 +4904,7 @@
    "mean": 32.59,
    "gain": -0.02,
    "flow": 32.37,
+   "rel": 0.871,
    "base": 32.42,
    "who": "SUPPORT",
    "bw": 0.12,
@@ -4924,6 +4926,7 @@
    "mean": 32.93,
    "gain": 0.07,
    "flow": 32.58,
+   "rel": 0.926,
    "base": 32.63,
    "who": "DeepSeMi",
    "bw": 0.1,
@@ -4945,6 +4948,7 @@
    "mean": 32.65,
    "gain": 0.09,
    "flow": 32.43,
+   "rel": 0.745,
    "base": 32.47,
    "who": "SUPPORT",
    "bw": 0.08,
@@ -4966,6 +4970,7 @@
    "mean": 23.39,
    "gain": -0.01,
    "flow": 23.1,
+   "rel": 0.969,
    "base": 23.37,
    "who": "DeepCAD-RT",
    "bw": 0.71,
@@ -4987,6 +4992,7 @@
    "mean": 23.73,
    "gain": -0.06,
    "flow": 23.43,
+   "rel": 0.998,
    "base": 23.73,
    "who": "DeepCAD-RT",
    "bw": 0.71,
@@ -5008,6 +5014,7 @@
    "mean": 37.91,
    "gain": 0.31,
    "flow": 37.1,
+   "rel": 0.753,
    "base": 38.12,
    "who": "DeepSeMi",
    "bw": 0.48,
@@ -5029,12 +5036,24 @@
    "mean": 42.36,
    "gain": -0.11,
    "flow": 40.04,
+   "rel": 1.18,
    "base": 44.16,
    "who": "DeepSeMi",
    "bw": 0.01,
    "kind": "cubic"
   }
  ],
+ "nested_time": {
+  "dev": [
+   -4.3,
+   -6.5,
+   -2.1
+  ],
+  "w": 0.58,
+  "ours": 38.13,
+  "mean": 38.02,
+  "hydra": 1.0
+ },
  "subjects": [
   {
    "name": [

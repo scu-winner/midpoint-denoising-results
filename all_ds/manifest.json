@@ -3128,7 +3128,7 @@
    ],
    [
     "oursn",
-    "MidSpot v4 averaged with optical flow, exploratory",
+    "MidSpot v4, weighted with optical flow (0.29 network), exploratory",
     [
      "37.64",
      "0.964"
@@ -3148,8 +3148,8 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.49 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The average was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
-   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.49 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
+   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.49 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
+   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.49 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
   ],
   "trace": null,
   "status": "v4",
@@ -3272,7 +3272,7 @@
    ],
    [
     "oursn",
-    "MidSpot v4 averaged with optical flow, exploratory",
+    "MidSpot v4, weighted with optical flow (0.43 network), exploratory",
     [
      "31.39",
      "0.940"
@@ -3292,8 +3292,8 @@
    1
   ],
   "note": [
-   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 31.05 dB. That is more than every baseline (DeepSeMi 29.10 dB) and 0.30 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.43 for the network). The average was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
-   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 31.05 dB，高于全部基线（DeepSeMi 29.10 dB），比 MidSpot 低 0.30 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.43）。随后在本检验的层上只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
+   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 31.05 dB. That is more than every baseline (DeepSeMi 29.10 dB) and 0.30 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.43 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
+   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 31.05 dB，高于全部基线（DeepSeMi 29.10 dB），比 MidSpot 低 0.30 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.43）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
   ],
   "trace": null,
   "status": "v4",
@@ -3424,7 +3424,7 @@
    ],
    [
     "oursn",
-    "MidSpot v4 averaged with optical flow, exploratory",
+    "MidSpot v4, weighted with optical flow (0.45 network), exploratory",
     [
      "23.38",
      "0.722"
@@ -3444,8 +3444,8 @@
    1
   ],
   "note": [
-   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 23.10 dB. That is more than every baseline (DeepSeMi 22.99 dB) and 0.29 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The average was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
-   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 23.10 dB，高于全部基线（DeepSeMi 22.99 dB），比 MidSpot 低 0.29 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
+   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 23.10 dB. That is more than every baseline (DeepSeMi 22.99 dB) and 0.29 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
+   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 23.10 dB，高于全部基线（DeepSeMi 22.99 dB），比 MidSpot 低 0.29 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
   ],
   "trace": null,
   "status": "v4",
