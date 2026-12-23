@@ -2185,52 +2185,52 @@
     "support",
     "SUPPORT",
     [
-     "30.67",
+     "32.28",
      "0.740",
-     "31.53"
+     "32.03"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "28.73",
-     "0.718",
-     "29.21"
+     "29.63",
+     "0.746",
+     "29.93"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "29.98",
-     "0.812",
-     "30.05"
+     "30.33",
+     "0.815",
+     "30.36"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "31.72",
-     "0.735",
-     "31.68"
+     "32.66",
+     "0.744",
+     "31.96"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "29.91",
+     "30.07",
      "0.743",
-     "30.21"
+     "31.16"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "32.21",
+     "33.33",
      "0.787",
      "31.82"
     ]
@@ -2260,8 +2260,8 @@
    1
   ],
   "note": [
-   "Defective pixels are repaired in input and reference with one mask: the calibration of the camera and 1,567 further pixels (1.2 %) found in 2,048 binary frames at the start of the clip. No scored image uses any of these frames. On the pixels that no mask touches, MidSpot reaches 35.21 dB in the car region and the best baseline 32.26 dB. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.727 (7 Dec., trained on this recording).",
-   "输入与参考中的缺陷像素用同一个掩模修补：相机自带的标定，加上在片段开头 2,048 个二值帧中找到的另外 1,567 个像素（1.2%）。参与评分的图像均未使用这些帧。在任何掩模都未触及的像素上，车身区域 MidSpot 为 35.21 dB，最好的基线为 32.26 dB。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.727 （12 月 7 日，在该录像上训练）。"
+   "Defective pixels are repaired in input and reference with one mask: the calibration of the camera and 1,567 further pixels (1.2 %) found in 2,048 binary frames at the start of the clip. No scored image uses any of these frames. On the pixels that no mask touches, MidSpot reaches 35.21 dB in the car region and the best baseline 32.26 dB. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with sixteen times the usual training, which scores higher here.",
+   "输入与参考中的缺陷像素用同一个掩模修补：相机自带的标定，加上在片段开头 2,048 个二值帧中找到的另外 1,567 个像素（1.2%）。参与评分的图像均未使用这些帧。在任何掩模都未触及的像素上，车身区域 MidSpot 为 35.21 dB，最好的基线为 32.26 dB。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。"
   ],
   "trace": null,
   "status": "v4",

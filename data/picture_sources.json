@@ -601,50 +601,50 @@
  },
  "spad_car": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_spad/deepcad.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x16_spad/deepcad.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 29.91,
+   "score": 30.07,
    "covered": 96,
    "frames": 96
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_x4_spad/support.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_spad/support.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 30.67,
+   "score": 32.28,
    "covered": 96,
    "frames": 96
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_x4_spad/srdtrans.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_spad/srdtrans.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 28.73,
+   "score": 29.63,
    "covered": 96,
    "frames": 96
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_x4_spad/fast.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_spad/fast.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 29.98,
+   "score": 30.33,
    "covered": 96,
    "frames": 96
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_spad/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_spad/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 31.72,
+   "score": 32.66,
    "covered": 96,
    "frames": 96
   },
   "deepsemi": {
-   "file": "sota_v4_opus56/runs/b_x4_spad/deepsemi.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_spad/deepsemi.npy",
+   "run": "our run, sixteen times as long",
    "measure": "car_roi_psnr",
-   "score": 32.21,
+   "score": 33.33,
    "covered": 96,
    "frames": 96
   }

@@ -4414,6 +4414,26 @@
      "car_roi_ssim": 0.7181
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/deepcad.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 16:07"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.16,
+     "psnr_direct": 29.55,
+     "ssim": 0.7929,
+     "car_roi_psnr": 30.07,
+     "car_roi_ssim": 0.7236
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -4454,6 +4474,26 @@
      "ssim": 0.81,
      "car_roi_psnr": 30.67,
      "car_roi_ssim": 0.7398
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/support.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 15:57"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 32.03,
+     "psnr_direct": 30.11,
+     "ssim": 0.8056,
+     "car_roi_psnr": 32.28,
+     "car_roi_ssim": 0.7376
     },
     "scorer": "at the end of the run"
    }
@@ -4498,6 +4538,26 @@
      "car_roi_ssim": 0.7177
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/srdtrans.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 17:19"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 29.93,
+     "psnr_direct": 29.09,
+     "ssim": 0.7626,
+     "car_roi_psnr": 29.63,
+     "car_roi_ssim": 0.7459
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -4538,6 +4598,26 @@
      "ssim": 0.8084,
      "car_roi_psnr": 29.98,
      "car_roi_ssim": 0.812
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/fast.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 19:16"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.36,
+     "psnr_direct": 30.32,
+     "ssim": 0.8163,
+     "car_roi_psnr": 30.33,
+     "car_roi_ssim": 0.8153
     },
     "scorer": "at the end of the run"
    }
@@ -4582,6 +4662,26 @@
      "car_roi_ssim": 0.7351
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/deepinterp.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 21:00"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.96,
+     "psnr_direct": 29.99,
+     "ssim": 0.8017,
+     "car_roi_psnr": 32.66,
+     "car_roi_ssim": 0.7435
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -4622,6 +4722,26 @@
      "ssim": 0.8291,
      "car_roi_psnr": 32.21,
      "car_roi_ssim": 0.7846
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x16_spad/deepsemi.npy": {
+    "run": "our run, sixteen times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 20:33"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.21,
+     "psnr_direct": 29.7,
+     "ssim": 0.8237,
+     "car_roi_psnr": 33.33,
+     "car_roi_ssim": 0.7863
     },
     "scorer": "at the end of the run"
    }

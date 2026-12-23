@@ -1,5 +1,5 @@
 {
- "version": "20261223vc1d96dec0c",
+ "version": "20261223vce59b41f27",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5244,7 +5244,7 @@
   }
  },
  "audit": {
-  "runs": 265,
+  "runs": 271,
   "sets": 25,
   "rows": [
    {
@@ -5253,7 +5253,7 @@
      "单光子相机，95.2 kHz"
     ],
     "before": 4.72,
-    "after": 2.91
+    "after": 1.79
    },
    {
     "name": [
@@ -5350,7 +5350,7 @@
      "Single-photon camera, 95.2 kHz",
      "单光子相机，95.2 kHz"
     ],
-    "gain": 1.75
+    "gain": 2.87
    },
    {
     "name": [
@@ -5388,7 +5388,7 @@
     "gain": 0.12
    }
   ],
-  "factor": 4,
+  "factor": 16,
   "official": [
    {
     "name": [
