@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261223v5d17caa915">
+<link rel="stylesheet" href="assets/site.css?v=20261223v8163fa9fd6">
 </head>
 <body>
 <a class="vh" href="#results">Skip to results</a>
@@ -56,7 +56,7 @@
   <div class="kpis">
     <div class="kpi"><div class="v">+4.8<small>dB</small></div><div class="k"><span lang="zh">高速运动的神经元</span><span lang="en">Fast-moving neurons</span></div><div class="c"><span lang="zh">33.8 对 29.0 dB（FAST，在同一录像上以 4 倍通常步数训练）</span><span lang="en">33.8 against 29.0 dB for FAST, trained on the same clip four times as long as usual</span></div></div>
     <div class="kpi"><div class="v">37.6<small>dB</small></div><div class="k"><span lang="zh">NAOMi 钙成像</span><span lang="en">NAOMi calcium imaging</span></div><div class="c"><span lang="zh">SRDTrans 为 36.1 dB</span><span lang="en">SRDTrans reaches 36.1 dB</span></div></div>
-    <div class="kpi"><div class="v">+3.0<small>dB</small></div><div class="k"><span lang="zh">同一录像中六段从未使用过的片段</span><span lang="en">Six untouched stretches of one recording</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均：35.4 对 32.4 dB（DeepCAD-RT），六段全部更好</span><span lang="en">Neutrophils, time mean: 35.4 against 32.4 dB for DeepCAD-RT, better in all six</span></div></div>
+    <div class="kpi"><div class="v">+1.7<small>dB</small></div><div class="k"><span lang="zh">同一录像中六段从未使用过的片段</span><span lang="en">Six untouched stretches of one recording</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均：35.4 对 33.8 dB（SRDTrans），六段全部更好</span><span lang="en">Neutrophils, time mean: 35.4 against 33.8 dB for SRDTrans, better in all six</span></div></div>
     <div class="kpi"><div class="v">96<small>%</small></div><div class="k"><span lang="zh">每秒 5,000 帧下保留的振动</span><span lang="en">Vibration kept at 5,000 frames per second</span></div><div class="c"><span lang="zh">50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%</span><span lang="en">50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %</span></div></div>
     <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">网络对盲区的最大梯度</span><span lang="en">Gradient of the network into the blind region</span></div><div class="c"><span lang="zh">对 622 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验</span><span lang="en">Automatic differentiation in 622 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately</span></div></div>
   </div>
@@ -89,6 +89,7 @@
   <p class="sub measure"><span lang="zh">在每个数据集上，MidSpot v4 都与六个已发表方法中表现最好的一个比较：DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT 和 DeepSeMi。每种方法取其全部运行中最好的一次。点击名称可查看图像和全部方法的数值。</span><span lang="en">On every data set MidSpot v4 is compared with the best of six published methods: DeepCAD-RT, SRDTrans, FAST, DeepInterpolation, SUPPORT and DeepSeMi. For each of them the best of all its runs counts. Click a name for images and the numbers of all methods.</span></p></header>
   <div class="scroll"><table class="board t-rule" id="board"></table></div>
   <p class="small" id="board-note" style="margin-top:14px"></p>
+  <div id="subjects" style="margin-top:56px"></div>
   <div class="duo" style="margin-top:64px">
     <div id="speed"></div>
     <div id="cohort"></div>
@@ -224,6 +225,6 @@
   <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
   <div class="lb-cap" id="lb-cap"></div>
 </div></dialog>
-<script type="module" src="assets/app.js?v=20261223v5d17caa915"></script>
+<script type="module" src="assets/app.js?v=20261223v8163fa9fd6"></script>
 </body>
 </html>

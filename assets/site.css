@@ -363,3 +363,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 @media print { .nav, .cta, .lb, .sheet { display: none !important; } section { padding-top: 32px; } }
 
 .fig-files { display: flex; gap: 20px; margin: 18px 0 0; font-size: .92rem; }
+
+.subj .who { color: var(--ink-3); font-size: .86rem; font-weight: 400; }
+.subj td, .subj th { white-space: nowrap; }
+.subj td:first-child, .subj th:first-child { white-space: normal; min-width: 180px; }

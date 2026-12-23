@@ -1016,16 +1016,16 @@
     [
      "11.3",
      "8.7",
-     "0.569"
+     "0.574"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "12.9",
-     "9.2",
-     "0.500"
+     "13.6",
+     "9.7",
+     "0.578"
     ]
    ],
    [
@@ -1059,9 +1059,9 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "0.7",
-     "–",
-     "0.034"
+     "9.9",
+     "8.3",
+     "0.543"
     ]
    ],
    [
@@ -1080,8 +1080,8 @@
    1
   ],
   "note": [
-   "Every baseline is scored on every cell; where two variants exist, the one with the higher SNR counts. DeepSeMi has no stored traces, its published means are shown. MidSpot has the highest robust SNR in 15 of 16 cells.",
-   "每个基线都在每个细胞上评分；有两种变体时取信噪比较高者。DeepSeMi 没有保存轨迹，列出的是其已发表的平均值。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。"
+   "Every baseline is scored on every cell; where several runs exist, the best one counts for each measure. DeepSeMi was trained on every full recording on 23 December; its former row (0.7 σ, r 0.034) used only the first 4,000 frames. MidSpot has the highest robust SNR in 15 of 16 cells.",
+   "每个基线都在每个细胞上评分；有多次运行时，每项指标取最好的一次。DeepSeMi 于 12 月 23 日在每段完整录像上训练；此前的数值（0.7 σ，r 0.034）只用了前 4,000 帧。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。"
   ],
   "trace": null,
   "status": "v4",
@@ -1100,71 +1100,104 @@
   "cat": "volt",
   "en": "BeRST at half the frame rate",
   "zh": "半帧率 BeRST 电压成像",
-  "desc_en": "Every second frame of a 500 Hz recording is withheld and rebuilt from its neighbours. The panels show one withheld frame during an action potential.",
-  "desc_zh": "抽掉 500 Hz 录像的一半帧，再由相邻帧重建。图中为一个动作电位期间被抽掉的那一帧。",
+  "desc_en": "Every second frame of a 500 Hz recording is withheld and rebuilt from its neighbours, with the same linear interpolation for every method. The panels show one withheld frame during an action potential; the reference is the measured frame, which is noisy.",
+  "desc_zh": "抽掉 500 Hz 录像的一半帧，再由相邻帧重建，所有方法使用相同的线性插值。图中为一个动作电位期间被抽掉的那一帧；参考为实测帧，本身带噪。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
     "尖峰信噪比，稳健基线 (σ)"
+   ],
+   [
+    "Spike SNR, s.d. (σ)",
+    "尖峰信噪比，标准差 (σ)"
+   ],
+   [
+    "Electrode r, withheld frames only",
+    "与电极的相关 r，仅被抽掉的帧"
    ]
   ],
   "rows": [
    [
+    "raw",
+    "Raw, interpolated",
+    [
+     "18.5",
+     "17.5",
+     "0.624"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
-     "7.0"
+     "7.0",
+     "5.7",
+     "0.461"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "4.6"
+     "4.6",
+     "4.2",
+     "0.393"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "8.4"
+     "8.4",
+     "7.3",
+     "0.587"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "2.3"
+     "2.3",
+     "0.7",
+     "0.260"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "9.5"
+     "9.4",
+     "7.0",
+     "0.563"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "0.0"
+     "14.9",
+     "13.5",
+     "0.632"
     ]
    ],
    [
     "ours",
     "MidSpot v4",
     [
-     "97.1"
+     "97.1",
+     "32.4",
+     "0.636"
     ]
    ]
   ],
   "higher": [
+   1,
+   1,
    1
   ],
   "note": [
-   "Six electrode spikes. Correlation with the electrode: 0.775 (DeepCAD-RT 0.574). The baseline pictures on this card come from an earlier extraction and are being drawn again with the same interpolation for every method.",
-   "6 个电极尖峰。与电极的相关：0.775（DeepCAD-RT 0.574）。本卡片中基线的图像来自较早的一次提取，正在用对所有方法相同的插值重新绘制。"
+   "Six electrode spikes in one cell. Plain interpolation of the raw frames reaches 18.5 σ, more than every baseline. On the withheld frames alone, the correlation with the electrode is 0.636 for MidSpot, 0.632 for DeepSeMi and 0.624 for the raw interpolation: MidSpot lowers the noise here, but this recording does not show a better time course. DeepSeMi was trained again on 23 December; its former value of 0.0 came from a run whose movie was not kept.",
+   "单个细胞的 6 个电极尖峰。对原始帧的直接插值达到 18.5 σ，高于全部基线。仅在被抽掉的帧上，与电极的相关为 MidSpot 0.636、DeepSeMi 0.632、原始插值 0.624：MidSpot 在此降低了噪声，但该录像并未显示更好的时间过程。DeepSeMi 于 12 月 23 日重新训练；此前的数值 0.0 来自一次录像未保存的运行。"
   ],
   "trace": null,
   "status": "v4",
@@ -1178,7 +1211,8 @@
    "deepinterp",
    "deepcad",
    "deepsemi",
-   "ours"
+   "ours",
+   "gt"
   ],
   "profile": 1
  },

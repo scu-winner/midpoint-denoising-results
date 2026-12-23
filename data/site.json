@@ -1,5 +1,5 @@
 {
- "version": "20261223v5d17caa915",
+ "version": "20261223v8163fa9fd6",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -228,8 +228,8 @@
     },
     "deepcad": {
      "snr": 13.085,
-     "snr_std": 1.207,
-     "corr": 0.095
+     "snr_std": 1.226,
+     "corr": 0.1
     },
     "ours": {
      "snr": 58.75,
@@ -265,7 +265,7 @@
     "deepcad": {
      "snr": 27.822,
      "snr_std": 2.704,
-     "corr": 0.226
+     "corr": 0.233
     },
     "ours": {
      "snr": 233.473,
@@ -390,7 +390,7 @@
    },
    "deepcad": {
     "snr": 16.921,
-    "snr_std": 9.997,
+    "snr_std": 9.998,
     "corr": 0.563
    },
    "ours": {
@@ -2604,6 +2604,157 @@
    ]
   },
   {
+   "id": "order6",
+   "title": [
+    "Exploratory: how the displacement of the target frame is interpolated, five clips",
+    "探索性：目标帧位移的插值方式，五段录像"
+   ],
+   "sub": [
+    "Unit: clip, three seeds each. Tried after the model had been fixed, and not part of the released model. The displacement is interpolated from six instead of two frames on each side. All five clips improve; the smallest possible p with five clips is 0.06.",
+    "以录像片段为单位，每段三个随机种子。在模型确定之后才尝试，不属于发布的模型。位移由目标帧两侧各六帧而非两帧插值得到。五段录像全部改善；五个片段时 p 的最小可能值为 0.06。"
+   ],
+   "cols": [
+    [
+     "PSNR (dB)",
+     "PSNR (dB)"
+    ],
+    [
+     "Follows the change, r",
+     "跟随变化 r"
+    ],
+    [
+     "Picture error",
+     "画面误差"
+    ],
+    [
+     "Position error (px)",
+     "位置误差（像素）"
+    ],
+    [
+     "Peak error",
+     "峰值误差"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Sixth-order instead of cubic interpolation",
+      "六阶而非三次插值"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.17,
+       "ci": [
+        0.11,
+        0.23
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.0019,
+       "ci": [
+        0.0014,
+        0.0023
+       ],
+       "dec": 4,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.007,
+       "ci": [
+        0.006,
+        0.009
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.1,
+       "ci": [
+        0.09,
+        0.11
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "equal",
+       "d": 0.002,
+       "ci": [
+        -0.0,
+        0.005
+       ],
+       "dec": 3,
+       "u": "4/5"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Sixth-order interpolation instead of no correction",
+      "六阶插值而非不校正位移"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 2.33,
+       "ci": [
+        2.09,
+        2.57
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.0289,
+       "ci": [
+        0.0203,
+        0.0375
+       ],
+       "dec": 4,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.086,
+       "ci": [
+        0.073,
+        0.099
+       ],
+       "dec": 3,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.06,
+       "ci": [
+        0.02,
+        0.11
+       ],
+       "dec": 2,
+       "u": "5/5"
+      },
+      {
+       "s": "better",
+       "d": 0.045,
+       "ci": [
+        0.031,
+        0.059
+       ],
+       "dec": 3,
+       "u": "5/5"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "voltA",
    "title": [
     "Sixteen patch-clamped cells, output of the network",
@@ -3428,6 +3579,902 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ne",
+   "title": [
+    "Migrating neutrophils, six untouched segments",
+    "迁移的中性粒细胞，六段未使用过的片段"
+   ],
+   "sub": [
+    "Unit: segment. Models trained on the whole recording; groups of 8 frames.",
+    "以片段为单位。模型在整段录像上训练；每 8 帧一组。"
+   ],
+   "cols": [
+    [
+     "Follows the change, r",
+     "跟随变化 r"
+    ],
+    [
+     "Picture error",
+     "画面误差"
+    ],
+    [
+     "Delay (groups)",
+     "延迟（组）"
+    ],
+    [
+     "Width error",
+     "宽度误差"
+    ],
+    [
+     "Peak error",
+     "峰值误差"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Both sides instead of the past only",
+      "两侧而非仅过去"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.101,
+       "ci": [
+        0.076,
+        0.126
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.041,
+       "ci": [
+        0.036,
+        0.045
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.229,
+       "ci": [
+        0.183,
+        0.275
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.05,
+       "ci": [
+        -0.22,
+        0.32
+       ],
+       "dec": 2,
+       "u": "3/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.026,
+       "ci": [
+        -0.001,
+        0.054
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the future only",
+      "两侧而非仅未来"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.102,
+       "ci": [
+        0.081,
+        0.122
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.041,
+       "ci": [
+        0.035,
+        0.047
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.226,
+       "ci": [
+        0.179,
+        0.274
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.05,
+       "ci": [
+        -0.07,
+        0.16
+       ],
+       "dec": 2,
+       "u": "3/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.007,
+       "ci": [
+        -0.013,
+        0.027
+       ],
+       "dec": 3,
+       "u": "4/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Single frames instead of their plain average",
+      "逐帧输入而非直接平均"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.022,
+       "ci": [
+        0.007,
+        0.036
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.007,
+       "ci": [
+        0.002,
+        0.012
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.002,
+       "ci": [
+        -0.001,
+        0.004
+       ],
+       "dec": 3,
+       "u": "5/6"
+      },
+      {
+       "s": "better",
+       "d": 0.26,
+       "ci": [
+        0.06,
+        0.45
+       ],
+       "dec": 2,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.04,
+       "ci": [
+        0.017,
+        0.063
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Calibrated blind region instead of a single pixel",
+      "标定的盲区而非单个像素"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.253,
+       "ci": [
+        0.209,
+        0.297
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.388,
+       "ci": [
+        0.308,
+        0.467
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.005,
+       "ci": [
+        0.001,
+        0.008
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": -0.18,
+       "ci": [
+        -0.39,
+        0.02
+       ],
+       "dec": 2,
+       "u": "0/6"
+      },
+      {
+       "s": "better",
+       "d": 0.394,
+       "ci": [
+        0.314,
+        0.474
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, equal channels, no long-range context",
+      "两侧而非仅过去，通道数相同、无长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.071,
+       "ci": [
+        0.056,
+        0.086
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.025,
+       "ci": [
+        0.023,
+        0.028
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.254,
+       "ci": [
+        0.212,
+        0.297
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.04,
+       "ci": [
+        -0.03,
+        0.12
+       ],
+       "dec": 2,
+       "u": "3/6"
+      },
+      {
+       "s": "better",
+       "d": 0.039,
+       "ci": [
+        0.023,
+        0.055
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Long-range context",
+      "长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.082,
+       "ci": [
+        0.058,
+        0.106
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.028,
+       "ci": [
+        0.021,
+        0.035
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.003,
+       "ci": [
+        0.001,
+        0.005
+       ],
+       "dec": 3,
+       "u": "5/6"
+      },
+      {
+       "s": "equal",
+       "d": -0.09,
+       "ci": [
+        -0.28,
+        0.11
+       ],
+       "dec": 2,
+       "u": "1/6"
+      },
+      {
+       "s": "equal",
+       "d": -0.02,
+       "ci": [
+        -0.045,
+        0.005
+       ],
+       "dec": 3,
+       "u": "1/6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ot",
+   "title": [
+    "Zebrafish optic tectum, six untouched segments",
+    "斑马鱼视顶盖，六段未使用过的片段"
+   ],
+   "sub": [
+    "Unit: segment. Models trained on the whole recording.",
+    "以片段为单位。模型在整段录像上训练。"
+   ],
+   "cols": [
+    [
+     "Follows the activity, r",
+     "跟随活动 r"
+    ],
+    [
+     "Single-frame error",
+     "单帧误差"
+    ],
+    [
+     "Delay (frames)",
+     "延迟（帧）"
+    ],
+    [
+     "Height error",
+     "幅度误差"
+    ]
+   ],
+   "rows": [
+    {
+     "name": [
+      "Both sides instead of the past only",
+      "两侧而非仅过去"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.102,
+       "ci": [
+        0.083,
+        0.121
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.007,
+       "ci": [
+        0.004,
+        0.01
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 3.76,
+       "ci": [
+        3.28,
+        4.25
+       ],
+       "dec": 2,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.053,
+       "ci": [
+        0.033,
+        0.073
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the future only",
+      "两侧而非仅未来"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.074,
+       "ci": [
+        0.065,
+        0.084
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.004,
+       "ci": [
+        0.003,
+        0.005
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 2.92,
+       "ci": [
+        2.35,
+        3.48
+       ],
+       "dec": 2,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.029,
+       "ci": [
+        0.011,
+        0.048
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Single frames instead of their plain average",
+      "逐帧输入而非直接平均"
+     ],
+     "cells": [
+      {
+       "s": "equal",
+       "d": 0.001,
+       "ci": [
+        -0.003,
+        0.005
+       ],
+       "dec": 3,
+       "u": "3/6"
+      },
+      {
+       "s": "equal",
+       "d": -0.0,
+       "ci": [
+        -0.0,
+        0.0
+       ],
+       "dec": 3,
+       "u": "1/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.25,
+       "ci": [
+        -0.05,
+        0.56
+       ],
+       "dec": 2,
+       "u": "5/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.001,
+       "ci": [
+        -0.005,
+        0.006
+       ],
+       "dec": 3,
+       "u": "1/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Calibrated blind region instead of a single pixel",
+      "标定的盲区而非单个像素"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.254,
+       "ci": [
+        0.218,
+        0.289
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.967,
+       "ci": [
+        0.959,
+        0.975
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 1.62,
+       "ci": [
+        0.71,
+        2.53
+       ],
+       "dec": 2,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.371,
+       "ci": [
+        0.301,
+        0.441
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Both sides instead of the past only, equal channels, no long-range context",
+      "两侧而非仅过去，通道数相同、无长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.052,
+       "ci": [
+        0.03,
+        0.074
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.004,
+       "ci": [
+        0.003,
+        0.005
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 3.03,
+       "ci": [
+        2.12,
+        3.94
+       ],
+       "dec": 2,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.053,
+       "ci": [
+        0.025,
+        0.081
+       ],
+       "dec": 3,
+       "u": "6/6"
+      }
+     ]
+    },
+    {
+     "name": [
+      "Long-range context",
+      "长程上下文"
+     ],
+     "cells": [
+      {
+       "s": "better",
+       "d": 0.075,
+       "ci": [
+        0.043,
+        0.107
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "better",
+       "d": 0.039,
+       "ci": [
+        0.028,
+        0.05
+       ],
+       "dec": 3,
+       "u": "6/6"
+      },
+      {
+       "s": "equal",
+       "d": 0.16,
+       "ci": [
+        -0.67,
+        0.99
+       ],
+       "dec": 2,
+       "u": "2/6"
+      },
+      {
+       "s": "worse",
+       "d": -0.238,
+       "ci": [
+        -0.275,
+        -0.201
+       ],
+       "dec": 3,
+       "u": "0/6"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "subjects": [
+  {
+   "name": [
+    "Brain MRI, second subject",
+    "脑部 MRI，第二位受试者"
+   ],
+   "psnr": {
+    "raw": 30.428,
+    "best": "DeepSeMi",
+    "best_value": 30.58,
+    "ours": 32.605,
+    "gain": 2.025,
+    "ci": [
+     1.252,
+     2.8
+    ],
+    "better": 71,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.922,
+    "best": "DeepSeMi",
+    "best_value": 0.924,
+    "ours": 0.945,
+    "gain": 0.021,
+    "ci": [
+     0.015,
+     0.027
+    ],
+    "better": 72,
+    "s": "better"
+   }
+  },
+  {
+   "name": [
+    "Brain MRI, third subject",
+    "脑部 MRI，第三位受试者"
+   ],
+   "psnr": {
+    "raw": 30.009,
+    "best": "DeepSeMi",
+    "best_value": 30.224,
+    "ours": 32.862,
+    "gain": 2.638,
+    "ci": [
+     1.561,
+     3.536
+    ],
+    "better": 73,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.921,
+    "best": "DeepSeMi",
+    "best_value": 0.924,
+    "ours": 0.948,
+    "gain": 0.024,
+    "ci": [
+     0.017,
+     0.032
+    ],
+    "better": 73,
+    "s": "better"
+   }
+  },
+  {
+   "name": [
+    "Brain MRI, fourth subject",
+    "脑部 MRI，第四位受试者"
+   ],
+   "psnr": {
+    "raw": 30.12,
+    "best": "DeepSeMi",
+    "best_value": 30.299,
+    "ours": 32.561,
+    "gain": 2.262,
+    "ci": [
+     1.275,
+     3.406
+    ],
+    "better": 66,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.912,
+    "best": "DeepSeMi",
+    "best_value": 0.914,
+    "ours": 0.938,
+    "gain": 0.023,
+    "ci": [
+     0.015,
+     0.033
+    ],
+    "better": 70,
+    "s": "better"
+   }
+  },
+  {
+   "name": [
+    "Second CT volume",
+    "第二个 CT 体积"
+   ],
+   "psnr": {
+    "raw": 41.504,
+    "best": "DeepSeMi",
+    "best_value": 39.065,
+    "ours": 42.466,
+    "gain": 3.401,
+    "ci": [
+     3.239,
+     3.628
+    ],
+    "better": 79,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.974,
+    "best": "DeepSeMi",
+    "best_value": 0.94,
+    "ours": 0.968,
+    "gain": 0.028,
+    "ci": [
+     0.027,
+     0.029
+    ],
+    "better": 79,
+    "s": "better"
+   }
+  },
+  {
+   "name": [
+    "FIB-SEM, another block",
+    "FIB-SEM，另一区域"
+   ],
+   "psnr": {
+    "raw": 23.132,
+    "best": "DeepCAD-RT",
+    "best_value": 23.388,
+    "ours": 23.794,
+    "gain": 0.406,
+    "ci": [
+     0.393,
+     0.411
+    ],
+    "better": 63,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.682,
+    "best": "DeepSeMi",
+    "best_value": 0.683,
+    "ours": 0.698,
+    "gain": 0.015,
+    "ci": [
+     0.013,
+     0.016
+    ],
+    "better": 63,
+    "s": "better"
+   }
+  },
+  {
+   "name": [
+    "Night video, ISO 12800",
+    "夜间录像，ISO 12800"
+   ],
+   "psnr": {
+    "raw": 29.099,
+    "best": "DeepSeMi",
+    "best_value": 38.847,
+    "ours": 44.196,
+    "gain": 5.349,
+    "ci": [
+     5.259,
+     5.495
+    ],
+    "better": 70,
+    "s": "better"
+   },
+   "ssim": {
+    "raw": 0.696,
+    "best": "DeepSeMi",
+    "best_value": 0.965,
+    "ours": 0.988,
+    "gain": 0.023,
+    "ci": [
+     0.022,
+     0.024
+    ],
+    "better": 70,
+    "s": "better"
+   }
   }
  ],
  "kpis": [
@@ -3456,15 +4503,15 @@
    ]
   },
   {
-   "v": "+3.0",
+   "v": "+1.7",
    "u": "dB",
    "k": [
     "Six untouched stretches of one recording",
     "同一录像中六段从未使用过的片段"
    ],
    "c": [
-    "Neutrophils, time mean: 35.4 against 32.4 dB for DeepCAD-RT, better in all six",
-    "中性粒细胞，时间平均：35.4 对 32.4 dB（DeepCAD-RT），六段全部更好"
+    "Neutrophils, time mean: 35.4 against 33.8 dB for SRDTrans, better in all six",
+    "中性粒细胞，时间平均：35.4 对 33.8 dB（SRDTrans），六段全部更好"
    ]
   },
   {
