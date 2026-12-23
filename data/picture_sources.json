@@ -835,50 +835,50 @@
  },
  "zebrafish_heart_4d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/deepcad.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/deepcad.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 37.085,
+   "score": 37.286,
    "covered": 150,
    "frames": 150
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/support.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/support.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 37.483,
+   "score": 37.507,
    "covered": 150,
    "frames": 150
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/srdtrans.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/srdtrans.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 37.536,
+   "score": 37.648,
    "covered": 150,
    "frames": 150
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/fast.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/fast.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 37.12,
+   "score": 37.548,
    "covered": 150,
    "frames": 150
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 36.475,
+   "score": 36.77,
    "covered": 150,
    "frames": 150
   },
   "deepsemi": {
-   "file": "sota_v4_opus56/runs/b_x4_heart/deepsemi.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_heart/deepsemi.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr_full",
-   "score": 37.727,
+   "score": 37.754,
    "covered": 150,
    "frames": 150
   }

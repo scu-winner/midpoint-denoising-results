@@ -1433,35 +1433,35 @@
     "support",
     "SUPPORT",
     [
-     "37.48",
-     "32.39",
-     "0.917"
+     "37.51",
+     "32.42",
+     "0.919"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "37.54",
-     "32.39",
-     "0.917"
+     "37.65",
+     "32.60",
+     "0.918"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "37.12",
-     "31.46",
-     "0.915"
+     "37.55",
+     "32.46",
+     "0.918"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "36.48",
-     "30.27",
+     "36.77",
+     "31.02",
      "0.914"
     ]
    ],
@@ -1469,17 +1469,17 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "37.09",
-     "31.51",
-     "0.917"
+     "37.29",
+     "31.75",
+     "0.918"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "37.73",
-     "32.67",
+     "37.75",
+     "32.69",
      "0.920"
     ]
    ],
@@ -1508,8 +1508,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. The linked viewer also compares changes by frequency on planes 29 and 30. From 10 to 50 Hz MidSpot has the smallest error in all eight variants of that test. From 1 to 10 Hz DeepSeMi is slightly better on plane 30 (0.0428 against 0.0431). Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.15 dB in systole (DeepSeMi, the best baseline there, 32.67 dB). The row “Raw, simple filter” is the best of 19 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 1.5 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.35 dB below MidSpot.",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。所链接的查看器还按频率比较了第 29 和第 30 个平面的变化。在 10 至 50 Hz，MidSpot 在该检验的八种变体中误差都最小；在 1 至 10 Hz，DeepSeMi 在第 30 个平面上略好（0.0428 对 0.0431）。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.15 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。“原始数据，简单滤波”一行是 19 种组合中最好的一种（平均、三次或光流插值加 0 至 1.5 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.35 dB。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with sixteen times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. The linked viewer also compares changes by frequency on planes 29 and 30. From 10 to 50 Hz MidSpot has the smallest error in all eight variants of that test. From 1 to 10 Hz DeepSeMi is slightly closer on plane 30 (0.0424 against 0.0431). On plane 30 the baselines have sixteen times their usual training; on plane 29 they have the usual training only, because the longer runs were stored for plane 30 alone. Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.15 dB in systole (DeepSeMi, the best baseline there, 32.69 dB). The row “Raw, simple filter” is the best of 19 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 1.5 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.35 dB below MidSpot.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。所链接的查看器还按频率比较了第 29 和第 30 个平面的变化。在 10 至 50 Hz，MidSpot 在该检验的八种变体中误差都最小；在 1 至 10 Hz，DeepSeMi 在第 30 个平面上略近（0.0424 对 0.0431）。在第 30 个平面上，基线的训练量为通常的 16 倍；在第 29 个平面上只有通常的训练量，因为更长的训练只保存了第 30 个平面。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.15 dB（该指标上最好的基线 DeepSeMi 为 32.69 dB）。“原始数据，简单滤波”一行是 19 种组合中最好的一种（平均、三次或光流插值加 0 至 1.5 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.35 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -1958,8 +1958,8 @@
    1
   ],
   "note": [
-   "The score is the mean of two stacks of 48 and 45 planes, scored separately. They come from the training and the test folder of the CARE archive (volumes 13 and 14). They are not held-out specimens: every method is trained, without the reference, on the same noisy stacks that are scored. MidSpot v4 and DeepCAD-RT use one model for both stacks, the other five baselines one model per stack. The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows. The archived program, run without options on 23 December, fits one model per volume with 2,000 steps. For the second volume it switched on the branch that reads the target plane itself; the SSIM there is only 0.60, against 0.89 for the first volume. The row of 22 December comes from an earlier version of the program; the two are different runs. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB). Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked (still in the table and in figure 2, to be replaced by the best stored runs): SRDTrans 21.39 dB, SSIM 0.271 (9 Dec.); SRDTrans SSIM 0.291 (8 Dec.); FAST 25.93 dB, SSIM 0.565 (8 Dec., batch size 16); DeepInterp 27.19 dB, SSIM 0.727 (9 Dec.); DeepInterp SSIM 0.729 (previous page, source not found); DeepSeMi 20.74 dB (9 Dec.). The row “Raw, simple filter” is the best of 43 combinations of a running mean (1 to 33 planes) and a Gaussian blur (0 to 4 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, SRDTrans, FAST and DeepSeMi.",
-   "得分为两个图像栈（48 层和 45 层）分别评分后的平均。它们来自 CARE 数据档案的训练文件夹和测试文件夹（13 号和 14 号体积），并不是留出的样本：每种方法都在被评分的同一含噪图像栈上训练，不使用参考图像。MidSpot v4 和 DeepCAD-RT 的两个图像栈共用一个模型，其余五个基线每个图像栈各用一个模型。“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数。12 月 23 日不加任何选项运行的存档程序对每个体积各训练一个模型，2,000 步。在第二个体积上，它打开了读取目标层自身的分支，该体积的 SSIM 只有 0.60，第一个体积为 0.89。12 月 22 日一行来自程序的较早版本；两行是不同的运行。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对（目前仍在表格和图 2 中，将替换为已保存的最好运行）：SRDTrans 21.39 dB, SSIM 0.271 （12 月 9 日）；SRDTrans SSIM 0.291 （12 月 8 日）；FAST 25.93 dB, SSIM 0.565 （12 月 8 日，批大小 16）；DeepInterp 27.19 dB, SSIM 0.727 （12 月 9 日）；DeepInterp SSIM 0.729 （旧页面，来源未找到）；DeepSeMi 20.74 dB （12 月 9 日）。“原始数据，简单滤波”一行是 43 种组合中最好的一种（1 至 33 层滑动平均加 0 至 4 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、SRDTrans、FAST、DeepSeMi。"
+   "The score is the mean of two stacks of 48 and 45 planes, scored separately. They come from the training and the test folder of the CARE archive (volumes 13 and 14). They are not held-out specimens: every method is trained, without the reference, on the same noisy stacks that are scored. MidSpot v4 and DeepCAD-RT use one model for both stacks, the other five baselines one model per stack. The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows. The archived program, run without options on 23 December, fits one model per volume with 2,000 steps. For the second volume it switched on the branch that reads the target plane itself; the SSIM there is only 0.60, against 0.89 for the first volume. The row of 22 December comes from an earlier version of the program; the two are different runs. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB). Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked. The table and figure 2 keep these higher scores, in favour of the baselines: SRDTrans 21.39 dB, SSIM 0.271 (9 Dec.); SRDTrans SSIM 0.291 (8 Dec.); FAST 25.93 dB, SSIM 0.565 (8 Dec., batch size 16); DeepInterp 27.19 dB, SSIM 0.727 (9 Dec.); DeepInterp SSIM 0.729 (previous page, source not found); DeepSeMi 20.74 dB (9 Dec.). The best runs with a stored movie reach SRDTrans 20.88, FAST 23.95, DeepInterp 27.12, DeepSeMi 20.11 dB. The row “Raw, simple filter” is the best of 43 combinations of a running mean (1 to 33 planes) and a Gaussian blur (0 to 4 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, SRDTrans, FAST and DeepSeMi.",
+   "得分为两个图像栈（48 层和 45 层）分别评分后的平均。它们来自 CARE 数据档案的训练文件夹和测试文件夹（13 号和 14 号体积），并不是留出的样本：每种方法都在被评分的同一含噪图像栈上训练，不使用参考图像。MidSpot v4 和 DeepCAD-RT 的两个图像栈共用一个模型，其余五个基线每个图像栈各用一个模型。“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数。12 月 23 日不加任何选项运行的存档程序对每个体积各训练一个模型，2,000 步。在第二个体积上，它打开了读取目标层自身的分支，该体积的 SSIM 只有 0.60，第一个体积为 0.89。12 月 22 日一行来自程序的较早版本；两行是不同的运行。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对。表格与图 2 保留这些更高的得分，这对基线有利：SRDTrans 21.39 dB, SSIM 0.271 （12 月 9 日）；SRDTrans SSIM 0.291 （12 月 8 日）；FAST 25.93 dB, SSIM 0.565 （12 月 8 日，批大小 16）；DeepInterp 27.19 dB, SSIM 0.727 （12 月 9 日）；DeepInterp SSIM 0.729 （旧页面，来源未找到）；DeepSeMi 20.74 dB （12 月 9 日）。有录像保存的最好运行为 SRDTrans 20.88, FAST 23.95, DeepInterp 27.12, DeepSeMi 20.11 dB。“原始数据，简单滤波”一行是 43 种组合中最好的一种（1 至 33 层滑动平均加 0 至 4 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、SRDTrans、FAST、DeepSeMi。"
   ],
   "trace": null,
   "status": "v4",
