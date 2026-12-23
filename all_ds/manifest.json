@@ -2093,8 +2093,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+   "Defective pixels are repaired in input and reference with one mask: the calibration of the camera and 1,567 further pixels (1.2 %) found in 2,048 binary frames at the start of the clip. No scored image uses any of these frames. On the pixels that no mask touches, MidSpot reaches 35.21 dB in the car region and the best baseline 32.26 dB. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
+   "输入与参考中的缺陷像素用同一个掩模修补：相机自带的标定，加上在片段开头 2,048 个二值帧中找到的另外 1,567 个像素（1.2%）。参与评分的图像均未使用这些帧。在任何掩模都未触及的像素上，车身区域 MidSpot 为 35.21 dB，最好的基线为 32.26 dB。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
   ],
   "trace": null,
   "status": "v4",
@@ -2128,12 +2128,12 @@
   "desc_zh": "詹姆斯·韦布望远镜观测 WASP-39 时的 NIRCam 时间序列。整帧亮度会跳变；MidSpot 先从原始帧测出并去除这些偏移，再恢复结构。",
   "cols": [
    [
-    "Independent half, PSNR (dB)",
-    "独立另一半，PSNR (dB)"
+    "Other half, PSNR (dB)",
+    "另一半帧，PSNR (dB)"
    ],
    [
-    "Independent half, SSIM",
-    "独立另一半，SSIM"
+    "Other half, SSIM",
+    "另一半帧，SSIM"
    ],
    [
     "Same frames, PSNR (dB)",
@@ -2233,8 +2233,8 @@
    1
   ],
   "note": [
-   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. The position of the picture in the detector and the values of missing pixels (0.24 % of the picture) were set earlier from medians over the whole series. A plain average of all offset-corrected even frames reaches 37.83 dB. Each baseline is listed with the better of two inputs, as recorded or offset-corrected.",
-   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。图像在探测器上的位置以及缺失像素的值（占图像的 0.24%）此前由整段序列的中位数确定。对去偏移后的偶数帧直接平均可达 37.83 dB。每个基线取两种输入（原样或去偏移后）中较好的结果。"
+   "The usual reference is the trimmed mean of the same 92 frames in every pixel, so it contains their noise and rewards averaging over the whole series. The first two columns therefore train on the 46 even frames and score against the 46 odd frames: in every pixel the three highest and the three lowest odd values are dropped and the others averaged. No frame is shared, but the values of missing pixels (0.24 % of the picture) were filled from medians over the whole series, so the halves are not strictly independent. Filled from the even frames alone they change by 0.0016 DN/s on average (the picture spans about 0.8). A repeat with this strict filling, for every method, is running and will replace these numbers. A plain average of all offset-corrected even frames reaches 37.83 dB. Each baseline is listed with the better of two inputs, as recorded or offset-corrected.",
+   "常用的参考是同样 92 帧的截尾平均，含有这些帧本身的噪声，因此偏向对整段序列做平均。因此前两列只用 46 个偶数帧训练，并与 46 个奇数帧比较：每个像素去掉奇数帧中最高和最低的各三个值，再对其余取平均。两半没有共享任何一帧，但缺失像素的值（占图像的 0.24%）由整段序列的中位数填补，因此两半并非严格独立。若只用偶数帧填补，这些值平均改变 0.0016 DN/s（图像范围约为 0.8）。对所有方法采用这种严格填补的重复实验正在进行，并将替换这些数值。对去偏移后的偶数帧直接平均可达 37.83 dB。每个基线取两种输入（原样或去偏移后）中较好的结果。"
   ],
   "trace": null,
   "status": "v4",
