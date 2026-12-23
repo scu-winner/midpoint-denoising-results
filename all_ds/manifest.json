@@ -85,8 +85,8 @@
    1
   ],
   "note": [
-   "Simulated motion on NAOMi two-photon data with a noise-free reference.",
-   "在 NAOMi 双光子数据上模拟的运动，有无噪参考。"
+   "Simulated motion on NAOMi two-photon data with a noise-free reference. In this model version the search for the displacement stopped at 40 pixels, so the neighbours of the largest jumps (11 of 158 frame pairs in the companion clip) were misaligned and those frames are blurred. A corrected model is in training.",
+   "在 NAOMi 双光子数据上模拟的运动，有无噪参考。此版模型的位移搜索只到 40 像素，跳动最大的帧（配套录像 158 对中的 11 对）对齐有误，因而模糊。修正后的模型正在训练。"
   ],
   "trace": null,
   "status": "v4",
@@ -822,8 +822,8 @@
    1
   ],
   "note": [
-   "Every baseline is listed with its strongest variant on this cell. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it.",
-   "每个基线都取其在该细胞上最好的变体。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。"
+   "Every baseline is listed with its strongest variant on this cell. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it. This readout also lowers the spike peak by 9 % (DeepCAD-RT 3 %) and widens it slightly; a readout that keeps the spike shape is being validated.",
+   "每个基线都取其在该细胞上最好的变体。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。此读出还会使尖峰峰值降低 9%（DeepCAD-RT 为 3%）并略微变宽；保持尖峰形状的读出正在验证。"
   ],
   "trace": "fast1k_trace",
   "status": "v4",
@@ -2931,8 +2931,8 @@
    1
   ],
   "note": [
-   "Temporal smoothing raises tSNR by itself. Split-half values near 0.5 mean that no method recovers reproducible activation from half a run.",
-   "时间平滑本身就会抬高 tSNR。折半 AUC 接近 0.5，说明任何方法都无法从半段数据恢复可重复的激活。"
+   "Read this entry with care. Temporal smoothing raises tSNR by itself, and the sound response repeats every six volumes, so averaging over neighbouring volumes erases it. Scored on an independent second run, the current v4 default predicts the active voxels worse than the raw data do (AUC 0.51 against 0.59). All methods are being compared on that run.",
+   "请谨慎解读此项。时间平滑本身就会抬高 tSNR，而声音反应每 6 个时间点重复一次，对相邻时间点做平均会抹掉它。以独立的第二段扫描评分，目前 v4 默认设置预测激活体素的能力低于原始数据（AUC 0.51 对 0.59）。全部方法正在该段扫描上比较。"
   ],
   "trace": null,
   "status": "prev",

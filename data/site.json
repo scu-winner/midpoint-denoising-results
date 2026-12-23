@@ -26,40 +26,40 @@
     21.6
    ],
    "support": [
-    22.96,
-    23.36,
-    22.14,
-    22.15
+    26.48,
+    28.13,
+    26.89,
+    27.53
    ],
    "srdtrans": [
-    23.41,
-    23.66,
-    22.25,
-    22.3
+    26.65,
+    26.85,
+    26.75,
+    27.08
    ],
    "fast": [
-    25.79,
-    25.46,
-    24.27,
-    24.48
+    27.22,
+    28.39,
+    27.8,
+    28.51
    ],
    "deepinterp": [
-    21.25,
-    22.06,
-    20.95,
-    21.32
+    26.38,
+    26.71,
+    24.58,
+    24.04
    ],
    "deepcad": [
-    24.64,
-    24.75,
-    23.63,
-    23.83
+    26.73,
+    26.34,
+    23.87,
+    24.13
    ],
    "deepsemi": [
-    26.2,
-    26.57,
-    26.06,
-    26.16
+    27.53,
+    28.64,
+    27.78,
+    28.29
    ],
    "ours": [
     33.25,
@@ -69,8 +69,8 @@
    ]
   },
   "note": [
-   "Here the baselines were trained on the static recording. Retrained on the moving clip, the best of them reaches 28.6 dB at 16 pixels per frame, 6.2 dB below MidSpot.",
-   "此图中的基线在静止录像上训练。在运动录像上重新训练后，最好的基线在每帧 16 像素时达到 28.6 dB，比 MidSpot 低 6.2 dB。"
+   "Every method was trained on the moving clip it is scored on.",
+   "每种方法都在被评分的那段运动录像上训练。"
   ]
  },
  "cohort": {
@@ -1024,10 +1024,10 @@
    ],
    "charts": [
     {
-     "id": "motion16",
+     "id": "motion12",
      "title": [
-      "Neurons, 16 px per frame",
-      "神经元，每帧 16 像素"
+      "Neurons, 12 px per frame",
+      "神经元，每帧 12 像素"
      ],
      "metric": [
       "PSNR (dB)",
@@ -1041,8 +1041,8 @@
         "Full midpoint",
         "完整中点"
        ],
-       "mean": 33.2957,
-       "sd": 0.0647,
+       "mean": 33.3267,
+       "sd": 0.0709,
        "n": 3
       },
       {
@@ -1051,8 +1051,8 @@
         "no alignment",
         "不做对齐"
        ],
-       "mean": 31.611,
-       "sd": 0.0382,
+       "mean": 30.8507,
+       "sd": 0.1746,
        "n": 3
       },
       {
@@ -1061,8 +1061,8 @@
         "past only",
         "只用过去帧"
        ],
-       "mean": 31.5357,
-       "sd": 0.1115,
+       "mean": 31.437,
+       "sd": 0.0375,
        "n": 3
       },
       {
@@ -1071,18 +1071,8 @@
         "unaligned box mean",
         "未对齐的平均"
        ],
-       "mean": 31.487,
-       "sd": 0.1403,
-       "n": 3
-      },
-      {
-       "k": "nomid",
-       "name": [
-        "no neighbours",
-        "不用相邻帧"
-       ],
-       "mean": 31.1033,
-       "sd": 0.2821,
+       "mean": 30.5927,
+       "sd": 0.2524,
        "n": 3
       }
      ]
@@ -1377,82 +1367,6 @@
      "gain": 2.74,
      "win": 100.0,
      "p": 3.896559845095909e-18
-    },
-    {
-     "data": [
-      "Neurons, 16 px per frame",
-      "神经元，每帧 16 像素"
-     ],
-     "metric": [
-      "PSNR (dB)",
-      "PSNR (dB)"
-     ],
-     "control": [
-      "no alignment",
-      "不做对齐"
-     ],
-     "full": "33.30 ± 0.06",
-     "ctrl": "31.61 ± 0.04",
-     "gain": 1.76,
-     "win": 94.0,
-     "p": 5.6400705686949925e-14
-    },
-    {
-     "data": [
-      "Neurons, 16 px per frame",
-      "神经元，每帧 16 像素"
-     ],
-     "metric": [
-      "PSNR (dB)",
-      "PSNR (dB)"
-     ],
-     "control": [
-      "past only",
-      "只用过去帧"
-     ],
-     "full": "33.30 ± 0.06",
-     "ctrl": "31.54 ± 0.11",
-     "gain": 1.82,
-     "win": 94.0,
-     "p": 3.841009775346632e-15
-    },
-    {
-     "data": [
-      "Neurons, 16 px per frame",
-      "神经元，每帧 16 像素"
-     ],
-     "metric": [
-      "PSNR (dB)",
-      "PSNR (dB)"
-     ],
-     "control": [
-      "unaligned box mean",
-      "未对齐的平均"
-     ],
-     "full": "33.30 ± 0.06",
-     "ctrl": "31.49 ± 0.14",
-     "gain": 1.88,
-     "win": 94.0,
-     "p": 3.9478812837561016e-15
-    },
-    {
-     "data": [
-      "Neurons, 16 px per frame",
-      "神经元，每帧 16 像素"
-     ],
-     "metric": [
-      "PSNR (dB)",
-      "PSNR (dB)"
-     ],
-     "control": [
-      "no neighbours",
-      "不用相邻帧"
-     ],
-     "full": "33.30 ± 0.06",
-     "ctrl": "31.10 ± 0.28",
-     "gain": 2.28,
-     "win": 94.0,
-     "p": 1.1832715745334615e-17
     },
     {
      "data": [
@@ -2015,66 +1929,6 @@
    "gain": 2.74,
    "win": 100.0,
    "p": 3.896559845095909e-18
-  },
-  {
-   "data": [
-    "Neurons, 16 px per frame",
-    "神经元，每帧 16 像素"
-   ],
-   "control": [
-    "past only",
-    "只用过去帧"
-   ],
-   "seeds": 3,
-   "frames": 100,
-   "gain": 1.82,
-   "win": 94.0,
-   "p": 3.841009775346632e-15
-  },
-  {
-   "data": [
-    "Neurons, 16 px per frame",
-    "神经元，每帧 16 像素"
-   ],
-   "control": [
-    "no alignment",
-    "不做对齐"
-   ],
-   "seeds": 3,
-   "frames": 100,
-   "gain": 1.76,
-   "win": 94.0,
-   "p": 5.6400705686949925e-14
-  },
-  {
-   "data": [
-    "Neurons, 16 px per frame",
-    "神经元，每帧 16 像素"
-   ],
-   "control": [
-    "unaligned box mean",
-    "未对齐的平均"
-   ],
-   "seeds": 3,
-   "frames": 100,
-   "gain": 1.88,
-   "win": 94.0,
-   "p": 3.9478812837561016e-15
-  },
-  {
-   "data": [
-    "Neurons, 16 px per frame",
-    "神经元，每帧 16 像素"
-   ],
-   "control": [
-    "no neighbours",
-    "不用相邻帧"
-   ],
-   "seeds": 3,
-   "frames": 100,
-   "gain": 2.28,
-   "win": 94.0,
-   "p": 1.1832715745334615e-17
   },
   {
    "data": [
