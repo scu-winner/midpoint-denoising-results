@@ -3,7 +3,15 @@
 const $=id=>document.getElementById(id);
 const groups={f:[window.MICROSCOPY_DATA,window.FLUORESCENCE_READOUTS],m:[window.TRANSFER_DATA,window.TRANSFER_READOUTS]};
 let which=new URLSearchParams(location.search).get('indicator')==='8m'?'m':'f';
+const budget=window.UPDATE_BUDGET;
+const trial=new URLSearchParams(location.search).get('updates')==='5000';
+const ordinary=groups.f[0],originalStats=groups.f[1];
+const longRaw={...ordinary,animals:ordinary.animals.map(a=>budget.animals[a.key])};
+const longStats={...originalStats,traces:ordinary.animals.map(a=>({key:a.key,traces:budget.traces[a.key]})),endpoints:{...originalStats.endpoints,image_psnr:budget.psnr}};
+groups.long=[longRaw,longStats];
+if(which==='f'&&trial)which='long';
 let [raw,stats]=groups[which];
+const longer=()=>which==='long';
 const names={support:'SUPPORT',deepsemi:'DeepSeMi',deepinterp:'DeepInterp',fast:'FAST',srdtrans:'SRDTrans',deepcad:'DeepCAD-RT',midspot:'MidSpot'};
 const methods=['raw',...Object.keys(names).slice(0,-1)];
 const qs=new URLSearchParams(location.search);
@@ -59,6 +67,14 @@ const transferLabels={
  isolated:['The recordings had 17, 9 and 4 isolated spikes in animal ID order. Only one reached the ten-event rule. No animal had a measurable half-rise in every method. For bursts, the three mice supported 24, 11 and 6 qualifying onsets. Raw interpolation had lower mean peak error than the original model.','按动物编号排序，三段记录分别有 17、9 和 4 次孤立放电，只有一段达到 10 次要求。没有一段能比较所有方法的半上升时间。放电串起点分别有 24、11 和 6 个。原始插值的平均峰值误差比原始网络更低。'],
  bursts:['As in the first group, we show the earlier middle onset in chronological order after at least 250 ms without a discharge. Timestamps come directly from the acquisition. The frame selection rule was fixed before viewing the new crops. No temporal shift was fitted.','沿用第一组规则，从此前至少 250 ms 没有放电的起点中，按时间顺序取中间一项，偶数个时取较早者。画面选取规则在查看新裁剪图前写定。时间来自原始采集记录，没有拟合时移。']
 };
+const longLabels={
+ study:['Training-duration check   /   jGCaMP8f','训练步数复核   /   jGCaMP8f'],
+ lede:['The same six mice and the same 48,768 withheld frames. Only the six learned baselines were trained again. The direct estimate, the measured data and all display windows stay fixed.','沿用原有 6 只小鼠和 48,768 个留出帧。仅重新训练六种学习基线，MidSpot、相机实测值和显示窗口均保持不变。'],
+ peakTitle:['Reading the matched comparison','统一步数后怎样比较'],
+ peak:['The table reports each selected interpolation rule. The note reports both interpolation rules together and reselects the strongest baseline in every resample. The companion data include the original runs too.','表格按当前选定的插值方式显示。配对估计同时考虑两种插值，每次重采样重新选取最强基线。配套记录也保留原始训练量的结果。'],
+ isolated:['The all-method comparison uses the same observable event set for both schedules. Availability differs by endpoint. The downloadable coverage table identifies every missing estimate.','两种训练量在各项指标上使用同一批可测事件。不同指标的可用记录可能不同，缺项见覆盖表。'],
+ fitting:['Each of six baselines ran once per mouse with 5,000 optimizer updates confirmed by an optimizer hook. MidSpot retained its original 5,000-update prediction. Matching update counts does not match wall time, architecture or arithmetic cost. The secondary analysis uses 10,000 paired resamples by mouse.','六种学习基线在每只小鼠上各跑一次，由优化器钩子确认每次实际更新 5,000 步。沿用 MidSpot 原有的 5,000 步预测。训练步数相同，各算法的运行时长、网络结构和计算量仍不同。二次分析按小鼠进行 10,000 次配对重采样。']
+};
 let labels={};
 
 const display=k=>k==='raw'?t('Raw blend','原始插值'):k==='recorded'?t('Recorded','实测帧'):k==='modes'?t('Four modes','四分量校正'):names[k];
@@ -70,11 +86,17 @@ const option=(el,val,name)=>{const o=document.createElement('option');o.value=va
 const signed=(x,dp=1)=>(x>0?'+':'')+x.toFixed(dp).replace('-','−');
 const text=(id,s)=>{$(id).textContent=s};
 function language(){
- labels={...initialLabels,...general,...(which==='m'?transferLabels:{})};
+ labels={...initialLabels,...general,...(which==='m'?transferLabels:longer()?longLabels:{})};
  $('cohort').setAttribute('aria-label',t('Calcium indicator','钙指示剂'));
- for(const g of ['f','m'])$('cohort8'+g).setAttribute('aria-pressed',String(which===g));
+ for(const g of ['f','m'])$('cohort8'+g).setAttribute('aria-pressed',String((which==='m'?'m':'f')===g));
+ $('schedule').hidden=which==='m';$('longDownloads').hidden=!longer();
+ text('scheduleLabel',t('Training schedule for all six baselines','六种基线的训练量'));
+ $('switchBudget').setAttribute('aria-label',$('scheduleLabel').textContent);
+ text('budgetPrimary',t('Original','原始训练量'));text('budgetLong',t('5,000 updates','统一 5,000 步'));
+ $('budgetPrimary').setAttribute('aria-pressed',String(!longer()));$('budgetLong').setAttribute('aria-pressed',String(longer()));
+ text('scheduleNote',longer()?t('5,000 optimizer updates per method. Switch schedules to compare the same image and cell trace at the same instant.','每种方法实际更新 5,000 步。切换训练量时，同一位置的图像和胞体曲线保持在当前时刻。'):t('Original budgets ranged from 450 to 700 updates for the baselines. MidSpot used 5,000. Change the schedule to check sensitivity to training length.','原始基线训练 450–700 步，MidSpot 训练 5,000 步。切换至统一步数可查看训练量对结果的影响。'));
  $('downloads').hidden=which!=='f';$('transferDownloads').hidden=which!=='m';
- try{const u=new URL(location.href);u.searchParams.set('lang',zh?'zh':'en');if(which==='m')u.searchParams.set('indicator','8m');else u.searchParams.delete('indicator');history.replaceState(null,'',u)}catch{}
+ try{const u=new URL(location.href);u.searchParams.set('lang',zh?'zh':'en');if(which==='m')u.searchParams.set('indicator','8m');else u.searchParams.delete('indicator');if(longer())u.searchParams.set('updates','5000');else u.searchParams.delete('updates');history.replaceState(null,'',u)}catch{}
  document.documentElement.lang=zh?'zh-CN':'en';
  for(const el of document.querySelectorAll('[data-i]'))el.textContent=labels[el.dataset.i][zh?1:0];
  text('language',zh?'EN':'中文');
@@ -90,7 +112,13 @@ function language(){
  methods.forEach(k=>option($('comparator'),k,display(k)));
  $('comparator').value=p;
  const result=stats.endpoints.image_psnr;
- text('metricNote',t('The mean PSNR gain over the strongest learned baseline was '+result.gain.toFixed(3)+' dB. The paired 95% interval was '+result.interval.map(x=>x.toFixed(3)).join(' to ')+' dB. This difference is small across the selected animals.', '与最强学习型基线相比，原始网络平均提高 '+result.gain.toFixed(3)+' dB，配对 95% 区间为 '+result.interval.map(x=>x.toFixed(3)).join(' 至 ')+' dB。所选组内的差距很小。'));
+ const ci=result.interval.map(x=>signed(x,3)).join(t(' to ',' 至 '));
+ const intro=t('Across all mice, direct MidSpot minus the strongest trained baseline, including both interpolation rules, is ','全部小鼠中，MidSpot 直接估计与两种插值中最强学习基线的平均 PSNR 差为 ');
+ let note=intro+signed(result.gain,3)+t(' dB (95% interval ',' dB（95% 区间 ')+ci+t(' dB).',' dB）。');
+ if(longer()){
+  const b=budget.strongest_all;note+=t(' Against the best across both training schedules, the difference is ','在两档训练量中同时选最强基线时，差值为 ')+signed(b.gain,3)+t(' dB (',' dB（')+b.interval.map(x=>signed(x,3)).join(t(' to ',' 至 '))+t(' dB).',' dB）。')
+ }
+ text('metricNote',note);
  playerLabel(); structure(); draw();
 }
 function structure(){
@@ -132,7 +160,7 @@ function table(){
   if(k==='midspot')tr.className='primary';if(k==='modes')tr.className='explore';
   const group=animals.map(a=>a.measuredScores[arm(k)]);
   const cells=[k==='modes'?t('MidSpot + 4 modes','MidSpot + 四分量校正'):display(k),...['psnr','corr','raw_rmse'].map((q,i)=>(group.reduce((x,y)=>x+y[q],0)/group.length).toFixed(i===1?4:3))];
-  const cell=animals.map(a=>window.SOMA_METRICS[a.key][arm(k)]);
+  const cell=animals.map(a=>(longer()?budget.soma:window.SOMA_METRICS)[a.key][arm(k)]);
   for(const i of [0,1])cells.push((cell.reduce((v,r)=>v+r[i],0)/cell.length).toFixed(i===0?3:4));
   for(const output of cells){const td=document.createElement('td');td.textContent=output;tr.append(td)}root.append(tr);
  })
@@ -140,10 +168,10 @@ function table(){
 async function load(){
  const id=++token,item=current();buffer=null;
  document.getElementById('viewer').setAttribute('aria-busy','true');
- document.querySelectorAll('canvas').forEach(c=>c.getContext('2d').clearRect(0,0,80,80));
+ document.querySelectorAll('canvas').forEach(c=>c.getContext('2d',{willReadFrequently:true}).clearRect(0,0,80,80));
  $('trace').replaceChildren();text('now',t('Loading…','加载中…'));text('filmInfo','');
  const img=new Image();
- img.src=window.EMBEDDED_MOVIES?.[item.key]||'movies/'+item.series;
+ img.src=window.EMBEDDED_MOVIES?.[item.series.slice(0,-4)]||'movies/'+item.series+'?v='+item.sha.slice(0,14);
  try {
   await img.decode();
   if(id!==token)return;
@@ -164,7 +192,7 @@ async function load(){
 function paint(id,k){
  const index=current().methods.indexOf(arm(k));
  if(index<0)throw Error('Unpaired method');
- const ctx=$(id).getContext('2d');ctx.imageSmoothingEnabled=false;
+ const ctx=$(id).getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=false;
  ctx.drawImage(buffer,frame*80,index*80,80,80,0,0,80,80)
 }
 function graph(){
@@ -224,7 +252,16 @@ function changeGroup(next){
  stop();which=next;[raw,stats]=groups[which];selected=0;frame=raw.timeIndex;all=true;buffer=null;
  setAnimals();language();load()
 }
-$('cohort8f').onclick=()=>changeGroup('f');
+function changeSchedule(next){
+ if(which===next||which==='m')return;
+ const key=current().key;
+ stop();which=next;[raw,stats]=groups[which];buffer=null;
+ if(current().key!==key)throw Error('Animal switch prohibited');
+ language();load();
+}
+$('budgetPrimary').onclick=()=>changeSchedule('f');
+$('budgetLong').onclick=()=>changeSchedule('long');
+$('cohort8f').onclick=()=>{if(which==='m')changeGroup('f')};
 $('cohort8m').onclick=()=>changeGroup('m');
 setAnimals();
 $('language').onclick=()=>{zh=!zh;language()};

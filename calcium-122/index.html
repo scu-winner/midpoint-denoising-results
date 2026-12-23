@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#fdfcfa">
 <title>MidSpot · 122 Hz two-photon imaging</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="review.css">
+<link rel="stylesheet" href="review.css?v=02202c3b00e16">
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a href="https://scu-winner.github.io/midpoint-denoising-results/" class="brand"><svg viewBox="0 0 42 22" width="41" height="23" aria-hidden="true"><g fill="#302d28"><circle cx="5" cy="11" r="4"/><circle cx="37" cy="11" r="4"/></g><path d="M10 11H32" stroke="#bbb7b1"/><path d="M21 4l7 7-7 7-7-7Z" fill="#e64b35"/></svg>MidSpot</a>
+<a class="brand" href="https://scu-winner.github.io/midpoint-denoising-results/">Mid<span>Spot</span></a>
 <span class="sub" data-i="lab"></span><button id="language" type="button">中文</button>
 </div></header>
 <main class="wrap">
@@ -18,10 +18,16 @@
 <div class="kicker" data-i="study"></div>
 <h1 data-i="title"></h1>
 <p data-i="lede"></p>
-<div class="choices cohort" role="group" id="cohort" aria-label="Indicator">
-<button id="cohort8f" type="button" aria-pressed="true" data-i="firstGroup"></button>
-<button id="cohort8m" type="button" aria-pressed="false" data-i="secondGroup"></button></div>
 </section>
+<div class="study-controls"><div class="choices cohort" role="group" id="cohort" aria-label="Indicator">
+<button id="cohort8f" type="button" aria-pressed="true" data-i="firstGroup"></button>
+<button id="cohort8m" type="button" aria-pressed="false" data-i="secondGroup"></button></div><div class="schedule" id="schedule">
+ <div><span class="schedlabel" id="scheduleLabel"></span><div class="choices" role="group" id="switchBudget">
+ <button id="budgetPrimary" type="button" aria-pressed="true"></button>
+ <button id="budgetLong" type="button" aria-pressed="false"></button>
+ </div></div><div id="scheduleNote"></div>
+</div>
+</div>
 <section id="viewer" aria-label="Image viewer">
 <div class="toolbar">
 <label><span data-i="record"></span><select id="animal"></select></label>
@@ -63,15 +69,17 @@
 <div><h3 data-i="peakTitle"></h3><p data-i="peak"></p><h3 data-i="pilotTitle"></h3><p data-i="pilot"></p></div></div>
 <details><summary data-i="limitations"></summary><div class="extra"><p data-i="isolated"></p><p data-i="bursts"></p><p data-i="fitting"></p><p id="provenance"></p></div></details>
 <div id="downloads" class="links"><a href="measurements.csv" download data-i="csv"></a><a href="coverage.csv" download data-i="coverage"></a><a href="paired.json" download data-i="pairs"></a><a href="supplemental_modes.csv" download data-i="modesCsv"></a><a href="cell_traces.csv" download data-i="tracesFile"></a><a href="REPORT.md" download data-i="report"></a><a href="STEP_CONTROL.md" download data-i="duration"></a></div>
+<div id="longDownloads" class="links" hidden><a href="steps_measurements.csv" download data-i="csv"></a><a href="steps_coverage.csv" download data-i="coverage"></a><a href="steps_paired.json" download data-i="pairs"></a><a href="steps_REPORT.md" download data-i="report"></a><a href="steps_protocol.md" download data-i="duration"></a></div>
 <div id="transferDownloads" class="links" hidden><a href="8m_measurements.csv" download data-i="csv"></a><a href="8m_coverage.csv" download data-i="coverage"></a><a href="8m_paired.json" download data-i="pairs"></a><a href="8m_coprimary.csv" download data-i="primaryCsv"></a><a href="8m_REPORT.md" download data-i="report"></a><a href="8m_PROTOCOL.md" download data-i="protocol8m"></a></div>
 </section>
 </main>
 <footer><div class="wrap"><strong data-i="source"></strong>
 <a href="https://dandiarchive.org/dandiset/000362/draft">Márton Rózsa (2022), DANDI 000362</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.1038/s41586-023-05828-9" data-i="paper"></a>
 <p data-i="attribution"></p><p><span data-i="dev"></span> <a href="https://dandiarchive.org/dandiset/000048/draft">Ledochowitsch et al., DANDI 000048</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></footer>
-<script src="movies.js"></script>
-<script src="readouts.js"></script>
-<script src="transfer_movies.js"></script>
-<script src="transfer_readouts.js"></script>
-<script src="review.js"></script>
+<script src="movies.js?v=02202c3b00e16"></script>
+<script src="readouts.js?v=02202c3b00e16"></script>
+<script src="transfer_movies.js?v=02202c3b00e16"></script>
+<script src="transfer_readouts.js?v=02202c3b00e16"></script>
+<script src="budget.js?v=02202c3b00e16"></script>
+<script src="review.js?v=02202c3b00e16"></script>
 </body></html>

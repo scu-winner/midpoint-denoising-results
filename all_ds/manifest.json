@@ -185,6 +185,15 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of 33 frames, blur 1 px",
+    [
+     "32.05",
+     "0.8697",
+     "0.9738"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -263,8 +272,8 @@
    1
   ],
   "note": [
-   "FAST, DeepInterp and DeepSeMi are listed with sixteen times the usual training, which scores higher here.",
-   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。"
+   "FAST, DeepInterp and DeepSeMi are listed with sixteen times the usual training, which scores higher here. The row “Raw, simple filter” is the best of 46 combinations of a running mean (1 to 65 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, FAST, DeepInterp and DeepSeMi.",
+   "FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。“原始数据，简单滤波”一行是 46 种组合中最好的一种（1 至 65 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、FAST、DeepInterp、DeepSeMi。"
   ],
   "trace": null,
   "status": "v4",
@@ -276,6 +285,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "mean of 33 frames, blur 1 px",
+   "33 帧平均，模糊 1 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -1524,6 +1537,15 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of the two neighbours, blur 0.7 px",
+    [
+     "23.70",
+     "0.3561",
+     "0.866"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -1601,7 +1623,10 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters.",
+   "“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
@@ -1612,6 +1637,10 @@
    "runs": 1,
    "more": null
   },
+  "filt": [
+   "mean of the two neighbours, blur 0.7 px",
+   "相邻两帧平均，模糊 0.7 像素"
+  ],
   "panels": [
    "raw",
    "support",
@@ -2092,6 +2121,15 @@
     ]
    ],
    [
+    "filt",
+    "Raw, simple filter: mean of the two neighbours, blur 6 px",
+    [
+     "16.04",
+     "0.038",
+     "0.125"
+    ]
+   ],
+   [
     "support",
     "SUPPORT",
     [
@@ -2161,13 +2199,17 @@
    1
   ],
   "note": [
-   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here. No movie, picture or log of such a run has been found, and a new run of 23 December gives 16.06 dB, so the old value is reported here as unresolved. All six baselines were trained again on that day with their usual training. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 16.06 dB, r 0.124 (9 Dec.).",
-   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值。没有找到这次运行的录像、图片或日志，12 月 23 日的重新训练为 16.06 dB，因此旧值仅在此注明，来源未明。六个基线均于当日以通常的训练量重新训练。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 16.06 dB, r 0.124 （12 月 9 日）。"
+   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here. No movie, picture or log of such a run has been found, and a new run of 23 December gives 16.06 dB, so the old value is reported here as unresolved. All six baselines were trained again on that day with their usual training. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 16.06 dB, r 0.124 (9 Dec.). The row “Raw, simple filter” is the best of 32 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 7 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, DeepInterp and DeepSeMi.",
+   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值。没有找到这次运行的录像、图片或日志，12 月 23 日的重新训练为 16.06 dB，因此旧值仅在此注明，来源未明。六个基线均于当日以通常的训练量重新训练。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 16.06 dB, r 0.124 （12 月 9 日）。“原始数据，简单滤波”一行是 32 种组合中最好的一种（平均、三次或光流插值加 0 至 7 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、DeepInterp、DeepSeMi。"
   ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
   "show": true,
+  "filt": [
+   "mean of the two neighbours, blur 6 px",
+   "相邻两帧平均，模糊 6 像素"
+  ],
   "panels": [
    "raw",
    "support",

@@ -92,3 +92,27 @@ footer strong{margin-right:8px}footer p{margin-top:5px}
 .gridscroll tr.primary>*:first-child{background:#fff0ec}
 .gridscroll tr.explore>*:first-child{background:#e8f3ef}
 @media(max-width:520px){.cohort{display:grid;grid-template-columns:1fr 1fr;width:100%}.cohort button{padding:8px 3px;font-size:12px}.gridscroll tr>*{font-size:12px;white-space:nowrap;padding:8px 9px}.gridscroll tr>*:first-child{padding-left:4px}.gridscroll tr>*:first-child{max-width:120px;white-space:normal}}
+
+.schedule{border-top:1px solid var(--line);padding:16px 0 20px;display:flex;align-items:center;gap:14px 28px}
+.schedule[hidden],#longDownloads[hidden]{display:none!important}
+.schedule>div:first-child{flex:none}
+.schedlabel{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+#scheduleNote{line-height:1.52;font-size:14px;color:var(--muted);max-width:620px}
+#switchBudget button{line-height:1.4;font-size:14px;white-space:nowrap}
+@media(max-width:795px){.schedule{display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}#switchBudget{display:grid;grid-template-columns:1fr 1fr}#switchBudget button{padding:7px;font-size:13px;min-width:0}#scheduleNote{font-size:13px}}
+@media(max-width:365px){#switchBudget button{font-size:12px;padding:6px 3px}}
+
+.top .brand{display:block;color:var(--ink);font:700 25px/1.2 Georgia,"Times New Roman",serif;letter-spacing:-1px}
+.brand span,.intro .kicker{color:var(--ours)}
+.intro h1,.protocol h2,main h2{font-family:Georgia,"Iowan Old Style","Songti SC","Times New Roman",serif;font-weight:600}
+html[lang^=zh] .intro h1,html[lang^=zh] main h2{letter-spacing:0}
+.intro{padding-bottom:17px}
+.study-controls{display:flex;align-items:center;gap:15px 24px;flex-wrap:wrap;padding:0 0 18px}
+.study-controls #cohort{flex-shrink:0;margin:0}
+.study-controls .schedule{padding:0;border-top:none;gap:18px;flex:1 1 485px}
+#switchBudget button{font-size:13px;line-height:1.55}
+.study-controls .schedlabel{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+#scheduleNote{font-size:13px;line-height:1.5}
+@media(max-width:978px){.study-controls{gap:12px}.study-controls .schedule{gap:8px}.intro{padding:22px 0 15px}}
+@media(max-width:795px){.study-controls .schedule{flex:1 1 100%}.study-controls{align-items:start}.study-controls #cohort{display:grid;grid-template-columns:1fr 1fr;width:100%}}
+@media(max-width:480px){.top .brand{font-size:22px}.study-controls{gap:7px;padding-bottom:13px}.intro h1{font-size:26px}.intro p{font-size:14px}.toolbar{padding-top:12px}}
