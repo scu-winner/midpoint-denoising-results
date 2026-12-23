@@ -1,5 +1,5 @@
 {
- "version": "20261223v0ec58382f9",
+ "version": "20261223vb740e6113b",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5580,5 +5580,21 @@
    0.16,
    1.94
   ]
+ },
+ "replay": {
+  "file": "checks/MidSpot-default-validation-20261223.zip",
+  "mb": 2.1,
+  "steps": 2000,
+  "settings": 30,
+  "minutes": [
+   10,
+   23
+  ],
+  "psnr": {
+   "zebrafish_ot": 28.12,
+   "tribolium48": 28.256500000000003,
+   "motion_v16": 33.67
+  },
+  "pending": true
  }
 }
