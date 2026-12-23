@@ -1,0 +1,639 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180.0mm" height="181.0mm" viewBox="0 0 510.23622 513.07087">
+  <title>MidSpot temporal sampling and blind prediction</title>
+  <desc>An explanatory schematic. No experimental images or measurements appear in this drawing.</desc>
+  <g id="paper">
+    <rect x="0.0000" y="0.0000" width="510.2362" height="513.0709" fill="white" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+  <g id="panel-a">
+    <text x="1.2756" y="9.3334" font-family="Arial, Helvetica, sans-serif" font-size="8.9" font-weight="bold" text-anchor="start" fill="#18212A">a</text>
+    <text x="13.1811" y="8.6722" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="bold" text-anchor="start" fill="#18212A">Motion about a target time</text>
+    <text x="508.6772" y="8.3764" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="end" fill="#18212A">Illustration of local translation</text>
+  </g>
+  <g id="a-field-1">
+    <rect x="2.8346" y="28.6299" width="71.4331" height="71.4331" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 3.4016 88.1575 C 11.3386 84.1890 8.5039 75.9685 18.4252 75.1181" fill="none" stroke="#337468" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 7.9370 84.7559 C 11.3386 88.1575 10.7717 94.3937 15.8740 98.3622" fill="none" stroke="#337468" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 35.4331 63.2126 C 39.9685 53.8583 48.7559 53.2913 47.3386 43.6535" fill="none" stroke="#44917C" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 43.9370 53.5748 C 40.5354 51.8740 42.5197 44.5039 37.7008 40.5354" fill="none" stroke="#44917C" stroke-width="0.43" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 32.8819 81.3543 C 32.5984 88.4409 44.5039 89.5748 43.0866 98.9291" fill="none" stroke="#48887A" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 34.8661 86.1732 C 41.3858 86.4567 43.3701 84.4724 50.4567 89.2913" fill="none" stroke="#48887A" stroke-width="0.48" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 12.7559 53.5748 C 15.0236 59.2441 22.3937 61.7953 22.6772 65.1969" fill="none" stroke="#367769" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 3.4016 47.0551 C 5.1024 43.3701 9.3543 47.0551 9.0709 48.1890" fill="none" stroke="#367769" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="17.4074,50.1732 17.3515,51.0166 17.0938,51.8148 16.6948,52.5310 16.2342,53.1659 15.7712,53.7469 15.3239,54.3031 14.8771,54.8436 14.4059,55.3576 13.8961,55.8300 13.3477,56.2586 12.7651,56.6541 12.1457,57.0218 11.4814,57.3394 10.7717,57.5522 10.0366,57.5953 9.3157,57.4302 8.6491,57.0738 8.0535,56.5944 7.5108,56.0769 6.9833,55.5774 6.4448,55.0955 5.9094,54.5844 5.4337,53.9888 5.0888,53.2865 4.9168,52.5038 4.9018,51.6974 4.9742,50.9163 5.0484,50.1732 5.0701,49.4424 5.0446,48.6862 5.0293,47.8874 5.0991,47.0655 5.3065,46.2666 5.6612,45.5369 6.1379,44.9018 6.7002,44.3652 7.3207,43.9252 7.9853,43.5911 8.6831,43.3832 9.3956,43.3144 10.0976,43.3679 10.7717,43.4924 11.4203,43.6238 12.0658,43.7229 12.7311,43.8030 13.4159,43.9269 14.0863,44.1721 14.6890,44.5850 15.1840,45.1537 15.5721,45.8182 15.8985,46.5085 16.2240,47.1862 16.5824,47.8602 16.9510,48.5687 17.2555,49.3421 17.4074,50.1732" fill="#479583" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="15.7028,50.4567 15.6569,51.1483 15.4455,51.8028 15.1184,52.3901 14.7407,52.9107 14.3610,53.3871 13.9942,53.8432 13.6279,54.2864 13.2415,54.7079 12.8234,55.0953 12.3738,55.4467 11.8960,55.7710 11.3881,56.0725 10.8434,56.3329 10.2614,56.5075 9.6586,56.5428 9.0675,56.4074 8.5209,56.1152 8.0325,55.7220 7.5876,55.2977 7.1550,54.8881 6.7134,54.4930 6.2743,54.0738 5.8843,53.5855 5.6015,53.0096 5.4605,52.3678 5.4481,51.7065 5.5075,51.0660 5.5683,50.4567 5.5862,49.8574 5.5652,49.2373 5.5527,48.5823 5.6099,47.9084 5.7800,47.2533 6.0708,46.6549 6.4618,46.1341 6.9228,45.6941 7.4316,45.3333 7.9766,45.0594 8.5488,44.8889 9.1330,44.8325 9.7087,44.8763 10.2614,44.9784 10.7933,45.0862 11.3226,45.1674 11.8681,45.2331 12.4297,45.3347 12.9794,45.5358 13.4737,45.8743 13.8795,46.3407 14.1977,46.8856 14.4654,47.4516 14.7323,48.0073 15.0262,48.5600 15.3285,49.1410 15.5782,49.7752 15.7028,50.4567" fill="#255950" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="14.9226,49.8331 14.8907,50.3138 14.7438,50.7688 14.5163,51.1770 14.2538,51.5389 13.9899,51.8701 13.7349,52.1871 13.4803,52.4952 13.2117,52.7882 12.9211,53.0574 12.6085,53.3017 12.2764,53.5272 11.9234,53.7367 11.5447,53.9178 11.1402,54.0391 10.7211,54.0636 10.3102,53.9696 9.9303,53.7664 9.5908,53.4931 9.2815,53.1982 8.9808,52.9135 8.6738,52.6388 8.3687,52.3474 8.0975,52.0080 7.9010,51.6077 7.8029,51.1615 7.7943,50.7018 7.8356,50.2566 7.8779,49.8331 7.8903,49.4165 7.8757,48.9854 7.8670,48.5301 7.9068,48.0617 8.0250,47.6063 8.2272,47.1904 8.4989,46.8284 8.8194,46.5225 9.1731,46.2717 9.5519,46.0813 9.9497,45.9628 10.3558,45.9236 10.7560,45.9540 11.1402,46.0250 11.5099,46.0999 11.8778,46.1564 12.2570,46.2020 12.6474,46.2727 13.0295,46.4124 13.3731,46.6478 13.6552,46.9720 13.8764,47.3507 14.0624,47.7442 14.2480,48.1305 14.4523,48.5146 14.6624,48.9185 14.8359,49.3594 14.9226,49.8331" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="15.1513" cy="50.1732" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="15.6407" cy="50.7973" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="14.8140" cy="52.3878" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="13.7518" cy="54.4244" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="10.7717" cy="56.2240" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="9.6942" cy="55.5434" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="7.9159" cy="53.4220" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="6.3946" cy="53.3020" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="6.4391" cy="51.8979" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="6.9918" cy="49.1918" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="8.2179" cy="45.5497" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="9.3932" cy="45.6918" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="11.2517" cy="45.3267" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="14.1553" cy="47.7545" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="50.5299,79.6535 50.4594,80.2288 50.2692,80.7631 50.0060,81.2362 49.7245,81.6574 49.4611,82.0553 49.2213,82.4559 48.9859,82.8649 48.7296,83.2672 48.4362,83.6396 48.1040,83.9673 47.7387,84.2485 47.3458,84.4848 46.9275,84.6667 46.4882,84.7681 46.0410,84.7567 45.6073,84.6158 45.2072,84.3603 44.8473,84.0344 44.5158,83.6895 44.1914,83.3565 43.8621,83.0299 43.5395,82.6769 43.2584,82.2628 43.0589,81.7769 42.9607,81.2405 42.9479,80.6925 42.9745,80.1625 42.9897,79.6535 42.9666,79.1434 42.9181,78.6059 42.8890,78.0343 42.9311,77.4511 43.0767,76.8975 43.3262,76.4114 43.6542,76.0099 44.0284,75.6877 44.4246,75.4310 44.8324,75.2329 45.2484,75.0981 45.6680,75.0334 46.0833,75.0332 46.4882,75.0736 46.8852,75.1231 47.2851,75.1643 47.6976,75.2098 48.1189,75.2999 48.5274,75.4810 48.8926,75.7770 49.1938,76.1749 49.4346,76.6325 49.6428,77.1050 49.8523,77.5706 50.0777,78.0386 50.2990,78.5352 50.4673,79.0771 50.5299,79.6535" fill="#397964" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="49.2921,79.9370 49.2343,80.4087 49.0784,80.8468 48.8626,81.2348 48.6317,81.5802 48.4158,81.9064 48.2191,82.2349 48.0261,82.5703 47.8159,82.9002 47.5753,83.2056 47.3029,83.4743 47.0034,83.7049 46.6812,83.8986 46.3382,84.0478 45.9780,84.1309 45.6112,84.1216 45.2556,84.0060 44.9276,83.7965 44.6324,83.5293 44.3606,83.2465 44.0946,82.9734 43.8246,82.7056 43.5600,82.4162 43.3295,82.0766 43.1659,81.6781 43.0854,81.2383 43.0749,80.7889 43.0968,80.3544 43.1092,79.9370 43.0903,79.5187 43.0505,79.0779 43.0266,78.6092 43.0611,78.1310 43.1805,77.6771 43.3851,77.2785 43.6541,76.9492 43.9609,76.6850 44.2858,76.4746 44.6202,76.3121 44.9613,76.2015 45.3054,76.1485 45.6459,76.1483 45.9780,76.1814 46.3035,76.2221 46.6314,76.2559 46.9697,76.2931 47.3151,76.3670 47.6501,76.5155 47.9496,76.7582 48.1966,77.0845 48.3940,77.4598 48.5648,77.8472 48.7366,78.2290 48.9214,78.6128 49.1028,79.0200 49.2408,79.4643 49.2921,79.9370" fill="#1B493D" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="49.1604,79.3134 49.1203,79.6413 49.0119,79.9458 48.8618,80.2155 48.7014,80.4556 48.5513,80.6824 48.4146,80.9107 48.2804,81.1439 48.1343,81.3732 47.9671,81.5854 47.7777,81.7723 47.5695,81.9325 47.3456,82.0672 47.1071,82.1709 46.8567,82.2287 46.6018,82.2222 46.3546,82.1419 46.1265,81.9962 45.9214,81.8105 45.7324,81.6139 45.5475,81.4240 45.3598,81.2379 45.1759,81.0367 45.0157,80.8007 44.9020,80.5237 44.8460,80.2180 44.8387,79.9056 44.8539,79.6035 44.8626,79.3134 44.8494,79.0226 44.8217,78.7162 44.8051,78.3904 44.8291,78.0580 44.9122,77.7425 45.0543,77.4654 45.2413,77.2365 45.4546,77.0529 45.6805,76.9066 45.9129,76.7936 46.1500,76.7168 46.3892,76.6799 46.6259,76.6798 46.8567,76.7028 47.0830,76.7311 47.3109,76.7545 47.5460,76.7804 47.7862,76.8318 48.0190,76.9350 48.2272,77.1038 48.3989,77.3305 48.5362,77.5914 48.6548,77.8607 48.7743,78.1261 48.9027,78.3929 49.0289,78.6760 49.1248,78.9848 49.1604,79.3134" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="49.1557" cy="79.6535" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="49.4269" cy="80.0793" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="48.8831" cy="81.1364" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="48.3261" cy="82.6167" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="46.4882" cy="83.8475" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="45.8363" cy="83.3256" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="44.7550" cy="81.8820" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="43.8398" cy="81.7931" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="43.8779" cy="80.8279" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="44.1319" cy="78.9621" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="44.9611" cy="76.5289" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="45.6699" cy="76.6469" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="46.7820" cy="76.3010" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="48.5703" cy="77.9715" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="40.7019,69.8740 40.6418,71.2440 40.1738,72.5525 39.4053,73.7369 38.4860,74.7895 37.5309,75.7442 36.5816,76.6388 35.6193,77.4855 34.6087,78.2711 33.5341,78.9829 32.4027,79.6319 31.2220,80.2483 29.9787,80.8468 28.6456,81.3889 27.2126,81.7767 25.7171,81.8914 24.2417,81.6592 22.8740,81.1002 21.6536,80.3255 20.5471,79.4786 19.4756,78.6582 18.3807,77.8704 17.2857,77.0416 16.3035,76.0803 15.5815,74.9454 15.2138,73.6754 15.1782,72.3610 15.3411,71.0851 15.5302,69.8740 15.6284,68.6923 15.6332,67.4811 15.6462,66.2096 15.8071,64.9010 16.2175,63.6189 16.9017,62.4291 17.8203,61.3701 18.9144,60.4527 20.1419,59.6856 21.4812,59.0984 22.9083,58.7367 24.3775,58.6276 25.8272,58.7417 27.2126,58.9862 28.5354,59.2442 29.8429,59.4400 31.1877,59.5886 32.5752,59.7919 33.9393,60.1813 35.1698,60.8398 36.1798,61.7551 36.9657,62.8319 37.6169,63.9550 38.2604,65.0570 38.9729,66.1482 39.7187,67.2896 40.3545,68.5333 40.7019,69.8740" fill="#9DE1C8" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="37.7636,70.1575 37.7143,71.2809 37.3305,72.3538 36.7004,73.3250 35.9466,74.1881 35.1634,74.9710 34.3850,75.7046 33.5959,76.3989 32.7671,77.0431 31.8860,77.6268 30.9583,78.1590 29.9901,78.6644 28.9706,79.1551 27.8774,79.5997 26.7024,79.9177 25.4760,80.0118 24.2662,79.8213 23.1447,79.3629 22.1440,78.7277 21.2367,78.0332 20.3580,77.3605 19.4602,76.7146 18.5623,76.0349 17.7569,75.2466 17.1649,74.3160 16.8634,73.2746 16.8341,72.1968 16.9678,71.1506 17.1228,70.1575 17.2033,69.1884 17.2073,68.1953 17.2179,67.1527 17.3499,66.0796 17.6864,65.0282 18.2474,64.0527 19.0006,63.1843 19.8978,62.4320 20.9044,61.8030 22.0026,61.3214 23.1729,61.0249 24.3776,60.9354 25.5664,61.0290 26.7024,61.2295 27.7871,61.4410 28.8592,61.6016 29.9619,61.7234 31.0997,61.8901 32.2182,62.2094 33.2273,62.7494 34.0554,63.5000 34.6999,64.3830 35.2339,65.3039 35.7616,66.2075 36.3458,67.1023 36.9574,68.0382 37.4787,69.0581 37.7636,70.1575" fill="#45A58F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="35.2700,69.5339 35.2358,70.3147 34.9690,71.0606 34.5310,71.7357 34.0069,72.3357 33.4626,72.8798 32.9215,73.3898 32.3729,73.8724 31.7969,74.3202 31.1843,74.7259 30.5395,75.0959 29.8665,75.4472 29.1578,75.7883 28.3979,76.0974 27.5811,76.3184 26.7287,76.3838 25.8877,76.2514 25.1081,75.9328 24.4125,75.4912 23.7818,75.0085 23.1710,74.5408 22.5469,74.0918 21.9228,73.6194 21.3629,73.0714 20.9514,72.4245 20.7418,71.7006 20.7215,70.9514 20.8144,70.2242 20.9221,69.5339 20.9781,68.8603 20.9809,68.1699 20.9883,67.4451 21.0800,66.6992 21.3139,65.9684 21.7039,65.2903 22.2275,64.6866 22.8511,64.1637 23.5508,63.7265 24.3142,63.3917 25.1277,63.1856 25.9651,63.1234 26.7914,63.1884 27.5811,63.3278 28.3351,63.4748 29.0804,63.5865 29.8469,63.6712 30.6378,63.7870 31.4153,64.0090 32.1167,64.3844 32.6924,64.9061 33.1403,65.5199 33.5116,66.1600 33.8783,66.7881 34.2845,67.4101 34.7096,68.0607 35.0720,68.7697 35.2700,69.5339" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="36.1155" cy="69.8740" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="37.1502" cy="70.8878" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="35.5549" cy="73.5114" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="33.2774" cy="76.7596" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="27.2126" cy="79.6342" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="25.0141" cy="78.5950" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="21.3836" cy="75.1517" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="18.2671" cy="74.9631" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="18.3335" cy="72.6870" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="19.5702" cy="68.2947" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="21.9803" cy="62.3346" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="24.3718" cy="62.5234" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="28.1915" cy="62.0079" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="34.0795" cy="65.9674" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="27.2126" cy="69.8740" r="3.0898" fill="#9DE1C8" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="34.0157" cy="42.2362" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.5276" cy="50.1732" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="12.4724" cy="67.4646" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="23.2441" cy="89.2913" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="6.8031" cy="96.3780" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="25.7953" cy="93.8268" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="48.7559" cy="60.9449" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="35.1496" cy="53.8583" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="11.6220" cy="61.7953" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="17.8583" cy="85.0394" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="38.5512" y="22.4079" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Earlier observation</text>
+  </g>
+  <g id="a-field-2">
+    <rect x="110.2677" y="28.6299" width="71.4331" height="71.4331" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 122.1732 82.4882 C 130.1102 78.5197 127.2756 70.2992 137.1969 69.4488" fill="none" stroke="#337468" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 126.7087 79.0866 C 130.1102 82.4882 129.5433 88.7244 134.6457 92.6929" fill="none" stroke="#337468" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 154.2047 57.5433 C 158.7402 48.1890 167.5276 47.6220 166.1102 37.9843" fill="none" stroke="#44917C" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 162.7087 47.9055 C 159.3071 46.2047 161.2913 38.8346 156.4724 34.8661" fill="none" stroke="#44917C" stroke-width="0.43" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 151.6535 75.6850 C 151.3701 82.7717 163.2756 83.9055 161.8583 93.2598" fill="none" stroke="#48887A" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 153.6378 80.5039 C 160.1575 80.7874 162.1417 78.8031 169.2283 83.6220" fill="none" stroke="#48887A" stroke-width="0.48" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 131.5276 47.9055 C 133.7953 53.5748 141.1654 56.1260 141.4488 59.5276" fill="none" stroke="#367769" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 122.1732 41.3858 C 123.8740 37.7008 128.1260 41.3858 127.8425 42.5197" fill="none" stroke="#367769" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="136.1791,44.5039 136.1231,45.3473 135.8654,46.1455 135.4664,46.8618 135.0059,47.4966 134.5428,48.0776 134.0955,48.6338 133.6488,49.1743 133.1776,49.6883 132.6677,50.1607 132.1194,50.5893 131.5367,50.9848 130.9174,51.3525 130.2531,51.6701 129.5433,51.8829 128.8082,51.9260 128.0873,51.7610 127.4208,51.4045 126.8251,50.9251 126.2825,50.4076 125.7550,49.9081 125.2164,49.4263 124.6810,48.9151 124.2054,48.3195 123.8605,47.6172 123.6885,46.8346 123.6734,46.0281 123.7458,45.2471 123.8200,44.5039 123.8418,43.7731 123.8162,43.0169 123.8009,42.2181 123.8708,41.3963 124.0781,40.5974 124.4328,39.8676 124.9096,39.2325 125.4718,38.6959 126.0923,38.2559 126.7570,37.9218 127.4548,37.7139 128.1672,37.6451 128.8693,37.6986 129.5433,37.8231 130.1920,37.9545 130.8375,38.0536 131.5027,38.1337 132.1875,38.2576 132.8579,38.5028 133.4607,38.9157 133.9556,39.4844 134.3437,40.1489 134.6701,40.8392 134.9956,41.5169 135.3540,42.1909 135.7226,42.8995 136.0271,43.6728 136.1791,44.5039" fill="#479583" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="134.4744,44.7874 134.4285,45.4790 134.2172,46.1335 133.8900,46.7208 133.5124,47.2414 133.1327,47.7178 132.7659,48.1739 132.3995,48.6171 132.0132,49.0386 131.5951,49.4260 131.1454,49.7774 130.6677,50.1017 130.1598,50.4032 129.6151,50.6636 129.0331,50.8382 128.4303,50.8735 127.8392,50.7382 127.2926,50.4459 126.8042,50.0527 126.3592,49.6284 125.9266,49.2188 125.4850,48.8237 125.0460,48.4046 124.6560,47.9162 124.3732,47.3403 124.2321,46.6985 124.2198,46.0372 124.2791,45.3968 124.3400,44.7874 124.3578,44.1881 124.3369,43.5680 124.3243,42.9130 124.3816,42.2391 124.5516,41.5840 124.8425,40.9856 125.2334,40.4649 125.6945,40.0248 126.2033,39.6640 126.7483,39.3901 127.3205,39.2196 127.9047,39.1632 128.4804,39.2071 129.0331,39.3091 129.5650,39.4169 130.0943,39.4981 130.6398,39.5638 131.2013,39.6654 131.7510,39.8665 132.2453,40.2050 132.6512,40.6714 132.9694,41.2163 133.2370,41.7824 133.5040,42.3380 133.7978,42.8907 134.1001,43.4717 134.3498,44.1059 134.4744,44.7874" fill="#255950" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="133.6942,44.1638 133.6623,44.6445 133.5154,45.0995 133.2880,45.5077 133.0255,45.8696 132.7615,46.2008 132.5066,46.5178 132.2519,46.8259 131.9834,47.1189 131.6927,47.3881 131.3802,47.6324 131.0481,47.8579 130.6950,48.0674 130.3164,48.2485 129.9118,48.3698 129.4928,48.3943 129.0819,48.3003 128.7020,48.0971 128.3624,47.8238 128.0532,47.5289 127.7524,47.2442 127.4455,46.9695 127.1403,46.6781 126.8692,46.3387 126.6726,45.9384 126.5746,45.4922 126.5660,45.0325 126.6072,44.5874 126.6495,44.1638 126.6619,43.7472 126.6474,43.3162 126.6387,42.8608 126.6785,42.3924 126.7966,41.9370 126.9988,41.5211 127.2706,41.1591 127.5911,40.8532 127.9447,40.6024 128.3236,40.4120 128.7214,40.2935 129.1274,40.2543 129.5276,40.2848 129.9118,40.3557 130.2816,40.4306 130.6495,40.4871 131.0287,40.5327 131.4190,40.6034 131.8011,40.7432 132.1447,40.9785 132.4268,41.3027 132.6480,41.6814 132.8341,42.0749 133.0196,42.4612 133.2239,42.8453 133.4340,43.2492 133.6076,43.6901 133.6942,44.1638" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="133.9229" cy="44.5039" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="134.4124" cy="45.1280" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="133.5856" cy="46.7185" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="132.5234" cy="48.7551" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="129.5433" cy="50.5547" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="128.4659" cy="49.8741" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="126.6876" cy="47.7527" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="125.1662" cy="47.6327" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="125.2108" cy="46.2286" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="125.7634" cy="43.5225" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="126.9896" cy="39.8804" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="128.1649" cy="40.0225" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="130.0233" cy="39.6574" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="132.9270" cy="42.0852" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="169.3015,73.9843 169.2310,74.5595 169.0408,75.0938 168.7776,75.5669 168.4962,75.9881 168.2328,76.3860 167.9929,76.7866 167.7576,77.1956 167.5012,77.5979 167.2079,77.9703 166.8756,78.2980 166.5104,78.5792 166.1175,78.8155 165.6992,78.9974 165.2598,79.0988 164.8126,79.0874 164.3789,78.9465 163.9789,78.6910 163.6190,78.3651 163.2874,78.0202 162.9631,77.6872 162.6338,77.3606 162.3111,77.0076 162.0301,76.5935 161.8305,76.1076 161.7324,75.5712 161.7196,75.0232 161.7462,74.4933 161.7614,73.9843 161.7383,73.4741 161.6897,72.9366 161.6606,72.3650 161.7027,71.7818 161.8484,71.2282 162.0978,70.7421 162.4259,70.3406 162.8000,70.0184 163.1963,69.7618 163.6041,69.5636 164.0200,69.4288 164.4397,69.3641 164.8549,69.3639 165.2598,69.4043 165.6569,69.4539 166.0568,69.4950 166.4692,69.5405 166.8905,69.6306 167.2990,69.8117 167.6643,70.1077 167.9655,70.5056 168.2063,70.9632 168.4145,71.4357 168.6240,71.9013 168.8494,72.3693 169.0707,72.8659 169.2389,73.4078 169.3015,73.9843" fill="#397964" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="168.0638,74.2677 168.0060,74.7394 167.8500,75.1776 167.6342,75.5655 167.4034,75.9109 167.1874,76.2372 166.9907,76.5656 166.7978,76.9010 166.5875,77.2309 166.3470,77.5363 166.0745,77.8050 165.7751,78.0356 165.4529,78.2293 165.1099,78.3785 164.7496,78.4616 164.3829,78.4523 164.0273,78.3367 163.6992,78.1272 163.4041,77.8600 163.1322,77.5772 162.8663,77.3041 162.5962,77.0363 162.3317,76.7469 162.1012,76.4073 161.9376,76.0088 161.8571,75.5690 161.8466,75.1196 161.8684,74.6851 161.8808,74.2677 161.8619,73.8494 161.8221,73.4086 161.7982,72.9399 161.8328,72.4617 161.9522,72.0078 162.1567,71.6092 162.4258,71.2799 162.7325,71.0157 163.0575,70.8053 163.3919,70.6428 163.7330,70.5322 164.0771,70.4792 164.4176,70.4790 164.7496,70.5121 165.0752,70.5528 165.4031,70.5866 165.7413,70.6238 166.0868,70.6978 166.4217,70.8462 166.7213,71.0890 166.9682,71.4152 167.1657,71.7905 167.3364,72.1779 167.5082,72.5597 167.6930,72.9435 167.8745,73.3507 168.0125,73.7950 168.0638,74.2677" fill="#1B493D" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="167.9321,73.6441 167.8919,73.9720 167.7835,74.2765 167.6335,74.5462 167.4731,74.7863 167.3229,75.0131 167.1862,75.2414 167.0521,75.4746 166.9059,75.7039 166.7387,75.9161 166.5493,76.1030 166.3412,76.2632 166.1172,76.3979 165.8788,76.5016 165.6283,76.5594 165.3734,76.5529 165.1262,76.4726 164.8982,76.3269 164.6930,76.1412 164.5041,75.9446 164.3192,75.7548 164.1315,75.5686 163.9476,75.3674 163.7874,75.1314 163.6736,74.8544 163.6177,74.5487 163.6104,74.2363 163.6256,73.9342 163.6342,73.6441 163.6210,73.3533 163.5934,73.0469 163.5768,72.7211 163.6008,72.3887 163.6838,72.0732 163.8260,71.7961 164.0130,71.5672 164.2262,71.3836 164.4521,71.2373 164.6845,71.1243 164.9217,71.0475 165.1608,71.0106 165.3976,71.0105 165.6283,71.0335 165.8546,71.0618 166.0826,71.0852 166.3177,71.1112 166.5578,71.1625 166.7907,71.2657 166.9989,71.4345 167.1706,71.6613 167.3078,71.9221 167.4265,72.1914 167.5459,72.4568 167.6744,72.7236 167.8005,73.0067 167.8964,73.3155 167.9321,73.6441" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.9273" cy="73.9843" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="168.1985" cy="74.4100" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.6547" cy="75.4671" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.0978" cy="76.9474" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="165.2598" cy="78.1782" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="164.6080" cy="77.6563" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="163.5266" cy="76.2127" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="162.6114" cy="76.1238" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="162.6495" cy="75.1586" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="162.9036" cy="73.2928" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="163.7328" cy="70.8596" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="164.4416" cy="70.9776" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="165.5536" cy="70.6318" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.3419" cy="72.3022" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="159.4735,64.2047 159.4135,65.5747 158.9454,66.8832 158.1770,68.0676 157.2577,69.1202 156.3026,70.0749 155.3533,70.9695 154.3910,71.8162 153.3803,72.6018 152.3057,73.3136 151.1744,73.9627 149.9936,74.5790 148.7504,75.1775 147.4172,75.7196 145.9843,76.1074 144.4887,76.2221 143.0133,75.9899 141.6456,75.4309 140.4253,74.6562 139.3188,73.8093 138.2472,72.9889 137.1524,72.2012 136.0573,71.3723 135.0751,70.4110 134.3532,69.2761 133.9855,68.0061 133.9498,66.6917 134.1128,65.4158 134.3019,64.2047 134.4001,63.0230 134.4049,61.8118 134.4179,60.5403 134.5788,59.2317 134.9891,57.9496 135.6733,56.7598 136.5919,55.7009 137.6861,54.7834 138.9136,54.0163 140.2528,53.4291 141.6800,53.0674 143.1491,52.9583 144.5989,53.0724 145.9843,53.3169 147.3071,53.5749 148.6146,53.7707 149.9593,53.9193 151.3468,54.1226 152.7109,54.5120 153.9415,55.1705 154.9514,56.0858 155.7373,57.1627 156.3886,58.2857 157.0321,59.3877 157.7446,60.4789 158.4904,61.6203 159.1262,62.8641 159.4735,64.2047" fill="#9DE1C8" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="156.5352,64.4882 156.4860,65.6116 156.1022,66.6845 155.4721,67.6557 154.7182,68.5188 153.9351,69.3017 153.1566,70.0353 152.3675,70.7296 151.5388,71.3738 150.6576,71.9575 149.7299,72.4897 148.7617,72.9951 147.7422,73.4858 146.6491,73.9304 145.4740,74.2484 144.2477,74.3425 143.0379,74.1520 141.9164,73.6936 140.9156,73.0584 140.0083,72.3639 139.1296,71.6912 138.2319,71.0453 137.3339,70.3656 136.5285,69.5773 135.9365,68.6467 135.6350,67.6053 135.6058,66.5275 135.7394,65.4813 135.8945,64.4882 135.9750,63.5191 135.9789,62.5260 135.9896,61.4834 136.1215,60.4103 136.4580,59.3590 137.0190,58.3834 137.7723,57.5150 138.6695,56.7627 139.6761,56.1337 140.7742,55.6522 141.9445,55.3556 143.1492,55.2661 144.3380,55.3597 145.4740,55.5602 146.5587,55.7717 147.6309,55.9323 148.7336,56.0541 149.8713,56.2208 150.9899,56.5401 151.9989,57.0802 152.8271,57.8307 153.4715,58.7137 154.0056,59.6346 154.5332,60.5382 155.1175,61.4330 155.7290,62.3690 156.2504,63.3888 156.5352,64.4882" fill="#45A58F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="154.0416,63.8646 154.0074,64.6455 153.7406,65.3913 153.3026,66.0664 152.7786,66.6664 152.2342,67.2105 151.6931,67.7205 151.1446,68.2031 150.5685,68.6509 149.9560,69.0566 149.3111,69.4266 148.6381,69.7779 147.9294,70.1190 147.1695,70.4281 146.3528,70.6491 145.5003,70.7145 144.6593,70.5821 143.8797,70.2635 143.1841,69.8219 142.5534,69.3392 141.9426,68.8716 141.3186,68.4225 140.6944,67.9501 140.1346,67.4021 139.7230,66.7553 139.5135,66.0314 139.4931,65.2821 139.5860,64.5549 139.6938,63.8646 139.7498,63.1910 139.7525,62.5006 139.7599,61.7759 139.8516,61.0299 140.0855,60.2991 140.4755,59.6210 140.9991,59.0174 141.6228,58.4944 142.3225,58.0572 143.0858,57.7224 143.8993,57.5163 144.7367,57.4541 145.5631,57.5191 146.3528,57.6585 147.1068,57.8056 147.8520,57.9172 148.6185,58.0019 149.4094,58.1178 150.1869,58.3397 150.8884,58.7151 151.4640,59.2368 151.9120,59.8506 152.2832,60.4907 152.6500,61.1188 153.0562,61.7408 153.4813,62.3914 153.8437,63.1004 154.0416,63.8646" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="154.8872" cy="64.2047" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="155.9219" cy="65.2185" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="154.3266" cy="67.8421" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="152.0490" cy="71.0903" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="145.9843" cy="73.9650" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="143.7858" cy="72.9257" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="140.1552" cy="69.4824" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="137.0388" cy="69.2938" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="137.1052" cy="67.0178" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="138.3419" cy="62.6254" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="140.7520" cy="56.6653" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="143.1434" cy="56.8541" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="146.9631" cy="56.3386" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="152.8511" cy="60.2981" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="145.9843,60.2362 149.9528,64.2047 145.9843,68.1732 142.0157,64.2047" fill="#071E21" stroke="#FF9078" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="152.7874" cy="36.5669" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="142.2992" cy="44.5039" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="131.2441" cy="61.7953" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="142.0157" cy="83.6220" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="125.5748" cy="90.7087" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="144.5669" cy="88.1575" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.5276" cy="55.2756" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="153.9213" cy="48.1890" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="130.3937" cy="56.1260" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="136.6299" cy="79.3701" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="145.9843" y="22.4079" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Target time</text>
+  </g>
+  <g id="a-field-3">
+    <rect x="217.7008" y="28.6299" width="71.4331" height="71.4331" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 240.9449 76.8189 C 248.8819 72.8504 246.0472 64.6299 255.9685 63.7795" fill="none" stroke="#337468" stroke-width="0.92" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 245.4803 73.4173 C 248.8819 76.8189 248.3150 83.0551 253.4173 87.0236" fill="none" stroke="#337468" stroke-width="0.45" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 272.9764 51.8740 C 277.5118 42.5197 286.2992 41.9528 284.8819 32.3150" fill="none" stroke="#44917C" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 281.4803 42.2362 C 278.0787 40.5354 280.0630 33.1654 275.2441 29.1969" fill="none" stroke="#44917C" stroke-width="0.43" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 270.4252 70.0157 C 270.1417 77.1024 282.0472 78.2362 280.6299 87.5906" fill="none" stroke="#48887A" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 272.4094 74.8346 C 278.9291 75.1181 280.9134 73.1339 288.0000 77.9528" fill="none" stroke="#48887A" stroke-width="0.48" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 250.2992 42.2362 C 252.5669 47.9055 259.9370 50.4567 260.2205 53.8583" fill="none" stroke="#367769" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 240.9449 35.7165 C 242.6457 32.0315 246.8976 35.7165 246.6142 36.8504" fill="none" stroke="#367769" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="254.9507,38.8346 254.8948,39.6780 254.6371,40.4762 254.2381,41.1925 253.7775,41.8273 253.3145,42.4084 252.8672,42.9645 252.4204,43.5051 251.9492,44.0190 251.4394,44.4914 250.8910,44.9200 250.3084,45.3155 249.6890,45.6832 249.0247,46.0008 248.3150,46.2137 247.5799,46.2567 246.8590,46.0917 246.1924,45.7352 245.5968,45.2558 245.0542,44.7384 244.5266,44.2388 243.9881,43.7570 243.4527,43.2458 242.9770,42.6502 242.6321,41.9480 242.4602,41.1653 242.4451,40.3588 242.5175,39.5778 242.5917,38.8346 242.6134,38.1038 242.5879,37.3476 242.5726,36.5488 242.6424,35.7270 242.8498,34.9281 243.2045,34.1983 243.6812,33.5632 244.2435,33.0266 244.8640,32.5866 245.5286,32.2525 246.2264,32.0447 246.9389,31.9759 247.6409,32.0293 248.3150,32.1538 248.9636,32.2852 249.6091,32.3843 250.2744,32.4644 250.9592,32.5883 251.6296,32.8335 252.2323,33.2464 252.7273,33.8152 253.1154,34.4796 253.4418,35.1700 253.7673,35.8476 254.1257,36.5216 254.4943,37.2302 254.7988,38.0036 254.9507,38.8346" fill="#479583" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="253.2461,39.1181 253.2002,39.8097 252.9888,40.4642 252.6617,41.0515 252.2840,41.5721 251.9043,42.0485 251.5375,42.5046 251.1712,42.9478 250.7848,43.3693 250.3668,43.7567 249.9171,44.1081 249.4393,44.4324 248.9314,44.7339 248.3867,44.9943 247.8047,45.1689 247.2019,45.2042 246.6108,45.0689 246.0643,44.7766 245.5758,44.3834 245.1309,43.9591 244.6983,43.5495 244.2567,43.1544 243.8176,42.7353 243.4276,42.2469 243.1448,41.6710 243.0038,41.0292 242.9914,40.3679 243.0508,39.7275 243.1116,39.1181 243.1295,38.5188 243.1085,37.8987 243.0960,37.2437 243.1532,36.5698 243.3233,35.9147 243.6141,35.3163 244.0051,34.7956 244.4661,34.3555 244.9749,33.9947 245.5199,33.7208 246.0921,33.5503 246.6763,33.4939 247.2520,33.5378 247.8047,33.6398 248.3366,33.7476 248.8659,33.8289 249.4114,33.8945 249.9730,33.9961 250.5227,34.1972 251.0170,34.5357 251.4228,35.0021 251.7411,35.5470 252.0087,36.1131 252.2756,36.6687 252.5695,37.2214 252.8718,37.8024 253.1215,38.4366 253.2461,39.1181" fill="#255950" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="252.4659,38.4945 252.4340,38.9752 252.2871,39.4302 252.0597,39.8384 251.7971,40.2003 251.5332,40.5315 251.2782,40.8485 251.0236,41.1566 250.7550,41.4496 250.4644,41.7189 250.1518,41.9631 249.8197,42.1886 249.4667,42.3982 249.0880,42.5792 248.6835,42.7005 248.2645,42.7250 247.8535,42.6310 247.4736,42.4278 247.1341,42.1545 246.8248,41.8596 246.5241,41.5749 246.2171,41.3002 245.9120,41.0088 245.6409,40.6694 245.4443,40.2691 245.3462,39.8229 245.3376,39.3632 245.3789,38.9181 245.4212,38.4945 245.4336,38.0779 245.4190,37.6469 245.4103,37.1916 245.4501,36.7231 245.5683,36.2677 245.7705,35.8518 246.0422,35.4898 246.3627,35.1839 246.7164,34.9331 247.0953,34.7427 247.4930,34.6242 247.8991,34.5850 248.2993,34.6155 248.6835,34.6864 249.0532,34.7613 249.4211,34.8178 249.8003,34.8634 250.1907,34.9341 250.5728,35.0739 250.9164,35.3092 251.1985,35.6334 251.4197,36.0121 251.6057,36.4056 251.7913,36.7919 251.9956,37.1760 252.2057,37.5799 252.3793,38.0208 252.4659,38.4945" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="252.6946" cy="38.8346" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="253.1840" cy="39.4588" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="252.3573" cy="41.0492" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="251.2951" cy="43.0858" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="248.3150" cy="44.8854" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="247.2375" cy="44.2048" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="245.4592" cy="42.0834" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="243.9379" cy="41.9634" r="0.7228" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="243.9824" cy="40.5593" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="244.5351" cy="37.8532" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="245.7612" cy="34.2111" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="246.9365" cy="34.3533" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="248.7950" cy="33.9881" r="0.5754" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="251.6986" cy="36.4160" r="0.4280" fill="#82B49F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="288.0732,68.3150 288.0027,68.8902 287.8125,69.4245 287.5493,69.8976 287.2678,70.3188 287.0045,70.7167 286.7646,71.1173 286.5292,71.5263 286.2729,71.9286 285.9795,72.3010 285.6473,72.6288 285.2820,72.9099 284.8892,73.1462 284.4708,73.3281 284.0315,73.4295 283.5843,73.4181 283.1506,73.2772 282.7505,73.0217 282.3906,72.6958 282.0591,72.3509 281.7347,72.0179 281.4054,71.6913 281.0828,71.3383 280.8017,70.9242 280.6022,70.4383 280.5040,69.9019 280.4912,69.3539 280.5179,68.8240 280.5330,68.3150 280.5099,67.8048 280.4614,67.2673 280.4323,66.6957 280.4744,66.1125 280.6200,65.5589 280.8695,65.0729 281.1975,64.6713 281.5717,64.3491 281.9679,64.0925 282.3757,63.8943 282.7917,63.7595 283.2113,63.6948 283.6266,63.6946 284.0315,63.7350 284.4285,63.7846 284.8284,63.8258 285.2409,63.8712 285.6622,63.9613 286.0707,64.1424 286.4359,64.4384 286.7371,64.8363 286.9779,65.2939 287.1861,65.7664 287.3956,66.2320 287.6210,66.7001 287.8423,67.1967 288.0106,67.7385 288.0732,68.3150" fill="#397964" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="286.8354,68.5984 286.7776,69.0702 286.6217,69.5083 286.4059,69.8962 286.1751,70.2416 285.9591,70.5679 285.7624,70.8963 285.5694,71.2318 285.3592,71.5616 285.1186,71.8670 284.8462,72.1357 284.5467,72.3663 284.2245,72.5601 283.8815,72.7092 283.5213,72.7923 283.1545,72.7830 282.7989,72.6674 282.4709,72.4579 282.1757,72.1907 281.9039,71.9079 281.6379,71.6348 281.3679,71.3671 281.1033,71.0776 280.8728,70.7380 280.7092,70.3395 280.6287,69.8997 280.6182,69.4503 280.6401,69.0158 280.6525,68.5984 280.6336,68.1801 280.5938,67.7393 280.5699,67.2706 280.6044,66.7924 280.7239,66.3385 280.9284,65.9399 281.1974,65.6106 281.5042,65.3464 281.8291,65.1360 282.1635,64.9735 282.5046,64.8629 282.8487,64.8099 283.1892,64.8097 283.5213,64.8429 283.8468,64.8835 284.1747,64.9173 284.5130,64.9546 284.8584,65.0285 285.1934,65.1769 285.4929,65.4197 285.7399,65.7459 285.9373,66.1212 286.1081,66.5086 286.2799,66.8904 286.4647,67.2742 286.6461,67.6814 286.7841,68.1257 286.8354,68.5984" fill="#1B493D" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="286.7038,67.9748 286.6636,68.3027 286.5552,68.6073 286.4051,68.8769 286.2447,69.1170 286.0946,69.3438 285.9579,69.5721 285.8237,69.8053 285.6776,70.0346 285.5104,70.2469 285.3210,70.4337 285.1128,70.5939 284.8889,70.7286 284.6504,70.8323 284.4000,70.8901 284.1451,70.8836 283.8979,70.8033 283.6699,70.6576 283.4647,70.4719 283.2757,70.2753 283.0908,70.0855 282.9031,69.8993 282.7192,69.6981 282.5590,69.4621 282.4453,69.1851 282.3893,68.8794 282.3820,68.5670 282.3972,68.2649 282.4059,67.9748 282.3927,67.6840 282.3650,67.3776 282.3484,67.0518 282.3724,66.7194 282.4555,66.4039 282.5976,66.1268 282.7846,65.8979 282.9979,65.7143 283.2238,65.5680 283.4562,65.4550 283.6933,65.3782 283.9325,65.3413 284.1692,65.3412 284.4000,65.3642 284.6263,65.3925 284.8543,65.4160 285.0894,65.4419 285.3295,65.4932 285.5623,65.5964 285.7705,65.7652 285.9422,65.9920 286.0795,66.2528 286.1982,66.5221 286.3176,66.7875 286.4460,67.0543 286.5722,67.3374 286.6681,67.6462 286.7038,67.9748" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286.6990" cy="68.3150" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286.9702" cy="68.7407" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286.4264" cy="69.7978" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="285.8694" cy="71.2781" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="284.0315" cy="72.5089" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="283.3796" cy="71.9870" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="282.2983" cy="70.5434" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="281.3831" cy="70.4545" r="0.7228" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="281.4212" cy="69.4893" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="281.6752" cy="67.6235" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="282.5044" cy="65.1903" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="283.2132" cy="65.3083" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="284.3253" cy="64.9625" r="0.5754" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286.1136" cy="66.6329" r="0.4280" fill="#5D9C80" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="278.2452,58.5354 278.1851,59.9054 277.7171,61.2139 276.9486,62.3983 276.0293,63.4509 275.0742,64.4056 274.1250,65.3002 273.1626,66.1469 272.1520,66.9325 271.0774,67.6443 269.9460,68.2934 268.7653,68.9097 267.5220,69.5082 266.1889,70.0504 264.7559,70.4382 263.2604,70.5528 261.7850,70.3206 260.4173,69.7616 259.1969,68.9869 258.0904,68.1400 257.0189,67.3196 255.9240,66.5319 254.8290,65.7030 253.8468,64.7417 253.1248,63.6068 252.7571,62.3368 252.7215,61.0224 252.8844,59.7465 253.0735,58.5354 253.1717,57.3537 253.1765,56.1425 253.1895,54.8710 253.3504,53.5624 253.7608,52.2803 254.4450,51.0906 255.3636,50.0316 256.4577,49.1141 257.6852,48.3470 259.0245,47.7598 260.4516,47.3981 261.9208,47.2890 263.3705,47.4031 264.7559,47.6476 266.0787,47.9056 267.3862,48.1014 268.7310,48.2500 270.1185,48.4533 271.4826,48.8427 272.7131,49.5012 273.7231,50.4165 274.5090,51.4934 275.1602,52.6164 275.8037,53.7184 276.5162,54.8096 277.2620,55.9510 277.8978,57.1948 278.2452,58.5354" fill="#9DE1C8" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="275.3069,58.8189 275.2576,59.9423 274.8738,61.0152 274.2437,61.9864 273.4899,62.8496 272.7067,63.6324 271.9283,64.3660 271.1392,65.0603 270.3104,65.7045 269.4293,66.2882 268.5016,66.8204 267.5334,67.3258 266.5139,67.8165 265.4207,68.2611 264.2457,68.5791 263.0194,68.6732 261.8095,68.4827 260.6880,68.0244 259.6873,67.3891 258.7800,66.6946 257.9013,66.0219 257.0035,65.3760 256.1056,64.6963 255.3002,63.9080 254.7082,62.9774 254.4067,61.9360 254.3775,60.8582 254.5111,59.8120 254.6661,58.8189 254.7467,57.8499 254.7506,56.8567 254.7612,55.8141 254.8932,54.7410 255.2297,53.6897 255.7907,52.7141 256.5440,51.8457 257.4411,51.0934 258.4477,50.4644 259.5459,49.9829 260.7162,49.6863 261.9209,49.5968 263.1097,49.6904 264.2457,49.8909 265.3304,50.1024 266.4025,50.2630 267.5052,50.3848 268.6430,50.5515 269.7615,50.8709 270.7706,51.4109 271.5987,52.1614 272.2432,53.0444 272.7772,53.9653 273.3049,54.8689 273.8892,55.7637 274.5007,56.6997 275.0220,57.7195 275.3069,58.8189" fill="#45A58F" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="272.8133,58.1953 272.7791,58.9762 272.5123,59.7220 272.0743,60.3971 271.5503,60.9971 271.0059,61.5413 270.4648,62.0512 269.9162,62.5338 269.3402,62.9816 268.7276,63.3873 268.0828,63.7573 267.4098,64.1086 266.7011,64.4497 265.9412,64.7588 265.1244,64.9798 264.2720,65.0452 263.4310,64.9128 262.6514,64.5942 261.9558,64.1526 261.3251,63.6699 260.7143,63.2023 260.0902,62.7532 259.4661,62.2808 258.9062,61.7328 258.4947,61.0860 258.2851,60.3621 258.2648,59.6128 258.3577,58.8856 258.4654,58.1953 258.5214,57.5217 258.5242,56.8313 258.5316,56.1066 258.6233,55.3607 258.8572,54.6298 259.2472,53.9517 259.7708,53.3481 260.3944,52.8251 261.0941,52.3879 261.8575,52.0532 262.6710,51.8470 263.5084,51.7848 264.3348,51.8498 265.1244,51.9892 265.8784,52.1363 266.6237,52.2479 267.3902,52.3326 268.1811,52.4485 268.9586,52.6704 269.6600,53.0458 270.2357,53.5675 270.6837,54.1813 271.0549,54.8214 271.4217,55.4495 271.8278,56.0715 272.2529,56.7222 272.6153,57.4311 272.8133,58.1953" fill="#071E21" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="273.6588" cy="58.5354" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="274.6935" cy="59.5492" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="273.0982" cy="62.1729" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="270.8207" cy="65.4210" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="264.7559" cy="68.2957" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="262.5574" cy="67.2564" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="258.9269" cy="63.8131" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="255.8104" cy="63.6246" r="0.7228" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="255.8768" cy="61.3485" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="257.1135" cy="56.9561" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="259.5236" cy="50.9960" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="261.9151" cy="51.1848" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="265.7348" cy="50.6693" r="0.5754" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="271.6228" cy="54.6289" r="0.4280" fill="#BDE9D6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="264.7559" cy="58.5354" r="3.0898" fill="#9DE1C8" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="271.5591" cy="30.8976" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="261.0709" cy="38.8346" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="250.0157" cy="56.1260" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="260.7874" cy="77.9528" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="244.3465" cy="85.0394" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="263.3386" cy="82.4882" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="286.2992" cy="49.6063" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="272.6929" cy="42.5197" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="249.1654" cy="50.4567" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="255.4016" cy="73.7008" r="0.6236" fill="#508974" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="253.4173" y="22.4079" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Later observation</text>
+  </g>
+  <g id="a-relative-displacement">
+    <path d="M 77.9528 64.9134 L 102.9951 64.9134" fill="none" stroke="#087F76" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="106.0157,64.9134 101.8205,66.8852 101.8205,62.9416" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 213.7323 64.9134 L 188.9734 64.9134" fill="none" stroke="#087F76" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="185.9528,64.9134 190.1480,62.9416 190.1480,66.8852" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="91.9843" y="57.1323" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">+D/2</text>
+    <text x="199.8425" y="57.1323" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">−D/2</text>
+    <text x="38.5512" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">−Δt</text>
+    <text x="145.9843" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">0</text>
+    <text x="253.4173" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">+Δt</text>
+  </g>
+  <g id="a-position-time">
+    <text x="407.0551" y="22.4079" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Position along the displacement</text>
+    <path d="M 331.6535 99.2126 L 331.6535 90.7087" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 314.6457 90.7087 L 331.6535 90.7087" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 408.1890 99.2126 L 408.1890 63.4961" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 314.6457 63.4961 L 408.1890 63.4961" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 484.7244 99.2126 L 484.7244 36.2835" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 314.6457 36.2835 L 484.7244 36.2835" fill="none" stroke="#C5D2DA" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 317.4803 30.3307 L 317.4803 99.4961 496.0630 99.4961" fill="none" stroke="#647989" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="313.5118" y="38.3019" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="end" fill="#18212A">D</text>
+    <text x="313.5118" y="65.5145" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="end" fill="#18212A">D/2</text>
+    <text x="313.5118" y="92.7271" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="end" fill="#18212A">0</text>
+    <text x="331.6535" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">−Δt</text>
+    <text x="408.1890" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">0</text>
+    <text x="484.7244" y="110.4237" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">+Δt</text>
+    <path d="M 331.6535 90.7087 L 397.9726 67.1436" fill="none" stroke="#087F76" stroke-width="0.96" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="400.8189,66.1323 397.5260,69.3949 396.2056,65.6790" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 484.7244 36.2835 L 418.4053 59.8485" fill="none" stroke="#087F76" stroke-width="0.96" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="415.5591,60.8598 418.8520,57.5972 420.1724,61.3132" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="331.6535" cy="90.7087" r="4.8189" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="484.7244" cy="36.2835" r="4.8189" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="408.1890,58.0819 413.6031,63.4961 408.1890,68.9102 402.7748,63.4961" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="373.6063" y="57.8410" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">+D/2</text>
+    <text x="442.7717" y="72.1559" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">−D/2</text>
+  </g>
+  <g id="panel-b">
+    <text x="1.2756" y="130.7980" font-family="Arial, Helvetica, sans-serif" font-size="8.9" font-weight="bold" text-anchor="start" fill="#18212A">b</text>
+    <text x="13.1811" y="130.1368" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="bold" text-anchor="start" fill="#18212A">Observation times and training targets</text>
+  </g>
+  <g id="b-symbols">
+    <circle cx="235.2756" cy="127.8992" r="3.9685" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="243.2126" y="129.8410" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Input</text>
+    <circle cx="284.8819" cy="127.8992" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="284.8819" cy="127.8992" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="294.8031" y="129.8410" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Measured target</text>
+    <polygon points="386.3622,123.1654 391.0394,127.8425 386.3622,132.5197 381.6850,127.8425" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="396.0000" y="129.8410" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Unobserved time</text>
+    <text x="2.8346" y="146.9906" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="bold" text-anchor="start" fill="#18212A">Task</text>
+    <text x="240.0945" y="146.9906" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="bold" text-anchor="middle" fill="#18212A">Nearest direct inputs in sampling intervals</text>
+    <text x="443.3386" y="146.9906" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="bold" text-anchor="middle" fill="#18212A">Supervision</text>
+  </g>
+  <g id="b-native">
+    <text x="2.8346" y="164.4804" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Native denoising</text>
+    <path d="M 117.0709 159.7323 L 363.1181 159.7323" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="126.5669" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="126.5669" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−3</text>
+    <circle cx="164.4094" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="164.4094" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−2</text>
+    <circle cx="202.2520" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="202.2520" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−1</text>
+    <circle cx="277.9370" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="277.9370" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+1</text>
+    <circle cx="315.7795" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="315.7795" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+2</text>
+    <circle cx="353.6220" cy="159.7323" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="353.6220" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+3</text>
+    <circle cx="240.0945" cy="159.7323" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="240.0945" cy="159.7323" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="240.0945" y="173.2027" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">0</text>
+    <text x="443.3386" y="164.4804" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Recorded intensity</text>
+  </g>
+  <g id="b-midpoint-training">
+    <text x="2.8346" y="195.3780" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Midpoint training</text>
+    <path d="M 117.0709 190.6299 L 363.1181 190.6299" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="126.5669" cy="190.6299" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="126.5669" y="204.1003" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−3</text>
+    <circle cx="202.2520" cy="190.6299" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="202.2520" y="204.1003" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−1</text>
+    <circle cx="277.9370" cy="190.6299" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="277.9370" y="204.1003" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+1</text>
+    <circle cx="353.6220" cy="190.6299" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="353.6220" y="204.1003" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+3</text>
+    <path d="M 164.4094 188.8157 L 164.4094 192.4441" fill="none" stroke="#647989" stroke-width="0.57" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 315.7795 188.8157 L 315.7795 192.4441" fill="none" stroke="#647989" stroke-width="0.57" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="240.0945" cy="190.6299" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="240.0945" cy="190.6299" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="240.0945" y="204.1003" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">0</text>
+    <text x="443.3386" y="195.3780" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Recorded intensity</text>
+  </g>
+  <g id="b-midpoint-inference">
+    <text x="2.8346" y="226.2756" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Midpoint inference</text>
+    <path d="M 117.0709 221.5276 L 363.1181 221.5276" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="145.4882" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="145.4882" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−2.5</text>
+    <circle cx="183.3307" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="183.3307" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−1.5</text>
+    <circle cx="221.1732" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="221.1732" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">−0.5</text>
+    <circle cx="259.0157" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="259.0157" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+0.5</text>
+    <circle cx="296.8583" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="296.8583" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+1.5</text>
+    <circle cx="334.7008" cy="221.5276" r="4.2520" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="334.7008" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">+2.5</text>
+    <polygon points="240.0945,215.9717 245.6504,221.5276 240.0945,227.0835 234.5386,221.5276" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="240.0945" y="234.9979" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">0</text>
+    <text x="443.3386" y="226.2756" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">No target in the loss</text>
+  </g>
+  <g id="panel-c">
+    <text x="1.2756" y="255.6641" font-family="Arial, Helvetica, sans-serif" font-size="8.9" font-weight="bold" text-anchor="start" fill="#18212A">c</text>
+    <text x="13.1811" y="255.0029" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="bold" text-anchor="start" fill="#18212A">MidSpot architecture</text>
+  </g>
+  <g id="c-legend">
+    <path d="M 368.5039 252.5669 L 394.5827 252.5669" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <text x="400.5354" y="254.7071" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="start" fill="#18212A">Optional same-frame path</text>
+  </g>
+  <g id="c-recorded">
+    <text x="39.6850" y="272.5654" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Recorded frames</text>
+    <rect x="9.6378" y="284.5984" width="43.6535" height="30.1890" fill="#F4FAF8" stroke="#087F76" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="22.5354" cy="302.7402" r="7.3134" fill="#E7EFF2" stroke="#087F76" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="22.5354" cy="302.7402" r="4.4504" fill="#F4FAF8" stroke="#087F76" stroke-width="0.39" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="45.6378" cy="306.7087" r="2.4378" fill="#9BD4C6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="17.0079" y="289.8709" width="43.6535" height="30.1890" fill="#F4FAF8" stroke="#087F76" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="38.2677" cy="305.1780" r="7.3134" fill="#E7EFF2" stroke="#087F76" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="38.2677" cy="305.1780" r="4.4504" fill="#F4FAF8" stroke="#087F76" stroke-width="0.39" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="53.0079" cy="311.9811" r="2.4378" fill="#9BD4C6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="24.3780" y="295.1433" width="43.6535" height="30.1890" fill="#F4FAF8" stroke="#087F76" stroke-width="0.66" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="54.0000" cy="307.6157" r="7.3134" fill="#E7EFF2" stroke="#087F76" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="54.0000" cy="307.6157" r="4.4504" fill="#F4FAF8" stroke="#087F76" stroke-width="0.39" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="60.3780" cy="317.2535" r="2.4378" fill="#9BD4C6" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="39.6850" y="338.4908" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Temporal context</text>
+  </g>
+  <g id="c-step-1">
+    <path d="M 73.1339 303.8740 L 98.1763 303.8740" fill="none" stroke="#18212A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="101.1969,303.8740 97.0016,305.8458 97.0016,301.9022" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="87.0236" cy="294.3780" r="4.5071" fill="white" stroke="#18212A" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="87.0236" y="296.3964" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">1</text>
+  </g>
+  <g id="c-motion-alignment">
+    <text x="139.4646" y="272.5654" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Motion alignment</text>
+    <path d="M 107.7165 284.3150 L 171.2126 284.3150" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="111.8268" cy="284.3150" r="3.6850" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 120.0189 284.3150 L 134.7432 284.3150" fill="none" stroke="#087F76" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="137.7638,284.3150 133.5685,286.2867 133.5685,282.3432" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="139.4646" cy="284.3150" r="3.7984" fill="white" stroke="#087F76" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 107.7165 303.8740 L 171.2126 303.8740" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="139.4646,299.5087 143.8299,303.8740 139.4646,308.2394 135.0992,303.8740" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 107.7165 323.4331 L 171.2126 323.4331" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="167.2441" cy="323.4331" r="3.6850" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 159.0236 323.4331 L 144.1860 323.4331" fill="none" stroke="#087F76" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="141.1654,323.4331 145.3606,321.4613 145.3606,325.4049" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="139.4646" cy="323.4331" r="3.7984" fill="white" stroke="#087F76" stroke-width="0.54" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 139.4646 288.5669 L 139.4646 298.4882" fill="none" stroke="#C5D2DA" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 139.4646 309.2598 L 139.4646 319.1811" fill="none" stroke="#C5D2DA" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="139.4646" y="338.4908" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Identity, rigid or dense</text>
+  </g>
+  <g id="c-step-2">
+    <path d="M 176.0315 303.8740 L 199.4298 303.8740" fill="none" stroke="#18212A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="202.4504,303.8740 198.2551,305.8458 198.2551,301.9022" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="189.0709" cy="294.3780" r="4.5071" fill="white" stroke="#18212A" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="189.0709" y="296.3964" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">2</text>
+  </g>
+  <g id="c-temporal-unet">
+    <text x="255.4016" y="272.5654" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Temporal U-Net</text>
+    <path d="M 210.6142 285.8740 L 210.6142 280.9134 301.0394 280.9134 301.0394 285.8740" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 225.6850 294.4800 L 225.6850 287.2063 285.9685 287.2063 285.9685 294.4800" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 240.7559 302.7118 L 240.7559 293.4992 270.8976 293.4992 270.8976 302.7118" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 210.6142 305.8583 L 225.6850 310.1613 240.7559 314.2772 255.8268 318.2060 270.8976 314.2772 285.9685 310.1613 301.0394 305.8583" fill="none" stroke="#647989" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="207.0709" y="287.1496" width="7.0866" height="37.4173" fill="#087F76" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="222.1417" y="295.7556" width="7.0866" height="28.8113" fill="#88C3B7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="237.2126" y="303.9874" width="7.0866" height="20.5795" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="252.2835" y="311.8450" width="7.0866" height="12.7219" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="267.3543" y="303.9874" width="7.0866" height="20.5795" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="282.4252" y="295.7556" width="7.0866" height="28.8113" fill="#88C3B7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="297.4961" y="287.1496" width="7.0866" height="37.4173" fill="#087F76" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="255.6850" y="338.4908" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Frame pairs and temporal means</text>
+  </g>
+  <g id="c-step-3">
+    <path d="M 308.6929 303.8740 L 334.0188 303.8740" fill="none" stroke="#18212A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="337.0394,303.8740 332.8441,305.8458 332.8441,301.9022" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="322.5827" cy="294.3780" r="4.5071" fill="white" stroke="#18212A" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="322.5827" y="296.3964" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">3</text>
+  </g>
+  <g id="c-pointwise-fusion">
+    <text x="371.3386" y="272.5654" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Pointwise fusion</text>
+    <rect x="345.2598" y="283.4646" width="8.5039" height="40.8189" fill="#D4E5EE" stroke="#395A81" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 353.7638 303.8740 L 360.0000 303.8740" fill="none" stroke="#395A81" stroke-width="0.58" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="360.0000" y="283.4646" width="8.5039" height="40.8189" fill="#AAC8DA" stroke="#395A81" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 368.5039 303.8740 L 374.7402 303.8740" fill="none" stroke="#395A81" stroke-width="0.58" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="374.7402" y="288.5669" width="8.5039" height="30.6142" fill="#83ADBF" stroke="#395A81" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 383.2441 303.8740 L 389.4803 303.8740" fill="none" stroke="#395A81" stroke-width="0.58" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="389.4803" y="295.0866" width="8.5039" height="17.5748" fill="#395A81" stroke="#395A81" stroke-width="0.46" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="371.3386" y="338.4908" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">1 × 1 convolutions</text>
+  </g>
+  <g id="c-step-4">
+    <path d="M 402.8031 303.8740 L 425.8046 303.8740" fill="none" stroke="#18212A" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="428.8252,303.8740 424.6299,305.8458 424.6299,301.9022" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="415.4457" cy="294.3780" r="4.5071" fill="white" stroke="#18212A" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="415.4457" y="296.3964" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">4</text>
+  </g>
+  <g id="c-prediction">
+    <text x="467.7165" y="272.5654" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Target estimate</text>
+    <path d="M 436.1102 289.9843 L 499.3228 289.9843" fill="none" stroke="#C5D2DA" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="439.3701" cy="289.9843" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="453.5433" cy="289.9843" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="467.7165" cy="289.9843" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="481.8898" cy="289.9843" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="496.0630" cy="289.9843" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 436.1102 303.8740 L 499.3228 303.8740" fill="none" stroke="#C5D2DA" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="439.3701" cy="303.8740" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="453.5433" cy="303.8740" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="467.7165,298.1197 473.4709,303.8740 467.7165,309.6283 461.9622,303.8740" fill="#FCE8E4" stroke="#D4422B" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="481.8898" cy="303.8740" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="496.0630" cy="303.8740" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 436.1102 317.7638 L 499.3228 317.7638" fill="none" stroke="#C5D2DA" stroke-width="0.51" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="439.3701" cy="317.7638" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="453.5433" cy="317.7638" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="467.7165" cy="317.7638" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="481.8898" cy="317.7638" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="496.0630" cy="317.7638" r="2.9480" fill="#BFDDD7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="467.7165" y="338.4908" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">One time point</text>
+  </g>
+  <g id="c-selection">
+    <path d="M 39.6850 343.2756 L 39.6850 354.2865" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <polygon points="39.6850,357.3071 37.7133,353.1118 41.6568,353.1118" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="39.6850" y="364.9748" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Auto-Ψ</text>
+    <rect x="10.7717" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="370.2047" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="375.4772" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="380.7496" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="380.7496" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="380.7496" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="380.7496" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="380.7496" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="380.7496" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="386.0220" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="386.0220" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="386.0220" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="386.0220" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="386.0220" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="386.0220" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="391.2945" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="391.2945" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="391.2945" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="391.2945" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="391.2945" width="4.7622" height="4.7622" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="391.2945" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="396.5669" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="10.7717" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="16.0441" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="21.3165" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="26.5890" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="31.8614" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="37.1339" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="42.4063" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="47.6787" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="52.9512" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="58.2236" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="63.4961" y="401.8394" width="4.7622" height="4.7622" fill="#C3DFDB" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="39.5150" cy="388.4031" r="1.3039" fill="white" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="39.6850" y="416.1034" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Excluded region Ψ</text>
+  </g>
+  <g id="c-optional-inputs">
+    <path d="M 73.1339 388.6299 L 98.1763 388.6299" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <polygon points="101.1969,388.6299 97.0016,390.6017 97.0016,386.6581" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="139.4646" y="364.9748" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Directional inputs</text>
+    <path d="M 156.4724 388.6299 L 149.2430 388.6299" fill="none" stroke="#087F76" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="146.8346,388.6299 150.1795,387.0578 150.1795,390.2020" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 139.4646 405.6378 L 139.4646 398.4083" fill="none" stroke="#087F76" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="139.4646,396.0000 141.0367,399.3449 137.8925,399.3449" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 122.4567 388.6299 L 129.6862 388.6299" fill="none" stroke="#087F76" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="132.0945,388.6299 128.7496,390.2020 128.7496,387.0578" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 139.4646 371.6220 L 139.4646 378.8515" fill="none" stroke="#087F76" stroke-width="0.71" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="139.4646,381.2598 137.8925,377.9150 141.0367,377.9150" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="135.0709" y="384.2362" width="8.7874" height="8.7874" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="139.4646" cy="388.6299" r="1.1622" fill="white" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="139.4646" y="416.1034" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Pixels outside Ψ</text>
+  </g>
+  <g id="c-optional-features">
+    <path d="M 176.0315 388.6299 L 199.4298 388.6299" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <polygon points="202.4504,388.6299 198.2551,390.6017 198.2551,386.6581" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 255.4016 343.2756 L 255.4016 354.4282" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <polygon points="255.4016,357.4488 253.4298,353.2535 257.3734,353.2535" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="255.4016" y="364.9748" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Directional U-Net</text>
+    <path d="M 210.6142 376.2992 L 210.6142 371.3386 301.0394 371.3386 301.0394 376.2992" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 225.6850 382.5125 L 225.6850 377.6315 285.9685 377.6315 285.9685 382.5125" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 240.7559 388.4556 L 240.7559 383.9244 270.8976 383.9244 270.8976 388.4556" fill="none" stroke="#C5D2DA" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 210.6142 391.0819 L 225.6850 394.1885 240.7559 397.1601 255.8268 399.9966 270.8976 397.1601 285.9685 394.1885 301.0394 391.0819" fill="none" stroke="#647989" stroke-width="0.67" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="207.0709" y="377.5748" width="7.0866" height="27.0142" fill="#087F76" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="222.1417" y="383.7881" width="7.0866" height="20.8009" fill="#88C3B7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="237.2126" y="389.7312" width="7.0866" height="14.8578" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="252.2835" y="395.4042" width="7.0866" height="9.1848" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="267.3543" y="389.7312" width="7.0866" height="14.8578" fill="#C2DED7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="282.4252" y="383.7881" width="7.0866" height="20.8009" fill="#88C3B7" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="297.4961" y="377.5748" width="7.0866" height="27.0142" fill="#087F76" stroke="#087F76" stroke-width="0.36" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="255.4016" y="416.1034" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Shifted features</text>
+  </g>
+  <g id="c-optional-fusion">
+    <path d="M 308.9764 388.6299 L 371.3386 388.6299 371.3386 346.5230" fill="none" stroke="#647989" stroke-width="0.61" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.2 2.2" />
+    <polygon points="371.3386,343.5024 373.3104,347.6976 369.3668,347.6976" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="386.0787" y="379.0063" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="bold" text-anchor="start" fill="#18212A">Same-frame context</text>
+    <text x="386.0787" y="390.9318" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="start" fill="#18212A">Only for measured targets</text>
+    <text x="386.0787" y="401.2782" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="start" fill="#18212A">that pass the blind-risk test</text>
+  </g>
+  <g id="panel-d">
+    <text x="1.2756" y="436.7980" font-family="Arial, Helvetica, sans-serif" font-size="8.9" font-weight="bold" text-anchor="start" fill="#18212A">d</text>
+    <text x="13.1811" y="436.1368" font-family="Arial, Helvetica, sans-serif" font-size="7" font-weight="bold" text-anchor="start" fill="#18212A">Validation at recorded times</text>
+  </g>
+  <g id="d-acquisition">
+    <text x="76.5354" y="451.2898" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Withhold alternate frames</text>
+    <path d="M 9.0709 468.2268 L 144.0000 468.2268" fill="none" stroke="#C5D2DA" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="15.3071" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="35.7165" cy="468.2268" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="35.7165" cy="468.2268" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="56.1260" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="76.5354" cy="468.2268" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="76.5354" cy="468.2268" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="96.9449" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="117.3543" cy="468.2268" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="117.3543" cy="468.2268" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="137.7638" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 150.2362 468.2268 L 177.8298 468.2268" fill="none" stroke="#18212A" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="180.8504,468.2268 176.6551,470.1986 176.6551,466.2550" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="255.1181" y="451.2898" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Estimate the missing frames</text>
+    <path d="M 187.6535 468.2268 L 322.5827 468.2268" fill="none" stroke="#C5D2DA" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="193.8898" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="214.2992,463.7480 218.7780,468.2268 214.2992,472.7055 209.8205,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="234.7087" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="255.1181,463.7480 259.5969,468.2268 255.1181,472.7055 250.6394,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="275.5276" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="295.9370,463.7480 300.4157,468.2268 295.9370,472.7055 291.4583,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="316.3465" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 328.8189 468.2268 L 356.4125 468.2268" fill="none" stroke="#18212A" stroke-width="0.72" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="359.4331,468.2268 355.2378,470.1986 355.2378,466.2550" fill="#18212A" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="433.7008" y="451.2898" font-family="Arial, Helvetica, sans-serif" font-size="6.15" font-weight="normal" text-anchor="middle" fill="#18212A">Compare with measurements</text>
+    <path d="M 366.2362 468.2268 L 501.1654 468.2268" fill="none" stroke="#C5D2DA" stroke-width="0.55" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="372.4724" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="392.8819,463.7480 397.3606,468.2268 392.8819,472.7055 388.4031,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 392.8819 474.9165 L 392.8819 483.5407" fill="none" stroke="#647989" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="392.8819,485.7449 391.4430,482.6835 394.3208,482.6835" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="392.8819" cy="492.5480" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="392.8819" cy="492.5480" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="413.2913" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="433.7008,463.7480 438.1795,468.2268 433.7008,472.7055 429.2220,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 433.7008 474.9165 L 433.7008 483.5407" fill="none" stroke="#647989" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="433.7008,485.7449 432.2619,482.6835 435.1397,482.6835" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="433.7008" cy="492.5480" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="433.7008" cy="492.5480" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="454.1102" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="474.5197,463.7480 478.9984,468.2268 474.5197,472.7055 470.0409,468.2268" fill="white" stroke="#D4422B" stroke-width="1.09" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 474.5197 474.9165 L 474.5197 483.5407" fill="none" stroke="#647989" stroke-width="0.56" stroke-linecap="round" stroke-linejoin="round" />
+    <polygon points="474.5197,485.7449 473.0808,482.6835 475.9586,482.6835" fill="#647989" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="474.5197" cy="492.5480" r="5.5559" fill="white" stroke="#D4422B" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="474.5197" cy="492.5480" r="3.2031" fill="#087F76" stroke="none" stroke-width="0.5" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="494.9291" cy="468.2268" r="3.6000" fill="#087F76" stroke="white" stroke-width="0.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="76.5354" y="493.5460" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Retain the original timestamps</text>
+    <text x="255.1181" y="493.5460" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Use retained frames only</text>
+    <text x="433.7008" y="507.9176" font-family="Arial, Helvetica, sans-serif" font-size="5.8" font-weight="normal" text-anchor="middle" fill="#18212A">Check position, amplitude and timing</text>
+  </g>
+</svg>

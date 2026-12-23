@@ -982,10 +982,10 @@
   "gain": null,
   "id": "voltage_cohort16",
   "cat": "volt",
-  "en": "Sixteen patch-clamped cells",
-  "zh": "16 个膜片钳细胞",
-  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 16 cells. One of them is the 1 kHz cell that is also listed on its own.",
-  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 16 个细胞的平均，其中一个就是单独列出的 1 kHz 细胞。",
+  "en": "Patch-clamped cells, sixteen recordings",
+  "zh": "膜片钳细胞，16 段录像",
+  "desc_en": "Voltron1, Voltron2 and paQuasAr6a cells from three laboratories, all with simultaneous electrodes. Means over 15 cells: two of the sixteen recordings very probably show the same neuron and are averaged first. One cell is the 1 kHz cell that is also listed on its own.",
+  "desc_zh": "来自三个实验室的 Voltron1、Voltron2 与 paQuasAr6a 细胞，均有同步电极。表中为 15 个细胞的平均：16 段录像中有两段很可能是同一个神经元，先取平均。其中一个细胞就是单独列出的 1 kHz 细胞。",
   "cols": [
    [
     "Spike SNR, robust (σ)",
@@ -1080,8 +1080,8 @@
    1
   ],
   "note": [
-   "Every baseline is scored on every cell; where several runs exist, the best one counts for each measure. DeepSeMi was trained on every full recording on 23 December; its former row (0.7 σ, r 0.034) used only the first 4,000 frames. MidSpot has the highest robust SNR in 15 of 16 cells.",
-   "每个基线都在每个细胞上评分；有多次运行时，每项指标取最好的一次。DeepSeMi 于 12 月 23 日在每段完整录像上训练；此前的数值（0.7 σ，r 0.034）只用了前 4,000 帧。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。"
+   "Every baseline is scored on every cell; where several runs exist, the best one counts for each measure. DeepSeMi was trained on every full recording on 23 December; its former row (0.7 σ, r 0.034) used only the first 4,000 frames. MidSpot has the highest robust SNR in 15 of the 16 recordings. Counted as sixteen separate recordings, its gain over the best baseline is +6.45 [3.56, 9.74] in SNR by the s.d. and +0.047 [0.011, 0.090] in correlation.",
+   "每个基线都在每个细胞上评分；有多次运行时，每项指标取最好的一次。DeepSeMi 于 12 月 23 日在每段完整录像上训练；此前的数值（0.7 σ，r 0.034）只用了前 4,000 帧。MidSpot 在 16 个细胞中的 15 个取得最高的稳健信噪比。若按 16 段独立录像计，相对最好的基线，标准差信噪比提高 +6.45 [3.56, 9.74]，相关提高 +0.047 [0.011, 0.090]。"
   ],
   "trace": null,
   "status": "v4",
