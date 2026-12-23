@@ -849,6 +849,15 @@
     ]
    ],
    [
+    "oursm",
+    "MidSpot v4, whole recording, networks with and without distant frames averaged, exploratory",
+    [
+     "38.79",
+     "0.990",
+     "41.01"
+    ]
+   ],
+   [
     "oursd3",
     "MidSpot v4, three earlier runs, default settings of 23 December (2,457 steps)",
     [
@@ -864,8 +873,8 @@
    1
   ],
   "note": [
-   "DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept.",
-   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。"
+   "DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. The reference frames are noisy themselves. Their noise variance, measured from successive frames, is subtracted from the squared error; it is the same for every method. The former table kept it in and used the whole recording, which hid the differences (ATP 18.38 against 18.26 dB for DeepCAD-RT); the baseline movies of that table were not kept. The row for the whole recording is the average of six networks trained on all 7,100 frames, three with and three without distant frames. This choice was made on other frames of the recording, by rules fixed beforehand; it was then measured once, after the scores of this clip had been known. The baselines of this table saw only the clip.",
+   "DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。参考帧本身带噪。其噪声方差由相邻帧估计，并从平方误差中扣除，对所有方法相同。先前的表格未扣除这部分噪声、并使用整段录像，差别因此被掩盖（ATP 18.38 对 18.26 dB，DeepCAD-RT）；那张表的基线录像没有保存。“整段录像”一行为六个网络的平均，在全部 7,100 帧上训练，其中三个使用远处帧、三个不使用。该方案按事先固定的规则在录像的其他帧上选定，随后只测量一次，而本片段的得分此前已知。本表的基线只看到该片段。"
   ],
   "trace": null,
   "status": "v4",
