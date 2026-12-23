@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fdfcfa">
+<title>MidSpot · 122 Hz two-photon imaging</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="https://scu-winner.github.io/midpoint-denoising-results/" class="brand"><svg viewBox="0 0 42 22" width="41" height="23" aria-hidden="true"><g fill="#302d28"><circle cx="5" cy="11" r="4"/><circle cx="37" cy="11" r="4"/></g><path d="M10 11H32" stroke="#bbb7b1"/><path d="M21 4l7 7-7 7-7-7Z" fill="#e64b35"/></svg>MidSpot</a>
+<span class="sub" data-i="lab"></span><button id="language" type="button">中文</button>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div class="kicker" data-i="study"></div>
+<h1 data-i="title"></h1>
+<p data-i="lede"></p>
+</section>
+<section id="viewer" aria-label="Image viewer">
+<div class="toolbar">
+<label><span data-i="record"></span><select id="animal"></select></label>
+<label><span data-i="method"></span><select id="comparator"></select></label>
+<label><span data-i="synthesis"></span><select id="interpolation"><option value="linear" data-i="lin"></option><option value="cubic" data-i="cub"></option></select></label>
+<label><span data-i="output"></span><select id="readout"><option value="midspot" data-i="original"></option><option value="modes" data-i="supplement"></option></select></label>
+</div>
+<p id="warning" role="status" hidden></p>
+<div class="views">
+<figure><figcaption id="baseTitle"></figcaption><canvas id="base" width="80" height="80"></canvas></figure>
+<figure><figcaption id="oursTitle" class="ours"></figcaption><canvas id="ours" width="80" height="80"></canvas></figure>
+<figure><figcaption data-i="measured"></figcaption><canvas id="measured" width="80" height="80"></canvas></figure>
+<div class="plot"><div class="plottitle" data-i="response"></div><svg id="trace" role="img" viewBox="0 0 310 208"></svg><div class="legend">
+<span class="meas" data-i="measured"></span><span class="basecurve" id="curveName"></span><span class="ourscurve">MidSpot</span></div></div>
+</div>
+<div class="timebar">
+<button class="btn" id="play" type="button" aria-label="Play"><svg viewBox="0 0 14 16" width="14" height="16"><path d="M1 1L13 8L1 15Z" fill="currentColor"/></svg></button>
+<button id="prev" type="button" aria-label="Previous frame">‹</button>
+<input type="range" min="0" step="1" max="24" value="8" id="when" aria-label="Frame">
+<button id="next" type="button" aria-label="Next frame">›</button>
+<output id="now" for="when"></output>
+<button id="reset" type="button" data-i="reset"></button>
+</div>
+<div id="filmInfo"></div>
+<div class="matrix" id="matrix"></div>
+<div class="notesline"><div data-i="stripnote"></div><div id="scale"></div></div>
+</section>
+<section class="evidence">
+<div class="kicker" data-i="summary"></div>
+<h2 data-i="head2"></h2>
+<p id="metricNote"></p>
+<div class="controlrow"><div class="choices"><button id="groupAll" data-i="all" aria-pressed="true"></button><button id="groupOne" data-i="one" aria-pressed="false"></button></div><span id="numFrames"></span></div>
+<div class="gridscroll"><table><thead><tr><th data-i="methodCol"></th><th>PSNR (dB) ↑</th><th data-i="correlation"></th><th data-i="rmse"></th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="micro" data-i="scorenote"></p>
+</section>
+<section class="protocol">
+<h2 data-i="head3"></h2>
+<div class="columns"><div><h3 data-i="sampleTitle"></h3><p data-i="sampling"></p><h3 data-i="displayTitle"></h3><p data-i="display"></p></div>
+<div><h3 data-i="peakTitle"></h3><p data-i="peak"></p><h3 data-i="pilotTitle"></h3><p data-i="pilot"></p></div></div>
+<details><summary data-i="limitations"></summary><div class="extra"><p data-i="isolated"></p><p data-i="bursts"></p><p data-i="fitting"></p><p id="provenance"></p></div></details>
+<div id="downloads"><a href="measurements.csv" download data-i="csv"></a><a href="coverage.csv" download data-i="coverage"></a><a href="paired.json" download data-i="pairs"></a><a href="supplemental_modes.csv" download data-i="modesCsv"></a><a href="REPORT.md" download data-i="report"></a></div>
+</section>
+</main>
+<footer><div class="wrap"><strong data-i="source"></strong>
+<a href="https://dandiarchive.org/dandiset/000362/draft">Márton Rózsa (2022), DANDI 000362</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.1038/s41586-023-05828-9" data-i="paper"></a>
+<p data-i="attribution"></p><p><span data-i="dev"></span> <a href="https://dandiarchive.org/dandiset/000048/draft">Ledochowitsch et al., DANDI 000048</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></footer>
+<script src="movies.js"></script>
+<script src="readouts.js"></script>
+<script src="review.js"></script>
+</body></html>

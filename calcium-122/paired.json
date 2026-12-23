@@ -1,0 +1,1024 @@
+{
+ "records": {
+  "ANM471994": {
+   "n": 8128,
+   "isolated": 13,
+   "trains": 16,
+   "registration": {
+    "peak_offset_px": [
+     1,
+     0
+    ],
+    "r_zero": 0.9855670208310378,
+    "mask_pixels": 316
+   },
+   "nwb_sha256": "b86085deeff9aa7c7717f0599c743227d740644e84d2b512311b445872a1f5ef",
+   "lock_digest": "becb7bb7b9561901751bd917f947b5472a0692fdfe1b57937fcc5069bf7f49ef"
+  },
+  "ANM478342": {
+   "n": 8128,
+   "isolated": 27,
+   "trains": 30,
+   "registration": {
+    "peak_offset_px": [
+     0,
+     0
+    ],
+    "r_zero": 0.9939154332100807,
+    "mask_pixels": 421
+   },
+   "nwb_sha256": "147d60a9ee5ed79b9b64166caabc79d9f152f4b0d78351c312ab896b7dafc08a",
+   "lock_digest": "52331097790185d73f3217591c2aaf85cd9982a91cd1c73e0c373c5dd008c206"
+  },
+  "ANM478349": {
+   "n": 8128,
+   "isolated": 55,
+   "trains": 89,
+   "registration": {
+    "peak_offset_px": [
+     1,
+     -2
+    ],
+    "r_zero": 0.8274048046433461,
+    "mask_pixels": 293
+   },
+   "nwb_sha256": "19d094c67708e6b6fe1b0604bbb2a42702ea845b1437931124fc2261c2ecf7c1",
+   "lock_digest": "8cfc927ae2a2865e3712b1e409ca717aee910337c1dbe37ce7269f2776790e7e"
+  },
+  "ANM478407": {
+   "n": 8128,
+   "isolated": 1,
+   "trains": 6,
+   "registration": {
+    "peak_offset_px": [
+     0,
+     0
+    ],
+    "r_zero": 0.9933743649068947,
+    "mask_pixels": 519
+   },
+   "nwb_sha256": "d0ae91a6d15d0778b3f7c921064d1ed545ebd386b474eb4d2ed171680f6fcfd6",
+   "lock_digest": "8ecc3bf60476a093b0f997b167bdee69dcc490d1f8b9bf146b27e2477826ddc1"
+  },
+  "ANM478410": {
+   "n": 8128,
+   "isolated": 1,
+   "trains": 1,
+   "registration": {
+    "peak_offset_px": [
+     0,
+     0
+    ],
+    "r_zero": 0.985874366145088,
+    "mask_pixels": 306
+   },
+   "nwb_sha256": "014284b4e22ca3544dd44262c06dc3e949b82d8af6e1869e8de070f28cee15d6",
+   "lock_digest": "7b86e0702f119eb45418f0c1429f68211ce83c0c04f6473047f8a39068bc52b3"
+  },
+  "ANM478411": {
+   "n": 8128,
+   "isolated": 4,
+   "trains": 4,
+   "registration": {
+    "peak_offset_px": [
+     0,
+     0
+    ],
+    "r_zero": 0.9936158750030002,
+    "mask_pixels": 277
+   },
+   "nwb_sha256": "43c5371ad139c0068c673aead7013d77e6f1c6a867c0334e945621a5203051cc",
+   "lock_digest": "0735ac476310cef45c4a8f9ff7984ed23b95b3356a51c68ddf1073c7a115deec"
+  }
+ },
+ "endpoints": {
+  "image_psnr": {
+   "protocol": "image",
+   "endpoint": "psnr",
+   "sign": 1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407",
+    "ANM478410",
+    "ANM478411"
+   ],
+   "omitted": {},
+   "learned": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 16.27358901489024,
+     "deepcad_linear": 16.242229878668926,
+     "deepcad_cubic": 16.241952081370503,
+     "support_linear": 16.24953757095358,
+     "support_cubic": 16.248830002399096,
+     "deepsemi_linear": 16.22357823209403,
+     "deepsemi_cubic": 16.21504433660259,
+     "srdtrans_linear": 16.236962688718606,
+     "srdtrans_cubic": 16.236349421328825,
+     "fast_linear": 16.235309481858664,
+     "fast_cubic": 16.234737810324532,
+     "deepinterp_linear": 16.2365302197023,
+     "deepinterp_cubic": 16.23482462813528
+    },
+    "point_comparator": "support_linear",
+    "signed_gain": 0.024051443936660217,
+    "paired_interval": [
+     0.019801103685942678,
+     0.026808746530655014
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "simple": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 16.27358901489024,
+     "raw_linear": 15.836980548006926,
+     "raw_cubic": 15.795269743295725
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": 0.4366084668833195,
+    "paired_interval": [
+     0.29060478849539706,
+     0.6077039439104013
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": 0.025209323560186903,
+    "ANM478342": 0.027877839805537263,
+    "ANM478349": 0.014002540486925952,
+    "ANM478407": 0.024506627264415215,
+    "ANM478410": 0.027083049830284978,
+    "ANM478411": 0.025629282672610998
+   }
+  },
+  "image_corr": {
+   "protocol": "image",
+   "endpoint": "corr",
+   "sign": 1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407",
+    "ANM478410",
+    "ANM478411"
+   ],
+   "omitted": {},
+   "learned": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 0.0326781562619007,
+     "deepcad_linear": 0.016174166106351685,
+     "deepcad_cubic": 0.015954620922822224,
+     "support_linear": 0.015456820644020812,
+     "support_cubic": 0.013646324531167537,
+     "deepsemi_linear": 0.0169106080436932,
+     "deepsemi_cubic": 0.015489251874874543,
+     "srdtrans_linear": 0.018206378305073167,
+     "srdtrans_cubic": 0.01790221856023855,
+     "fast_linear": 0.014443258205635676,
+     "fast_cubic": 0.013909149281499493,
+     "deepinterp_linear": 0.008175954997851656,
+     "deepinterp_cubic": 0.0066541598366069874
+    },
+    "point_comparator": "srdtrans_linear",
+    "signed_gain": 0.014471777956827534,
+    "paired_interval": [
+     0.004829916319440783,
+     0.028742611386926267
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "simple": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 0.0326781562619007,
+     "raw_linear": 0.011594001012435172,
+     "raw_cubic": 0.009793801245792265
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": 0.02108415524946553,
+    "paired_interval": [
+     0.0075452169737602656,
+     0.03760098337547345
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": 0.007360112113426177,
+    "ANM478342": 0.0015458039266660764,
+    "ANM478349": 0.0050183954691381105,
+    "ANM478407": 0.011091512186860948,
+    "ANM478410": 0.007042487838562362,
+    "ANM478411": 0.048489742548489506
+   }
+  },
+  "image_raw_rmse": {
+   "protocol": "image",
+   "endpoint": "raw_rmse",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407",
+    "ANM478410",
+    "ANM478411"
+   ],
+   "omitted": {},
+   "learned": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 188.19811518875224,
+     "deepcad_linear": 189.38105331841015,
+     "deepcad_cubic": 189.3874934433192,
+     "support_linear": 189.22863392013832,
+     "support_cubic": 189.2457579030107,
+     "deepsemi_linear": 190.0603180556111,
+     "deepsemi_cubic": 190.32535544684126,
+     "srdtrans_linear": 189.24972936039535,
+     "srdtrans_cubic": 189.26398501406536,
+     "fast_linear": 189.04315314859812,
+     "fast_cubic": 189.0546910169559,
+     "deepinterp_linear": 189.55386001242013,
+     "deepinterp_cubic": 189.5931672319191
+    },
+    "point_comparator": "fast_linear",
+    "signed_gain": 0.8450379598458729,
+    "paired_interval": [
+     0.7056405464857249,
+     0.961205330729058
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "simple": {
+    "n_animals": 6,
+    "means": {
+     "midspot": 188.19811518875224,
+     "raw_linear": 230.13809877481444,
+     "raw_cubic": 249.00575765242806
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": 41.93998358606219,
+    "paired_interval": [
+     35.56019123352516,
+     47.12663606537143
+    ],
+    "n_positive": 6,
+    "n_negative": 0,
+    "nominal_signflip_p": 0.03125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": 0.8822318800737889,
+    "ANM478342": 0.7053192929371619,
+    "ANM478349": 0.5544548897498771,
+    "ANM478407": 0.9097736168708934,
+    "ANM478410": 0.9555173416190144,
+    "ANM478411": 0.9413210260293852
+   }
+  },
+  "isolated_peak_error": {
+   "protocol": "isolated",
+   "endpoint": "peak_error",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342"
+   ],
+   "omitted": {
+    "ANM478349": {
+     "criterion": null,
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "srdtrans_linear",
+      "srdtrans_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478407": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478410": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.7622619503308374,
+     "deepcad_linear": 0.67669731048167,
+     "deepcad_cubic": 0.6714717394082221,
+     "support_linear": 0.9254873532195429,
+     "support_cubic": 0.924812466206673,
+     "deepsemi_linear": 0.6196595945015644,
+     "deepsemi_cubic": 0.599081113218844,
+     "srdtrans_linear": 0.6787294020677088,
+     "srdtrans_cubic": 0.669818436598761,
+     "fast_linear": 0.6827382612020236,
+     "fast_cubic": 0.6763376375477251,
+     "deepinterp_linear": 0.612547007543397,
+     "deepinterp_cubic": 0.5985600392510946
+    },
+    "point_comparator": "deepinterp_cubic",
+    "signed_gain": -0.16370191107974286,
+    "paired_interval": [
+     -0.18342468294580172,
+     -0.16370191107974286
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "simple": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.7622619503308374,
+     "raw_linear": 0.06341196140461558,
+     "raw_cubic": 0.07025142442224785
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": -0.6988499889262219,
+    "paired_interval": [
+     -0.7634907159476706,
+     -0.6988499889262219
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": -0.1745205148372745,
+    "ANM478342": -0.18342468294580172
+   }
+  },
+  "isolated_rise_error_ms": {
+   "protocol": "isolated",
+   "endpoint": "rise_error_ms",
+   "sign": -1,
+   "cases": [],
+   "omitted": {
+    "ANM471994": {
+     "criterion": null,
+     "unmeasurable": [
+      "midspot",
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "fast_linear",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478342": {
+     "criterion": null,
+     "unmeasurable": [
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478349": {
+     "criterion": null,
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "srdtrans_linear",
+      "srdtrans_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478407": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "srdtrans_linear",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478410": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478411": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": [
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    }
+   },
+   "not_estimable": "Fewer than two fully matched movies"
+  },
+  "isolated_leakage": {
+   "protocol": "isolated",
+   "endpoint": "leakage",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342"
+   ],
+   "omitted": {
+    "ANM478349": {
+     "criterion": null,
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "srdtrans_linear",
+      "srdtrans_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478407": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478410": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.4547748327368495,
+     "deepcad_linear": 0.5130154237349271,
+     "deepcad_cubic": 0.5137631135538634,
+     "support_linear": 0.4515254899129027,
+     "support_cubic": 0.45972169649733596,
+     "deepsemi_linear": 0.3325835555866927,
+     "deepsemi_cubic": 0.27970523068242215,
+     "srdtrans_linear": 0.3785756342367271,
+     "srdtrans_cubic": 0.3568192991116747,
+     "fast_linear": 0.5409420427309496,
+     "fast_cubic": 0.5299787519636976,
+     "deepinterp_linear": 0.6349161634211922,
+     "deepinterp_cubic": 0.6626327487326297
+    },
+    "point_comparator": "deepsemi_cubic",
+    "signed_gain": -0.1750696020544274,
+    "paired_interval": [
+     -0.2864716118998894,
+     -0.16493615703065873
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "simple": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.4547748327368495,
+     "raw_linear": 0.16862353357470822,
+     "raw_cubic": 0.06780615835443024
+    },
+    "point_comparator": "raw_cubic",
+    "signed_gain": -0.3869686743824193,
+    "paired_interval": [
+     -0.4442061972547097,
+     -0.32973115151012883
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": -0.16493615703065873,
+    "ANM478342": -0.2864716118998894
+   }
+  },
+  "isolated_waveform_corr": {
+   "protocol": "isolated",
+   "endpoint": "waveform_corr",
+   "sign": 1,
+   "cases": [
+    "ANM471994",
+    "ANM478342"
+   ],
+   "omitted": {
+    "ANM478349": {
+     "criterion": null,
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "srdtrans_linear",
+      "srdtrans_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478407": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478410": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "fewer than ten isolated discharges",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.8288031035860786,
+     "deepcad_linear": 0.6769773906253029,
+     "deepcad_cubic": 0.6823267528126955,
+     "support_linear": 0.15569261712598031,
+     "support_cubic": 0.14342139555626443,
+     "deepsemi_linear": 0.8563833474845963,
+     "deepsemi_cubic": 0.8717968319746272,
+     "srdtrans_linear": 0.7575725470006941,
+     "srdtrans_cubic": 0.7629611142319436,
+     "fast_linear": 0.7111077291969845,
+     "fast_cubic": 0.715132722480673,
+     "deepinterp_linear": 0.5612340062362173,
+     "deepinterp_cubic": 0.5435687461541467
+    },
+    "point_comparator": "deepsemi_cubic",
+    "signed_gain": -0.04299372838854865,
+    "paired_interval": [
+     -0.0834628511427774,
+     -0.0025246056343198875
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "simple": {
+    "n_animals": 2,
+    "means": {
+     "midspot": 0.8288031035860786,
+     "raw_linear": 0.9450909228048627,
+     "raw_cubic": 0.9401522768506204
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": -0.11628781921878417,
+    "paired_interval": [
+     -0.14133657627536078,
+     -0.09515682826186445
+    ],
+    "n_positive": 0,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.5
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": -0.0834628511427774,
+    "ANM478342": -0.0025246056343198875
+   }
+  },
+  "trains_relative_onset_mse": {
+   "protocol": "trains",
+   "endpoint": "relative_onset_mse",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407"
+   ],
+   "omitted": {
+    "ANM478410": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.34232119363431995,
+     "deepcad_linear": 0.40284999006259303,
+     "deepcad_cubic": 0.3993059821020233,
+     "support_linear": 0.6817185380289531,
+     "support_cubic": 0.6803656902073301,
+     "deepsemi_linear": 0.5053266885650655,
+     "deepsemi_cubic": 0.5073160631141024,
+     "srdtrans_linear": 0.4120549714272339,
+     "srdtrans_cubic": 0.40880802919543197,
+     "fast_linear": 0.4138516454281753,
+     "fast_cubic": 0.4107988263305125,
+     "deepinterp_linear": 0.390654076656594,
+     "deepinterp_cubic": 0.3901344229310992
+    },
+    "point_comparator": "deepinterp_cubic",
+    "signed_gain": 0.047813229296779274,
+    "paired_interval": [
+     -0.019174733857226234,
+     0.08969795987349052
+    ],
+    "n_positive": 3,
+    "n_negative": 1,
+    "nominal_signflip_p": 0.25
+   },
+   "simple": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.34232119363431995,
+     "raw_linear": 0.39290538220719107,
+     "raw_cubic": 0.4466178857759444
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": 0.050584188572871135,
+    "paired_interval": [
+     -0.10195854592225595,
+     0.27941934043283256
+    ],
+    "n_positive": 1,
+    "n_negative": 3,
+    "nominal_signflip_p": 1.0
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": 0.014881527661520288,
+    "ANM478342": -0.04187029588672983,
+    "ANM478349": 0.021646745064734296,
+    "ANM478407": 0.10150228240407214
+   }
+  },
+  "trains_peak_error": {
+   "protocol": "trains",
+   "endpoint": "peak_error",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407"
+   ],
+   "omitted": {
+    "ANM478410": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.3993469845258615,
+     "deepcad_linear": 0.4230993737968409,
+     "deepcad_cubic": 0.4181731398557438,
+     "support_linear": 0.6901546954555035,
+     "support_cubic": 0.6884640422980218,
+     "deepsemi_linear": 0.27587261428374366,
+     "deepsemi_cubic": 0.2677852767975983,
+     "srdtrans_linear": 0.4525716736815678,
+     "srdtrans_cubic": 0.4461328436533979,
+     "fast_linear": 0.43239297873686316,
+     "fast_cubic": 0.4275212813505104,
+     "deepinterp_linear": 0.3297369371679645,
+     "deepinterp_cubic": 0.32087579833852065
+    },
+    "point_comparator": "deepsemi_cubic",
+    "signed_gain": -0.1315617077282632,
+    "paired_interval": [
+     -0.30536121950584455,
+     0.06269941341793336
+    ],
+    "n_positive": 1,
+    "n_negative": 3,
+    "nominal_signflip_p": 0.375
+   },
+   "simple": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.3993469845258615,
+     "raw_linear": 0.07830498619694043,
+     "raw_cubic": 0.07629938441115028
+    },
+    "point_comparator": "raw_cubic",
+    "signed_gain": -0.32304760011471123,
+    "paired_interval": [
+     -0.45359850750093333,
+     -0.19809422439326513
+    ],
+    "n_positive": 0,
+    "n_negative": 4,
+    "nominal_signflip_p": 0.125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": -0.11907888177719395,
+    "ANM478342": -0.33140855479113407,
+    "ANM478349": -0.27931388422055503,
+    "ANM478407": 0.17670384596409616
+   }
+  },
+  "trains_rise_error_ms": {
+   "protocol": "trains",
+   "endpoint": "rise_error_ms",
+   "sign": -1,
+   "cases": [
+    "ANM478342",
+    "ANM478349",
+    "ANM478407"
+   ],
+   "omitted": {
+    "ANM471994": {
+     "criterion": null,
+     "unmeasurable": [
+      "support_linear",
+      "support_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478410": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": [
+      "deepcad_linear",
+      "deepcad_cubic",
+      "support_linear",
+      "support_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    },
+    "ANM478411": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": [
+      "deepsemi_linear",
+      "deepsemi_cubic",
+      "fast_linear",
+      "fast_cubic",
+      "deepinterp_linear",
+      "deepinterp_cubic"
+     ]
+    }
+   },
+   "learned": {
+    "n_animals": 3,
+    "means": {
+     "midspot": 7.494486007896423,
+     "deepcad_linear": 9.065019583871466,
+     "deepcad_cubic": 8.738157804470466,
+     "support_linear": 13.98796787319467,
+     "support_cubic": 13.598909862791663,
+     "deepsemi_linear": 11.528011104440635,
+     "deepsemi_cubic": 10.72958521539811,
+     "srdtrans_linear": 9.10689903371784,
+     "srdtrans_cubic": 8.731108801901962,
+     "fast_linear": 5.7196127680052165,
+     "fast_cubic": 5.552536337270708,
+     "deepinterp_linear": 14.898855594143775,
+     "deepinterp_cubic": 15.324747232333442
+    },
+    "point_comparator": "fast_cubic",
+    "signed_gain": -1.9419496706257167,
+    "paired_interval": [
+     -9.802817559134976,
+     2.78519671677126
+    ],
+    "n_positive": 1,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.75
+   },
+   "simple": {
+    "n_animals": 3,
+    "means": {
+     "midspot": 7.494486007896423,
+     "raw_linear": 3.395897485618555,
+     "raw_cubic": 2.6419482996924812
+    },
+    "point_comparator": "raw_cubic",
+    "signed_gain": -4.8525377082039425,
+    "paired_interval": [
+     -12.88570526366534,
+     -0.480955519263774
+    ],
+    "n_positive": 0,
+    "n_negative": 3,
+    "nominal_signflip_p": 0.25
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM478342": -9.802817559134976,
+    "ANM478349": -1.4566846823512076,
+    "ANM478407": 1.6561095609685577
+   }
+  },
+  "trains_leakage": {
+   "protocol": "trains",
+   "endpoint": "leakage",
+   "sign": -1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407"
+   ],
+   "omitted": {
+    "ANM478410": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.16675192477896308,
+     "deepcad_linear": 0.24558010610898395,
+     "deepcad_cubic": 0.240604261777978,
+     "support_linear": 0.29634075157119005,
+     "support_cubic": 0.30093758950876254,
+     "deepsemi_linear": 0.17201909454775663,
+     "deepsemi_cubic": 0.15762004824601827,
+     "srdtrans_linear": 0.2521229736388546,
+     "srdtrans_cubic": 0.24300389983145212,
+     "fast_linear": 0.3181165640767399,
+     "fast_cubic": 0.31232700796136403,
+     "deepinterp_linear": 0.35742206779483976,
+     "deepinterp_cubic": 0.3647552239705034
+    },
+    "point_comparator": "deepsemi_cubic",
+    "signed_gain": -0.00913187653294482,
+    "paired_interval": [
+     -0.09784348915967028,
+     0.07442023199201522
+    ],
+    "n_positive": 2,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.875
+   },
+   "simple": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.16675192477896308,
+     "raw_linear": 0.08037767684478787,
+     "raw_cubic": 0.04207129295939476
+    },
+    "point_comparator": "raw_cubic",
+    "signed_gain": -0.1246806318195683,
+    "paired_interval": [
+     -0.14544578801463956,
+     -0.10391547562449707
+    ],
+    "n_positive": 0,
+    "n_negative": 4,
+    "nominal_signflip_p": 0.125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": 0.11080301377579432,
+    "ANM478342": -0.04223083450017062,
+    "ANM478349": -0.1468974830288853,
+    "ANM478407": 0.03803745020823608
+   }
+  },
+  "trains_waveform_corr": {
+   "protocol": "trains",
+   "endpoint": "waveform_corr",
+   "sign": 1,
+   "cases": [
+    "ANM471994",
+    "ANM478342",
+    "ANM478349",
+    "ANM478407"
+   ],
+   "omitted": {
+    "ANM478410": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    },
+    "ANM478411": {
+     "criterion": "insufficient trains or nonpositive measured response",
+     "unmeasurable": []
+    }
+   },
+   "learned": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.9237920380440063,
+     "deepcad_linear": 0.872917029403239,
+     "deepcad_cubic": 0.875723617207254,
+     "support_linear": 0.7386624673094759,
+     "support_cubic": 0.7370768375747373,
+     "deepsemi_linear": 0.9096382478370719,
+     "deepsemi_cubic": 0.9146357922352699,
+     "srdtrans_linear": 0.8789861872656657,
+     "srdtrans_cubic": 0.8820224225557314,
+     "fast_linear": 0.8709864193423534,
+     "fast_cubic": 0.8737244236220307,
+     "deepinterp_linear": 0.833757908135682,
+     "deepinterp_cubic": 0.830057426240649
+    },
+    "point_comparator": "deepsemi_cubic",
+    "signed_gain": 0.00915624580873639,
+    "paired_interval": [
+     -0.02529253079259708,
+     0.044926862545921264
+    ],
+    "n_positive": 2,
+    "n_negative": 2,
+    "nominal_signflip_p": 0.875
+   },
+   "simple": {
+    "n_animals": 4,
+    "means": {
+     "midspot": 0.9237920380440063,
+     "raw_linear": 0.9671051195985443,
+     "raw_cubic": 0.9668179687583099
+    },
+    "point_comparator": "raw_linear",
+    "signed_gain": -0.043313081554537836,
+    "paired_interval": [
+     -0.07423598439162904,
+     -0.012390178717446632
+    ],
+    "n_positive": 0,
+    "n_negative": 4,
+    "nominal_signflip_p": 0.125
+   },
+   "each_movie_vs_strongest_learned": {
+    "ANM471994": -0.03593077259702826,
+    "ANM478342": -0.011030694669288188,
+    "ANM478349": 0.04227526284156935,
+    "ANM478407": 0.006622194620696686
+   }
+  }
+ },
+ "exclusions": {},
+ "created_utc": "2026-12-23T14:45:29+00:00"
+}

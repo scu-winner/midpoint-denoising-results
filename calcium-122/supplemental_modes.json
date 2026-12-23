@@ -1,0 +1,759 @@
+{
+ "image_psnr": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "not_included": [],
+  "sign": 1,
+  "delta_against_network": {
+   "mean": 0.002229125328434852,
+   "improved": 6,
+   "worse": 0,
+   "interval": [
+    0.0008311548191658839,
+    0.0044947996600465485
+   ]
+  },
+  "original": 16.27358901489024,
+  "corrected": 16.27581814021868,
+  "vs_learned": {
+   "n_animals": 6,
+   "means": {
+    "correction": 16.27581814021868,
+    "deepcad_linear": 16.242229878668926,
+    "deepcad_cubic": 16.241952081370503,
+    "support_linear": 16.24953757095358,
+    "support_cubic": 16.248830002399096,
+    "deepsemi_linear": 16.22357823209403,
+    "deepsemi_cubic": 16.21504433660259,
+    "srdtrans_linear": 16.236962688718606,
+    "srdtrans_cubic": 16.236349421328825,
+    "fast_linear": 16.235309481858664,
+    "fast_cubic": 16.234737810324532,
+    "deepinterp_linear": 16.2365302197023,
+    "deepinterp_cubic": 16.23482462813528
+   },
+   "point_comparator": "support_linear",
+   "signed_gain": 0.02628056926509507,
+   "paired_interval": [
+    0.02150607186013609,
+    0.02973591944990747
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  },
+  "vs_raw": {
+   "n_animals": 6,
+   "means": {
+    "correction": 16.27581814021868,
+    "raw_linear": 15.836980548006926,
+    "raw_cubic": 15.795269743295725
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": 0.4388375922117544,
+   "paired_interval": [
+    0.29178561079652354,
+    0.6108834946852504
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  }
+ },
+ "image_corr": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "not_included": [],
+  "sign": 1,
+  "delta_against_network": {
+   "mean": 0.01453638699463189,
+   "improved": 6,
+   "worse": 0,
+   "interval": [
+    0.00632464289688778,
+    0.025607081689951818
+   ]
+  },
+  "original": 0.0326781562619007,
+  "corrected": 0.04721454325653259,
+  "vs_learned": {
+   "n_animals": 6,
+   "means": {
+    "correction": 0.04721454325653259,
+    "deepcad_linear": 0.016174166106351685,
+    "deepcad_cubic": 0.015954620922822224,
+    "support_linear": 0.015456820644020812,
+    "support_cubic": 0.013646324531167537,
+    "deepsemi_linear": 0.0169106080436932,
+    "deepsemi_cubic": 0.015489251874874543,
+    "srdtrans_linear": 0.018206378305073167,
+    "srdtrans_cubic": 0.01790221856023855,
+    "fast_linear": 0.014443258205635676,
+    "fast_cubic": 0.013909149281499493,
+    "deepinterp_linear": 0.008175954997851656,
+    "deepinterp_cubic": 0.0066541598366069874
+   },
+   "point_comparator": "srdtrans_linear",
+   "signed_gain": 0.029008164951459425,
+   "paired_interval": [
+    0.013213643895552992,
+    0.04452461772445333
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  },
+  "vs_raw": {
+   "n_animals": 6,
+   "means": {
+    "correction": 0.04721454325653259,
+    "raw_linear": 0.011594001012435172,
+    "raw_cubic": 0.009793801245792265
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": 0.035620542244097414,
+   "paired_interval": [
+    0.016258494692355466,
+    0.0568916454135352
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  }
+ },
+ "image_raw_rmse": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "not_included": [],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.05099153256332064,
+   "improved": 6,
+   "worse": 0,
+   "interval": [
+    0.018198538692506833,
+    0.10205971833548233
+   ]
+  },
+  "original": 188.19811518875224,
+  "corrected": 188.14712365618894,
+  "vs_learned": {
+   "n_animals": 6,
+   "means": {
+    "correction": 188.14712365618894,
+    "deepcad_linear": 189.38105331841015,
+    "deepcad_cubic": 189.3874934433192,
+    "support_linear": 189.22863392013832,
+    "support_cubic": 189.2457579030107,
+    "deepsemi_linear": 190.0603180556111,
+    "deepsemi_cubic": 190.32535544684126,
+    "srdtrans_linear": 189.24972936039535,
+    "srdtrans_cubic": 189.26398501406536,
+    "fast_linear": 189.04315314859812,
+    "fast_cubic": 189.0546910169559,
+    "deepinterp_linear": 189.55386001242013,
+    "deepinterp_cubic": 189.5931672319191
+   },
+   "point_comparator": "fast_linear",
+   "signed_gain": 0.8960294924091935,
+   "paired_interval": [
+    0.7380214383783816,
+    1.0330900396865559
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  },
+  "vs_raw": {
+   "n_animals": 6,
+   "means": {
+    "correction": 188.14712365618894,
+    "raw_linear": 230.13809877481444,
+    "raw_cubic": 249.00575765242806
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": 41.99097511862551,
+   "paired_interval": [
+    35.62448278081186,
+    47.15999640964574
+   ],
+   "n_positive": 6,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.03125
+  }
+ },
+ "isolated_peak_error": {
+  "movies": [
+   "ANM471994",
+   "ANM478342"
+  ],
+  "not_included": [
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.06324369203533037,
+   "improved": 2,
+   "worse": 0,
+   "interval": [
+    0.022426346212911175,
+    0.10406103785774956
+   ]
+  },
+  "original": 0.7622619503308374,
+  "corrected": 0.6990182582955071,
+  "vs_learned": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.6990182582955071,
+    "deepcad_linear": 0.67669731048167,
+    "deepcad_cubic": 0.6714717394082221,
+    "support_linear": 0.9254873532195429,
+    "support_cubic": 0.924812466206673,
+    "deepsemi_linear": 0.6196595945015644,
+    "deepsemi_cubic": 0.599081113218844,
+    "srdtrans_linear": 0.6787294020677088,
+    "srdtrans_cubic": 0.669818436598761,
+    "fast_linear": 0.6827382612020236,
+    "fast_cubic": 0.6763376375477251,
+    "deepinterp_linear": 0.612547007543397,
+    "deepinterp_cubic": 0.5985600392510946
+   },
+   "point_comparator": "deepinterp_cubic",
+   "signed_gain": -0.10045821904441249,
+   "paired_interval": [
+    -0.1520941686243633,
+    -0.07936364508805216
+   ],
+   "n_positive": 0,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.5
+  },
+  "vs_raw": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.6990182582955071,
+    "raw_linear": 0.06341196140461558,
+    "raw_cubic": 0.07025142442224785
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": -0.6356062968908915,
+   "paired_interval": [
+    -0.7410643697347594,
+    -0.6054744905733707
+   ],
+   "n_positive": 0,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.5
+  }
+ },
+ "isolated_rise_error_ms": {
+  "movies": [],
+  "not_included": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1
+ },
+ "isolated_leakage": {
+  "movies": [
+   "ANM471994",
+   "ANM478342"
+  ],
+  "not_included": [
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.0024434625767358054,
+   "improved": 1,
+   "worse": 1,
+   "interval": [
+    -0.0615169787100015,
+    0.06640390386347311
+   ]
+  },
+  "original": 0.4547748327368495,
+  "corrected": 0.4523313701601137,
+  "vs_learned": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.4523313701601137,
+    "deepcad_linear": 0.5130154237349271,
+    "deepcad_cubic": 0.5137631135538634,
+    "support_linear": 0.4515254899129027,
+    "support_cubic": 0.45972169649733596,
+    "deepsemi_linear": 0.3325835555866927,
+    "deepsemi_cubic": 0.27970523068242215,
+    "srdtrans_linear": 0.3785756342367271,
+    "srdtrans_cubic": 0.3568192991116747,
+    "fast_linear": 0.5409420427309496,
+    "fast_cubic": 0.5299787519636976,
+    "deepinterp_linear": 0.6349161634211922,
+    "deepinterp_cubic": 0.6626327487326297
+   },
+   "point_comparator": "deepsemi_cubic",
+   "signed_gain": -0.1726261394776916,
+   "paired_interval": [
+    -0.22645313574066023,
+    -0.17262613947769156
+   ],
+   "n_positive": 0,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.5
+  },
+  "vs_raw": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.4523313701601137,
+    "raw_linear": 0.16862353357470822,
+    "raw_cubic": 0.06780615835443024
+   },
+   "point_comparator": "raw_cubic",
+   "signed_gain": -0.3845252118056835,
+   "paired_interval": [
+    -0.5057231759647113,
+    -0.2633272476466557
+   ],
+   "n_positive": 0,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.5
+  }
+ },
+ "isolated_waveform_corr": {
+  "movies": [
+   "ANM471994",
+   "ANM478342"
+  ],
+  "not_included": [
+   "ANM478349",
+   "ANM478407",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": 1,
+  "delta_against_network": {
+   "mean": 0.015508465917444814,
+   "improved": 1,
+   "worse": 1,
+   "interval": [
+    -0.005110315641511987,
+    0.036127247476401614
+   ]
+  },
+  "original": 0.8288031035860786,
+  "corrected": 0.8443115695035233,
+  "vs_learned": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.8443115695035233,
+    "deepcad_linear": 0.6769773906253029,
+    "deepcad_cubic": 0.6823267528126955,
+    "support_linear": 0.15569261712598031,
+    "support_cubic": 0.14342139555626443,
+    "deepsemi_linear": 0.8563833474845963,
+    "deepsemi_cubic": 0.8717968319746272,
+    "srdtrans_linear": 0.7575725470006941,
+    "srdtrans_cubic": 0.7629611142319436,
+    "fast_linear": 0.7111077291969845,
+    "fast_cubic": 0.715132722480673,
+    "deepinterp_linear": 0.5612340062362173,
+    "deepinterp_cubic": 0.5435687461541467
+   },
+   "point_comparator": "deepsemi_cubic",
+   "signed_gain": -0.027485262471103833,
+   "paired_interval": [
+    -0.08857316678428939,
+    0.033602641842081726
+   ],
+   "n_positive": 1,
+   "n_negative": 1,
+   "nominal_signflip_p": 1.0
+  },
+  "vs_raw": {
+   "n_animals": 2,
+   "means": {
+    "correction": 0.8443115695035233,
+    "raw_linear": 0.9450909228048627,
+    "raw_cubic": 0.9401522768506204
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": -0.10077935330133936,
+   "paired_interval": [
+    -0.14644689191687277,
+    -0.05902958078546283
+   ],
+   "n_positive": 0,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.5
+  }
+ },
+ "trains_relative_onset_mse": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407"
+  ],
+  "not_included": [
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.013212278548968084,
+   "improved": 3,
+   "worse": 1,
+   "interval": [
+    -0.01161213720941785,
+    0.04448494506787073
+   ]
+  },
+  "original": 0.34232119363431995,
+  "corrected": 0.32910891508535184,
+  "vs_learned": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.32910891508535184,
+    "deepcad_linear": 0.40284999006259303,
+    "deepcad_cubic": 0.3993059821020233,
+    "support_linear": 0.6817185380289531,
+    "support_cubic": 0.6803656902073301,
+    "deepsemi_linear": 0.5053266885650655,
+    "deepsemi_cubic": 0.5073160631141024,
+    "srdtrans_linear": 0.4120549714272339,
+    "srdtrans_cubic": 0.40880802919543197,
+    "fast_linear": 0.4138516454281753,
+    "fast_cubic": 0.4107988263305125,
+    "deepinterp_linear": 0.390654076656594,
+    "deepinterp_cubic": 0.3901344229310992
+   },
+   "point_comparator": "deepinterp_cubic",
+   "signed_gain": 0.061025507845747354,
+   "paired_interval": [
+    0.010475732023105588,
+    0.10012138445622595
+   ],
+   "n_positive": 4,
+   "n_negative": 0,
+   "nominal_signflip_p": 0.125
+  },
+  "vs_raw": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.32910891508535184,
+    "raw_linear": 0.39290538220719107,
+    "raw_cubic": 0.4466178857759444
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": 0.06379646712183921,
+   "paired_interval": [
+    -0.05635318936364628,
+    0.26668679173267584
+   ],
+   "n_positive": 1,
+   "n_negative": 3,
+   "nominal_signflip_p": 1.0
+  }
+ },
+ "trains_peak_error": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407"
+  ],
+  "not_included": [
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.049792747450652014,
+   "improved": 4,
+   "worse": 0,
+   "interval": [
+    0.019093672579085563,
+    0.08350208998087985
+   ]
+  },
+  "original": 0.3993469845258615,
+  "corrected": 0.3495542370752095,
+  "vs_learned": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.3495542370752095,
+    "deepcad_linear": 0.4230993737968409,
+    "deepcad_cubic": 0.4181731398557438,
+    "support_linear": 0.6901546954555035,
+    "support_cubic": 0.6884640422980218,
+    "deepsemi_linear": 0.27587261428374366,
+    "deepsemi_cubic": 0.2677852767975983,
+    "srdtrans_linear": 0.4525716736815678,
+    "srdtrans_cubic": 0.4461328436533979,
+    "fast_linear": 0.43239297873686316,
+    "fast_cubic": 0.4275212813505104,
+    "deepinterp_linear": 0.3297369371679645,
+    "deepinterp_cubic": 0.32087579833852065
+   },
+   "point_comparator": "deepsemi_cubic",
+   "signed_gain": -0.08176896027761119,
+   "paired_interval": [
+    -0.2364655766595508,
+    0.11461453830929993
+   ],
+   "n_positive": 1,
+   "n_negative": 3,
+   "nominal_signflip_p": 0.375
+  },
+  "vs_raw": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.3495542370752095,
+    "raw_linear": 0.07830498619694043,
+    "raw_cubic": 0.07629938441115028
+   },
+   "point_comparator": "raw_cubic",
+   "signed_gain": -0.2732548526640592,
+   "paired_interval": [
+    -0.43310613631708517,
+    -0.14776187899383994
+   ],
+   "n_positive": 0,
+   "n_negative": 4,
+   "nominal_signflip_p": 0.125
+  }
+ },
+ "trains_rise_error_ms": {
+  "movies": [
+   "ANM478342",
+   "ANM478349",
+   "ANM478407"
+  ],
+  "not_included": [
+   "ANM471994",
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 1.2870696080541417,
+   "improved": 1,
+   "worse": 2,
+   "interval": [
+    -0.39681342973525524,
+    4.290527587096262
+   ]
+  },
+  "original": 7.494486007896423,
+  "corrected": 6.207416399842283,
+  "vs_learned": {
+   "n_animals": 3,
+   "means": {
+    "correction": 6.207416399842283,
+    "deepcad_linear": 9.065019583871466,
+    "deepcad_cubic": 8.738157804470466,
+    "support_linear": 13.98796787319467,
+    "support_cubic": 13.598909862791663,
+    "deepsemi_linear": 11.528011104440635,
+    "deepsemi_cubic": 10.72958521539811,
+    "srdtrans_linear": 9.10689903371784,
+    "srdtrans_cubic": 8.731108801901962,
+    "fast_linear": 5.7196127680052165,
+    "fast_cubic": 5.552536337270708,
+    "deepinterp_linear": 14.898855594143775,
+    "deepinterp_cubic": 15.324747232333442
+   },
+   "point_comparator": "fast_cubic",
+   "signed_gain": -0.6548800625715749,
+   "paired_interval": [
+    -5.5122899720387135,
+    2.509819319214895
+   ],
+   "n_positive": 1,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.75
+  },
+  "vs_raw": {
+   "n_animals": 3,
+   "means": {
+    "correction": 6.207416399842283,
+    "raw_linear": 3.395897485618555,
+    "raw_cubic": 2.6419482996924812
+   },
+   "point_comparator": "raw_cubic",
+   "signed_gain": -3.5654681001498005,
+   "paired_interval": [
+    -8.595177676569076,
+    -0.5134608524623561
+   ],
+   "n_positive": 0,
+   "n_negative": 3,
+   "nominal_signflip_p": 0.25
+  }
+ },
+ "trains_leakage": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407"
+  ],
+  "not_included": [
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": -1,
+  "delta_against_network": {
+   "mean": 0.004909769370075541,
+   "improved": 3,
+   "worse": 1,
+   "interval": [
+    -0.015674716139844634,
+    0.02996885569415981
+   ]
+  },
+  "original": 0.16675192477896308,
+  "corrected": 0.16184215540888752,
+  "vs_learned": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.16184215540888752,
+    "deepcad_linear": 0.24558010610898395,
+    "deepcad_cubic": 0.240604261777978,
+    "support_linear": 0.29634075157119005,
+    "support_cubic": 0.30093758950876254,
+    "deepsemi_linear": 0.17201909454775663,
+    "deepsemi_cubic": 0.15762004824601827,
+    "srdtrans_linear": 0.2521229736388546,
+    "srdtrans_cubic": 0.24300389983145212,
+    "fast_linear": 0.3181165640767399,
+    "fast_cubic": 0.31232700796136403,
+    "deepinterp_linear": 0.35742206779483976,
+    "deepinterp_cubic": 0.3647552239705034
+   },
+   "point_comparator": "deepsemi_cubic",
+   "signed_gain": -0.00422210716286928,
+   "paired_interval": [
+    -0.07234073430942953,
+    0.063896519983691
+   ],
+   "n_positive": 2,
+   "n_negative": 2,
+   "nominal_signflip_p": 0.875
+  },
+  "vs_raw": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.16184215540888752,
+    "raw_linear": 0.08037767684478787,
+    "raw_cubic": 0.04207129295939476
+   },
+   "point_comparator": "raw_cubic",
+   "signed_gain": -0.11977086244949275,
+   "paired_interval": [
+    -0.15564106387236634,
+    -0.0839006610266192
+   ],
+   "n_positive": 0,
+   "n_negative": 4,
+   "nominal_signflip_p": 0.125
+  }
+ },
+ "trains_waveform_corr": {
+  "movies": [
+   "ANM471994",
+   "ANM478342",
+   "ANM478349",
+   "ANM478407"
+  ],
+  "not_included": [
+   "ANM478410",
+   "ANM478411"
+  ],
+  "sign": 1,
+  "delta_against_network": {
+   "mean": 0.009855969859480784,
+   "improved": 3,
+   "worse": 1,
+   "interval": [
+    0.002240923123157601,
+    0.017471016595803968
+   ]
+  },
+  "original": 0.9237920380440063,
+  "corrected": 0.9336480079034871,
+  "vs_learned": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.9336480079034871,
+    "deepcad_linear": 0.872917029403239,
+    "deepcad_cubic": 0.875723617207254,
+    "support_linear": 0.7386624673094759,
+    "support_cubic": 0.7370768375747373,
+    "deepsemi_linear": 0.9096382478370719,
+    "deepsemi_cubic": 0.9146357922352699,
+    "srdtrans_linear": 0.8789861872656657,
+    "srdtrans_cubic": 0.8820224225557314,
+    "fast_linear": 0.8709864193423534,
+    "fast_cubic": 0.8737244236220307,
+    "deepinterp_linear": 0.833757908135682,
+    "deepinterp_cubic": 0.830057426240649
+   },
+   "point_comparator": "deepsemi_cubic",
+   "signed_gain": 0.019012215668217175,
+   "paired_interval": [
+    -0.024260506660409353,
+    0.060108430770131616
+   ],
+   "n_positive": 3,
+   "n_negative": 1,
+   "nominal_signflip_p": 0.625
+  },
+  "vs_raw": {
+   "n_animals": 4,
+   "means": {
+    "correction": 0.9336480079034871,
+    "raw_linear": 0.9671051195985443,
+    "raw_cubic": 0.9668179687583099
+   },
+   "point_comparator": "raw_linear",
+   "signed_gain": -0.03345711169505705,
+   "paired_interval": [
+    -0.0661979971905069,
+    -0.0007162261996073171
+   ],
+   "n_positive": 1,
+   "n_negative": 3,
+   "nominal_signflip_p": 0.25
+  }
+ }
+}

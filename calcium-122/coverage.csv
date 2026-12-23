@@ -1,0 +1,73 @@
+movie,analysis,endpoint,included,reason,methods_missing
+ANM471994,image,psnr,1,,
+ANM478342,image,psnr,1,,
+ANM478349,image,psnr,1,,
+ANM478407,image,psnr,1,,
+ANM478410,image,psnr,1,,
+ANM478411,image,psnr,1,,
+ANM471994,image,corr,1,,
+ANM478342,image,corr,1,,
+ANM478349,image,corr,1,,
+ANM478407,image,corr,1,,
+ANM478410,image,corr,1,,
+ANM478411,image,corr,1,,
+ANM471994,image,raw_rmse,1,,
+ANM478342,image,raw_rmse,1,,
+ANM478349,image,raw_rmse,1,,
+ANM478407,image,raw_rmse,1,,
+ANM478410,image,raw_rmse,1,,
+ANM478411,image,raw_rmse,1,,
+ANM471994,isolated,peak_error,1,,
+ANM478342,isolated,peak_error,1,,
+ANM478349,isolated,peak_error,0,,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,deepsemi_linear,deepsemi_cubic,srdtrans_linear,srdtrans_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478407,isolated,peak_error,0,fewer than ten isolated discharges,
+ANM478410,isolated,peak_error,0,fewer than ten isolated discharges,
+ANM478411,isolated,peak_error,0,fewer than ten isolated discharges,
+ANM471994,isolated,rise_error_ms,0,,"midspot,deepcad_linear,deepcad_cubic,support_linear,support_cubic,fast_linear,deepinterp_linear,deepinterp_cubic"
+ANM478342,isolated,rise_error_ms,0,,"fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478349,isolated,rise_error_ms,0,,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,deepsemi_linear,deepsemi_cubic,srdtrans_linear,srdtrans_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478407,isolated,rise_error_ms,0,fewer than ten isolated discharges,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,srdtrans_linear,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478410,isolated,rise_error_ms,0,fewer than ten isolated discharges,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478411,isolated,rise_error_ms,0,fewer than ten isolated discharges,"deepsemi_linear,deepsemi_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM471994,isolated,leakage,1,,
+ANM478342,isolated,leakage,1,,
+ANM478349,isolated,leakage,0,,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,deepsemi_linear,deepsemi_cubic,srdtrans_linear,srdtrans_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478407,isolated,leakage,0,fewer than ten isolated discharges,
+ANM478410,isolated,leakage,0,fewer than ten isolated discharges,
+ANM478411,isolated,leakage,0,fewer than ten isolated discharges,
+ANM471994,isolated,waveform_corr,1,,
+ANM478342,isolated,waveform_corr,1,,
+ANM478349,isolated,waveform_corr,0,,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,deepsemi_linear,deepsemi_cubic,srdtrans_linear,srdtrans_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478407,isolated,waveform_corr,0,fewer than ten isolated discharges,
+ANM478410,isolated,waveform_corr,0,fewer than ten isolated discharges,
+ANM478411,isolated,waveform_corr,0,fewer than ten isolated discharges,
+ANM471994,trains,relative_onset_mse,1,,
+ANM478342,trains,relative_onset_mse,1,,
+ANM478349,trains,relative_onset_mse,1,,
+ANM478407,trains,relative_onset_mse,1,,
+ANM478410,trains,relative_onset_mse,0,insufficient trains or nonpositive measured response,
+ANM478411,trains,relative_onset_mse,0,insufficient trains or nonpositive measured response,
+ANM471994,trains,peak_error,1,,
+ANM478342,trains,peak_error,1,,
+ANM478349,trains,peak_error,1,,
+ANM478407,trains,peak_error,1,,
+ANM478410,trains,peak_error,0,insufficient trains or nonpositive measured response,
+ANM478411,trains,peak_error,0,insufficient trains or nonpositive measured response,
+ANM471994,trains,rise_error_ms,0,,"support_linear,support_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478342,trains,rise_error_ms,1,,
+ANM478349,trains,rise_error_ms,1,,
+ANM478407,trains,rise_error_ms,1,,
+ANM478410,trains,rise_error_ms,0,insufficient trains or nonpositive measured response,"deepcad_linear,deepcad_cubic,support_linear,support_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM478411,trains,rise_error_ms,0,insufficient trains or nonpositive measured response,"deepsemi_linear,deepsemi_cubic,fast_linear,fast_cubic,deepinterp_linear,deepinterp_cubic"
+ANM471994,trains,leakage,1,,
+ANM478342,trains,leakage,1,,
+ANM478349,trains,leakage,1,,
+ANM478407,trains,leakage,1,,
+ANM478410,trains,leakage,0,insufficient trains or nonpositive measured response,
+ANM478411,trains,leakage,0,insufficient trains or nonpositive measured response,
+ANM471994,trains,waveform_corr,1,,
+ANM478342,trains,waveform_corr,1,,
+ANM478349,trains,waveform_corr,1,,
+ANM478407,trains,waveform_corr,1,,
+ANM478410,trains,waveform_corr,0,insufficient trains or nonpositive measured response,
+ANM478411,trains,waveform_corr,0,insufficient trains or nonpositive measured response,

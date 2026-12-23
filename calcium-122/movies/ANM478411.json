@@ -1,0 +1,255 @@
+{
+ "key": "ANM478411",
+ "series": "ANM478411.png",
+ "methods": [
+  "raw_linear",
+  "raw_cubic",
+  "support_linear",
+  "support_cubic",
+  "deepsemi_linear",
+  "deepsemi_cubic",
+  "deepinterp_linear",
+  "deepinterp_cubic",
+  "fast_linear",
+  "fast_cubic",
+  "srdtrans_linear",
+  "srdtrans_cubic",
+  "deepcad_linear",
+  "deepcad_cubic",
+  "midspot",
+  "modes",
+  "recorded"
+ ],
+ "frames": [
+  4081,
+  4083,
+  4085,
+  4087,
+  4089,
+  4091,
+  4093,
+  4095,
+  4097,
+  4099,
+  4101,
+  4103,
+  4105,
+  4107,
+  4109,
+  4111,
+  4113,
+  4115,
+  4117,
+  4119,
+  4121,
+  4123,
+  4125,
+  4127,
+  4129
+ ],
+ "timeMs": [
+  -93.14,
+  -76.74,
+  -60.34,
+  -43.94,
+  -27.54,
+  -11.14,
+  5.24,
+  21.64,
+  38.04,
+  54.44,
+  70.84,
+  87.24,
+  103.64,
+  120.04,
+  136.44,
+  152.84,
+  169.24,
+  185.64,
+  202.04,
+  218.44,
+  234.84,
+  251.24,
+  267.64,
+  284.04,
+  300.42
+ ],
+ "trigger": true,
+ "source": "jGCaMP8f_ANM478411_cell05.nwb",
+ "sha": "8e0ab8b0f5bc33fc01aacf54366e440d9de7ec7a02ae92f2f976f3afb027220f",
+ "umPerPixel": 0.42,
+ "sourceCrop": [
+  198,
+  31,
+  80
+ ],
+ "recordingHz": 121.958,
+ "anchors": [
+  -19.0,
+  92.94167704137679,
+  461.17700842182353,
+  1542.0
+ ],
+ "levels": [
+  0.0,
+  0.07,
+  0.86,
+  1.0
+ ],
+ "ordinal": 2,
+ "eligible": 4,
+ "nIsolated": 4,
+ "nFrames": 8128,
+ "measuredScores": {
+  "raw_linear": {
+   "psnr": 15.468889727929643,
+   "corr": 0.02001837675807085,
+   "raw_rmse": 282.5431585493312
+  },
+  "raw_cubic": {
+   "psnr": 15.435539458615544,
+   "corr": 0.016898379020494465,
+   "raw_rmse": 305.7000465737784
+  },
+  "midspot": {
+   "psnr": 15.904362004879038,
+   "corr": 0.07699670614492297,
+   "raw_rmse": 231.07190007870128
+  },
+  "deepcad_linear": {
+   "psnr": 15.870713704178057,
+   "corr": 0.028092576707316224,
+   "raw_rmse": 232.1052145053939
+  },
+  "deepcad_cubic": {
+   "psnr": 15.870398295718077,
+   "corr": 0.027394817728784916,
+   "raw_rmse": 232.11533445970844
+  },
+  "support_linear": {
+   "psnr": 15.878732722206427,
+   "corr": 0.028506963596433472,
+   "raw_rmse": 232.19253719306442
+  },
+  "support_cubic": {
+   "psnr": 15.878059220923117,
+   "corr": 0.025100891783689815,
+   "raw_rmse": 232.21135306459635
+  },
+  "deepsemi_linear": {
+   "psnr": 15.85508836007878,
+   "corr": 0.02810216191488186,
+   "raw_rmse": 232.9398170680769
+  },
+  "deepsemi_cubic": {
+   "psnr": 15.846237149930346,
+   "corr": 0.02572174103514239,
+   "raw_rmse": 233.26325148303079
+  },
+  "srdtrans_linear": {
+   "psnr": 15.869862968893006,
+   "corr": 0.02799495206334465,
+   "raw_rmse": 232.28301940529326
+  },
+  "srdtrans_cubic": {
+   "psnr": 15.869216370314197,
+   "corr": 0.027509808875643953,
+   "raw_rmse": 232.30134277752532
+  },
+  "fast_linear": {
+   "psnr": 15.869379840370977,
+   "corr": 0.022244409940866367,
+   "raw_rmse": 232.01322110473066
+  },
+  "fast_cubic": {
+   "psnr": 15.868903294449444,
+   "corr": 0.0214738436232188,
+   "raw_rmse": 232.02560059556922
+  },
+  "deepinterp_linear": {
+   "psnr": 15.86691142407469,
+   "corr": 0.00831368920035575,
+   "raw_rmse": 232.50971609845666
+  },
+  "deepinterp_cubic": {
+   "psnr": 15.865400807613073,
+   "corr": 0.006453124329374223,
+   "raw_rmse": 232.55224432978514
+  },
+  "modes": {
+   "psnr": 15.906114881335412,
+   "corr": 0.08568135278834837,
+   "raw_rmse": 231.02558803700256
+  }
+ },
+ "clip": {
+  "raw_linear": [
+   5e-05,
+   0.0
+  ],
+  "raw_cubic": [
+   0.090819,
+   1.9e-05
+  ],
+  "support_linear": [
+   0.0,
+   0.0
+  ],
+  "support_cubic": [
+   0.0,
+   0.0
+  ],
+  "deepsemi_linear": [
+   0.0,
+   0.0
+  ],
+  "deepsemi_cubic": [
+   0.0,
+   0.0
+  ],
+  "deepinterp_linear": [
+   0.0,
+   0.0
+  ],
+  "deepinterp_cubic": [
+   0.0,
+   0.0
+  ],
+  "fast_linear": [
+   0.0,
+   0.0
+  ],
+  "fast_cubic": [
+   0.0,
+   0.0
+  ],
+  "srdtrans_linear": [
+   0.0,
+   0.0
+  ],
+  "srdtrans_cubic": [
+   0.0,
+   0.0
+  ],
+  "deepcad_linear": [
+   0.0,
+   0.0
+  ],
+  "deepcad_cubic": [
+   0.0,
+   0.0
+  ],
+  "midspot": [
+   0.0,
+   0.0
+  ],
+  "modes": [
+   0.0,
+   0.0
+  ],
+  "recorded": [
+   0.001375,
+   0.000237
+  ]
+ }
+}
