@@ -6,7 +6,7 @@
 <title>MidSpot · 200 Hz cardiac imaging</title>
 <meta name="description" content="Compare intermediate estimates with 149 withheld images from a 200 Hz light-sheet recording of a zebrafish heart.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="heart.css?v=381def09f9f9bf">
+<link rel="stylesheet" href="heart.css?v=af8c54100ebe55">
 <script>
 const state=new URLSearchParams(location.search);
 document.documentElement.lang=state.get('lang')==='zh'?'zh':'en';
@@ -88,6 +88,30 @@ document.documentElement.dataset.theme=state.get('theme')==='dark'?'dark':'light
     <div id="grid" aria-label="Comparisons"></div>
    </section>
  </section>
+<details class="bands" id="bandStudy">
+ <summary><span lang="en">How much fast motion is retained?</span><span lang="zh">快速变化保留了多少？</span></summary>
+ <p class="cap"><span lang="en">This analysis uses the central 288 × 288 pixels at all selected times. It is independent of the crop and playback position above. The 100 Hz series of withheld frames can measure changes up to 50 Hz.</span><span lang="zh">使用中心 288 × 288 像素区域和所选区间的全部留出帧，不随上方选区或播放位置变化。留出帧序列的采样率是 100 Hz，频率分析上限为 50 Hz。</span></p>
+ <div class="bandOptions">
+ <label><span lang="en">Optical plane</span><span lang="zh">光学切面</span>
+ <select id="sec"><option value="30">30</option><option value="29">29</option></select></label>
+ <label><span lang="en">Spatial average</span><span lang="zh">空间平均</span>
+ <select id="pool"><option value="4">4 × 4 px</option><option value="2">2 × 2 px</option></select></label>
+ <label><span lang="en">Target frames</span><span lang="zh">留出帧范围</span>
+ <select id="support"><option value="all">149</option><option value="inside">117</option></select></label>
+ </div>
+ <p class="bandLead" id="bandLead"></p>
+ <div class="bandGrid" role="region" id="spectralTable" tabindex="0">
+ <table><thead><tr>
+  <th><span lang="en">Method</span><span lang="zh">方法</span></th><th><span lang="en">Change r ↑</span><span lang="zh">差分相关 ↑</span></th>
+  <th>1–10 Hz ↓</th><th>10–25 Hz ↓</th><th>25–50 Hz ↓</th>
+ </tr></thead><tbody id="bandRows"></tbody></table>
+ </div>
+ <div class="bandInfo">
+  <p class="cap" id="bandInfo"></p>
+  <p class="cap"><span lang="en">A smaller frequency-band error is better. Each value is the RMS of the complex Fourier residual divided by the measured RMS in that band, after temporal demeaning and a Hann window. The correlation uses successive differences, with no time shift.</span><span lang="zh">频带相对误差越小越好。每个小块按时间去均值并加 Hann 窗，在各频带内计算复数频谱差的均方根，再除以实测信号在同一频带的均方根。差分相关直接比较相邻留出帧的变化，不拟合时间偏移。</span></p>
+ </div>
+ <div class="links"><a href="bands.csv" download><span lang="en">Frequency comparison · CSV</span><span lang="zh">频率对比表 · CSV</span> ↓</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10283270/"><span lang="en">Acquisition study</span><span lang="zh">采集方法原文</span> ↗</a></div>
+</details>
  <section class="protocol">
    <h2><span lang="en">How to read this comparison</span><span lang="zh">如何解读这组对照</span></h2>
    <div class="notes">
@@ -111,5 +135,5 @@ document.documentElement.dataset.theme=state.get('theme')==='dark'?'dark':'light
  </section>
  <footer><span lang="en">Cropped and mapped from Xinyuan Zhang (2023), </span><span lang="zh">图像经裁剪和亮度映射，原始数据来自 Xinyuan Zhang（2023），</span><a href="https://doi.org/10.5281/zenodo.7953887">4D Light-Sheet Imaging and Interactive Analysis of Cardiac Contractility in Zebrafish Larvae</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
 </main>
-<script type="module" src="heart.js?v=381def09f9f9bf"></script>
+<script type="module" src="heart.js?v=af8c54100ebe55"></script>
 </body></html>

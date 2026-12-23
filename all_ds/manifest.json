@@ -1421,8 +1421,8 @@
    1
   ],
   "note": [
-   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.09 dB in systole (DeepSeMi, the best baseline there, 32.67 dB).",
-   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.09 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。"
+   "SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Means over five planes. Figure 4 shows one of them, plane 30, with its own values. The linked viewer also compares changes by frequency on planes 29 and 30. From 10 to 50 Hz MidSpot has the smallest error in all eight variants of that test. From 1 to 10 Hz DeepSeMi is slightly better on plane 30 (0.0428 against 0.0431). Optical flow between the recorded frames, which needs no training, reaches 37.41 dB, and 33.09 dB in systole (DeepSeMi, the best baseline there, 32.67 dB).",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。五个平面的平均。图 4 展示其中一个（第 30 个平面），数值为该平面自身的结果。所链接的查看器还按频率比较了第 29 和第 30 个平面的变化。在 10 至 50 Hz，MidSpot 在该检验的八种变体中误差都最小；在 1 至 10 Hz，DeepSeMi 在第 30 个平面上略好（0.0428 对 0.0431）。在已记录的帧之间做光流插值无需任何训练，即可达到 37.41 dB，收缩期为 33.09 dB（该指标上最好的基线 DeepSeMi 为 32.67 dB）。"
   ],
   "trace": null,
   "status": "v4",

@@ -130,3 +130,39 @@ footer{padding:25px 0 36px;border-top:1px solid var(--hair);font-size:13px}
  #grid button,#method,#reset{font-size:11px}.matrix{font-size:12px}.transport{gap:2px}
  .matrix{grid-template-columns:1.38fr 1fr 1fr}.panelLabel{font-size:13px}
 }
+
+.bands{border-top:1px solid var(--hair);padding:22px 0 24px}
+.bands summary{cursor:pointer;font-size:18px;font-weight:600}
+.bands[open] summary{margin-bottom:12px}
+.bands summary::marker{color:var(--accent)}
+.bandOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0 17px}
+.bandOptions label{display:grid;font-size:14px;color:var(--soft);gap:4px}
+.bandOptions select{width:100%;min-width:0;border:1px solid var(--hair);border-radius:5px;background:var(--paper);color:var(--ink);padding:6px 9px;min-height:38px;font-weight:550}
+.bandLead{font-size:17px;font-weight:570;line-height:1.55;margin:0 0 14px}
+.bandGrid{overflow:auto;overscroll-behavior-x:contain}
+.bandGrid table{width:100%;border-collapse:collapse;font-size:14px}
+.bandGrid :is(th,td){text-align:right;white-space:nowrap;padding:7px 8px;border-bottom:1px solid var(--hair);font-weight:400}
+.bandGrid th:first-child{text-align:left;padding-left:0;position:sticky;left:0;background:var(--paper)}
+.bandGrid thead th{color:var(--soft)}
+.bandGrid .highlight :is(th,td){color:var(--accent);font-weight:580}
+.bandGrid .strongest{font-weight:700}
+.bandInfo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:19px}
+@media(max-width:725px){
+ .bandOptions{gap:7px;margin-top:14px}
+ .bandOptions label{font-size:12px;align-content:end}
+ .bandOptions select{padding:6px 3px}
+ .bandGrid table{font-size:12px}
+ .bandGrid :is(th,td){padding:6px}
+ .bandInfo{grid-template-columns:1fr;gap:11px}.bandLead{font-size:15px}
+}
+@media(max-width:500px) {
+ .bandGrid table{table-layout:fixed;width:100%}
+ .bandGrid :is(th,td){padding:6px 2px;font-size:12px}
+ .bandGrid thead th{white-space:normal;line-height:1.23;vertical-align:bottom}
+ .bandGrid th:first-child{width:24.5%;position:static;white-space:normal}
+ .bandGrid tbody th:first-child{font-size:11.5px}
+ .bandGrid td:last-child,.bandGrid th:last-child{padding-right:0}
+}
+@media(max-width:360px) {
+ .bandGrid :is(th,td),.bandGrid tbody th:first-child{font-size:11px}
+}

@@ -23,6 +23,7 @@ function showError(en,cn){
  const node=by('error');node.hidden=false;node.textContent=say(en,cn);
 }
 function menu(){
+ spectrum();
  by('language').textContent=say('中文','EN');
  by('home').href=by('return').href='../?lang='+root.lang+'#figures';
  by('calcium').href='../calcium-122/?lang='+root.lang;
@@ -177,6 +178,41 @@ async function populate(){
  await Promise.all([worker(),worker(),worker()]);
  by('grid').dataset.complete='yes';
 }
+function spectrum(){
+ if(!d?.spectrum)return;
+ const section=by('sec').value,pool=by('pool').value,support=by('support').value;
+ const source=d.spectrum.sections[section],data=source.cells[pool+'_'+support];
+ by('sec').options[0].textContent=say('30 · Fig. 4','30 · 图 4');
+ by('sec').options[1].textContent=say('29 · adjacent','29 · 相邻面');
+ by('support').options[0].textContent=say('All 149','全部 149 帧');
+ by('support').options[1].textContent=say('Inner 117','中间 117 帧');
+ mark(by('spectralTable'),say('Frequency errors of ten methods','十种方法的频带相对误差'));
+ const body=by('bandRows');body.replaceChildren();
+ for(const key of d.order.slice(0,-1)){
+  const row=make('tr');row.dataset.key=key;
+  if(key==='ours')row.className='highlight';
+  const label=make('th');label.scope='row';label.textContent=name(key);row.append(label);
+  for(const [i,v] of data.arms[key].entries()){
+    const td=make('td');td.textContent=v.toFixed(5);
+    if(key===data.best[i])td.className='strongest';row.append(td);
+  }
+  body.append(row);
+ }
+ const b=data.best[3],delta=data.arms[b][3]-data.arms.ours[3];
+ const en=delta>0?'lower':delta<0?'higher':'unchanged';
+ const cn=delta>0?'低':delta<0?'高':'相同';
+ const q=Math.abs(delta).toFixed(4),r=data.spatial['25-50'].toFixed(3);
+ by('bandLead').textContent=say('At 25–50 Hz, the relative error of MidSpot is '+q+' '+en+' than '+name(b)+', the best control in this band.',
+ '在 25–50 Hz，MidSpot 的相对误差比该频段最强对照 '+name(b)+' '+cn+' '+q+'。');
+ const enRun=section==='30'?'The same runs as Fig. 4 are used.':'Only the original runs are available for plane 29.';
+ const cnRun=section==='30'?'采用图 4 的对应输出。':'第 29 层只使用保存齐全的原训练量版本。';
+ by('bandInfo').textContent=say(enRun+' Bold indicates the strongest control per column. The two planes come from separate movies of the same heart. Inner 117 omits 16 targets at each end. At 25–50 Hz, interleaved pixel groups agree at r = '+r+'. This check reflects one noisy recording.',
+ cnRun+'粗体标出该列最强对照。两个切面来自同一颗心脏的两段录像。中间 117 帧去掉首尾各 16 帧。25–50 Hz 内，交错分组的两组像素同相相关为 '+r+'，用来检查含噪参考的空间一致性。');
+}
+for(const k of ['sec','pool','support'])by(k).onchange=spectrum;
+by('bandStudy').addEventListener('toggle',()=>{if(by('bandStudy').open){stop();spectrum()}});
+
+
 async function main(){
  menu();
  const link=new URL('data.json',import.meta.url);link.search=new URL(import.meta.url).search;
