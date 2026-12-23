@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223ve37a513a01', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223vb20e4b4da3', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -267,7 +267,7 @@ function dots(host, c) {
 
 /* ---- matched controls: difference, interval, units won */
 onRedraw(() => { const L = site.matched || [], sg = (v, d) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d); $('#match').hidden = !L.length;
-  $('#match-tables').replaceChildren(...L.map(g => h('div', {class: 'scroll', style: 'margin-bottom:38px'}, h('table', {class: 't-rule tm-table match'}, h('caption', {}, h('b', {}, bi(g.title)), h('span', {class: 'who'}, bi(g.sub))), h('thead', {}, h('tr', {}, h('th', {}, bi(['What differs', '差别'])), g.cols.map(c => h('th', {}, bi(c))))), h('tbody', {}, g.rows.map(r => h('tr', {}, h('td', {}, bi(r.name)), r.cells.map(c => c ? h('td', {class: c.s}, h('i', {class: 'mk ' + c.s, role: 'img', 'aria-label': pick({better: ['first better', '前者更好'], equal: ['no clear difference', '无明显差别'], worse: ['second better', '后者更好']}[c.s])}), h('b', {}, sg(c.d, c.dec)), h('span', {class: 'who'}, `[${sg(c.ci[0], c.dec)}, ${sg(c.ci[1], c.dec)}]  ${c.u}`)) : h('td', {class: 'none'}, '–'))))))))); });
+  $('#match-tables').replaceChildren(...L.map(g => h('div', {class: 'scroll', style: 'margin-bottom:38px'}, h('table', {class: 't-rule tm-table match'}, h('caption', {}, h('b', {}, bi(g.title)), h('span', {class: 'who'}, bi(g.sub))), h('thead', {}, h('tr', {}, h('th', {}, bi(['What differs', '差别'])), g.cols.map(c => h('th', {}, bi(c))))), h('tbody', {}, g.rows.map(r => h('tr', {}, h('td', {}, bi(r.name)), r.cells.map(c => c ? h('td', {class: c.s}, h('i', {class: 'mk ' + c.s, role: 'img', 'aria-label': pick({better: ['first better', '前者更好'], equal: ['no clear difference', '无明显差别'], worse: ['second better', '后者更好']}[c.s])}), h('b', {}, sg(c.d, c.dec)), h('span', {class: 'cnt'}, c.u), h('span', {class: 'who'}, `[${sg(c.ci[0], c.dec)}, ${sg(c.ci[1], c.dec)}]`)) : h('td', {class: 'none'}, '–'))))))))); });
 
 /* ---- gallery */
 const CATS = [['all', ['All', '全部']], ['ca', ['Calcium and sensors', '钙与分子探针']], ['volt', ['Voltage', '电压']], ['time', ['Motion and missing frames', '运动与缺失帧']], ['vol', ['Volumes', '体积']], ['phys', ['Beyond microscopy', '显微之外']]]; let cat = 'all';
