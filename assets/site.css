@@ -189,7 +189,7 @@ tbody tr.grp:first-child th { padding-top: 14px; }
 .board td.who { text-align: right; font-size: .87rem; color: var(--ink-3); white-space: nowrap; padding-top: 10px; }
 .dag { display: inline-block; width: .6em; margin-right: -.6em; font-weight: 500; color: var(--ink-3); }
 td span.who { display: block; font-size: .82rem; color: var(--ink-3); }
-td span.who.wrap { white-space: normal; max-width: 15.5rem; line-height: 1.35; }
+td span.who.wrap { white-space: normal; max-width: 15.5rem; margin-left: 0; line-height: 1.35; }
 td[rowspan] { font-weight: 500; }
 td[rowspan] .who { font-weight: 400; }
 sup { line-height: 0; font-size: .75em; }

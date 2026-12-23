@@ -1,5 +1,5 @@
 {
- "version": "20261223vb6281ac3de",
+ "version": "20261223v901d975092",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -2610,8 +2610,8 @@
     "探索性：目标帧位移的插值方式，五段录像"
    ],
    "sub": [
-    "Unit: clip, three seeds each. Tried after the model had been fixed, and not part of the released model. The displacement is interpolated from six instead of two frames on each side. All five clips improve; the smallest possible p with five clips is 0.06.",
-    "以录像片段为单位，每段三个随机种子。在模型确定之后才尝试，不属于发布的模型。位移由目标帧两侧各六帧而非两帧插值得到。五段录像全部改善；五个片段时 p 的最小可能值为 0.06。"
+    "Unit: clip, three seeds each. Tried after the model had been fixed, and not part of the present model. The displacement is interpolated from six instead of two frames on each side. All five clips improve; the smallest possible p with five clips is 0.06.",
+    "以录像片段为单位，每段三个随机种子。在模型确定之后才尝试，不属于当前模型。位移由目标帧两侧各六帧而非两帧插值得到。五段录像全部改善；五个片段时 p 的最小可能值为 0.06。"
    ],
    "cols": [
     [
@@ -5592,6 +5592,17 @@
   "leak": [
    0.16,
    1.94
+  ]
+ },
+ "figdiff": {
+  "5": [
+   {
+    "panel": "d",
+    "study": "jwst_wasp39",
+    "method": "SRDTrans",
+    "old": "35.58",
+    "new": "36.24"
+   }
   ]
  },
  "heart200": {

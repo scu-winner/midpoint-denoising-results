@@ -885,52 +885,40 @@
  },
  "jwst_wasp39": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_jwlev/deepcad.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 37.128,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_jwS/deepcad.npy",
+   "run": "our run, usual training, even frames",
+   "measure": "psnr, other half",
+   "score": 36.1646
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_jwlev/support.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 33.624,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_jwS/support.npy",
+   "run": "our run, usual training, even frames",
+   "measure": "psnr, other half",
+   "score": 33.0596
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_jwlev/srdtrans.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 36.556,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_x4_jwS/srdtrans.npy",
+   "run": "our run, 4 times as long, even frames",
+   "measure": "psnr, other half",
+   "score": 36.2376
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_jwlev/fast.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 36.985,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_jwS/fast.npy",
+   "run": "our run, usual training, even frames",
+   "measure": "psnr, other half",
+   "score": 35.6816
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_jwlev/deepinterp.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 38.192,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_jwS/deepinterp.npy",
+   "run": "our run, usual training, even frames",
+   "measure": "psnr, other half",
+   "score": 36.5986
   },
   "deepsemi": {
-   "file": "sota_v4_opus56/runs/b_jwlev/deepsemi.npy",
-   "run": "our run",
-   "measure": "psnr",
-   "score": 33.032,
-   "covered": 92,
-   "frames": 92
+   "file": "sota_v4_opus56/runs/b_jwS/deepsemi.npy",
+   "run": "our run, usual training, even frames",
+   "measure": "psnr, other half",
+   "score": 32.4346
   }
  },
  "vib5khz": {
