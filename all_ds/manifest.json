@@ -474,19 +474,19 @@
     "FAST",
     [
      "20.16",
-     "0.234",
+     "0.240",
      "33.02",
-     "0.907"
+     "0.910"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "19.51",
-     "0.218",
-     "22.57",
-     "0.842"
+     "19.58",
+     "0.221",
+     "22.99",
+     "0.851"
     ]
    ],
    [
@@ -505,7 +505,7 @@
     [
      "19.57",
      "0.231",
-     "26.77",
+     "27.45",
      "0.876"
     ]
    ],
@@ -1390,9 +1390,9 @@
     "support",
     "SUPPORT",
     [
-     "24.04",
-     "0.3911",
-     "0.877"
+     "24.11",
+     "0.3995",
+     "0.879"
     ]
    ],
    [
@@ -1408,16 +1408,16 @@
     "fast",
     "FAST",
     [
-     "23.96",
-     "0.3514",
-     "0.874"
+     "24.10",
+     "0.3676",
+     "0.878"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "24.15",
+     "24.17",
      "0.3944",
      "0.880"
     ]
@@ -1426,18 +1426,18 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "24.09",
-     "0.3830",
-     "0.878"
+     "24.11",
+     "0.3840",
+     "0.879"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "24.12",
-     "0.3980",
-     "0.879"
+     "24.18",
+     "0.4008",
+     "0.881"
     ]
    ],
    [
@@ -1637,7 +1637,7 @@
     "support",
     "SUPPORT",
     [
-     "20.12",
+     "20.20",
      "0.243"
     ]
    ],
@@ -1678,7 +1678,7 @@
     "DeepSeMi",
     [
      "20.74",
-     "0.214"
+     "0.226"
     ]
    ],
    [
@@ -1711,8 +1711,8 @@
    1
   ],
   "note": [
-   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows; only the values of FAST and SUPPORT are still the older ones, because the movie of one of the two volumes was not kept. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 26.83 dB).",
-   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数；只有 FAST 与 SUPPORT 仍为旧数值，因为两个体积之一的录像没有保存。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 26.83 dB）。"
+   "The consensus row averages predictions of neighbouring planes; it is not strictly blind and is listed separately. Until 23 December the baselines of this table had been scored with an older function that reads 0.05 to 0.07 dB lower. Now one function serves all rows; only the values of FAST and SUPPORT are still the older ones, because the movie of one of the two volumes was not kept. The movie of the listed run of DeepInterp was not kept; the pictures come from the best run that exists (DeepInterp 27.12 dB).",
+   "“3 层共识”一行对相邻层的预测取平均，不是严格盲估计，因此单独列出。12 月 23 日之前，本表各基线使用的是旧评分函数，其结果低 0.05 至 0.07 dB。现在所有行使用同一函数；只有 FAST 与 SUPPORT 仍为旧数值，因为两个体积之一的录像没有保存。DeepInterp 表中所列结果的录像没有保存，图像来自现存的最好结果（DeepInterp 27.12 dB）。"
   ],
   "trace": null,
   "status": "v4",
@@ -2015,36 +2015,36 @@
     "support",
     "SUPPORT",
     [
-     "28.61",
-     "0.735",
-     "30.06"
+     "30.67",
+     "0.740",
+     "31.53"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "28.70",
+     "28.73",
      "0.727",
-     "28.40"
+     "29.21"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "28.62",
-     "0.790",
-     "29.08"
+     "29.98",
+     "0.812",
+     "30.05"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "29.98",
-     "0.733",
-     "30.91"
+     "31.72",
+     "0.735",
+     "31.68"
     ]
    ],
    [
@@ -2053,16 +2053,16 @@
     [
      "29.91",
      "0.743",
-     "29.88"
+     "30.21"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "30.46",
+     "32.21",
      "0.787",
-     "30.84"
+     "31.82"
     ]
    ],
    [
@@ -2089,7 +2089,10 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
+   "SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 0,
@@ -2423,32 +2426,32 @@
     "support",
     "SUPPORT",
     [
-     "32.66",
-     "0.903"
+     "35.87",
+     "0.941"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "27.27",
-     "0.823"
+     "30.65",
+     "0.871"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "29.58",
-     "0.881"
+     "34.23",
+     "0.920"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "27.59",
-     "0.867"
+     "30.83",
+     "0.904"
     ]
    ],
    [
@@ -2456,15 +2459,15 @@
     "DeepCAD-RT",
     [
      "27.77",
-     "0.883"
+     "0.887"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "36.28",
-     "0.939"
+     "37.43",
+     "0.951"
     ]
    ],
    [
@@ -2489,8 +2492,8 @@
    1
   ],
   "note": [
-   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats.",
-   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。"
+   "All rows are scored after one fit of gain and offset to the reference. Because each scene position returns many times, a method with a long time window profits from the repeats. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here.",
+   "所有行都在对参考拟合一次增益与偏置之后评分。同一场景位置会多次重现，因此时间窗较长的方法会从中受益。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
   ],
   "trace": null,
   "status": "v4",

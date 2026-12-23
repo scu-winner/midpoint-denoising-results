@@ -1,11 +1,11 @@
 {
- "made": "2026-12-23 13:03 UTC",
+ "made": "2026-12-23 14:32 UTC",
  "events": 20261223,
  "events_sha256": "a5ad6d1e1c8732e1aa8624be6d4111e27ae74020638e4857ec110f8b17a138f5",
  "evaluator_sha256": {
   "tf_eval.py": "a2739875bfe0f276481593ff638c8f412c867d740ec1d2945f8ba0f591e07c74",
-  "tf_spike.py": "48c6a875b28d7bca788e056242280a7d5490d8d72cf2dfeb23c93727f211c372",
-  "tfdata.py": "107a50ca4bea64760a8e06972618e7db6a076eb61d6eca8e77e5a8b996c91f89",
+  "tf_spike.py": "b3f849d51d255ef6bbf73b965c552c3b3fb7ee8d7f7aade30891410619eea507",
+  "tfdata.py": "67da7823ebdda4801a9d930e1df453aa92a33def57ff1f9020bf5e542aae4b86",
   "tf_events.py": "f99dfed8b936c8e105c88d2f98952acd37176ab9c0a8519afe2198eabb473f8b"
  },
  "rows": {
@@ -193,6 +193,14 @@
    "methods": {
     "deepcad": [
      {
+      "file": "runs/b_x4_m16/deepcad.npy",
+      "sha256": "9a00fe95b98bf670893bab84d7be58e101938d074930e6ef2ac8eb820dfaa384",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 12:31"
+     }
+    ],
+    "deepcad_r1": [
+     {
       "file": "runs/b_mot16/deepcad.npy",
       "sha256": "4ff65ab6f696dd9ec70af5e394c9254cc6acf16fb12032164fe6df6bd7a0952e",
       "bytes": 41943168,
@@ -200,6 +208,14 @@
      }
     ],
     "support": [
+     {
+      "file": "runs/b_x4_m16/support.npy",
+      "sha256": "35cbc476fecd643131640e1e5a7b8793fd543ad318e7d5cd16bc6e7767f03cf0",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 12:37"
+     }
+    ],
+    "support_r1": [
      {
       "file": "runs/b_mot16/support.npy",
       "sha256": "5bd208ac6e47c178ee7813e82e564ba6231eeca7a365c7ddd99a2ff5d2d03469",
@@ -209,6 +225,14 @@
     ],
     "srdtrans": [
      {
+      "file": "runs/b_x4_m16/srdtrans.npy",
+      "sha256": "abd9a5ff3d91069a05f62ecd309169551c730e8a50476b5fd47d8a6065d7e150",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 13:09"
+     }
+    ],
+    "srdtrans_r1": [
+     {
       "file": "runs/b_mot16/srdtrans.npy",
       "sha256": "7144469aae4de29ba3879b529e603f2a0d83c5c512025c1dad2b5a1dc4e51a4d",
       "bytes": 41943168,
@@ -216,6 +240,14 @@
      }
     ],
     "fast": [
+     {
+      "file": "runs/b_x4_m16/fast.npy",
+      "sha256": "45b58f64ba3c794fe46cf01a292e8bba2d2370317e24b83738ed31279ac7c038",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 12:45"
+     }
+    ],
+    "fast_r1": [
      {
       "file": "runs/b_mot16/fast.npy",
       "sha256": "1eae8f31e19ecf77462c132cb2e1ecf4f3d669b7457a0cb0cffbbfd087fa82e7",
@@ -225,6 +257,14 @@
     ],
     "deepinterp": [
      {
+      "file": "runs/b_x4_m16/deepinterp.npy",
+      "sha256": "ffaf6e43a23462b0a6ccfdac9e2c0be7ced2406c172a15162aa074eea3bda1f8",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 13:09"
+     }
+    ],
+    "deepinterp_r1": [
+     {
       "file": "runs/b_mot16/deepinterp.npy",
       "sha256": "636ed649edcc1129d49bca8ebf766037a3d2568f6d116630501cc6617c14e7d4",
       "bytes": 41943168,
@@ -232,6 +272,14 @@
      }
     ],
     "deepsemi": [
+     {
+      "file": "runs/b_x4_m16/deepsemi.npy",
+      "sha256": "097929745fe0a8f49505ccdadb3ad2bfead5270e73b11f6908e27b3ee2a87044",
+      "bytes": 41943168,
+      "time_utc": "2026-12-23 13:19"
+     }
+    ],
+    "deepsemi_r1": [
      {
       "file": "runs/b_mot16/deepsemi.npy",
       "sha256": "76b80abcf4c5d4499da32812d3816f98f2fc0c085c6ddf8187a822ee770d91e3",
@@ -254,12 +302,36 @@
     "deepcad": [
      {
       "file": "deepcad/srdtrans30/denoised_src00.npy",
+      "sha256": "57a357a61f801cf72217edb584e8ecfd4d0da68443861c23f3525b5362bf27b2",
+      "bytes": 960400128,
+      "time_utc": "2026-12-04 08:09"
+     }
+    ],
+    "deepcad_r1": [
+     {
+      "file": "deepcad/srdtrans30/denoised_src00.npy",
       "sha256": "b2907886d89ad2d41499c0012665f1c607966226e528c6b5192e27b83decbf0a",
       "bytes": 960400128,
       "time_utc": "2026-12-07 03:33"
      }
     ],
+    "deepcad_r2": [
+     {
+      "file": "runs/b_x4_srd/deepcad.npy",
+      "sha256": "6bb74c17e62557c7a5b654379357b4a28e85566f3771550f80c59fe7bb958156",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 12:32"
+     }
+    ],
     "support": [
+     {
+      "file": "support/srdtrans30/denoised_src00.npy",
+      "sha256": "1baf875a5ee6e63fd16b5b5503538b44b11548c02e8449fd8b5bb8c75c470e5d",
+      "bytes": 902776128,
+      "time_utc": "2026-12-04 08:07"
+     }
+    ],
+    "support_r1": [
      {
       "file": "runs/b_srd30/support.npy",
       "sha256": "3d27f7ab6ec5d2b1bf690c73b0e93b80c9977d0e812faa855d6fcb3ac64318fb",
@@ -267,7 +339,31 @@
       "time_utc": "2026-12-23 07:43"
      }
     ],
+    "support_r2": [
+     {
+      "file": "runs/b_x4_srd/support.npy",
+      "sha256": "2e2692da9a7f25e8e5f639f6bd7b7de8007b4b2328357370ce6b00b2c4f215a0",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 12:35"
+     }
+    ],
     "srdtrans": [
+     {
+      "file": "cfg2_readme_cmd/srdtrans30/denoised_src00.npy",
+      "sha256": "c726747441e9620f022ab17bb921c763dec10ca8ffd32df5cce3612c7c8ca701",
+      "bytes": 960400128,
+      "time_utc": "2026-12-07 03:28"
+     }
+    ],
+    "srdtrans_r1": [
+     {
+      "file": "srdtrans/srdtrans30/denoised_src00.npy",
+      "sha256": "b606dabb5ad880d468167911139c074ca9b12f38f9bf9734a6dd2685cd62c0c1",
+      "bytes": 960400128,
+      "time_utc": "2026-12-04 07:26"
+     }
+    ],
+    "srdtrans_r2": [
      {
       "file": "srdtrans/srdtrans30/denoised_src00.npy",
       "sha256": "f57f0a4cf5b7bc70d2de069d5488a935c26454a7e6db3c5e7e83b437809897d8",
@@ -275,7 +371,39 @@
       "time_utc": "2026-12-05 17:56"
      }
     ],
+    "srdtrans_r3": [
+     {
+      "file": "runs/b_x4_srd/srdtrans.npy",
+      "sha256": "5566816e27c49cf1f452119d593493ecffd7fefc2c83773654526060ef194be4",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 12:50"
+     }
+    ],
+    "srdtrans_r4": [
+     {
+      "file": "cfg1_code_default/srdtrans30/denoised_src00.npy",
+      "sha256": "87ad32baf121243c4ff5a9da686abf63eb33fb97cd4f074a94995f61fa052e8e",
+      "bytes": 960400128,
+      "time_utc": "2026-12-07 08:27"
+     }
+    ],
     "fast": [
+     {
+      "file": "runs/b_x4_srd/fast.npy",
+      "sha256": "cd6cc8c920d31746eae14f4a0d3c14fbbbb10d70e2713ad39e2c9127641569f0",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 12:45"
+     }
+    ],
+    "fast_r1": [
+     {
+      "file": "fast/srdtrans30/denoised_src00.npy",
+      "sha256": "b37bbfa17ab309279a6d5ca0f9b572ee64ab34e10dbd8ae8673f508e6f67b873",
+      "bytes": 960400128,
+      "time_utc": "2026-12-04 08:05"
+     }
+    ],
+    "fast_r2": [
      {
       "file": "fast/srdtrans30/denoised_src00.npy",
       "sha256": "21c42673761456dc1a3286d498caedbbcce318914fd2a7fe9e43100c27778175",
@@ -285,6 +413,14 @@
     ],
     "deepinterp": [
      {
+      "file": "runs/b_x4_srd/deepinterp.npy",
+      "sha256": "6eab84a2dbeb9d7d1a88b75374085e0e587266d7f4805fe7be19a755c93c131a",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 13:10"
+     }
+    ],
+    "deepinterp_r1": [
+     {
       "file": "deepinterp/srdtrans30/denoised_src00.npy",
       "sha256": "854f6ce5b6a7b776edd563d185d2c2f54c67ea9effd4e71f25af93c59d83b29a",
       "bytes": 960400128,
@@ -292,6 +428,14 @@
      }
     ],
     "deepsemi": [
+     {
+      "file": "runs/b_x4_srd/deepsemi.npy",
+      "sha256": "40f8548262e71af8cf360d9f70e2e1c35c54f14a8c7332294e43803c44c7e672",
+      "bytes": 960400128,
+      "time_utc": "2026-12-23 13:17"
+     }
+    ],
+    "deepsemi_r1": [
      {
       "file": "runs/b_srd30/deepsemi.npy",
       "sha256": "19c674599b067ef166de755033ce31265b932a3234d244dc5faed0f034644194",
@@ -319,7 +463,23 @@
       "time_utc": "2026-12-03 04:02"
      }
     ],
+    "deepcad_r1": [
+     {
+      "file": "visual_src/ot_test/deepcad_movie.npy",
+      "sha256": "012fc45e552ca6bdf1b6f279dfa92a292fcc30302edfe5d400aebb55bf950b30",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:20"
+     }
+    ],
     "support": [
+     {
+      "file": "visual_src/ot_test/support_movie.npy",
+      "sha256": "800b5a17770e689150f0f2e0a2938793a87b16d19b14975deac5fe5e201b229e",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:20"
+     }
+    ],
+    "support_r1": [
      {
       "file": "visual_src/ot_test/support5090_movie.npy",
       "sha256": "c614e7ff99dc2781d795bb5c559441289148dfd5199220ca83b60c1320a23710",
@@ -328,6 +488,30 @@
      }
     ],
     "srdtrans": [
+     {
+      "file": "visual_src/ot_test/srdtrans_movie.npy",
+      "sha256": "f6fcb7f7f0473b7002867f5f38530466623af127b62cc2298986588dbac69fee",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 10:08"
+     }
+    ],
+    "srdtrans_r1": [
+     {
+      "file": "cfg1_code_default/zebrafish_ot/denoised_src00.npy",
+      "sha256": "01a4f193faeb482bbf43acdee11069f1746c08f6194a064a497952e6db2414e2",
+      "bytes": 6734220608,
+      "time_utc": "2026-12-08 08:48"
+     }
+    ],
+    "srdtrans_r2": [
+     {
+      "file": "cfg2_readme_cmd/zebrafish_ot/denoised_src00.npy",
+      "sha256": "6840ca3c7ac9d711ee01407a268a528a88eb385b7e9777557f0fa7d43abfc3cb",
+      "bytes": 6734220608,
+      "time_utc": "2026-12-08 17:43"
+     }
+    ],
+    "srdtrans_r3": [
      {
       "file": "visual_src/ot_test/srdtrans5090_movie.npy",
       "sha256": "a86d6ce2c3b0809ac9b6cbfdd455e87d6b7d63ffed53d1ef710ea016b5a5f29c",
@@ -379,7 +563,47 @@
       "time_utc": "2026-12-03 04:02"
      }
     ],
+    "deepcad_r1": [
+     {
+      "file": "runs/b_neutro2/deepcad.npy",
+      "sha256": "79ce5347f4225d5165aea3341a4d09f6ad442eb1db6baca28b7f8a4fdf1601df",
+      "bytes": 131072128,
+      "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "deepcad_r2": [
+     {
+      "file": "visual_src/neutro_test/deepcad_adapt@neutro_movie.npy",
+      "sha256": "fed32323addd27382601e4993ef946dffa319e79ac9e9ef3437d2825d5ed2256",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:23"
+     }
+    ],
+    "deepcad_r3": [
+     {
+      "file": "visual_src/neutro_test/deepcad_movie.npy",
+      "sha256": "8bf1fad1c7178fd9332bdc8bda641f5dfe6223db765a72b264a45c536f0b2c62",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:22"
+     }
+    ],
     "support": [
+     {
+      "file": "visual_src/neutro_test/support_movie.npy",
+      "sha256": "1d3ec6d3e9f005b1117c0107f3ec921876782af30b173038b6048480d7075de9",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:21"
+     }
+    ],
+    "support_r1": [
+     {
+      "file": "runs/b_neutro2/support.npy",
+      "sha256": "b80115920729de4cb01048cb94008b5f15770d0ef95f06df4d911a7e93947802",
+      "bytes": 131072128,
+      "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "support_r2": [
      {
       "file": "visual_src/neutro_test/support5090_movie.npy",
       "sha256": "1ca1aa0f591e4db756d0dbcb669ff98f3117aeaf787110beaf9aefd988bb4d6d",
@@ -387,7 +611,39 @@
       "time_utc": "2026-12-03 04:03"
      }
     ],
+    "support_r3": [
+     {
+      "file": "visual_src/neutro_test/support_adapt@neutro_movie.npy",
+      "sha256": "ff2dda37382352b1cff17224ca7fb3ef346077f58d628e1a1f79905fa722bffe",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 08:22"
+     }
+    ],
     "srdtrans": [
+     {
+      "file": "visual_src/neutro_test/srdtrans_movie.npy",
+      "sha256": "845161cd1acbed72b4731b56bc91cd7020b037bffa114fe98a54ef0dc75991f2",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 10:01"
+     }
+    ],
+    "srdtrans_r1": [
+     {
+      "file": "runs/b_neutro2/srdtrans.npy",
+      "sha256": "6dd02d80531401e84424c05c615cde80ca34e09c8d6dcf41312da6b010f4a3a6",
+      "bytes": 131072128,
+      "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "srdtrans_r2": [
+     {
+      "file": "cfg1_code_default/neutrophil01/denoised_src00.npy",
+      "sha256": "ebf77b25a5ca168f66b0a03d2f390c02aae13eba18f34d565c23f81041d34360",
+      "bytes": 6752829568,
+      "time_utc": "2026-12-09 00:38"
+     }
+    ],
+    "srdtrans_r3": [
      {
       "file": "visual_src/neutro_test/srdtrans5090_movie.npy",
       "sha256": "754ca1e204db05cfb499de88998c90c8044afa6fb7bf2f8df5729e25a8159abc",
@@ -395,7 +651,23 @@
       "time_utc": "2026-12-03 04:02"
      }
     ],
+    "srdtrans_r4": [
+     {
+      "file": "visual_src/neutro_test/srdtrans_adapt@neutro_movie.npy",
+      "sha256": "1f536a5bcaa483dde98617813c4bf5b1f0bcb92f49d1395d4300912674244f7d",
+      "bytes": 131072128,
+      "time_utc": "2026-11-30 11:34"
+     }
+    ],
     "fast": [
+     {
+      "file": "runs/b_neutro2/fast.npy",
+      "sha256": "6502daf6c4b22d4928edd0fb530d8d190a97bb573e1078e339a10eab4b69a84d",
+      "bytes": 131072128,
+      "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "fast_r1": [
      {
       "file": "visual_src/neutro_test/fast5090_movie.npy",
       "sha256": "def884144f54d61b551b36b79cc807eebf4e23ea1b55ee26dfbbf02e6b8333cd",
@@ -404,6 +676,14 @@
      }
     ],
     "deepinterp": [
+     {
+      "file": "runs/b_neutro2/deepinterp.npy",
+      "sha256": "493ae5c2b706506cf91d32ce354b9abad7b867ddc0bfa534d4feefc90edb2a6b",
+      "bytes": 131072128,
+      "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "deepinterp_r1": [
      {
       "file": "visual_src/neutro_test/deepinterp_o_movie.npy",
       "sha256": "f688634f999775358e8818f0fd9a791dc9cc01c0bb269708e34341c5038f19c0",
@@ -419,47 +699,7 @@
       "time_utc": "2026-12-09 05:06"
      }
     ],
-    "deepcad_clip": [
-     {
-      "file": "runs/b_neutro2/deepcad.npy",
-      "sha256": "79ce5347f4225d5165aea3341a4d09f6ad442eb1db6baca28b7f8a4fdf1601df",
-      "bytes": 131072128,
-      "time_utc": "2026-12-23 07:34"
-     }
-    ],
-    "support_clip": [
-     {
-      "file": "runs/b_neutro2/support.npy",
-      "sha256": "b80115920729de4cb01048cb94008b5f15770d0ef95f06df4d911a7e93947802",
-      "bytes": 131072128,
-      "time_utc": "2026-12-23 07:34"
-     }
-    ],
-    "srdtrans_clip": [
-     {
-      "file": "runs/b_neutro2/srdtrans.npy",
-      "sha256": "6dd02d80531401e84424c05c615cde80ca34e09c8d6dcf41312da6b010f4a3a6",
-      "bytes": 131072128,
-      "time_utc": "2026-12-23 07:34"
-     }
-    ],
-    "fast_clip": [
-     {
-      "file": "runs/b_neutro2/fast.npy",
-      "sha256": "6502daf6c4b22d4928edd0fb530d8d190a97bb573e1078e339a10eab4b69a84d",
-      "bytes": 131072128,
-      "time_utc": "2026-12-23 07:34"
-     }
-    ],
-    "deepinterp_clip": [
-     {
-      "file": "runs/b_neutro2/deepinterp.npy",
-      "sha256": "493ae5c2b706506cf91d32ce354b9abad7b867ddc0bfa534d4feefc90edb2a6b",
-      "bytes": 131072128,
-      "time_utc": "2026-12-23 07:34"
-     }
-    ],
-    "deepsemi_clip": [
+    "deepsemi_r1": [
      {
       "file": "runs/b_neutro2/deepsemi.npy",
       "sha256": "2046c0d9777aaf2f6a7cafee6bf8c1a7986dfcc49b81aba066ab4625e63d6b60",
@@ -557,6 +797,14 @@
     ],
     "srdtrans": [
      {
+      "file": "cfg2_readme_cmd/hydra_half/denoised_src00.npy",
+      "sha256": "c9a275d4c41feeea9dfe692b48e98b8ffa7688ad89a4c581a1a2e7baa6f73e3b",
+      "bytes": 524288128,
+      "time_utc": "2026-12-11 07:18"
+     }
+    ],
+    "srdtrans_r1": [
+     {
       "file": "runs/b_hydra/srdtrans.npy",
       "sha256": "9ef60db9dab78131eb04cb74b54215ecd7acc39e49dfc370ba071eb2f84c85aa",
       "bytes": 523239552,
@@ -577,6 +825,14 @@
       "sha256": "62b318f056d861c1bd1dae0781cfda3f0548e5074ce40e91a334094e22094eed",
       "bytes": 524288128,
       "time_utc": "2026-12-05 11:04"
+     }
+    ],
+    "deepinterp_r1": [
+     {
+      "file": "runs/b_hydra/deepinterp.npy",
+      "sha256": "1fa284c20625f865c0316809c21520b2c95ecd76cf754e6c3a09fb454c4f3300",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 07:34"
      }
     ],
     "deepsemi": [
@@ -607,6 +863,14 @@
    "methods": {
     "deepcad": [
      {
+      "file": "runs/b_x4_sp/deepcad.npy",
+      "sha256": "81fe5ea29f683c571d2b5e69b73f59cad0cae31eb76e21107a847bd99dfdeaa4",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:38"
+     }
+    ],
+    "deepcad_r1": [
+     {
       "file": "runs/b_spineclip/deepcad.npy",
       "sha256": "96599ae698bcbc1b48d60c195d1231810e90cc1bae3fe9ee0655d9882263fed5",
       "bytes": 167772288,
@@ -621,12 +885,28 @@
       "time_utc": "2026-12-23 09:04"
      }
     ],
+    "support_r1": [
+     {
+      "file": "runs/b_x4_sp/support.npy",
+      "sha256": "17edede4f251e86e2cdb51b82ee5f772444984037e7086e78af7597784896332",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:40"
+     }
+    ],
     "srdtrans": [
      {
       "file": "runs/b_spineclip/srdtrans.npy",
       "sha256": "d3e6feda3b642d26998fd6a74484e5698313b835761d454ec1f431f3ad7e968c",
       "bytes": 167772288,
       "time_utc": "2026-12-23 10:31"
+     }
+    ],
+    "srdtrans_r1": [
+     {
+      "file": "runs/b_x4_sp/srdtrans.npy",
+      "sha256": "9300ecd467ab50b8cffafd126d0e3a6bf33e08ba8f1c2820e151e7d36e85e757",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 13:04"
      }
     ],
     "fast": [
@@ -637,7 +917,23 @@
       "time_utc": "2026-12-23 10:31"
      }
     ],
+    "fast_r1": [
+     {
+      "file": "runs/b_x4_sp/fast.npy",
+      "sha256": "1555ba22680cb34f833b307d19e98ff69f4b09a5c75a43bda837210be427a525",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:47"
+     }
+    ],
     "deepinterp": [
+     {
+      "file": "runs/b_x4_sp/deepinterp.npy",
+      "sha256": "060dde3b6d2ee17d60ec587ffdfa419eddb4a1a6cbe509e6168744c4801df726",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 13:08"
+     }
+    ],
+    "deepinterp_r1": [
      {
       "file": "runs/b_spineclip/deepinterp.npy",
       "sha256": "aad7e5bc9a5fb5bb901a9dcaf99d2976073008f5023ac956a396849b66c11bad",
@@ -651,6 +947,14 @@
       "sha256": "d4df525c735f15c2417d917ef8e8015395007c590164689d94b465c74165ad79",
       "bytes": 167772288,
       "time_utc": "2026-12-23 10:33"
+     }
+    ],
+    "deepsemi_r1": [
+     {
+      "file": "runs/b_x4_sp/deepsemi.npy",
+      "sha256": "c2b1202069f187e980f9962d66f5e9d97ee08c41fd1844350eb45fbbdc8a4a82",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 13:57"
      }
     ],
     "ours": [
@@ -679,6 +983,14 @@
    "methods": {
     "deepcad": [
      {
+      "file": "runs/b_x4_atp/deepcad.npy",
+      "sha256": "19aea428858d2abdd3dcae6824434f3e39d41c219498281e8e387e6bdcd446a0",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:37"
+     }
+    ],
+    "deepcad_r1": [
+     {
       "file": "runs/b_atpclip/deepcad.npy",
       "sha256": "a7e18c424fbcd56b6b36b422e059edada44b0078b0d770d2acb204fd4c67fa70",
       "bytes": 167772288,
@@ -693,12 +1005,28 @@
       "time_utc": "2026-12-23 09:06"
      }
     ],
+    "support_r1": [
+     {
+      "file": "runs/b_x4_atp/support.npy",
+      "sha256": "a00122a3b1c38c833e3db0e0312caa28e693e351727e4e857eb86c5650046f4a",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:38"
+     }
+    ],
     "srdtrans": [
      {
       "file": "runs/b_atpclip/srdtrans.npy",
       "sha256": "d2f44d29ac119acd21e0cd6ecf7ec5c4e213c8015197b65877d5237e73415737",
       "bytes": 167772288,
       "time_utc": "2026-12-23 10:42"
+     }
+    ],
+    "srdtrans_r1": [
+     {
+      "file": "runs/b_x4_atp/srdtrans.npy",
+      "sha256": "68a6d5d136e054178b0b84ea617285e04e942a1c035899f7638ed4675c6d9f88",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:54"
      }
     ],
     "fast": [
@@ -709,7 +1037,23 @@
       "time_utc": "2026-12-23 10:36"
      }
     ],
+    "fast_r1": [
+     {
+      "file": "runs/b_x4_atp/fast.npy",
+      "sha256": "9b15ca8074335798f8fc4623d25ef0afd251ec01bf946d26b5fb179006474b1a",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 12:49"
+     }
+    ],
     "deepinterp": [
+     {
+      "file": "runs/b_x4_atp/deepinterp.npy",
+      "sha256": "26b2bbf168f3efd51e8bdabb7d41b39dc419a733691ee187f0731f6bd8bc7269",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 13:32"
+     }
+    ],
+    "deepinterp_r1": [
      {
       "file": "runs/b_atpclip/deepinterp.npy",
       "sha256": "97916e0e22581974cf9db5e84d01d6838b3e5dd727f809b833358970d53c743f",
@@ -723,6 +1067,14 @@
       "sha256": "072ff1140c043ec5669091f6a8585d615d8f5b2cf4196bd8f8cfa13c5cacfc9e",
       "bytes": 167772288,
       "time_utc": "2026-12-23 10:48"
+     }
+    ],
+    "deepsemi_r1": [
+     {
+      "file": "runs/b_x4_atp/deepsemi.npy",
+      "sha256": "28994e0d46512c0938a491871164189792634fbc7031e52186eea1809b2215d6",
+      "bytes": 167772288,
+      "time_utc": "2026-12-23 13:56"
      }
     ],
     "ours": [

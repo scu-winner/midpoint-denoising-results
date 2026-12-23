@@ -18,6 +18,24 @@
      "r": 0.8781
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/deepcad.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 12:43"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.106,
+     "ssim": 0.384,
+     "r": 0.8786
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -36,6 +54,24 @@
      "psnr": 24.043,
      "ssim": 0.3911,
      "r": 0.8767
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/support.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 12:47"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.105,
+     "ssim": 0.3995,
+     "r": 0.8786
     },
     "scorer": "at the end of the run"
    }
@@ -77,6 +113,24 @@
      "ssim": 0.4093,
      "r": 0.8834
     }
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/srdtrans.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:37"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.072,
+     "ssim": 0.3707,
+     "r": 0.8775
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -95,6 +149,24 @@
      "psnr": 23.965,
      "ssim": 0.3514,
      "r": 0.8742
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/fast.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:17"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.098,
+     "ssim": 0.3676,
+     "r": 0.8784
     },
     "scorer": "at the end of the run"
    }
@@ -136,6 +208,24 @@
      "r": 0.8791
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/deepinterp.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:40"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.167,
+     "ssim": 0.3898,
+     "r": 0.8803
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -154,6 +244,24 @@
      "psnr": 24.118,
      "ssim": 0.398,
      "r": 0.8789
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_hydra/deepsemi.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:47"
+    ],
+    "frames": 499,
+    "covered": 499,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 24.176,
+     "ssim": 0.4008,
+     "r": 0.8806
     },
     "scorer": "at the end of the run"
    }
@@ -661,6 +769,25 @@
      "ssim": 0.2427,
      "r": 0.2732
     }
+   },
+   "sota_v4_opus56/runs/b_trib/support/denoised_src00.npy + sota_v4_opus56/runs/b_trib/support/denoised_src01.npy": {
+    "run": "repeat, seed 2026",
+    "how": {},
+    "time": [
+     "2026-12-23 14:02",
+     "2026-12-23 14:03"
+    ],
+    "frames": 93,
+    "covered": 93,
+    "missing": [
+     [],
+     []
+    ],
+    "score": {
+     "psnr": 20.202,
+     "ssim": 0.231,
+     "r": 0.3146
+    }
    }
   },
   "srdtrans": {
@@ -720,6 +847,25 @@
      "ssim": 0.2205,
      "r": 0.3861
     }
+   },
+   "sota_v4_opus56/runs/b_trib/srdtrans/denoised_src00.npy + sota_v4_opus56/runs/b_trib/srdtrans/denoised_src01.npy": {
+    "run": "repeat, seed 2026",
+    "how": {},
+    "time": [
+     "2026-12-23 14:07",
+     "2026-12-23 14:12"
+    ],
+    "frames": 93,
+    "covered": 93,
+    "missing": [
+     [],
+     []
+    ],
+    "score": {
+     "psnr": 20.884,
+     "ssim": 0.2613,
+     "r": 0.4798
+    }
    }
   },
   "fast": {
@@ -741,6 +887,25 @@
      "ssim": 0.4145,
      "r": 0.7641
     }
+   },
+   "sota_v4_opus56/runs/b_trib/fast/denoised_src00.npy + sota_v4_opus56/runs/b_trib/fast/denoised_src01.npy": {
+    "run": "repeat, seed 2026",
+    "how": {},
+    "time": [
+     "2026-12-23 14:22",
+     "2026-12-23 14:24"
+    ],
+    "frames": 93,
+    "covered": 93,
+    "missing": [
+     [],
+     []
+    ],
+    "score": {
+     "psnr": 23.9485,
+     "ssim": 0.4825,
+     "r": 0.7863
+    }
    }
   },
   "deepinterp": {
@@ -761,6 +926,46 @@
      "psnr": 26.8295,
      "ssim": 0.7233,
      "r": 0.8969
+    }
+   },
+   "sota_v4_opus56/runs/b_trib/deepinterp/denoised_src00.npy + sota_v4_opus56/runs/b_trib/deepinterp/denoised_src01.npy": {
+    "run": "repeat, seed 2026",
+    "how": {},
+    "time": [
+     "2026-12-23 14:11",
+     "2026-12-23 14:18"
+    ],
+    "frames": 93,
+    "covered": 93,
+    "missing": [
+     [],
+     []
+    ],
+    "score": {
+     "psnr": 27.121,
+     "ssim": 0.7087,
+     "r": 0.9036
+    }
+   }
+  },
+  "deepsemi": {
+   "sota_v4_opus56/runs/b_trib/deepsemi/denoised_src00.npy + sota_v4_opus56/runs/b_trib/deepsemi/denoised_src01.npy": {
+    "run": "repeat, seed 2026",
+    "how": {},
+    "time": [
+     "2026-12-23 14:13",
+     "2026-12-23 14:25"
+    ],
+    "frames": 93,
+    "covered": 93,
+    "missing": [
+     [],
+     []
+    ],
+    "score": {
+     "psnr": 20.107,
+     "ssim": 0.2258,
+     "r": 0.2838
     }
    }
   }
@@ -1504,7 +1709,29 @@
      "temporal_corr": 0.1688,
      "mean_psnr": 23.08,
      "mean_ssim": 0.8605
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/deepcad.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:19"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 149.08,
+     "psnr": 19.748,
+     "ssim": 0.2295,
+     "temporal_corr": 0.1771,
+     "mean_psnr": 23.92,
+     "mean_ssim": 0.8749
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -1708,7 +1935,29 @@
      "temporal_corr": 0.1462,
      "mean_psnr": 23.28,
      "mean_ssim": 0.8688
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/support.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:24"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 167.33,
+     "psnr": 18.745,
+     "ssim": 0.1777,
+     "temporal_corr": 0.075,
+     "mean_psnr": 22.8,
+     "mean_ssim": 0.8622
+    },
+    "scorer": "at the end of the run"
    }
   },
   "srdtrans": {
@@ -2010,7 +2259,29 @@
      "temporal_corr": 0.1732,
      "mean_psnr": 25.8,
      "mean_ssim": 0.8843
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/srdtrans.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:44"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 146.17,
+     "psnr": 19.92,
+     "ssim": 0.2344,
+     "temporal_corr": 0.1779,
+     "mean_psnr": 25.36,
+     "mean_ssim": 0.8931
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -2052,7 +2323,29 @@
      "temporal_corr": 0.1616,
      "mean_psnr": 30.43,
      "mean_ssim": 0.8991
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/fast.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:29"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 142.26,
+     "psnr": 20.155,
+     "ssim": 0.2403,
+     "temporal_corr": 0.168,
+     "mean_psnr": 30.23,
+     "mean_ssim": 0.9096
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepinterp": {
@@ -2094,7 +2387,29 @@
      "temporal_corr": 0.1509,
      "mean_psnr": 22.57,
      "mean_ssim": 0.8417
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/deepinterp.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:38"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 152.03,
+     "psnr": 19.578,
+     "ssim": 0.2211,
+     "temporal_corr": 0.1527,
+     "mean_psnr": 22.99,
+     "mean_ssim": 0.8509
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -2136,7 +2451,29 @@
      "temporal_corr": 0.0222,
      "mean_psnr": 26.77,
      "mean_ssim": 0.8599
-    }
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_neutro/deepsemi.npy": {
+    "run": "trained on this clip, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:45"
+    ],
+    "frames": 500,
+    "covered": 500,
+    "missing": [
+     []
+    ],
+    "score": {
+     "rmse": 302.03,
+     "psnr": 13.616,
+     "ssim": 0.0598,
+     "temporal_corr": 0.009,
+     "mean_psnr": 27.45,
+     "mean_ssim": 0.8343
+    },
+    "scorer": "at the end of the run"
    }
   }
  },
@@ -3792,6 +4129,27 @@
      "care_r": 0.9728
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/deepcad.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 12:48"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 27.354,
+     "ssim": 0.8844,
+     "r": 0.9739,
+     "care_psnr": 27.375,
+     "care_ssim": 0.8874,
+     "care_r": 0.9702
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -3813,6 +4171,27 @@
      "care_psnr": 32.655,
      "care_ssim": 0.903,
      "care_r": 0.9913
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/support.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 13:40"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 35.674,
+     "ssim": 0.9418,
+     "r": 0.9958,
+     "care_psnr": 35.869,
+     "care_ssim": 0.9405,
+     "care_r": 0.9958
     },
     "scorer": "at the end of the run"
    }
@@ -3838,6 +4217,27 @@
      "care_r": 0.9694
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/srdtrans.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:29"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.615,
+     "ssim": 0.8762,
+     "r": 0.9869,
+     "care_psnr": 30.651,
+     "care_ssim": 0.8709,
+     "care_r": 0.9861
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -3859,6 +4259,27 @@
      "care_psnr": 29.582,
      "care_ssim": 0.8811,
      "care_r": 0.9822
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/fast.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:16"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 34.076,
+     "ssim": 0.915,
+     "r": 0.994,
+     "care_psnr": 34.231,
+     "care_ssim": 0.9199,
+     "care_r": 0.9939
     },
     "scorer": "at the end of the run"
    }
@@ -3884,6 +4305,27 @@
      "care_r": 0.9717
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/deepinterp.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:38"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.787,
+     "ssim": 0.8997,
+     "r": 0.9878,
+     "care_psnr": 30.831,
+     "care_ssim": 0.9038,
+     "care_r": 0.9867
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -3905,6 +4347,27 @@
      "care_psnr": 36.048,
      "care_ssim": 0.9347,
      "care_r": 0.996
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_crvd/deepsemi.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:46"
+    ],
+    "frames": 70,
+    "covered": 70,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 37.37,
+     "ssim": 0.9504,
+     "r": 0.9971,
+     "care_psnr": 37.429,
+     "care_ssim": 0.951,
+     "care_r": 0.9971
     },
     "scorer": "at the end of the run"
    }
@@ -3931,6 +4394,26 @@
      "car_roi_ssim": 0.7432
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/deepcad.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 13:49"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.21,
+     "psnr_direct": 28.34,
+     "ssim": 0.7745,
+     "car_roi_psnr": 29.67,
+     "car_roi_ssim": 0.7181
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -3951,6 +4434,26 @@
      "ssim": 0.8032,
      "car_roi_psnr": 28.61,
      "car_roi_ssim": 0.7352
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/support.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:11"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.53,
+     "psnr_direct": 30.03,
+     "ssim": 0.81,
+     "car_roi_psnr": 30.67,
+     "car_roi_ssim": 0.7398
     },
     "scorer": "at the end of the run"
    }
@@ -3975,6 +4478,26 @@
      "car_roi_ssim": 0.7103
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/srdtrans.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:25"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 29.21,
+     "psnr_direct": 28.46,
+     "ssim": 0.7456,
+     "car_roi_psnr": 28.73,
+     "car_roi_ssim": 0.7177
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -3995,6 +4518,26 @@
      "ssim": 0.7842,
      "car_roi_psnr": 27.84,
      "car_roi_ssim": 0.7898
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/fast.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:17"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 30.05,
+     "psnr_direct": 30.01,
+     "ssim": 0.8084,
+     "car_roi_psnr": 29.98,
+     "car_roi_ssim": 0.812
     },
     "scorer": "at the end of the run"
    }
@@ -4019,6 +4562,26 @@
      "car_roi_ssim": 0.7325
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/deepinterp.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:58"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.68,
+     "psnr_direct": 29.9,
+     "ssim": 0.7982,
+     "car_roi_psnr": 31.72,
+     "car_roi_ssim": 0.7351
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -4039,6 +4602,26 @@
      "ssim": 0.8207,
      "car_roi_psnr": 30.46,
      "car_roi_ssim": 0.7866
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_spad/deepsemi.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:49"
+    ],
+    "frames": 96,
+    "covered": 96,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 31.82,
+     "psnr_direct": 30.37,
+     "ssim": 0.8291,
+     "car_roi_psnr": 32.21,
+     "car_roi_ssim": 0.7846
     },
     "scorer": "at the end of the run"
    }
