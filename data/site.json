@@ -1,5 +1,5 @@
 {
- "version": "20261223vc5aba7c4f8",
+ "version": "20261223v4881cac155",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4865,9 +4865,178 @@
    ]
   }
  ],
+ "nested": [
+  {
+   "id": "mri_3d",
+   "name": [
+    "Brain MRI, first subject",
+    "脑部 MRI，第一位受试者"
+   ],
+   "w": 0.43,
+   "dev": [
+    -14,
+    -18,
+    -10
+   ],
+   "ours": 31.76,
+   "mean": 31.86,
+   "gain": 0.1,
+   "flow": 31.56,
+   "base": 31.63,
+   "who": "DeepSeMi",
+   "bw": 0.13,
+   "kind": "flow"
+  },
+  {
+   "id": "mri_3d1",
+   "name": [
+    "Brain MRI, second subject",
+    "脑部 MRI，第二位受试者"
+   ],
+   "w": 0.35,
+   "dev": [
+    -18,
+    -23,
+    -12
+   ],
+   "ours": 32.6,
+   "mean": 32.59,
+   "gain": -0.02,
+   "flow": 32.37,
+   "base": 32.42,
+   "who": "SUPPORT",
+   "bw": 0.12,
+   "kind": "flow"
+  },
+  {
+   "id": "mri_3d2",
+   "name": [
+    "Brain MRI, third subject",
+    "脑部 MRI，第三位受试者"
+   ],
+   "w": 0.41,
+   "dev": [
+    -14,
+    -20,
+    -7
+   ],
+   "ours": 32.86,
+   "mean": 32.93,
+   "gain": 0.07,
+   "flow": 32.58,
+   "base": 32.63,
+   "who": "DeepSeMi",
+   "bw": 0.1,
+   "kind": "flow"
+  },
+  {
+   "id": "mri_3d3",
+   "name": [
+    "Brain MRI, fourth subject",
+    "脑部 MRI，第四位受试者"
+   ],
+   "w": 0.26,
+   "dev": [
+    -28,
+    -37,
+    -19
+   ],
+   "ours": 32.56,
+   "mean": 32.65,
+   "gain": 0.09,
+   "flow": 32.43,
+   "base": 32.47,
+   "who": "SUPPORT",
+   "bw": 0.08,
+   "kind": "flow"
+  },
+  {
+   "id": "fibsem_3d",
+   "name": [
+    "FIB-SEM of a HeLa cell",
+    "HeLa 细胞的 FIB-SEM"
+   ],
+   "w": 0.45,
+   "dev": [
+    -9,
+    -11,
+    -8
+   ],
+   "ours": 23.4,
+   "mean": 23.39,
+   "gain": -0.01,
+   "flow": 23.1,
+   "base": 23.37,
+   "who": "DeepCAD-RT",
+   "bw": 0.71,
+   "kind": "cubic"
+  },
+  {
+   "id": "fibsem_3dB",
+   "name": [
+    "FIB-SEM, another block",
+    "FIB-SEM，另一区域"
+   ],
+   "w": 0.5,
+   "dev": [
+    -7,
+    -8,
+    -7
+   ],
+   "ours": 23.79,
+   "mean": 23.73,
+   "gain": -0.06,
+   "flow": 23.43,
+   "base": 23.73,
+   "who": "DeepCAD-RT",
+   "bw": 0.71,
+   "kind": "cubic"
+  },
+  {
+   "id": "ct_3d",
+   "name": [
+    "First CT volume",
+    "第一个 CT 体积"
+   ],
+   "w": 0.29,
+   "dev": [
+    -30,
+    -49,
+    -10
+   ],
+   "ours": 37.6,
+   "mean": 37.91,
+   "gain": 0.31,
+   "flow": 37.1,
+   "base": 38.12,
+   "who": "DeepSeMi",
+   "bw": 0.48,
+   "kind": "flow"
+  },
+  {
+   "id": "ct_3dB",
+   "name": [
+    "Second CT volume",
+    "第二个 CT 体积"
+   ],
+   "w": 0.64,
+   "dev": [
+    -9,
+    -12,
+    -5
+   ],
+   "ours": 42.47,
+   "mean": 42.36,
+   "gain": -0.11,
+   "flow": 40.04,
+   "base": 44.16,
+   "who": "DeepSeMi",
+   "bw": 0.01,
+   "kind": "cubic"
+  }
+ ],
  "subjects": [
   {
-   "nested": null,
    "name": [
     "Brain MRI, second subject",
     "脑部 MRI，第二位受试者"
@@ -4908,7 +5077,6 @@
    }
   },
   {
-   "nested": null,
    "name": [
     "Brain MRI, third subject",
     "脑部 MRI，第三位受试者"
@@ -4949,7 +5117,6 @@
    }
   },
   {
-   "nested": null,
    "name": [
     "Brain MRI, fourth subject",
     "脑部 MRI，第四位受试者"
@@ -4990,7 +5157,6 @@
    }
   },
   {
-   "nested": null,
    "name": [
     "Second CT volume",
     "第二个 CT 体积"
@@ -5031,7 +5197,6 @@
    }
   },
   {
-   "nested": null,
    "name": [
     "FIB-SEM, another block",
     "FIB-SEM，另一区域"
@@ -5072,7 +5237,6 @@
    }
   },
   {
-   "nested": null,
    "name": [
     "Night video, ISO 12800",
     "夜间录像，ISO 12800"
