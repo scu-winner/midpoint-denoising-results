@@ -3379,8 +3379,8 @@
    1
   ],
   "note": [
-   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.689 (9 Dec.). The motion step was tried after the scores of this sequence were known: its rules were fixed first and passed on four spare sequences, then it was measured once. It moves the two neighbouring frames half way towards each other with optical flow and adds the fine detail where both directions agree, with a weight of at most one half. The row of optical flow uses the raw frames alone.",
-   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.689 （12 月 9 日）。运动步骤是在已知本序列得分之后才尝试的：先固定规则，并在四个备用序列上通过检验，然后只测量一次。它用光流把前后两帧各移动一半，在两个方向一致处以至多一半的权重加入细节。“光流插值”一行只使用原始帧。"
+   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.689 (9 Dec.). The motion step was tried after the scores of this sequence were known: its rules were fixed first and passed on four spare sequences, then it was measured once. It moves the two neighbouring frames half way towards each other with optical flow and adds the fine detail where both directions agree, with a weight of at most one half. The row of optical flow uses the raw frames alone. The held-out four-chamber recording and one development recording are different views of the same participant, so this is not a validation on a new patient.",
+   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.689 （12 月 9 日）。运动步骤是在已知本序列得分之后才尝试的：先固定规则，并在四个备用序列上通过检验，然后只测量一次。它用光流把前后两帧各移动一半，在两个方向一致处以至多一半的权重加入细节。“光流插值”一行只使用原始帧。留出的四腔心录像与其中一段开发用录像是同一受试者的不同切面，因此这不是在新患者上的验证。"
   ],
   "trace": null,
   "status": "v4",
