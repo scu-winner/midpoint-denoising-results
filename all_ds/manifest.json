@@ -2751,8 +2751,8 @@
  },
  {
   "how": [
-   "Average of 4 models that learn the displacement between frames. This recipe was picked with the reference in view.",
-   "4 个模型的平均，模型学习帧间位移。该方案是在看过参考后选定的。"
+   "Average of 6 models that learn the displacement between frames. This recipe was picked with the reference in view.",
+   "6 个模型的平均，模型学习帧间位移。该方案是在看过参考后选定的。"
   ],
   "tuned": 1,
   "gain": null,
@@ -2844,8 +2844,8 @@
     "ours",
     "MidSpot v4",
     [
-     "27.72",
-     "0.7116",
+     "27.71",
+     "0.7106",
      "0.9875"
     ]
    ],
@@ -2883,16 +2883,35 @@
   "profile": 1
  },
  {
-  "how": null,
-  "tuned": 0,
+  "how": [
+   "A model that never sees the target volume, plus the average of the same volume around each voxel without its nearest neighbours. The width of that average, 5 pixels, was chosen on the first run alone; the second run was opened once.",
+   "模型不读取目标时间点的体积，再加上同一体积中每个体素周围（不含最近邻）的平均。5 像素的平均宽度仅由第一次扫描选定，第二次扫描只用来评测一次。"
+  ],
+  "tuned": 1,
   "gain": null,
   "id": "fmri_7t",
   "cat": "phys",
   "en": "Functional MRI, 7 tesla",
   "zh": "7T 功能磁共振",
-  "desc_en": "Whole-brain BOLD series, 42 slices, 305 volumes, auditory task.",
-  "desc_zh": "全脑 BOLD 序列，42 层、305 个时间点，听觉任务。",
+  "desc_en": "Whole-brain BOLD series, 42 slices, 305 volumes, auditory task. Which voxels respond to sound is judged on an independent second run, also after smoothing the response map by 1 and 2 pixels.",
+  "desc_zh": "全脑 BOLD 序列，42 层、305 个时间点，听觉任务。以独立的第二次扫描判定哪些体素对声音有反应，并另列出反应图平滑 1 和 2 像素后的结果。",
   "cols": [
+   [
+    "Predicts run 2, AUC",
+    "预测第二次扫描，AUC"
+   ],
+   [
+    "AUC, 1 px",
+    "AUC，1 像素"
+   ],
+   [
+    "AUC, 2 px",
+    "AUC，2 像素"
+   ],
+   [
+    "Anatomy, PSNR (dB)",
+    "解剖 PSNR (dB)"
+   ],
    [
     "Median tSNR",
     "中位 tSNR"
@@ -2900,10 +2919,6 @@
    [
     "Split-half AUC",
     "折半 AUC"
-   ],
-   [
-    "Anatomy, PSNR (dB)",
-    "解剖 PSNR (dB)"
    ]
   ],
   "rows": [
@@ -2911,86 +2926,125 @@
     "raw",
     "Raw",
     [
-     "5.23",
-     "0.4972",
-     "25.98"
+     "0.591",
+     "0.681",
+     "0.743",
+     "–",
+     "5.2",
+     "0.497"
     ]
    ],
    [
     "support",
     "SUPPORT",
     [
-     "10.15",
-     "0.4844",
-     "30.06"
+     "0.522",
+     "0.553",
+     "0.595",
+     "30.13",
+     "9.9",
+     "0.484"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "14.42",
-     "0.4276",
-     "26.35"
+     "0.590",
+     "0.642",
+     "0.698",
+     "28.79",
+     "10.0",
+     "0.504"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "13.56",
-     "0.4883",
-     "28.90"
+     "0.518",
+     "0.536",
+     "0.555",
+     "30.05",
+     "12.9",
+     "0.500"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "11.16",
-     "0.4926",
-     "30.24"
+     "0.515",
+     "0.535",
+     "0.560",
+     "29.57",
+     "12.1",
+     "0.484"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "10.19",
-     "0.4718",
-     "29.66"
+     "0.523",
+     "0.555",
+     "0.583",
+     "29.92",
+     "10.3",
+     "0.482"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "10.51",
-     "0.5179",
-     "25.04"
+     "0.577",
+     "0.607",
+     "0.653",
+     "25.30",
+     "10.6",
+     "0.520"
     ]
    ],
    [
     "ours",
-    "MidSpot (previous release)",
+    "MidSpot v4",
     [
-     "15.43",
-     "0.5534",
-     "32.77"
+     "0.598",
+     "0.680",
+     "0.734",
+     "30.61",
+     "12.3",
+     "0.499"
+    ]
+   ],
+   [
+    "smooth",
+    "Raw, smoothed by 2 px",
+    [
+     "0.739",
+     "0.749",
+     "0.766",
+     "–",
+     "–",
+     "–"
     ]
    ]
   ],
   "higher": [
    1,
    1,
+   1,
+   1,
+   1,
    1
   ],
   "note": [
-   "Read this entry with care. Temporal smoothing raises tSNR by itself, and the sound response repeats every six volumes, so averaging over neighbouring volumes erases it. Scored on an independent second run, the current v4 default predicts the active voxels worse than the raw data do (AUC 0.51 against 0.59). All methods are being compared on that run.",
-   "请谨慎解读此项。时间平滑本身就会抬高 tSNR，而声音反应每 6 个时间点重复一次，对相邻时间点做平均会抹掉它。以独立的第二段扫描评分，目前 v4 默认设置预测激活体素的能力低于原始数据（AUC 0.51 对 0.59）。全部方法正在该段扫描上比较。"
+   "v4 leads the six baselines when the response map is smoothed by 1 or 2 pixels; unsmoothed, its lead over SRDTrans is within the uncertainty. It keeps the response that is in the raw data but does not add to it, and plain smoothing finds the responding voxels better, at the price of blurred anatomy. Temporal SNR rewards averaging over time, which erases a response that repeats every six volumes. On the split-half score every method is at chance.",
+   "在反应图平滑 1 或 2 像素时，v4 优于六个基线；不平滑时，它相对 SRDTrans 的优势在不确定范围内。v4 保留了原始数据中已有的反应，但没有使其增强；直接做平滑能更好地找到有反应的体素，代价是解剖结构变模糊。时间信噪比偏向时间平均，而每 6 个时间点重复一次的反应会因此被抹掉。在折半指标上所有方法都处于随机水平。"
   ],
   "trace": null,
-  "status": "prev",
+  "status": "v4",
   "cmp": 0,
   "show": true,
   "panels": [
@@ -3004,7 +3058,21 @@
    "ours",
    "gt"
   ],
-  "profile": 1
+  "profile": 1,
+  "extra": {
+   "kind": "tmap",
+   "panels": [
+    "raw",
+    "support",
+    "srdtrans",
+    "fast",
+    "deepinterp",
+    "deepcad",
+    "deepsemi",
+    "ours",
+    "gt"
+   ]
+  }
  },
  {
   "how": [
