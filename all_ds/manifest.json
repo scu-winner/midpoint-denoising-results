@@ -3052,36 +3052,36 @@
     "srdtrans",
     "SRDTrans",
     [
-     "25.75",
-     "0.6759",
-     "0.9800"
+     "26.16",
+     "0.6861",
+     "0.9821"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "26.34",
-     "0.6903",
-     "0.9828"
+     "26.69",
+     "0.6959",
+     "0.9842"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "27.05",
-     "0.6988",
-     "0.9854"
+     "27.17",
+     "0.6996",
+     "0.9858"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "26.27",
-     "0.6882",
-     "0.9826"
+     "26.75",
+     "0.6945",
+     "0.9844"
     ]
    ],
    [
@@ -3117,7 +3117,10 @@
    1,
    1
   ],
-  "note": null,
+  "note": [
+   "SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here.",
+   "SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。"
+  ],
   "trace": null,
   "status": "v4",
   "cmp": 0,

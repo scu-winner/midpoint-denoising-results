@@ -589,6 +589,14 @@
    "score": 30.831,
    "covered": 70,
    "frames": 70
+  },
+  "deepsemi": {
+   "file": "sota_v4_opus56/runs/b_x4_crvd/deepsemi.npy",
+   "run": "our run, four times as long",
+   "measure": "care_psnr",
+   "score": 37.429,
+   "covered": 70,
+   "frames": 70
   }
  },
  "spad_car": {
@@ -605,6 +613,22 @@
    "run": "our run, four times as long",
    "measure": "car_roi_psnr",
    "score": 30.67,
+   "covered": 96,
+   "frames": 96
+  },
+  "srdtrans": {
+   "file": "sota_v4_opus56/runs/b_x4_spad/srdtrans.npy",
+   "run": "our run, four times as long",
+   "measure": "car_roi_psnr",
+   "score": 28.73,
+   "covered": 96,
+   "frames": 96
+  },
+  "fast": {
+   "file": "sota_v4_opus56/runs/b_x4_spad/fast.npy",
+   "run": "our run, four times as long",
+   "measure": "car_roi_psnr",
+   "score": 29.98,
    "covered": 96,
    "frames": 96
   },
@@ -627,10 +651,10 @@
  },
  "ultrasound_cardiac": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_us/deepcad.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_us/deepcad.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 26.275,
+   "score": 26.745,
    "covered": 11,
    "frames": 11
   },
@@ -642,11 +666,27 @@
    "covered": 11,
    "frames": 11
   },
-  "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_us/deepinterp.npy",
-   "run": "our run",
+  "srdtrans": {
+   "file": "sota_v4_opus56/runs/b_x4_us/srdtrans.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.051,
+   "score": 26.162,
+   "covered": 11,
+   "frames": 11
+  },
+  "fast": {
+   "file": "sota_v4_opus56/runs/b_x4_us/fast.npy",
+   "run": "our run, four times as long",
+   "measure": "psnr",
+   "score": 26.687,
+   "covered": 11,
+   "frames": 11
+  },
+  "deepinterp": {
+   "file": "sota_v4_opus56/runs/b_x4_us/deepinterp.npy",
+   "run": "our run, four times as long",
+   "measure": "psnr",
+   "score": 27.17,
    "covered": 11,
    "frames": 11
   },
@@ -667,6 +707,24 @@
    "score": 16.065,
    "covered": 25,
    "frames": 25
+  },
+  "fast": {
+   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
+   "run": "9 December",
+   "measure": "psnr",
+   "score": 16.045
+  },
+  "deepinterp": {
+   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
+   "run": "9 December",
+   "measure": "psnr",
+   "score": 15.995
+  },
+  "deepsemi": {
+   "file": "waveB_results/flywing_3d.json (shown frame kept, movie not kept)",
+   "run": "9 December",
+   "measure": "psnr",
+   "score": 16.058
   }
  },
  "tribolium48": {
@@ -685,6 +743,30 @@
    "score": 27.121,
    "covered": 93,
    "frames": 93
+  },
+  "deepcad": {
+   "file": "baselines_repro/deepcad/tribolium/denoised_src00.npy + baselines_repro/deepcad/tribolium/denoised_src01.npy",
+   "run": "archive",
+   "measure": "psnr",
+   "score": 27.9165
+  },
+  "srdtrans": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "9 December, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 21.387
+  },
+  "deepsemi": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "9 December, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 20.744
+  },
+  "fast": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "8 December, batch size 16, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 25.932
   }
  },
  "tribolium48_xz": {
@@ -703,6 +785,30 @@
    "score": 27.121,
    "covered": 93,
    "frames": 93
+  },
+  "deepcad": {
+   "file": "baselines_repro/deepcad/tribolium/denoised_src00.npy + baselines_repro/deepcad/tribolium/denoised_src01.npy",
+   "run": "archive",
+   "measure": "psnr",
+   "score": 27.9165
+  },
+  "srdtrans": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "9 December, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 21.387
+  },
+  "deepsemi": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "9 December, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 20.744
+  },
+  "fast": {
+   "file": "visual_proofs/pack_tribolium.npz",
+   "run": "8 December, batch size 16, frames kept, movie not kept",
+   "measure": "psnr",
+   "score": 25.932
   }
  }
 }

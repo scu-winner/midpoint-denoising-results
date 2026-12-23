@@ -4646,6 +4646,24 @@
      "r": 0.9826
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/deepcad.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:09"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.745,
+     "ssim": 0.6945,
+     "r": 0.9844
+    },
+    "scorer": "at the end of the run"
    }
   },
   "support": {
@@ -4664,6 +4682,24 @@
      "psnr": 26.896,
      "ssim": 0.6861,
      "r": 0.9849
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/support.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:17"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.316,
+     "ssim": 0.6796,
+     "r": 0.9827
     },
     "scorer": "at the end of the run"
    }
@@ -4686,6 +4722,24 @@
      "r": 0.9787
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/srdtrans.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:24"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.162,
+     "ssim": 0.6861,
+     "r": 0.9821
+    },
+    "scorer": "at the end of the run"
    }
   },
   "fast": {
@@ -4704,6 +4758,24 @@
      "psnr": 26.292,
      "ssim": 0.69,
      "r": 0.9826
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/fast.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:23"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.687,
+     "ssim": 0.6959,
+     "r": 0.9842
     },
     "scorer": "at the end of the run"
    }
@@ -4726,6 +4798,24 @@
      "r": 0.9854
     },
     "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/deepinterp.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 14:45"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 27.17,
+     "ssim": 0.6996,
+     "r": 0.9858
+    },
+    "scorer": "at the end of the run"
    }
   },
   "deepsemi": {
@@ -4744,6 +4834,24 @@
      "psnr": 26.267,
      "ssim": 0.6856,
      "r": 0.9825
+    },
+    "scorer": "at the end of the run"
+   },
+   "sota_v4_opus56/runs/b_x4_us/deepsemi.npy": {
+    "run": "our run, four times as long",
+    "how": {},
+    "time": [
+     "2026-12-23 15:04"
+    ],
+    "frames": 11,
+    "covered": 11,
+    "missing": [
+     []
+    ],
+    "score": {
+     "psnr": 26.177,
+     "ssim": 0.6795,
+     "r": 0.9822
     },
     "scorer": "at the end of the run"
    }
