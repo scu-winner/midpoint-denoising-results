@@ -900,9 +900,27 @@
     "ours",
     "MidSpot v4",
     [
-     "84.3",
-     "27.9",
+     "83.9",
+     "28.1",
      "0.966"
+    ]
+   ],
+   [
+    "deepsemi_r",
+    "DeepSeMi, repeat",
+    [
+     "1.2",
+     "0.9",
+     "0.173"
+    ]
+   ],
+   [
+    "deepinterp_r",
+    "DeepInterp, repeat",
+    [
+     "21.4",
+     "14.6",
+     "0.876"
     ]
    ]
   ],
@@ -912,8 +930,8 @@
    1
   ],
   "note": [
-   "Every baseline is listed with its best stored variant, separately for each measure; in correlation DeepCAD-RT is level with MidSpot. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it. DeepInterp and DeepSeMi have no picture, because the movies of the listed runs were not kept. The same output keeps 96 % of the spike height (DeepCAD-RT 97 %).",
-   "每个基线在每项指标上都取其保存的最好变体；相关系数上 DeepCAD-RT 与 MidSpot 持平。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。DeepInterp 与 DeepSeMi 没有图像，因为表中所列运行的录像没有保存。同一输出保留了 96% 的尖峰高度（DeepCAD-RT 为 97%）。"
+   "Every baseline is listed with its best stored variant, separately for each measure; in correlation DeepCAD-RT is level with MidSpot. A flatter baseline raises the robust SNR by itself, so the s.d.-based SNR is listed next to it. The movies of the listed DeepInterp and DeepSeMi runs were not kept, so both were trained once more with the same settings and a fixed seed; these repeats are listed separately and shown in the pictures. DeepInterp repeats its result. DeepSeMi does not (1.2 against 14.8 σ): its training is short and depends on the start values, and its listed trace follows the raw trace almost exactly (r = 0.994). No further start values were tried. The same output keeps 96 % of the spike height (DeepCAD-RT 98 %).",
+   "每个基线在每项指标上都取其保存的最好变体；相关系数上 DeepCAD-RT 与 MidSpot 持平。基线变平本身就会抬高稳健信噪比，因此同时列出基于标准差的信噪比。表中 DeepInterp 与 DeepSeMi 那次运行的录像没有保存，因此用相同设置和固定随机种子各重新训练一次；重复训练的结果单独列出，图像也来自它们。DeepInterp 重现了原结果；DeepSeMi 没有（1.2 对 14.8 σ）：它的训练很短，结果取决于初始值，而表中那条轨迹几乎与原始轨迹相同（r = 0.994）。没有再尝试其他初始值。同一输出保留了 96% 的尖峰高度（DeepCAD-RT 为 98%）。"
   ],
   "trace": "fast1k_trace",
   "status": "v4",
@@ -924,7 +942,9 @@
    "support",
    "srdtrans",
    "fast",
+   "deepinterp_r",
    "deepcad",
+   "deepsemi_r",
    "ours"
   ],
   "profile": 1
@@ -1025,8 +1045,8 @@
     "MidSpot v4",
     [
      "64.0",
-     "16.5",
-     "0.624"
+     "16.4",
+     "0.625"
     ]
    ]
   ],
@@ -1046,7 +1066,10 @@
   "panels": []
  },
  {
-  "how": null,
+  "how": [
+   "MidSpot v4 is the average of 2 models. A second step returns the part of a spike that the neighbouring frames cannot predict, estimated from other pixels of the cell. The strength of that step is set on the raw movie.",
+   "MidSpot v4 为 2 个模型的平均。第二步把相邻帧无法预测的那部分尖峰补回来，由细胞的其他像素估计；其强度只由原始录像确定。"
+  ],
   "tuned": 0,
   "gain": null,
   "id": "berst500",
@@ -1108,7 +1131,7 @@
     "ours",
     "MidSpot v4",
     [
-     "113.0"
+     "97.1"
     ]
    ]
   ],

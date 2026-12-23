@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261223v1e35691b0d">
+<link rel="stylesheet" href="assets/site.css?v=20261223vd81ec68dea">
 </head>
 <body>
 <a class="vh" href="#results">Skip to results</a>
@@ -80,7 +80,7 @@
   <div class="steps">
     <div><h3><span lang="zh">用两侧，不用一侧</span><span lang="en">Both sides, not one</span></h3><p><span lang="zh">只看过去，估计就会落后于运动。前后对称地取帧，滞后会相互抵消。</span><span lang="en">Looking only at the past, an estimate trails behind the motion. With symmetric neighbours the lag cancels.</span></p></div>
     <div><h3><span lang="zh">在中间会合</span><span lang="en">Meet in the middle</span></h3><p><span lang="zh">两侧各移动一半位移，在目标时刻重合。对静止、整体漂移和局部形变的场景，对齐方式由原始数据自动选择。</span><span lang="en">Each side moves half the displacement and the two coincide at the target time. The kind of alignment, none, rigid or local, is chosen from the raw data.</span></p></div>
-    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。这一保证只针对网络本身；电压成像在网络之后还有一步读出，见页末说明。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants. The guarantee covers the network. Voltage imaging adds a readout step after it, see the notes at the end.</span></p></div>
+    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。这一保证针对网络本身；电压成像在网络之后还有一步读出，它只用其他像素，并另行检验，见页末说明。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants. The guarantee covers the network. Voltage imaging adds a readout step after it, which uses other pixels only and is tested separately, see the notes at the end.</span></p></div>
   </div>
 </div></section>
 
@@ -223,6 +223,6 @@
   <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
   <div class="lb-cap" id="lb-cap"></div>
 </div></dialog>
-<script type="module" src="assets/app.js?v=20261223v1e35691b0d"></script>
+<script type="module" src="assets/app.js?v=20261223vd81ec68dea"></script>
 </body>
 </html>

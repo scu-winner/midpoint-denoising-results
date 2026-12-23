@@ -1,5 +1,5 @@
 {
- "version": "20261223v1e35691b0d",
+ "version": "20261223vd81ec68dea",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -88,7 +88,7 @@
      "corr": 0.889
     },
     "ours": {
-     "snr": 109.312,
+     "snr": 109.29,
      "snr_std": 58.652,
      "corr": 0.934
     }
@@ -106,7 +106,7 @@
      "corr": 0.929
     },
     "ours": {
-     "snr": 112.101,
+     "snr": 112.316,
      "snr_std": 25.932,
      "corr": 0.944
     }
@@ -124,8 +124,8 @@
      "corr": 0.947
     },
     "ours": {
-     "snr": 73.691,
-     "snr_std": 16.134,
+     "snr": 73.726,
+     "snr_std": 16.135,
      "corr": 0.954
     }
    },
@@ -142,7 +142,7 @@
      "corr": 0.954
     },
     "ours": {
-     "snr": 73.479,
+     "snr": 73.468,
      "snr_std": 27.025,
      "corr": 0.965
     }
@@ -160,8 +160,8 @@
      "corr": 0.917
     },
     "ours": {
-     "snr": 52.276,
-     "snr_std": 26.382,
+     "snr": 52.269,
+     "snr_std": 26.38,
      "corr": 0.937
     }
    },
@@ -178,7 +178,7 @@
      "corr": 0.94
     },
     "ours": {
-     "snr": 41.421,
+     "snr": 41.47,
      "snr_std": 18.308,
      "corr": 0.95
     }
@@ -196,8 +196,8 @@
      "corr": 0.757
     },
     "ours": {
-     "snr": 99.583,
-     "snr_std": 27.653,
+     "snr": 99.629,
+     "snr_std": 27.65,
      "corr": 0.886
     }
    },
@@ -214,7 +214,7 @@
      "corr": 0.095
     },
     "ours": {
-     "snr": 58.964,
+     "snr": 58.75,
      "snr_std": 2.421,
      "corr": 0.135
     }
@@ -232,7 +232,7 @@
      "corr": 0.686
     },
     "ours": {
-     "snr": 119.566,
+     "snr": 119.538,
      "snr_std": 20.275,
      "corr": 0.749
     }
@@ -250,7 +250,7 @@
      "corr": 0.226
     },
     "ours": {
-     "snr": 233.639,
+     "snr": 233.473,
      "snr_std": 5.302,
      "corr": 0.293
     }
@@ -268,8 +268,8 @@
      "corr": 0.404
     },
     "ours": {
-     "snr": 29.024,
-     "snr_std": 15.327,
+     "snr": 29.018,
+     "snr_std": 15.328,
      "corr": 0.799
     }
    },
@@ -286,8 +286,8 @@
      "corr": 0.293
     },
     "ours": {
-     "snr": 2.175,
-     "snr_std": 1.191,
+     "snr": 2.166,
+     "snr_std": 1.189,
      "corr": 0.27
     }
    },
@@ -304,9 +304,9 @@
      "corr": 0.342
     },
     "ours": {
-     "snr": 10.064,
-     "snr_std": 10.432,
-     "corr": 0.429
+     "snr": 10.058,
+     "snr_std": 10.424,
+     "corr": 0.428
     }
    },
    {
@@ -322,9 +322,9 @@
      "corr": 0.426
     },
     "ours": {
-     "snr": 4.144,
-     "snr_std": 3.417,
-     "corr": 0.436
+     "snr": 4.149,
+     "snr_std": 3.416,
+     "corr": 0.441
     }
    },
    {
@@ -340,9 +340,9 @@
      "corr": 0.067
     },
     "ours": {
-     "snr": 4.221,
-     "snr_std": 4.112,
-     "corr": 0.263
+     "snr": 4.195,
+     "snr_std": 4.086,
+     "corr": 0.261
     }
    },
    {
@@ -358,9 +358,9 @@
      "corr": 0.129
     },
     "ours": {
-     "snr": 0.678,
-     "snr_std": 0.648,
-     "corr": 0.047
+     "snr": 0.677,
+     "snr_std": 0.646,
+     "corr": 0.05
     }
    }
   ],
@@ -376,9 +376,9 @@
     "corr": 0.563
    },
    "ours": {
-    "snr": 64.021,
-    "snr_std": 16.451,
-    "corr": 0.624
+    "snr": 64.012,
+    "snr_std": 16.448,
+    "corr": 0.625
    }
   },
   "test": {
@@ -2649,18 +2649,47 @@
   }
  ],
  "recheck": {
-  "ids": [
-   "fast1k",
-   "voltage_cohort16",
-   "berst500"
-  ],
-  "timing": [
-   "fast1k",
-   "cohort"
-  ],
+  "ids": [],
+  "timing": [],
   "text": [
-   "Being corrected, 23 December 2026. These numbers come from a readout step that follows the network. Through this step the measured value of a pixel could return to its own estimate, with a weight of up to 0.003 in the recordings tested. The network itself is not affected. The step has been corrected and the numbers are being computed again; they may change.",
-   "正在更正（2026 年 12 月 23 日）。这些数字经过网络之后的读出步骤，像素自身的测量值可能经由该步骤回到它自己的估计中，在已检验的录像里权重至多为 0.003。网络本身不受影响。该步骤已经更正，数字正在重新计算，可能会有变化。"
+   "",
+   ""
+  ]
+ },
+ "voltfix": {
+  "cells": [
+   64.0,
+   64.0
+  ],
+  "cells_sd": [
+   16.5,
+   16.4
+  ],
+  "cells_r": [
+   0.624,
+   0.625
+  ],
+  "khz": [
+   84.3,
+   83.9
+  ],
+  "khz_sd": [
+   27.9,
+   28.1
+  ],
+  "khz_r": [
+   0.966,
+   0.966
+  ],
+  "berst": [
+   106.8,
+   97.5,
+   97.1
+  ],
+  "leak": 0.054,
+  "change": [
+   0.0003,
+   0.002
   ]
  }
 }
