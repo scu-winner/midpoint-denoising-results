@@ -1,5 +1,5 @@
 {
- "version": "20261223v434d1977a4",
+ "version": "20261223vd1725901d1",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -2757,12 +2757,12 @@
   {
    "id": "voltA",
    "title": [
-    "Sixteen patch-clamped cells, output of the network",
-    "16 个膜片钳细胞，网络输出"
+    "Patch-clamped cells, output of the network",
+    "膜片钳细胞，网络输出"
    ],
    "sub": [
-    "Unit: cell; every rule is the mean of two training seeds. The network never sees the frame it predicts; no later step. Frames after a spike still carry its decay, which is why the future alone does almost as well as both sides. Using both sides follows the electrode better than the past alone, but it flattens the average spike more than either side alone: the peak error is larger. In one weak cell some networks show no spike at all, and its width dominates that column; there the number of cells says more than the mean.",
-    "以细胞为单位，每种规则取两个训练种子的平均。网络看不到所预测的那一帧，无后续步骤。尖峰之后的帧仍带有其衰减，因此仅用未来帧几乎与两侧相当。同时使用两侧会比只用一侧更多地压低平均尖峰：两侧更能跟随电极，但峰值误差更大。其中一个较弱的细胞在部分网络中完全没有尖峰，它的宽度主导了该列的平均值；此处细胞数比平均值更能说明问题。"
+    "Unit: analysis group, 15 groups from 16 recordings; every rule is the mean of two training seeds. The network never sees the frame it predicts; no later step. Frames after a spike still carry its decay, which is why the future alone does almost as well as both sides. Using both sides follows the electrode better than the past alone, but it flattens the average spike more than either side alone: the peak error is larger. In one weak recording some networks show no spike at all, and its width dominates that column; there the number of groups says more than the mean.",
+    "以分析组为单位，16 段录像归为 15 组；每种规则取两个训练种子的平均。网络看不到所预测的那一帧，无后续步骤。尖峰之后的帧仍带有其衰减，因此仅用未来帧几乎与两侧相当。同时使用两侧会比只用一侧更多地压低平均尖峰：两侧更能跟随电极，但峰值误差更大。其中一段较弱的录像在部分网络中完全没有尖峰，它的宽度主导了该列的平均值；此处组数比平均值更能说明问题。"
    ],
    "cols": [
     [
@@ -2803,63 +2803,63 @@
      "cells": [
       {
        "s": "better",
-       "d": 0.089,
+       "d": 0.09,
        "ci": [
-        0.059,
-        0.121
+        0.058,
+        0.124
        ],
        "dec": 3,
-       "u": "16/16"
+       "u": "15/15"
       },
       {
        "s": "better",
-       "d": 0.127,
+       "d": 0.129,
        "ci": [
-        0.089,
-        0.165
+        0.09,
+        0.17
        ],
        "dec": 3,
-       "u": "16/16"
+       "u": "15/15"
       },
       {
        "s": "equal",
-       "d": 0.3,
+       "d": -0.1,
        "ci": [
-        -1.8,
-        2.2
+        -2.0,
+        1.6
        ],
        "dec": 1,
-       "u": "7/16"
+       "u": "6/15"
       },
       {
        "s": "equal",
        "d": -0.2,
        "ci": [
         -0.8,
-        0.4
+        0.3
        ],
        "dec": 1,
-       "u": "6/16"
+       "u": "6/15"
       },
       {
        "s": "equal",
-       "d": 0.42,
+       "d": 0.43,
        "ci": [
-        -0.13,
-        0.96
+        -0.14,
+        1.0
        ],
        "dec": 2,
-       "u": "13/15"
+       "u": "12/14"
       },
       {
        "s": "worse",
-       "d": -16.4,
+       "d": -17.57,
        "ci": [
-        -43.22,
-        -1.66
+        -46.14,
+        -1.88
        ],
        "dec": 2,
-       "u": "2/15"
+       "u": "1/14"
       },
       {
        "s": "worse",
@@ -2869,7 +2869,7 @@
         -0.02
        ],
        "dec": 2,
-       "u": "4/15"
+       "u": "3/14"
       }
      ]
     },
@@ -2881,73 +2881,73 @@
      "cells": [
       {
        "s": "equal",
-       "d": 0.021,
+       "d": 0.023,
        "ci": [
-        -0.006,
-        0.051
+        -0.005,
+        0.055
        ],
        "dec": 3,
-       "u": "8/16"
+       "u": "8/15"
       },
       {
        "s": "equal",
-       "d": 0.012,
+       "d": 0.014,
        "ci": [
         -0.022,
-        0.052
+        0.053
        ],
        "dec": 3,
-       "u": "7/16"
+       "u": "7/15"
       },
       {
        "s": "equal",
-       "d": 0.4,
+       "d": -0.1,
        "ci": [
-        -1.1,
-        2.1
+        -1.3,
+        1.3
        ],
        "dec": 1,
-       "u": "5/16"
+       "u": "4/15"
       },
       {
        "s": "equal",
-       "d": -0.3,
+       "d": -0.4,
        "ci": [
-        -0.8,
-        0.3
+        -0.9,
+        0.2
        ],
        "dec": 1,
-       "u": "4/16"
+       "u": "3/15"
       },
       {
        "s": "equal",
        "d": -0.07,
        "ci": [
         -0.29,
-        0.16
+        0.17
        ],
        "dec": 2,
-       "u": "7/15"
+       "u": "6/14"
       },
       {
        "s": "worse",
-       "d": -13.69,
+       "d": -14.65,
        "ci": [
-        -32.43,
-        -2.95
+        -34.75,
+        -3.2
        ],
        "dec": 2,
-       "u": "0/15"
+       "u": "0/14"
       },
       {
        "s": "worse",
-       "d": -0.08,
+       "d": -0.09,
        "ci": [
-        -0.12,
+        -0.13,
         -0.05
        ],
        "dec": 2,
-       "u": "3/15"
+       "u": "2/14"
       }
      ]
     },
@@ -2959,73 +2959,73 @@
      "cells": [
       {
        "s": "better",
-       "d": 0.118,
+       "d": 0.11,
        "ci": [
-        0.049,
-        0.185
+        0.041,
+        0.177
        ],
        "dec": 3,
-       "u": "13/16"
+       "u": "12/15"
       },
       {
        "s": "better",
-       "d": 0.189,
+       "d": 0.181,
        "ci": [
-        0.105,
-        0.266
+        0.104,
+        0.264
        ],
        "dec": 3,
-       "u": "13/16"
+       "u": "12/15"
       },
       {
        "s": "equal",
-       "d": 1.8,
+       "d": 0.9,
        "ci": [
-        -1.9,
-        6.3
+        -2.5,
+        4.3
        ],
        "dec": 1,
-       "u": "10/16"
+       "u": "9/15"
       },
       {
        "s": "better",
-       "d": 3.2,
+       "d": 2.8,
        "ci": [
-        1.2,
-        5.5
+        1.0,
+        4.8
        ],
        "dec": 1,
-       "u": "13/16"
+       "u": "12/15"
       },
       {
        "s": "better",
-       "d": 2.2,
+       "d": 2.26,
        "ci": [
-        1.59,
-        2.8
+        1.61,
+        2.86
        ],
        "dec": 2,
-       "u": "14/15"
+       "u": "13/14"
       },
       {
        "s": "equal",
-       "d": -6.89,
+       "d": -7.87,
        "ci": [
-        -35.39,
-        8.37
+        -38.07,
+        8.42
        ],
        "dec": 2,
-       "u": "13/15"
+       "u": "12/14"
       },
       {
        "s": "better",
-       "d": 0.25,
+       "d": 0.24,
        "ci": [
-        0.15,
-        0.36
+        0.13,
+        0.35
        ],
        "dec": 2,
-       "u": "15/15"
+       "u": "14/14"
       }
      ]
     },
@@ -3037,63 +3037,63 @@
      "cells": [
       {
        "s": "better",
-       "d": 0.098,
+       "d": 0.099,
        "ci": [
         0.069,
-        0.129
+        0.134
        ],
        "dec": 3,
-       "u": "16/16"
+       "u": "15/15"
       },
       {
        "s": "better",
-       "d": 0.137,
+       "d": 0.14,
        "ci": [
-        0.098,
-        0.182
+        0.096,
+        0.185
        ],
        "dec": 3,
-       "u": "16/16"
+       "u": "15/15"
       },
       {
        "s": "equal",
-       "d": 0.9,
+       "d": 0.8,
        "ci": [
-        -0.2,
-        2.0
+        -0.1,
+        1.9
        ],
        "dec": 1,
-       "u": "8/16"
+       "u": "8/15"
       },
       {
        "s": "equal",
-       "d": -0.2,
+       "d": -0.1,
        "ci": [
-        -0.6,
-        0.2
+        -0.5,
+        0.4
        ],
        "dec": 1,
-       "u": "6/16"
+       "u": "6/15"
       },
       {
        "s": "equal",
        "d": 0.54,
        "ci": [
-        -0.0,
-        1.09
+        -0.04,
+        1.12
        ],
        "dec": 2,
-       "u": "13/15"
+       "u": "12/14"
       },
       {
        "s": "equal",
-       "d": 0.44,
+       "d": 0.48,
        "ci": [
-        -2.98,
-        4.19
+        -3.12,
+        4.43
        ],
        "dec": 2,
-       "u": "6/15"
+       "u": "5/14"
       },
       {
        "s": "equal",
@@ -3103,7 +3103,7 @@
         0.02
        ],
        "dec": 2,
-       "u": "6/15"
+       "u": "5/14"
       }
      ]
     },
@@ -3115,63 +3115,63 @@
      "cells": [
       {
        "s": "equal",
-       "d": -0.005,
+       "d": -0.006,
        "ci": [
-        -0.01,
-        -0.0
+        -0.011,
+        -0.001
        ],
        "dec": 3,
-       "u": "5/16"
+       "u": "4/15"
       },
       {
        "s": "equal",
        "d": -0.0,
        "ci": [
         -0.009,
-        0.009
+        0.01
        ],
        "dec": 3,
-       "u": "6/16"
+       "u": "5/15"
       },
       {
        "s": "equal",
-       "d": 1.0,
+       "d": 0.7,
+       "ci": [
+        -0.4,
+        1.9
+       ],
+       "dec": 1,
+       "u": "9/15"
+      },
+      {
+       "s": "equal",
+       "d": 0.1,
        "ci": [
         -0.3,
-        2.7
+        0.5
        ],
        "dec": 1,
-       "u": "10/16"
+       "u": "6/15"
       },
       {
        "s": "equal",
-       "d": 0.2,
+       "d": -0.02,
        "ci": [
-        -0.2,
-        0.6
-       ],
-       "dec": 1,
-       "u": "7/16"
-      },
-      {
-       "s": "equal",
-       "d": -0.03,
-       "ci": [
-        -0.16,
-        0.11
+        -0.14,
+        0.13
        ],
        "dec": 2,
-       "u": "4/15"
+       "u": "4/14"
       },
       {
        "s": "equal",
-       "d": -10.82,
+       "d": -11.6,
        "ci": [
-        -31.41,
-        -0.0
+        -33.48,
+        -0.04
        ],
        "dec": 2,
-       "u": "5/15"
+       "u": "4/14"
       },
       {
        "s": "worse",
@@ -3181,7 +3181,7 @@
         -0.01
        ],
        "dec": 2,
-       "u": "3/15"
+       "u": "3/14"
       }
      ]
     }
