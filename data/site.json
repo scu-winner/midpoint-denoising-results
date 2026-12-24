@@ -1,5 +1,5 @@
 {
- "version": "20261223v3838d13ff2",
+ "version": "20261223vbcb60122c2",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5640,6 +5640,22 @@
    ]
   }
  ],
+ "simple_ci": {
+  "spines": {
+   "gain": 0.4282,
+   "ci": [
+    -0.1044,
+    1.2047
+   ]
+  },
+  "atp": {
+   "gain": 2.8864,
+   "ci": [
+    2.3163,
+    3.5519
+   ]
+  }
+ },
  "simple_t": [
   {
    "id": "spineclip",
