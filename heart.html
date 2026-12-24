@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Inspect 11 withheld exposures of a beating zebrafish heart. Compare the recorded frames with MidSpot with and without spatial alignment.">
+  <title>MidSpot · 斑马鱼心脏运动</title>
+  <link rel="icon" href="assets/heart/icon.svg">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search);
+      function preference(key, choices) {
+        const value = query.get(key);
+        if (choices.includes(value)) return value;
+        try {
+          const stored = localStorage.getItem("midspot-" + key);
+          if (choices.includes(stored)) return stored;
+        } catch {}
+        return choices[0];
+      }
+      root.dataset.lang = preference("lang", ["zh", "en"]);
+      root.lang = root.dataset.lang === "zh" ? "zh-CN" : "en";
+      root.dataset.theme = preference("theme", ["light", "dark"]);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/heart/heart.css">
+  <script id="record" type="application/json">{"odd":[95,97,99,101,103,105,107,109,111,113,115],"even":[94,96,98,100,102,104,106,108,110,112,114,116],"start":105,"boxes":{"b":[112,296,96,96],"c":[248,131,96,96]},"marks":[293,179,298,179],"methods":["linear","flow","flow_blur","cubic","support_cubic","deepsemi_cubic","deepinterp_cubic","fast_cubic","srdtrans_cubic","deepcad_cubic","noalign_s1","default_s1"]}</script>
+  <script defer src="assets/heart/heart.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <a id="home" href="index.html?lang=zh#exposures" aria-label="返回 MidSpot">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <img class="light" width="400" height="103" src="assets/heart/MidSpot.svg" alt="MidSpot">
+        <img class="dark" width="400" height="103" src="assets/heart/MidSpot-dark.svg" alt="MidSpot">
+      </a>
+      <a class="pdf" href="paper_figs/Fig4_motion.pdf">
+        <span lang="en"><span class="long">Supporting figure · </span>PDF</span>
+        <span lang="zh"><span class="long">补充图 · </span>PDF</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+      </a>
+      <div class="preferences">
+        <button type="button" id="lang" aria-label="Switch language / 切换语言"><span lang="en">中文</span><span lang="zh">EN</span></button>
+        <button type="button" id="theme" aria-pressed="false" aria-label="Dark theme / 深色模式">
+          <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path fill="currentColor" stroke="none" d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <div class="heading">
+        <h1><span lang="zh">跳动的斑马鱼心脏</span><span lang="en">Zebrafish heart in motion</span></h1>
+        <p class="subject"><span lang="zh">200 Hz 光片成像 · 第 25 切面</span><span lang="en">200 Hz light sheet · Section 25</span></p>
+      </div>
+      <p><span lang="zh">各方法共用 100 Hz 的偶数帧输入。留出的奇数帧是含噪的实测曝光。</span><span lang="en">All methods use even frames at 100 Hz. The noisy odd frames are held out.</span></p>
+    </header>
+
+    <noscript>请启用 JavaScript 逐帧查看。 Enable JavaScript to step through the exposures.</noscript>
+    <p id="notice" role="status" hidden></p>
+    <div id="sequence">
+      <div id="timeline" role="group" aria-label="Exposure time / 曝光时刻">
+        <div class="current">
+          <output id="frame" for="clock" aria-live="polite"></output>
+          <span id="elapsed"></span>
+        </div>
+        <div class="transport">
+          <button type="button" id="play" aria-pressed="false" aria-label="慢放">
+            <svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path class="start" d="M6 3 17 10 6 17Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" id="prev" aria-label="上一帧"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+        </div>
+        <div class="scrubber">
+          <input type="range" id="clock" min="95" max="115" step="2" value="105" aria-label="留出帧">
+          <div class="ticks" aria-hidden="true"></div>
+        </div>
+        <button type="button" id="next" aria-label="下一帧"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+        <button type="button" id="reset">
+          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path d="M3.5 8a7 7 0 1 1 .5 6M3.5 3v5h5"/></svg>
+          <span lang="en">Reset</span><span lang="zh">复位</span>
+        </button>
+      </div>
+
+      <div class="main-view">
+        <section id="field" aria-labelledby="field-name">
+          <div class="row-heading">
+            <h2 id="field-name"><span lang="zh">相机视野</span><span lang="en">Camera field</span></h2>
+            <button type="button" class="expand" data-open="field" aria-haspopup="dialog"><span lang="en">Enlarge frames</span><span lang="zh">放大三帧</span></button>
+          </div>
+          <button type="button" id="overview" class="image" data-open="field" aria-haspopup="dialog"></button>
+          <div class="observations" role="group" aria-label="Camera field / 相机视野">
+            <button type="button" data-camera="before"></button>
+            <button type="button" data-camera="measured" aria-pressed="true"></button>
+            <button type="button" data-camera="after"></button>
+          </div>
+        </section>
+
+        <div class="windows">
+          <section class="region" id="region-b" aria-labelledby="title-b">
+            <div class="row-heading">
+              <h2 id="title-b"><b>b</b><span lang="zh">快速运动区</span><span lang="en">Fast motion</span></h2>
+              <button type="button" class="expand" data-open="b" aria-haspopup="dialog"><span lang="en">Compare</span><span lang="zh">放大对比</span></button>
+            </div>
+            <div class="strip" data-region="b"></div>
+          </section>
+          <section class="region" id="region-c" aria-labelledby="title-c">
+            <div class="row-heading">
+              <h2 id="title-c"><b>c</b><span lang="zh">配对亮点</span><span lang="en">Matched landmark</span></h2>
+              <button type="button" class="expand" data-open="c" aria-haspopup="dialog"><span lang="en">Compare</span><span lang="zh">放大对比</span></button>
+            </div>
+            <div class="strip" data-region="c"></div>
+          </section>
+        </div>
+      </div>
+
+      <p class="note">
+        <span lang="zh">两个 96 × 96 像素窗口的位置由第 105 帧确定。MidSpot 直接估计中间时刻。两次训练都用种子 1，仅改变空间对齐设置。</span>
+        <span lang="en">Both 96 × 96 px windows were fixed at frame 105. MidSpot estimates each midpoint directly. The two seed 1 runs differ only in spatial alignment.</span>
+      </p>
+
+      <section class="controls" aria-labelledby="control-heading">
+        <div class="row-heading">
+          <h2 id="control-heading"></h2>
+          <p><span lang="zh">每个模型训练 2,304 步 · 点选图像与实测帧对比</span><span lang="en">2,304 updates per model · Select an image to compare with the camera</span></p>
+        </div>
+        <div class="groups">
+          <section class="raw">
+            <h3><span lang="zh">原始输入的插值对照</span><span lang="en">Raw input controls</span></h3>
+            <div id="raw"></div>
+          </section>
+          <section class="denoised">
+            <h3><span lang="zh">六种去噪结果 · 均用自然三次样条插值</span><span lang="en">Six denoisers · Natural cubic interpolation</span></h3>
+            <div id="six"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <section class="evidence">
+      <h2><span lang="zh">单个示例与全序列检验</span><span lang="en">One example and the full sequence</span></h2>
+      <p><span lang="zh">这 11 帧仅作示例。对该切面全部 149 个留出时刻做配对分析后，开启对齐的 MidSpot 在快速区块的均方误差低于 22 种对照中的最优者，差值的 95% 区间低于零。快速亮点定位误差与最优对照之差的区间包含零。</span><span lang="en">These 11 exposures are one example. Across all 149 withheld times in this section, aligned MidSpot had lower mean squared error in fast blocks than the best of 22 controls. The paired 95% interval for the difference was below zero. For fast landmark position error, it included zero.</span></p>
+      <div class="links">
+        <a href="paper_figs/Fig4_motion.pdf"><span lang="zh">配对检验与区间 · PDF</span><span lang="en">Paired tests and intervals · PDF</span></a>
+        <a href="heart-200/?lang=zh&amp;frame=59" id="previous-study"><span lang="zh">另一切面的第 59 帧 · 光流在该局部误差更低</span><span lang="en">Frame 59 in another section · Lower crop error with optical flow</span></a>
+      </div>
+      <details>
+        <summary><span lang="zh">窗口选择、方法与来源</span><span lang="en">Window selection, methods and source</span></summary>
+        <p><span lang="zh">这是查看汇总结果后确定的探索性示例。快速区块指梯度能量高于全局均值、在相邻输入间位移超过 4 像素的 4 × 4 像素区块。第 105 帧的 b 窗口包含全部 207 个快速区块，c 窗口不含这些区块。c 中的亮点在输入帧 104 和 106 间移动 5 像素，是 353 对位移超过 4 像素的匹配中的中位示例。</span><span lang="en">This exploratory illustration was chosen after aggregate analysis. Fast blocks are 4 × 4 pixels with above-average gradient energy and displacement over 4 pixels between inputs. At frame 105, b contains all 207 fast blocks and c contains none. The landmark in c moved 5 pixels between inputs 104 and 106, the median displacement among 353 matches over 4 pixels.</span></p>
+        <p><span lang="zh">按零起点计数，b 和 c 分别从第 112 行、第 296 列与第 248 行、第 131 列开始。整页使用灰度窗口 104–1195 和同一色表。原始三次插值与六种去噪序列均采用自然三次样条。“光流加模糊”是单独保存的对照。金色短线标出第 104 和 106 帧中亮点的实测位置。</span><span lang="en">The windows start at row 112, column 296 and row 248, column 131, counting from zero. All images use one intensity window (104–1195) and colour map. Raw cubic and all six denoised series use natural cubic splines. Flow + blur is a separate archived control. Gold ticks mark the observed landmark in frames 104 and 106.</span></p>
+        <p><span lang="zh">两个 MidSpot 模型均用加权损失（γ = 0.5）。全序列检验按时间块配对重采样，MidSpot 取三个种子的分数均值。位移不超过 4 像素时，开启对齐的定位误差较高。这只是一颗心脏的一个切面，不能据此推断相机时间分辨率翻倍。</span><span lang="en">Both MidSpot models used weighted loss (γ = 0.5). Full-sequence tests used paired time-block resampling and averaged MidSpot scores over three seeds. Alignment increased position error for displacements of 4 pixels or less. One section of one heart cannot establish a doubling of temporal resolution.</span></p>
+        <p class="credit">cmlc2:nucGFP · <span lang="zh">受精后 7 天</span><span lang="en">7 days post-fertilization</span> · Xinyuan Zhang (2023) · doi:10.5281/zenodo.7953887 · CC BY 4.0</p>
+      </details>
+    </section>
+  </main>
+
+  <dialog id="inspect" aria-labelledby="detail-name">
+    <div class="modal">
+      <header>
+        <h2 id="detail-name"></h2>
+        <label class="guide-switch"><input id="marks" type="checkbox" checked><span lang="en">Guides</span><span lang="zh">标记</span></label>
+        <button type="button" id="close" aria-label="关闭">×</button>
+      </header>
+      <div class="view"></div>
+    </div>
+  </dialog>
+  <img hidden id="camera-data" alt="" src="assets/heart/camera.png" width="2048" height="3072">
+  <img hidden id="estimate-data" alt="" src="assets/heart/estimates.png" width="1152" height="2112">
+</body>
+</html>

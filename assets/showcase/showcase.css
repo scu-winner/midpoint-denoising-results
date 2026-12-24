@@ -491,3 +491,9 @@ html[data-theme=dark] .downloads-v45 a { color:#85dcc9 }
  .voltage .plate-head .inspect { justify-self:end; padding:7px 0; margin:0; line-height:1.24 }
  .voltage .plate-head .acquisition { grid-column:1 / -1; grid-row:2 }
 }
+
+/* Keep the two cardiac studies distinct on narrow and wide layouts. */
+.heart-paths { display: grid; justify-items: start; gap: 0; }
+.heart-paths a.go { min-height: 2.1em; }
+.heart-paths a + a { font-weight: 500; }
+@media (pointer: coarse) { .heart-paths a.go { min-height: 44px; } }
