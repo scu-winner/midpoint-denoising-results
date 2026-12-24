@@ -1,5 +1,5 @@
 {
- "version": "20261223v579467ad64",
+ "version": "20261223v17e576b5b2",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4929,7 +4929,7 @@
    "rel": 0.926,
    "base": 32.63,
    "who": "DeepSeMi",
-   "bw": 0.1,
+   "bw": 0.09,
    "kind": "flow"
   },
   {
@@ -4950,8 +4950,8 @@
    "flow": 32.43,
    "rel": 0.745,
    "base": 32.47,
-   "who": "SUPPORT",
-   "bw": 0.08,
+   "who": "DeepSeMi",
+   "bw": 0.09,
    "kind": "flow"
   },
   {
@@ -5015,7 +5015,7 @@
    "gain": 0.31,
    "flow": 37.1,
    "rel": 0.753,
-   "base": 38.12,
+   "base": 38.13,
    "who": "DeepSeMi",
    "bw": 0.48,
    "kind": "flow"
@@ -5039,7 +5039,7 @@
    "rel": 1.18,
    "base": 44.16,
    "who": "DeepSeMi",
-   "bw": 0.01,
+   "bw": 0.02,
    "kind": "cubic"
   }
  ],
@@ -5056,6 +5056,7 @@
  },
  "subjects": [
   {
+   "four": true,
    "name": [
     "Brain MRI, second subject",
     "脑部 MRI，第二位受试者"
@@ -5096,6 +5097,7 @@
    }
   },
   {
+   "four": true,
    "name": [
     "Brain MRI, third subject",
     "脑部 MRI，第三位受试者"
@@ -5136,6 +5138,7 @@
    }
   },
   {
+   "four": true,
    "name": [
     "Brain MRI, fourth subject",
     "脑部 MRI，第四位受试者"
@@ -5176,6 +5179,7 @@
    }
   },
   {
+   "four": true,
    "name": [
     "Second CT volume",
     "第二个 CT 体积"
@@ -5216,6 +5220,7 @@
    }
   },
   {
+   "four": false,
    "name": [
     "FIB-SEM, another block",
     "FIB-SEM，另一区域"
@@ -5256,6 +5261,7 @@
    }
   },
   {
+   "four": true,
    "name": [
     "Night video, ISO 12800",
     "夜间录像，ISO 12800"
@@ -6734,160 +6740,50 @@
   "n": 149
  },
  "replay": {
-  "file": "checks/MidSpot-default-validation-16x-20261223.zip",
-  "mb": 2.2,
+  "file": "checks/MidSpot-default-validation-repeats.zip",
+  "mb": 2.3,
   "steps": 2000,
   "settings": 30,
   "minutes": [
-   10,
+   6,
    23
   ],
+  "runs": 12,
+  "seeds": 3,
   "psnr": {
-   "zebrafish_ot": 28.12,
-   "tribolium48": 28.256500000000003,
-   "motion_v16": 33.67
-  },
-  "frames": {
-   "runs": 18,
-   "frames": 100,
-   "sha256": {
-    "default": "1f3bb833bec9878ad007fb9911e0b64ca153d2c85145f0d6fee06b30de5c6cf6"
+   "zebrafish_ot": {
+    "mean": 28.17,
+    "sd": 0.09,
+    "low": 1.43
    },
-   "psnr": {
-    "deepcad usual": {
-     "fitted": 24.1319,
-     "camera units": 23.9635,
-     "other half": 24.1113
-    },
-    "support usual": {
-     "fitted": 27.5278,
-     "camera units": 27.4219,
-     "other half": 27.5179
-    },
-    "srdtrans usual": {
-     "fitted": 27.0797,
-     "camera units": 26.9459,
-     "other half": 27.0494
-    },
-    "fast usual": {
-     "fitted": 28.5085,
-     "camera units": 28.3639,
-     "other half": 28.5037
-    },
-    "deepinterp usual": {
-     "fitted": 24.0404,
-     "camera units": 23.9882,
-     "other half": 24.0141
-    },
-    "deepsemi usual": {
-     "fitted": 28.2882,
-     "camera units": 28.2599,
-     "other half": 28.2473
-    },
-    "deepcad 4 times": {
-     "fitted": 24.3078,
-     "camera units": 24.2853,
-     "other half": 24.2975
-    },
-    "support 4 times": {
-     "fitted": 28.4421,
-     "camera units": 28.1093,
-     "other half": 28.4264
-    },
-    "srdtrans 4 times": {
-     "fitted": 28.4568,
-     "camera units": 28.3475,
-     "other half": 28.4477
-    },
-    "fast 4 times": {
-     "fitted": 28.9728,
-     "camera units": 28.9546,
-     "other half": 28.9726
-    },
-    "deepinterp 4 times": {
-     "fitted": 25.5766,
-     "camera units": 25.4517,
-     "other half": 25.5728
-    },
-    "deepsemi 4 times": {
-     "fitted": 28.9109,
-     "camera units": 28.8002,
-     "other half": 28.887
-    },
-    "deepcad 16 times": {
-     "fitted": 24.1642,
-     "camera units": 24.0505,
-     "other half": 24.1636
-    },
-    "support 16 times": {
-     "fitted": 28.2099,
-     "camera units": 27.9336,
-     "other half": 28.2024
-    },
-    "srdtrans 16 times": {
-     "fitted": 28.92,
-     "camera units": 28.7427,
-     "other half": 28.9191
-    },
-    "fast 16 times": {
-     "fitted": 29.4361,
-     "camera units": 29.3981,
-     "other half": 29.4341
-    },
-    "deepinterp 16 times": {
-     "fitted": 26.9038,
-     "camera units": 26.6678,
-     "other half": 26.8715
-    },
-    "deepsemi 16 times": {
-     "fitted": 28.8607,
-     "camera units": 28.668,
-     "other half": 28.8592
-    },
-    "adapted": {
-     "fitted": 33.7969,
-     "camera units": 33.7944,
-     "other half": 33.7961
-    },
-    "default": {
-     "fitted": 33.6696,
-     "camera units": 33.6683,
-     "other half": 33.6688
-    }
+   "tribolium48": {
+    "mean": 28.29,
+    "sd": 0.03,
+    "low": 0.34
    },
-   "frames_better": {
-    "adapted": {
-     "fitted": 100,
-     "camera units": 100,
-     "other half": 100
-    },
-    "default": {
-     "fitted": 100,
-     "camera units": 100,
-     "other half": 100
-    }
-   },
-   "best": {
-    "fitted": [
-     "fast 16 times",
-     29.4361,
-     4.361,
-     4.234
-    ],
-    "camera units": [
-     "fast 16 times",
-     29.3981,
-     4.396,
-     4.27
-    ],
-    "other half": [
-     "fast 16 times",
-     29.4341,
-     4.362,
-     4.235
-    ]
+   "motion_v16": {
+    "mean": 33.61,
+    "sd": 0.07,
+    "low": 4.09
    }
   },
-  "pending": false
+  "change": {
+   "ours": [
+    0.949,
+    0.95
+   ],
+   "best": 0.861,
+   "who": "FAST"
+  },
+  "size": {
+   "ours": [
+    0.94,
+    0.95
+   ],
+   "best": 0.96,
+   "who": "SUPPORT"
+  },
+  "controls": 18,
+  "frames": 100
  }
 }
