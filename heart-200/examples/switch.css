@@ -1,0 +1,82 @@
+/* Only the two Figure 4 examples. Keep the five existing subgrid rows. */
+#heart-200.ht-pair .plate-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+  margin-bottom: 11px;
+}
+#heart-200.ht-pair .plate-head .inspect { margin: -7px 0 0 auto; padding-block: 9px 5px; }
+#heart-200.ht-pair :is(a,button) { -webkit-tap-highlight-color: transparent; }
+#heart-200.ht-pair .ht-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  flex: 0 0 100%;
+  border-bottom: 1px solid var(--rule);
+  container: ht-bar / inline-size;
+}
+#heart-200.ht-pair .ht-switch {
+  display: flex;
+  gap: clamp(12px,4cqi,24px);
+  max-width: 100%;
+}
+#heart-200.ht-pair .ht-switch button {
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  min-height: 42px;
+  min-width: 0;
+  font-size: .9rem;
+  font-weight: 550;
+  color: var(--muted);
+  line-height: 1.3;
+  text-align: left;
+  padding-block: 5px;
+  font-variant-numeric: tabular-nums;
+}
+#heart-200.ht-pair .ht-switch button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+#heart-200.ht-pair .ht-switch button:enabled:hover { color: var(--accent); }
+#heart-200.ht-pair .ht-camera { color: var(--muted); font-size: .86rem; }
+#heart-200.ht-pair .ht-caption { display: grid; grid-template-columns: minmax(0,1fr); }
+#heart-200.ht-pair .ht-reason { grid-area: 1 / 1; margin: 0; }
+#heart-200.ht-pair .ht-reason[aria-hidden=true] { visibility: hidden; pointer-events: none; }
+#heart-200.ht-pair .ht-under { display: block; min-width: 0; }
+#heart-200.ht-pair .ht-live { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; font-variant-numeric: tabular-nums; }
+#heart-200.ht-pair .ht-rule { line-height: 1.5; text-wrap: pretty; }
+#heart-200.ht-pair .ht-live a { min-height: 40px; }
+#heart-200.ht-pair .ht-details { border-top: 1px solid var(--rule); }
+#heart-200.ht-pair .ht-details > summary { position: static; line-height: 1.4; }
+#heart-200.ht-pair .ht-details p { margin: 3px 0 9px; }
+#heart-200.ht-pair .ht-message:not([data-error]) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+#heart-200.ht-pair .ht-message[data-error] { padding-block: 6px; color: var(--ink); }
+@container ht-bar (width < 485px) {
+  #heart-200.ht-pair .ht-camera { display: none; }
+  #heart-200.ht-pair .ht-switch { width: 100%; justify-content: space-between; gap: 5px; }
+  #heart-200.ht-pair .ht-switch button { font-size: clamp(.755rem,4.15cqi,.9rem); }
+}
+@container attribution (width < 365px) {
+  #heart-200.ht-pair .ht-live { gap: 0 10px; font-size: .825rem; }
+}
+@media (max-width:760px) {
+  #heart-200.ht-pair .ht-live { gap: 0 12px; justify-content: flex-start; }
+}
+@media (max-width:385px) {
+  #heart-200.ht-pair .ht-live { gap: 0 8px; font-size: .8rem; justify-content: space-between; }
+}
+@media (pointer:coarse) {
+  #heart-200.ht-pair .inspect, #heart-200.ht-pair .ht-live a, #heart-200.ht-pair .ht-switch button, #heart-200.ht-pair .ht-details > summary { min-height: 44px; }
+}
+
+@media (min-width:761px) and (max-width:1060px) {
+  #heart-200.ht-pair .plate-head { align-self: stretch; align-content: space-between; }
+  #heart-200.ht-pair .ht-bar { flex-wrap: wrap; }
+  #heart-200.ht-pair .ht-camera { display: block; order: -1; }
+}

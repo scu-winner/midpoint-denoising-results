@@ -404,7 +404,7 @@
     </div>
     <div class="ve-links">
       <a class="go" href="voltage-event/" data-viewer data-theme-link><span lang="zh">查看连续 31 帧与六种基线</span><span lang="en">Explore 31 frames and all six controls</span></a>
-      <a class="ve-file" href="checks/Voltron1.pdf" target="_blank" rel="noopener"><span lang="zh">新版图 3</span><span lang="en">Revised Fig. 3</span> · PDF</a>
+      <a class="ve-file" href="checks/Voltron1.pdf" target="_blank" rel="noopener"><span lang="zh">图 3</span><span lang="en">Figure 3</span> · PDF</a>
       <a class="ve-file" href="checks/Voltron1-controls.pdf" target="_blank" rel="noopener"><span lang="zh">完整对照图</span><span lang="en">Matched comparisons</span> · PDF</a>
       <a class="ve-file" href="checks/Voltron1-controls.zip" download><span lang="zh">图注与数据</span><span lang="en">Legends and data</span> · ZIP</a>
     </div>
@@ -420,55 +420,86 @@
       <p><span lang="zh">所有方法只输入相同的偶数帧。将中间时刻的估计与留出的奇数帧对照。实测帧本身仍有噪声。</span><span lang="en">All methods receive the same even frames. Compare their estimates at the intervening times with the withheld odd frames, which still contain camera noise.</span></p>
     </header>
     <div class="pair">
-      <article class="plate gap" data-group id="heart-200">
+      <article class="plate gap ht-pair" data-group id="heart-200" data-section="12" data-frame="259">
+        <link rel="stylesheet" href="heart-200/examples/switch.css?v=4b7da7a83597">
         <header class="plate-head">
           <h3 class="plate-title"><span lang="zh">跳动的斑马鱼心脏</span><span lang="en">Beating zebrafish heart</span></h3>
-          <a class="inspect" href="heart-200/sections/gallery/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
-          <p class="acquisition"><span lang="zh">光片成像 · 切面 24 · 相机 200 Hz · 输入 100 Hz</span><span lang="en">Light sheet · Section 24 · 200 Hz camera · 100 Hz input</span></p>
-        </header>
-        <div class="primary"><a class="tile" data-method="raw" href="heart-200/sections/gallery/raw.png">
-          <img src="heart-200/sections/gallery/raw.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label"><span lang="zh">原始观测 · 三次样条插值</span><span lang="en">Raw · cubic interpolation</span></span></a>
-<a class="tile" data-method="ours" href="heart-200/sections/gallery/ours.png">
-          <img src="heart-200/sections/gallery/ours.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">MidSpot</span></a>
-<a class="tile" data-method="gt" href="heart-200/sections/gallery/gt.png">
-          <img src="heart-200/sections/gallery/gt.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label"><span lang="zh">留出实测帧</span><span lang="en">Measured · withheld</span></span></a></div>
-        <p class="context"><span lang="zh">第 263 帧距输入帧 262 和 264 各 5 毫秒。MidSpot 直接预测，原始观测与六种去噪序列均用自然三次样条插值。每种模型训练一次，各 2,304 步。</span><span lang="en">Frame 263 lies 5 ms from inputs 262 and 264. MidSpot predicts it directly. Raw and six denoised series use natural cubic splines. Each model was trained once for 2,304 updates.</span></p>
-        <div class="strip"><a class="tile" data-method="support" href="heart-200/sections/gallery/support.png">
-          <img src="heart-200/sections/gallery/support.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">SUPPORT</span></a>
-<a class="tile" data-method="deepsemi" href="heart-200/sections/gallery/deepsemi.png">
-          <img src="heart-200/sections/gallery/deepsemi.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">DeepSeMi</span></a>
-<a class="tile" data-method="deepinterp" href="heart-200/sections/gallery/deepinterp.png">
-          <img src="heart-200/sections/gallery/deepinterp.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">DeepInterp</span></a>
-<a class="tile" data-method="fast" href="heart-200/sections/gallery/fast.png">
-          <img src="heart-200/sections/gallery/fast.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">FAST</span></a>
-<a class="tile" data-method="srdtrans" href="heart-200/sections/gallery/srdtrans.png">
-          <img src="heart-200/sections/gallery/srdtrans.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">SRDTrans</span></a>
-<a class="tile" data-method="deepcad" href="heart-200/sections/gallery/deepcad.png">
-          <img src="heart-200/sections/gallery/deepcad.png" width="96" height="96" loading="lazy" decoding="async" alt="">
-          <span class="label">DeepCAD-RT</span></a></div>
-        <div class="under">
-          <div class="heart-paths">
-            <a class="go" href="heart-200/sections/" data-viewer data-theme-link><span lang="zh">查看八个切面 · 各五个时刻</span><span lang="en">Explore eight sections · Five times each</span></a>
-            <a class="go" id="transport-check" href="checks/MidSpot-transport.pdf" target="_blank" rel="noopener"><span lang="zh">后续试验 · 切面 12 和 9 的中点对齐 · PDF</span><span lang="en">Follow-up · Alignment in sections 12 and 9 · PDF</span></a>
-            <a class="go" href="heart.html" data-viewer data-theme-link><span lang="zh">此前 · 切面 25 · 第 105 帧 · 对齐对照</span><span lang="en">Earlier · Section 25 · Frame 105 · Alignment</span></a>
-            <a class="go" href="heart-200/" data-viewer data-theme-link><span lang="zh">最初 · 切面 30 · 第 59 帧 · 149 个时刻</span><span lang="en">Original · Section 30 · Frame 59 · 149 times</span></a>
+          <a class="inspect" href="heart-200/examples/s12/curve.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+          <div class="acquisition ht-bar">
+            <div role="group" class="ht-switch" aria-label="Figure 4 / 图 4">
+              <button type="button" data-ht-choice="12" data-time="259" aria-pressed="true" aria-controls="ht-primary ht-six" disabled>
+                <span lang="en">Section 12 · Frame 259</span><span lang="zh">切面 12 · 第 259 帧</span>
+              </button>
+              <button type="button" data-ht-choice="24" data-time="263" aria-pressed="false" aria-controls="ht-primary ht-six" disabled>
+                <span lang="en">Section 24 · Frame 263</span><span lang="zh">切面 24 · 第 263 帧</span>
+              </button>
+            </div>
+            <span class="ht-camera"><span lang="en">Light sheet · 200 Hz</span><span lang="zh">光片成像 · 200 Hz</span></span>
           </div>
-          <details>
-      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
-      <p><span lang="zh">光片成像 · 切面 24 · 相机 200 Hz · 输入 100 Hz</span><span lang="en">Light sheet · Section 24 · 200 Hz camera · 100 Hz input</span></p>
-      <p><span lang="zh">各方法仅使用第 24 切面的同一组 150 张偶数帧。含噪的第 263 帧留出作实测对照。固定窗口和亮度映射均依据输入帧确定。此处展示持续运动的示例。</span><span lang="en">All methods used the same 150 even frames from section 24. The noisy odd frame 263 was withheld. The fixed window and intensity scale were chosen from the inputs. This example shows sustained motion.</span></p>
-      <p><span lang="zh">后续试验在同一颗心脏的八个切面上重新计算位移。修订算法相对原版的快速区误差在四个切面下降、四个切面上升。本页和图 4 仍使用原版。</span><span lang="en">A follow-up changed how displacements are sampled on the same eight sections. Fast-region error fell in four sections and rose in four. This viewer and Figure 4 retain the original estimates.</span> <a href="checks/MidSpot-transport.zip" download><span lang="zh">下载对照图、图注与数据</span><span lang="en">Download the comparison, legend and data</span></a></p>
-      <p class="credit"><span lang="zh">图像裁切与重建自</span><span lang="en">Images derived from</span> Xinyuan Zhang (2023) · doi:10.5281/zenodo.7953887 · CC BY 4.0</p>
-    </details>
+        </header>
+        <div class="primary" id="ht-primary">
+          <a class="tile" data-method="raw" href="heart-200/examples/s12/raw.png" data-ht-other="heart-200/acceleration/gallery/raw.png">
+            <img src="heart-200/examples/s12/raw.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label"><span lang="zh">原始观测 · 三次样条插值</span><span lang="en">Raw · cubic interpolation</span></span></a>
+          <a class="tile" data-method="ours" href="heart-200/examples/s12/curve.png" data-ht-other="heart-200/acceleration/gallery/curve.png">
+            <img src="heart-200/examples/s12/curve.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label"><span lang="en">MidSpot + acceleration</span><span lang="zh">MidSpot + 加速度校正</span></span></a>
+          <a class="tile" data-method="gt" href="heart-200/examples/s12/gt.png" data-ht-other="heart-200/acceleration/gallery/gt.png">
+            <img src="heart-200/examples/s12/gt.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label"><span lang="zh">留出实测帧</span><span lang="en">Measured · withheld</span></span></a>
         </div>
+        <div class="context ht-caption">
+          <p class="ht-reason" data-ht-for="12" aria-hidden="false">
+            <span lang="en">The feature moved 18.44 px between inputs 258 and 260. This was the largest central 10 ms step among the eight tracks.</span>
+            <span lang="zh">输入帧 258 和 260 相隔 10 毫秒，亮点移动了 18.44 像素，在八条轨迹的中央间隔中位移最大。</span>
+          </p>
+          <p class="ht-reason" data-ht-for="24" aria-hidden="true">
+            <span lang="en">Inputs 262 and 264 bracket the target. This track had the largest minimum forward step across three intervals in 30 ms.</span>
+            <span lang="zh">输入帧 262 和 264 之间是目标时刻。在 30 毫秒的三步中，这条轨迹的最小前进距离在八条轨迹中最大。</span>
+          </p>
+        </div>
+        <div class="strip" id="ht-six">
+          <a class="tile" data-method="support" href="heart-200/examples/s12/support.png" data-ht-other="heart-200/acceleration/gallery/support.png">
+            <img src="heart-200/examples/s12/support.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">SUPPORT</span></a>
+          <a class="tile" data-method="deepsemi" href="heart-200/examples/s12/deepsemi.png" data-ht-other="heart-200/acceleration/gallery/deepsemi.png">
+            <img src="heart-200/examples/s12/deepsemi.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">DeepSeMi</span></a>
+          <a class="tile" data-method="deepinterp" href="heart-200/examples/s12/deepinterp.png" data-ht-other="heart-200/acceleration/gallery/deepinterp.png">
+            <img src="heart-200/examples/s12/deepinterp.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">DeepInterp</span></a>
+          <a class="tile" data-method="fast" href="heart-200/examples/s12/fast.png" data-ht-other="heart-200/acceleration/gallery/fast.png">
+            <img src="heart-200/examples/s12/fast.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">FAST</span></a>
+          <a class="tile" data-method="srdtrans" href="heart-200/examples/s12/srdtrans.png" data-ht-other="heart-200/acceleration/gallery/srdtrans.png">
+            <img src="heart-200/examples/s12/srdtrans.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">SRDTrans</span></a>
+          <a class="tile" data-method="deepcad" href="heart-200/examples/s12/deepcad.png" data-ht-other="heart-200/acceleration/gallery/deepcad.png">
+            <img src="heart-200/examples/s12/deepcad.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+            <span class="label">DeepCAD-RT</span></a>
+        </div>
+        <div class="under ht-under">
+          <p class="ht-rule"><span lang="en">All six controls use 2,304 updates and natural cubic splines. Optical flow can recover much of the motion. Results vary by frame.</span><span lang="zh">六种对照均训练 2,304 步，去噪后用自然三次样条插值。光流插值也能恢复大部分运动，效果因帧而异。</span></p>
+          <div class="ht-live">
+            <a class="go" data-ht-view="cubic" href="heart-200/acceleration/?section=12&amp;frame=259&amp;steps=2304&amp;interp=cubic"><span lang="en">Explore frame <span data-ht-frame>259</span></span><span lang="zh">逐帧查看 · 第 <span data-ht-frame>259</span> 帧</span></a>
+            <a class="go" data-ht-view="flow" href="heart-200/acceleration/?section=12&amp;frame=259&amp;steps=2304&amp;interp=flow#controls:~:text=After%20denoising"><span lang="en">Compare optical flow</span><span lang="zh">查看同一时刻的光流对照</span></a>
+          </div>
+          <div class="ht-message" role="status" aria-live="polite" aria-atomic="true"></div>
+          <details class="ht-details">
+            <summary><span lang="en">Methods, source and earlier comparisons</span><span lang="zh">方法、来源与此前对照</span></summary>
+            <p><span lang="en">The 200 Hz light-sheet camera recorded one heart. Each method used the same 150 even frames per section at 100 Hz. The noisy odd frame lies 5 ms from each input. Each track and its 96 × 96 window were selected using retained frames alone. Every image of a section uses that section’s fixed intensity scale.</span><span lang="zh">光片相机以 200 Hz 记录同一颗心脏。各方法共用每个切面的 150 张偶数帧作为 100 Hz 输入。留出的含噪奇数帧与两侧输入各相隔 5 毫秒。仅凭保留帧选定轨迹和 96 × 96 像素窗口，同一切面的图像共用固定亮度范围。</span></p>
+            <p><span lang="en">MidSpot + acceleration predicts directly at the midpoint. Raw and the six denoised series use natural cubic interpolation in this gallery. Each model shown used 2,304 updates and one fit per section. MidSpot used seed 1 and the denoisers used seed 2026. The viewer also includes 6,000-update denoisers and symmetric optical flow.</span><span lang="zh">MidSpot + 加速度校正直接预测中间时刻。这里的原始观测与六种去噪序列均用自然三次样条插值。各模型在每个切面训练一次，均更新 2,304 步。MidSpot 使用种子 1，去噪对照使用种子 2026。完整页面另有 6,000 步去噪对照与对称光流插值。</span></p>
+            <p><span lang="en">Earlier results on this heart informed the correction. The two examples illustrate movement. Across all eight sections, the landmark position difference remained inconclusive.</span><span lang="zh">加速度校正参考了这颗心脏的早期结果。两例用于展示运动，八个切面的亮点定位误差差异仍无定论。</span></p>
+            <p class="credit"><span lang="en">Crops, color mapping and reconstructions derived from</span><span lang="zh">图像经裁切、颜色映射与重建，原始数据来自</span> Xinyuan Zhang (2023) · doi:10.5281/zenodo.7953887 · CC BY 4.0</p>
+            <div class="heart-paths">
+              <a class="go" href="heart-200/sections/" data-viewer data-theme-link><span lang="en">Previous version · Original MidSpot</span><span lang="zh">上一版 · 原始 MidSpot · 八个切面</span></a>
+              <a class="go" href="heart.html" data-viewer data-theme-link><span lang="en">Section 25 · Frame 105 · Alignment</span><span lang="zh">切面 25 · 第 105 帧 · 对齐对照</span></a>
+              <a class="go" href="heart-200/" data-viewer data-theme-link><span lang="en">Section 30 · Frame 59 · 149 times</span><span lang="zh">切面 30 · 第 59 帧 · 149 个时刻</span></a>
+              <div><a class="go" id="transport-check" href="checks/MidSpot-transport.pdf" target="_blank" rel="noopener"><span lang="en">Transport only · PDF</span><span lang="zh">仅传递位移 · PDF</span></a> · <a class="go" id="transport-files" href="checks/MidSpot-transport.zip" download><span lang="en">Data · ZIP</span><span lang="zh">数据 · ZIP</span></a></div>
+            </div>
+          </details>
+        </div>
+        <script defer src="heart-200/examples/switch.js?v=2518c6bc4226"></script>
       </article>
       <article class="plate gap" data-group id="jgcamp8f-122">
         <header class="plate-head">
@@ -633,43 +664,47 @@
     </header>
     <div class="figures">
       <figure>
-        <a class="figure-open" href="paper_figs/Fig1_v47.png">
-          <img loading="lazy" src="paper_figs/Fig1_v47.png" alt="">
-          <span class="figure-name"><b><span lang="zh">图 1</span><span lang="en">Fig. 1</span></b><span lang="zh">目标时刻与网络结构</span><span lang="en">Target time and network</span></span>
+        <a class="figure-open" href="paper_figs/Fig1_v48.png">
+          <img loading="lazy" src="paper_figs/Fig1_v48.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 1</span><span lang="en">Fig. 1</span></b><span lang="zh">中点位置与去噪框架</span><span lang="en">Locating the temporal midpoint</span></span>
         </a>
-        <figcaption><a href="paper_figs/Fig1_v47.png" download>PNG</a> <a href="paper_figs/Fig1_v47.pdf" download>PDF</a> <a href="paper_figs/Fig1_v47.svg" download>SVG</a></figcaption>
+        <a class="go" href="evaluation.html#figures"><span lang="zh">逐项读图</span><span lang="en">Read the method</span></a>
+        <figcaption><a href="paper_figs/Fig1_v48.png" download>PNG</a> <a href="paper_figs/Fig1_v48.pdf" download>PDF</a> <a href="paper_figs/Fig1_v48.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig2_v47.png">
-          <img loading="lazy" src="paper_figs/Fig2_v47.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig2_v48.png">
+          <img loading="lazy" src="paper_figs/Fig2_v48.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 2</span><span lang="en">Fig. 2</span></b><span lang="zh">高速运动基准</span><span lang="en">Fast motion benchmark</span></span>
         </a>
-        <figcaption><a href="paper_figs/Fig2_v47.png" download>PNG</a> <a href="paper_figs/Fig2_v47.pdf" download>PDF</a> <a href="paper_figs/Fig2_v47.svg" download>SVG</a></figcaption>
+        <a class="go" href="#motion"><span lang="zh">查看 100 帧</span><span lang="en">Explore 100 frames</span></a>
+        <figcaption><a href="paper_figs/Fig2_v48.png" download>PNG</a> <a href="paper_figs/Fig2_v48.pdf" download>PDF</a> <a href="paper_figs/Fig2_v48.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig3_v47.png">
-          <img loading="lazy" src="paper_figs/Fig3_v47.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig3_v48.png">
+          <img loading="lazy" src="paper_figs/Fig3_v48.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 3</span><span lang="en">Fig. 3</span></b><span lang="zh">电压成像与同步电信号</span><span lang="en">Optical spikes and electrical timing</span></span>
         </a>
         <a class="go" href="voltage-event/" data-viewer data-theme-link><span lang="en">Voltron1 · 31 frames</span><span lang="zh">Voltron1 · 逐帧查看</span></a>
-        <figcaption><a href="paper_figs/Fig3_v47.png" download>PNG</a> <a href="paper_figs/Fig3_v47.pdf" download>PDF</a> <a href="paper_figs/Fig3_v47.svg" download>SVG</a></figcaption>
+        <figcaption><a href="paper_figs/Fig3_v48.png" download>PNG</a> <a href="paper_figs/Fig3_v48.pdf" download>PDF</a> <a href="paper_figs/Fig3_v48.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig4_v47.png">
-          <img loading="lazy" src="paper_figs/Fig4_v47.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig4_v48.png">
+          <img loading="lazy" src="paper_figs/Fig4_v48.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 4</span><span lang="en">Fig. 4</span></b><span lang="zh">两次曝光之间的心脏运动</span><span lang="en">Cardiac motion between exposures</span></span>
         </a>
-        <figcaption><a href="paper_figs/Fig4_v47.png" download>PNG</a> <a href="paper_figs/Fig4_v47.pdf" download>PDF</a> <a href="paper_figs/Fig4_v47.svg" download>SVG</a></figcaption>
+        <a class="go" href="heart-200/acceleration/" data-viewer data-theme-link><span lang="zh">查看八个切面</span><span lang="en">Explore eight sections</span></a>
+        <figcaption><a href="paper_figs/Fig4_v48.png" download>PNG</a> <a href="paper_figs/Fig4_v48.pdf" download>PDF</a> <a href="paper_figs/Fig4_v48.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig5_v47.png">
-          <img loading="lazy" src="paper_figs/Fig5_v47.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig5_v48.png">
+          <img loading="lazy" src="paper_figs/Fig5_v48.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 5</span><span lang="en">Fig. 5</span></b><span lang="zh">多模态时序成像</span><span lang="en">Time series across sensors</span></span>
         </a>
-        <figcaption><a href="paper_figs/Fig5_v47.png" download>PNG</a> <a href="paper_figs/Fig5_v47.pdf" download>PDF</a> <a href="paper_figs/Fig5_v47.svg" download>SVG</a></figcaption>
+        <a class="go" href="checks/MidSpot-v48-cameras.pdf" target="_blank" rel="noopener"><span lang="zh">相机对照图</span><span lang="en">Camera comparisons</span></a>
+        <figcaption><a href="paper_figs/Fig5_v48.png" download>PNG</a> <a href="paper_figs/Fig5_v48.pdf" download>PDF</a> <a href="paper_figs/Fig5_v48.svg" download>SVG</a></figcaption>
       </figure>
     </div>
-    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v47.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a download href="paper_figs/MidSpot-v47-supporting.pdf"><span lang="zh">补充材料 12 页 · PDF</span><span lang="en">Twelve supporting pages · PDF</span></a><a download href="checks/MidSpot-v47.1-source.zip"><span lang="zh">测量数据与图注</span><span lang="en">Tables and legends</span></a></div>
+    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v48.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a download href="paper_figs/MidSpot-v48-supporting.pdf"><span lang="zh">补充材料 13 页 · PDF</span><span lang="en">Thirteen supporting pages · PDF</span></a><a download href="checks/MidSpot-v48-source.zip"><span lang="zh">测量数据与图注</span><span lang="en">Tables and legends</span></a></div>
   </section>
 </main>
 
