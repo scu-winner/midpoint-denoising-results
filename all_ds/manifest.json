@@ -3379,7 +3379,7 @@
     "SRDTrans",
     [
      "23.26",
-     "0.722"
+     "0.724"
     ]
    ],
    [
@@ -3387,7 +3387,7 @@
     "FAST",
     [
      "23.26",
-     "0.727"
+     "0.729"
     ]
    ],
    [
@@ -3402,8 +3402,8 @@
     "deepcad",
     "DeepCAD-RT",
     [
-     "23.05",
-     "0.687"
+     "23.08",
+     "0.688"
     ]
    ],
    [
@@ -3444,8 +3444,8 @@
    1
   ],
   "note": [
-   "Baselines ahead of MidSpot here. SSIM: FAST 0.727, SRDTrans 0.722, MidSpot 0.715. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
-   "此处有基线领先于 MidSpot。SSIM：FAST 0.727，SRDTrans 0.722，MidSpot 0.715。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
+   "Baselines ahead of MidSpot here. SSIM: FAST 0.729, SRDTrans 0.724, MidSpot 0.715. SUPPORT, SRDTrans, FAST, DeepInterp and DeepSeMi are listed with four times the usual training, which scores higher here. DeepCAD-RT is listed with sixteen times the usual training, which scores higher here. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
+   "此处有基线领先于 MidSpot。SSIM：FAST 0.729，SRDTrans 0.724，MidSpot 0.715。SUPPORT、SRDTrans、FAST、DeepInterp、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。DeepCAD-RT 列出的是训练量为通常 16 倍的结果，在此处得分更高。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
   ],
   "trace": null,
   "status": "v4",

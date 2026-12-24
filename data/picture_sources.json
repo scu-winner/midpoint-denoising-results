@@ -501,10 +501,10 @@
  },
  "fibsem_3d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_x4_fib/deepcad.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_fib/deepcad.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 23.047,
+   "score": 23.077,
    "covered": 63,
    "frames": 63
   },
