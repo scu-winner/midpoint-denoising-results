@@ -1,5 +1,5 @@
 {
- "version": "20261223vcf234113d6",
+ "version": "20261223v579467ad64",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5106,13 +5106,13 @@
      "光流"
     ],
     "raw": 32.582,
-    "best": "DeepSeMi",
-    "best_value": 30.224,
+    "best": "FAST",
+    "best_value": 30.235,
     "ours": 32.862,
-    "gain": 2.638,
+    "gain": 2.627,
     "ci": [
-     1.561,
-     3.536
+     1.5,
+     3.556
     ],
     "better": 73,
     "s": "better"
@@ -5123,13 +5123,13 @@
      "光流"
     ],
     "raw": 0.946,
-    "best": "DeepSeMi",
-    "best_value": 0.924,
+    "best": "FAST",
+    "best_value": 0.926,
     "ours": 0.948,
-    "gain": 0.024,
+    "gain": 0.022,
     "ci": [
-     0.017,
-     0.032
+     0.016,
+     0.029
     ],
     "better": 73,
     "s": "better"
@@ -5163,13 +5163,13 @@
      "光流"
     ],
     "raw": 0.936,
-    "best": "DeepSeMi",
-    "best_value": 0.914,
+    "best": "SRDTrans",
+    "best_value": 0.915,
     "ours": 0.938,
     "gain": 0.023,
     "ci": [
-     0.015,
-     0.033
+     0.018,
+     0.029
     ],
     "better": 70,
     "s": "better"
@@ -5267,12 +5267,12 @@
     ],
     "raw": 35.531,
     "best": "DeepSeMi",
-    "best_value": 38.847,
+    "best_value": 40.618,
     "ours": 44.196,
-    "gain": 5.349,
+    "gain": 3.578,
     "ci": [
-     5.259,
-     5.495
+     3.392,
+     3.833
     ],
     "better": 70,
     "s": "better"
@@ -5284,12 +5284,12 @@
     ],
     "raw": 0.916,
     "best": "DeepSeMi",
-    "best_value": 0.965,
+    "best_value": 0.978,
     "ours": 0.988,
-    "gain": 0.023,
+    "gain": 0.01,
     "ci": [
-     0.022,
-     0.024
+     0.009,
+     0.011
     ],
     "better": 70,
     "s": "better"
@@ -5570,7 +5570,7 @@
     "脑部 MRI，第三位受试者"
    ],
    "simple": 32.58,
-   "base": 30.22,
+   "base": 30.23,
    "ours": 32.86,
    "short": [
     "brain MRI 3",
@@ -5626,7 +5626,7 @@
     "夜间录像，ISO 12800"
    ],
    "simple": 35.53,
-   "base": 38.85,
+   "base": 40.62,
    "ours": 44.2,
    "short": [
     "night video 2",
@@ -6253,7 +6253,7 @@
   }
  },
  "audit": {
-  "runs": 373,
+  "runs": 391,
   "sets": 25,
   "rows": [
    {
@@ -6712,7 +6712,19 @@
   ]
  },
  "figdiff": {
-  "5": []
+  "5": [
+   {
+    "panel": "f",
+    "study": "mri_3d2",
+    "name": [
+     "Brain MRI, third subject",
+     "脑部 MRI，第三位受试者"
+    ],
+    "method": "FAST",
+    "old": null,
+    "new": "30.23"
+   }
+  ]
  },
  "volume3d": {
   "v": "dce428ff"
