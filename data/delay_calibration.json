@@ -225,7 +225,8 @@
    "deepsemi_r2": 0.0209,
    "ours": -0.0024
   },
-  "reproduces_table": 0.0
+  "reproduces_table": 0.0,
+  "note": "Point estimates of the table's measure are reproduced exactly on the same events and traces. The intervals in this file come from a separate set of 2,000 bootstrap draws, not from the draws of the table; the registered interval of the table (0.0056 to 0.0702) stays as it is."
  },
  "groups": {
   "atpclip": {

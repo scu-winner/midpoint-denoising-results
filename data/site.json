@@ -1,5 +1,5 @@
 {
- "version": "20261223vff7977b5a1",
+ "version": "20261223v296b135cf8",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -4905,8 +4905,8 @@
    "gain": -0.02,
    "flow": 32.37,
    "rel": 0.871,
-   "base": 32.42,
-   "who": "SUPPORT",
+   "base": 32.43,
+   "who": "DeepSeMi",
    "bw": 0.12,
    "kind": "flow"
   },
@@ -4927,9 +4927,9 @@
    "gain": 0.07,
    "flow": 32.58,
    "rel": 0.926,
-   "base": 32.63,
+   "base": 32.64,
    "who": "DeepSeMi",
-   "bw": 0.09,
+   "bw": 0.1,
    "kind": "flow"
   },
   {
@@ -5057,7 +5057,7 @@
  "subjects": [
   {
    "four": true,
-   "sixteen": false,
+   "sixteen": true,
    "name": [
     "Brain MRI, second subject",
     "脑部 MRI，第二位受试者"
@@ -5068,15 +5068,15 @@
      "光流"
     ],
     "raw": 32.365,
-    "best": "FAST",
-    "best_value": 30.597,
+    "best": "SRDTrans",
+    "best_value": 30.714,
     "ours": 32.605,
-    "gain": 2.008,
+    "gain": 1.891,
     "ci": [
-     1.175,
-     2.858
+     1.152,
+     2.644
     ],
-    "better": 70,
+    "better": 71,
     "s": "better"
    },
    "ssim": {
@@ -5086,12 +5086,12 @@
     ],
     "raw": 0.942,
     "best": "FAST",
-    "best_value": 0.924,
+    "best_value": 0.928,
     "ours": 0.945,
-    "gain": 0.02,
+    "gain": 0.017,
     "ci": [
-     0.014,
-     0.026
+     0.011,
+     0.023
     ],
     "better": 72,
     "s": "better"
@@ -5099,7 +5099,7 @@
   },
   {
    "four": true,
-   "sixteen": false,
+   "sixteen": true,
    "name": [
     "Brain MRI, third subject",
     "脑部 MRI，第三位受试者"
@@ -5110,13 +5110,13 @@
      "光流"
     ],
     "raw": 32.582,
-    "best": "FAST",
-    "best_value": 30.235,
+    "best": "SRDTrans",
+    "best_value": 30.437,
     "ours": 32.862,
-    "gain": 2.627,
+    "gain": 2.426,
     "ci": [
-     1.5,
-     3.556
+     1.355,
+     3.298
     ],
     "better": 73,
     "s": "better"
@@ -5127,13 +5127,13 @@
      "光流"
     ],
     "raw": 0.946,
-    "best": "FAST",
-    "best_value": 0.926,
+    "best": "SRDTrans",
+    "best_value": 0.929,
     "ours": 0.948,
-    "gain": 0.022,
+    "gain": 0.019,
     "ci": [
-     0.016,
-     0.029
+     0.012,
+     0.026
     ],
     "better": 73,
     "s": "better"
@@ -5568,7 +5568,7 @@
     "脑部 MRI，第二位受试者"
    ],
    "simple": 32.37,
-   "base": 30.6,
+   "base": 30.71,
    "ours": 32.6,
    "short": [
     "brain MRI 2",
@@ -5582,7 +5582,7 @@
     "脑部 MRI，第三位受试者"
    ],
    "simple": 32.58,
-   "base": 30.23,
+   "base": 30.44,
    "ours": 32.86,
    "short": [
     "brain MRI 3",
@@ -5665,6 +5665,7 @@
  "no_interval": {
   "n": 8,
   "total": 208,
+  "invalid": 13,
   "tsnr": [
    12.3,
    12.9,
@@ -6339,7 +6340,7 @@
   }
  },
  "audit": {
-  "runs": 409,
+  "runs": 421,
   "sets": 25,
   "rows": [
    {
@@ -6908,6 +6909,10 @@
   "ci": [
    0.0547,
    0.2846
+  ],
+  "table": [
+   0.1643,
+   0.2001
   ]
  }
 }
