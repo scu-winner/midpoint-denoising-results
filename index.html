@@ -1,250 +1,519 @@
 <!doctype html>
 <html lang="zh-CN" data-lang="zh" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MidSpot: self-supervised denoising from both sides of a frame</title>
-<meta name="description" content="MidSpot restores microscopy movies and volumes from the noisy recording alone, by meeting at the midpoint between neighbouring frames. Results on 30 data sets against six published baselines.">
-<meta property="og:title" content="MidSpot: self-supervised denoising from both sides of a frame">
-<meta property="og:description" content="Restores each frame from the frames before and after it, aligned to their common midpoint. 30 data sets, six baselines.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#fdfcfa">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1a17'/%3E%3Ccircle cx='7' cy='16' r='3' fill='%23a59d91'/%3E%3Ccircle cx='25' cy='16' r='3' fill='%23a59d91'/%3E%3Cpath d='M16 10l6 6-6 6-6-6z' fill='%23e64b35'/%3E%3C/svg%3E">
-<script>(function(d){var s=function(k){try{return localStorage.getItem(k)}catch(e){return null}},q=new URLSearchParams(location.search).get('lang'),l=(q==='en'||q==='zh')?q:(s('midspot-lang')||'zh'),t=s('midspot-theme')||'light';d.dataset.lang=l;d.lang=l==='en'?'en':'zh-CN';d.dataset.theme=t;})(document.documentElement)</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261223vd83023bdb2">
-<link rel="stylesheet" href="assets/motion.css?v=20261223vd83023bdb2">
-<link rel="stylesheet" href="assets/motion-samples.css?v=205df662c1cc">
-<script src="assets/motion-samples.js?v=205df662c1cc" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MidSpot · 荧光显微图像去噪</title>
+  <meta name="description" content="Compare MidSpot with six denoising methods in fluorescence microscopy. Inspect matched frames, withheld camera exposures and light-sheet volumes.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/showcase/icon.svg">
+  <script>
+    (() => {
+      const legacy = new Set("abl-charts abl-say abl-table abl-tabs ablation align25 aux122 aux122-text bib bib-copy board board-note cite cli cli-copy cli-note cli-tabs code cohort fig-btn fig-diff fig-img fig-side fig-sub fig-tabs figures gal gal-chips gallery lb lb-cap lb-close lb-fit lb-img lb-in lb-next lb-out lb-prev lb-title lb-view match match-tables midpoint nested notes notes-list proof-btn proof-cap proof-img proof-list replay results sheet sheet-body sheet-close sheet-next sheet-prev sheet-title si-btn si-cap si-img si-list simple speed subjects supplement timing tm-bar tm-cap tm-grid tm-key tm-note tm-out tm-spikes tm-table toy toy-n toy-no toy-v toy-vo vid vid-cap vid-list videos".split(" "));
+      function route() {
+        let id = location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch {}
+        if (id.startsWith("ds-") || legacy.has(id)) {
+          location.replace("evaluation.html" + location.search + location.hash);
+        }
+      }
+      route();
+      addEventListener("hashchange", route);
+      const root = document.documentElement;
+      const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+      const q = new URLSearchParams(location.search).get("lang");
+      const lang = ["zh", "en"].includes(q) ? q : read("midspot-lang");
+      root.dataset.lang = lang === "en" ? "en" : "zh";
+      root.lang = lang === "en" ? "en" : "zh-CN";
+      root.dataset.theme = read("midspot-theme") === "dark" ? "dark" : "light";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/motion.css?v=20261223vd83023bdb2">
+  <link rel="stylesheet" href="assets/motion-samples.css?v=205df662c1cc">
+  <link rel="stylesheet" href="assets/showcase/showcase.css?v=6c0cc5f79adc">
+  <noscript><style>
+    .preferences { display: none; }
+    #chapters { display: flex; flex-wrap: wrap; gap: 0 14px; position: static; border: 0; padding: 0; box-shadow: none; }
+    #chapters a { height: 40px; }
+    .mast { height: auto; flex-wrap: wrap; padding: 10px 0; }
+    .masthead { position: static; }
+  </style></noscript>
+  <script defer src="assets/motion-samples.js?v=205df662c1cc"></script>
+  <script defer src="assets/showcase/showcase.js?v=692205bf3c9b"></script>
 </head>
-<body>
-<a class="vh" href="#results">Skip to results</a>
-<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
-  <a class="brand" href="#top">Mid<b>Spot</b></a>
-  <div class="nav-links" id="nav-links">
-    <a href="#midpoint"><span lang="zh">原理</span><span lang="en">Idea</span></a>
-    <a href="#results"><span lang="zh">结果</span><span lang="en">Results</span></a>
-    <a href="#timing"><span lang="zh">时间</span><span lang="en">Timing</span></a>
-    <a href="#ablation"><span lang="zh">消融</span><span lang="en">Ablation</span></a>
-    <a href="#gallery"><span lang="zh">数据集</span><span lang="en">Data sets</span></a>
-    <a href="#figures"><span lang="zh">论文图</span><span lang="en">Figures</span></a>
-    <a href="#videos"><span lang="zh">视频</span><span lang="en">Videos</span></a>
-    <a href="#code"><span lang="zh">运行</span><span lang="en">Run it</span></a>
+<body id="top">
+<a class="skip" href="#images"><span lang="en">Skip to the images</span><span lang="zh">跳到图像对比</span></a>
+<header class="masthead">
+  <div class="wrap mast">
+    <a href="#top" class="brand" aria-label="MidSpot">
+      <img class="word-light" src="assets/showcase/MidSpot.svg" height="103" width="400" alt="MidSpot">
+      <img class="word-dark" src="assets/showcase/MidSpot-dark.svg" height="103" width="400" alt="MidSpot">
+    </a>
+    <nav id="chapters" aria-label="Sections / 章节">
+      <a href="#images"><span lang="en">Denoising</span><span lang="zh">图像去噪</span></a>
+      <a href="#motion"><span lang="en">Fast motion</span><span lang="zh">快速运动</span></a>
+      <a href="#exposures"><span lang="en">Withheld frames</span><span lang="zh">留出实测帧</span></a>
+      <a href="#volume"><span lang="en">Volume</span><span lang="zh">三维体积</span></a>
+      <a href="#paper"><span lang="en">Figures</span><span lang="zh">论文主图</span></a>
+      <a href="#methods"><span lang="en">Methods &amp; data</span><span lang="zh">方法与数据</span></a>
+    </nav>
+    <div class="preferences">
+      <button type="button" id="lang" aria-label="Switch language / 切换语言"><span lang="zh">EN</span><span lang="en">中文</span></button>
+      <button type="button" id="theme" aria-label="Dark theme / 深色模式" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6"/><path fill="currentColor" stroke="none" d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/>
+        </svg>
+      </button>
+      <button type="button" id="menu" aria-controls="chapters" aria-expanded="false" aria-label="Menu / 导航菜单">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18"/><path d="m5 5 14 14M5 19 19 5"/>
+        </svg>
+      </button>
+    </div>
   </div>
-  <div class="nav-tools">
-    <button class="tool" id="lang" type="button" aria-label="Switch language / 切换语言"><span lang="zh">EN</span><span lang="en">中文</span></button>
-    <button class="tool" id="theme" type="button" aria-label="Light or dark / 亮色或暗色"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" stroke="none"/></svg></button>
-  </div>
-</div></nav>
+</header>
+<main>
+  <section id="images" class="wrap">
+    <div class="intro">
+      <h1><span lang="zh">将前后帧对齐到目标时刻</span><span lang="en">Denoising microscopy in motion</span></h1>
+      <p><span lang="zh">MidSpot 从含噪录像中学习，在保留采样时刻的同时恢复荧光信号。</span><span lang="en">MidSpot learns from the noisy recording and aligns neighbouring observations to estimate fluorescence at the target time.</span></p>
+    </div>
+    <article class="plate lead" id="optic-tectum" data-group>
+      <header class="plate-head">
+        <h2 class="plate-title"><span lang="zh">斑马鱼视顶盖</span><span lang="en">Zebrafish optic tectum</span></h2>
+        <p class="acquisition"><span lang="zh">双光子钙成像 · 15 Hz · 第 349 帧</span><span lang="en">Two-photon calcium imaging · 15 Hz · Frame 349</span></p>
+        <a class="inspect" href="assets/showcase/gallery/optic-tectum/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+      </header>
+      <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/optic-tectum/raw.png">
+          <img src="assets/showcase/gallery/optic-tectum/raw.png" width="256" height="256" fetchpriority="high" decoding="async" alt="">
+          <span class="label"><span lang="zh">低功率原帧</span><span lang="en">Low-power frame</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/optic-tectum/ours.png">
+          <img src="assets/showcase/gallery/optic-tectum/ours.png" width="256" height="256" fetchpriority="high" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/optic-tectum/gt.png">
+          <img src="assets/showcase/gallery/optic-tectum/gt.png" width="256" height="256" fetchpriority="high" decoding="async" alt="">
+          <span class="label"><span lang="zh">高剂量静态均值</span><span lang="en">Static high-dose mean</span></span></a></div>
+      <p class="context"><span lang="zh">各方法使用同一段低功率录像。高剂量通道的 404 帧均值仅供比较结构。</span><span lang="en">All methods use the same low-power movie. The mean of 404 high‑dose frames shows structure only.</span></p>
+      <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/optic-tectum/support.png">
+          <img src="assets/showcase/gallery/optic-tectum/support.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/optic-tectum/deepsemi.png">
+          <img src="assets/showcase/gallery/optic-tectum/deepsemi.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/optic-tectum/deepinterp.png">
+          <img src="assets/showcase/gallery/optic-tectum/deepinterp.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/optic-tectum/fast.png">
+          <img src="assets/showcase/gallery/optic-tectum/fast.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/optic-tectum/srdtrans.png">
+          <img src="assets/showcase/gallery/optic-tectum/srdtrans.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/optic-tectum/deepcad.png">
+          <img src="assets/showcase/gallery/optic-tectum/deepcad.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div>
+      <div class="under">
+        <span><span lang="zh">同一视野，同一显示尺度。点选任一图像与另一种方法对比。</span><span lang="en">Same field and display scale. Select any image to compare methods.</span></span>
+        <details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">双光子钙成像 · 15 Hz · 低功率通道</span><span lang="en">Two-photon calcium imaging · 15 Hz · low-power channel</span></p>
+      <p><span lang="zh">原图和去噪图均来自 15 Hz 低功率记录的第 349 帧。配对高剂量参考图为 404 帧的静态均值。</span><span lang="en">Raw and denoised images show frame 349 of the 15 Hz low-power recording. The paired high-dose reference averages 404 frames.</span> <span lang="zh">高剂量通道第 48–451 帧共 404 帧的均值，仅供比较结构。</span><span lang="en">Mean of 404 high-dose frames (48–451). This reference shows structure only.</span></p>
+      <p class="credit">DeepCAD-RT · zebrafish optic tectum · Fig. 2d</p>
+    </details>
+      </div>
+    </article>
+  </section>
 
-<main id="top">
-<section class="hero"><div class="wrap">
-  <div class="hero-grid">
-    <div>
-      <h1><span lang="zh">MidSpot：<br>从前后两侧恢复每一帧</span><span lang="en">MidSpot: denoising from both sides</span></h1>
-      <p class="lead"><span lang="zh">MidSpot 从带噪录像本身学习，必要时将前后帧对齐到中间时刻。固定权重和标定后，网络估计不依赖目标像素的当前测量值。我们用留出的实测帧和同步电信号检验位置、峰值和时序。</span><span lang="en">MidSpot learns from a noisy recording. To estimate a pixel, it aligns observations from either side to the target time when motion warrants it. With weights and calibration fixed, the network excludes the target measurement. Withheld images and synchronized electrodes test position, amplitude and timing.</span></p>
-      <div class="cta">
-        <a class="btn solid" href="#results"><span lang="zh">查看结果</span><span lang="en">See the results</span></a>
-        <a class="btn" href="#gallery"><span lang="zh">浏览 30 个数据集</span><span lang="en">Browse 30 data sets</span></a>
-        <a class="btn" href="#code"><span lang="zh">运行代码</span><span lang="en">Run it</span></a>
+  <section id="motion" class="theater">
+    <div class="wrap">
+      <header class="section-head">
+        <div>
+          <p class="overline"><span lang="zh">NAOMi · 双光子模拟 · 30 Hz</span><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span></p>
+          <h2><span lang="zh">逐帧查看快速运动</span><span lang="en">Fast motion, frame by frame</span></h2>
+        </div>
+        <p><span lang="zh">各方法均在同一段模拟序列上训练。拖动白线对比同一时刻的结果，或慢放连续 100 帧。</span><span lang="en">All methods use the same simulated movie. Drag the divider or play 100 matched frames in slow motion.</span></p>
+      </header>
+      <div class="motion-layout">
+        <div class="player">
+          <div id="hero-cmp" aria-busy="true">
+            <noscript>请启用 JavaScript 播放序列，或直接查看下方第 91 帧的静态对比。</noscript>
+            <p class="loading" role="status" hidden><span lang="zh">正在载入同步对比…</span><span lang="en">Loading synchronized frames…</span></p>
+            <p class="unavailable" role="status" hidden>
+              <span lang="zh">暂时无法核对或加载序列，仍可查看第 91 帧的静态对比。</span>
+              <span lang="en">The sequence could not be verified or loaded. The still comparison at frame 91 is available.</span>
+              <button type="button" id="retry"><span lang="zh">重试</span><span lang="en">Retry</span></button>
+            </p>
+          </div>
+          <div class="motion-samples" id="motion-samples">
+            <div hidden class="sample-pair">
+              <button type="button" data-sample-frame="91" aria-controls="hero-cmp"><span lang="zh">第 91 帧 · 较快</span><span lang="en">Frame 91 · Faster</span></button>
+              <button type="button" data-sample-frame="96" aria-controls="hero-cmp"><span lang="zh">第 96 帧 · 较慢</span><span lang="en">Frame 96 · Slower</span></button>
+            </div>
+            <div class="sample-files">
+              <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">六种基线对照 · PDF</span><span lang="en">Six baselines · PDF</span></a>
+              <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">逐帧数据 · CSV</span><span lang="en">Frame data · CSV</span></a>
+            </div>
+          </div>
+        </div>
+        <article class="plate still" data-group id="naomi-91">
+          <header class="plate-head">
+            <h3 class="plate-title"><span lang="zh">静态对比 · 第 91 帧</span><span lang="en">Still comparison · Frame 91</span></h3>
+            <a class="inspect" href="assets/showcase/gallery/naomi-91/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+          </header>
+          <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/naomi-91/raw.png">
+          <img src="assets/showcase/gallery/naomi-91/raw.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">含噪模拟帧</span><span lang="en">Noisy simulation</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/naomi-91/ours.png">
+          <img src="assets/showcase/gallery/naomi-91/ours.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/naomi-91/gt.png">
+          <img src="assets/showcase/gallery/naomi-91/gt.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">无噪模拟帧</span><span lang="en">Clean simulation</span></span></a></div>
+          <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/naomi-91/support.png">
+          <img src="assets/showcase/gallery/naomi-91/support.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/naomi-91/deepsemi.png">
+          <img src="assets/showcase/gallery/naomi-91/deepsemi.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/naomi-91/deepinterp.png">
+          <img src="assets/showcase/gallery/naomi-91/deepinterp.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/naomi-91/fast.png">
+          <img src="assets/showcase/gallery/naomi-91/fast.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/naomi-91/srdtrans.png">
+          <img src="assets/showcase/gallery/naomi-91/srdtrans.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/naomi-91/deepcad.png">
+          <img src="assets/showcase/gallery/naomi-91/deepcad.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div>
+          <div class="under">
+            <span><span lang="zh">仅模拟序列有无噪参考帧。</span><span lang="en">Only the simulation has a noise-free reference.</span></span>
+            <details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">双光子成像模拟 · 30 Hz · 移动视野</span><span lang="en">Simulated two-photon imaging · 30 Hz · moving field</span></p>
+      <p><span lang="zh">按含噪序列的位移排序，第 91 帧位于最快四分之一组的中位。各方法使用同一段模拟序列。</span><span lang="en">Frame 91 ranks in the middle of the fastest quarter by displacement in the noisy movie. All methods use the same simulated clip.</span> <span lang="zh">同一模拟轨迹、同一时刻的无噪帧。</span><span lang="en">Noise-free frame from the same simulated trajectory.</span></p>
+      <p class="credit">NAOMi · archived moving two-photon benchmark · Fig. 2c</p>
+    </details>
+          </div>
+        </article>
       </div>
     </div>
-    <div>
-      <div id="hero-cmp"></div>
-      <p class="cap" style="margin-top:14px"><span lang="zh"><b>模拟数据，非活体录像：</b>NAOMi 模拟的双光子神经元，再加上平均每帧 16 像素的模拟运动，单帧。拖动滑块比较；每种方法都直接在这段模拟录像上训练。</span><span lang="en"><b>Simulated, not a recording of living tissue:</b> two-photon neurons from the NAOMi simulation, moved by 16 pixels per frame on average, one single frame. Drag to compare; every method was trained on this very clip.</span></p>
-      <div class="motion-samples" id="motion-samples">
-        <div hidden class="sample-pair">
-          <button type="button" data-sample-frame="91" aria-controls="hero-cmp"><span lang="zh">第 91 帧</span><span lang="en">Frame 91</span><small><span lang="zh">24.4 px/帧</span><span lang="en">24.4 px/frame</span></small></button>
-          <button type="button" data-sample-frame="96" aria-controls="hero-cmp"><span lang="zh">第 96 帧</span><span lang="en">Frame 96</span><small><span lang="zh">7.8 px/帧</span><span lang="en">7.8 px/frame</span></small></button>
-        </div>
-        <div class="sample-files">
-          <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">六种基线对照图 · PDF</span><span lang="en">Six baselines · PDF</span></a>
-          <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">逐帧数据 · CSV</span><span lang="en">Frame data · CSV</span></a>
-        </div>
+  </section>
+
+  <section id="exposures" class="wrap section">
+    <header class="section-head">
+      <div>
+        <p class="overline"><span lang="zh">实测录像 · 留出奇数帧</span><span lang="en">Camera recordings · Odd frames withheld</span></p>
+        <h2><span lang="zh">两次曝光之间</span><span lang="en">Between exposures</span></h2>
       </div>
+      <p><span lang="zh">所有方法只输入相同的偶数帧。将中间时刻的估计与留出的奇数帧对照。实测帧本身仍有噪声。</span><span lang="en">All methods receive the same even frames. Compare their estimates at the intervening times with the withheld odd frames, which still contain camera noise.</span></p>
+    </header>
+    <div class="pair">
+      <article class="plate gap" data-group id="heart-200">
+        <header class="plate-head">
+          <h3 class="plate-title"><span lang="zh">跳动的斑马鱼心脏</span><span lang="en">Beating zebrafish heart</span></h3>
+          <a class="inspect" href="assets/showcase/gallery/heart-200/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+          <p class="acquisition"><span lang="zh">光片成像 · 原采集 200 Hz · 保留偶数帧后输入 100 Hz</span><span lang="en">Light sheet · acquired at 200 Hz · even frames retained at 100 Hz</span></p>
+        </header>
+        <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/heart-200/raw.png">
+          <img src="assets/showcase/gallery/heart-200/raw.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">原始观测 · 三次样条插值</span><span lang="en">Raw · cubic interpolation</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/heart-200/ours.png">
+          <img src="assets/showcase/gallery/heart-200/ours.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/heart-200/gt.png">
+          <img src="assets/showcase/gallery/heart-200/gt.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">留出实测帧</span><span lang="en">Measured · withheld</span></span></a></div>
+        <p class="context"><span lang="zh">第 59 帧位于第 58 和 60 帧之间。原始观测和六种去噪序列均用自然三次样条插值。MidSpot 取三个网络直接估计的均值。</span><span lang="en">Frame 59 falls between inputs 58 and 60. Raw and all six denoised series use natural cubic interpolation. MidSpot averages three direct estimates.</span></p>
+        <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/heart-200/support.png">
+          <img src="assets/showcase/gallery/heart-200/support.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/heart-200/deepsemi.png">
+          <img src="assets/showcase/gallery/heart-200/deepsemi.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/heart-200/deepinterp.png">
+          <img src="assets/showcase/gallery/heart-200/deepinterp.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/heart-200/fast.png">
+          <img src="assets/showcase/gallery/heart-200/fast.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/heart-200/srdtrans.png">
+          <img src="assets/showcase/gallery/heart-200/srdtrans.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/heart-200/deepcad.png">
+          <img src="assets/showcase/gallery/heart-200/deepcad.png" width="96" height="96" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div>
+        <div class="under">
+          <a class="go" href="heart-200/" data-viewer data-theme-link><span lang="zh">查看 149 帧心脏对照</span><span lang="en">Explore 149 heart frames</span></a>
+          <details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">光片成像 · 原采集 200 Hz · 保留偶数帧后输入 100 Hz</span><span lang="en">Light sheet · acquired at 200 Hz · even frames retained at 100 Hz</span></p>
+      <p><span lang="zh">第 59 帧。原始观测和六种去噪序列均做自然三次样条插值。六种基线将五个切面沿时间拼接去噪。MidSpot 保留各切面的独立时间轴，取三个网络直接估计的均值。</span><span lang="en">Frame 59. Raw and six denoised series use natural cubic interpolation. The baselines joined five sections during denoising. MidSpot kept them separate and averaged three direct estimates.</span> <span lang="zh">第 59 帧的含噪实测曝光，所有方法均留出此帧。</span><span lang="en">Noisy exposure at frame 59, withheld from all estimates.</span></p>
+      <p class="credit">Xinyuan Zhang (2023) · doi:10.5281/zenodo.7953887 · CC BY 4.0 · Fig. 4c</p>
+    </details>
+        </div>
+      </article>
+      <article class="plate gap" data-group id="jgcamp8f-122">
+        <header class="plate-head">
+          <h3 class="plate-title"><span lang="zh">小鼠钙成像 · jGCaMP8f</span><span lang="en">Mouse calcium imaging · jGCaMP8f</span></h3>
+          <a class="inspect" href="assets/showcase/gallery/jgcamp8f-122/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+          <p class="acquisition"><span lang="zh">双光子成像 · 原采集约 122 Hz · 保留偶数帧后输入约 61 Hz</span><span lang="en">Two-photon · acquired at ≈122 Hz · even frames retained at ≈61 Hz</span></p>
+        </header>
+        <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/jgcamp8f-122/raw.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/raw.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">原始观测 · 线性插值</span><span lang="en">Raw · linear interpolation</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/jgcamp8f-122/ours.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/ours.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/jgcamp8f-122/gt.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/gt.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">留出实测帧</span><span lang="en">Measured · withheld</span></span></a></div>
+        <p class="context"><span lang="zh">第 10591 帧位于电信号起始后 29.7 毫秒。原始观测和六种去噪序列均用线性插值。MidSpot 直接估计这一时刻。</span><span lang="en">Frame 10,591 is 29.7 ms after electrical onset. Raw and all six denoised series use linear interpolation. MidSpot estimates this time directly.</span></p>
+        <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/jgcamp8f-122/support.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/support.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/jgcamp8f-122/deepsemi.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/deepsemi.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/jgcamp8f-122/deepinterp.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/deepinterp.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/jgcamp8f-122/fast.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/fast.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/jgcamp8f-122/srdtrans.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/srdtrans.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/jgcamp8f-122/deepcad.png">
+          <img src="assets/showcase/gallery/jgcamp8f-122/deepcad.png" width="112" height="112" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div>
+        <div class="under">
+          <a class="go" href="calcium-122/?updates=5000" data-viewer><span lang="zh">逐帧查看钙成像</span><span lang="en">Explore calcium recordings</span></a>
+          <details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">双光子成像 · 原采集约 122 Hz · 保留偶数帧后输入约 61 Hz</span><span lang="en">Two-photon · acquired at ≈122 Hz · even frames retained at ≈61 Hz</span></p>
+      <p><span lang="zh">第 10591 帧，电信号起始后 29.7 毫秒。原始观测和六种去噪结果均做线性插值，MidSpot 直接估计同一时刻。</span><span lang="en">Frame 10,591, 29.7 ms after electrical onset. Raw and the six denoised series use linear interpolation. MidSpot estimates the same time directly.</span> <span lang="zh">目标时刻的含噪实测曝光，仅用于对照。</span><span lang="en">Noisy camera exposure at the target time. Used only for comparison.</span></p>
+      <p class="credit">Márton Rózsa (2022) · DANDI 000362 · CC BY 4.0 · Fig. 4e</p>
+    </details>
+        </div>
+      </article>
     </div>
-  </div>
-  <div class="kpis">
-    <div class="kpi"><div class="v">+4.4<small>dB</small></div><div class="k"><span lang="zh">模拟高速运动的神经元</span><span lang="en">Neurons in fast simulated motion</span></div><div class="c"><span lang="zh">33.8 对 29.4 dB（FAST，在同一录像上以 16 倍通常步数训练）</span><span lang="en">33.8 against 29.4 dB for FAST, trained on the same clip sixteen times as long as usual</span></div></div>
-    <div class="kpi"><div class="v">37.6<small>dB</small></div><div class="k"><span lang="zh">NAOMi 模拟钙成像</span><span lang="en">NAOMi, simulated calcium imaging</span></div><div class="c"><span lang="zh">SRDTrans 为 36.1 dB</span><span lang="en">SRDTrans reaches 36.1 dB</span></div></div>
-    <div class="kpi"><div class="v">+1.7<small>dB</small></div><div class="k"><span lang="zh">同一录像中六段从未使用过的片段</span><span lang="en">Six untouched stretches of one recording</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均：35.4 对 33.8 dB（SRDTrans），六段全部更好</span><span lang="en">Neutrophils, time mean: 35.4 against 33.8 dB for SRDTrans, better in all six</span></div></div>
-    <div class="kpi"><div class="v">+5.7<small>dB</small></div><div class="k"><span lang="zh">高速相机，每秒 5,000 帧</span><span lang="en">High-speed camera, 5,000 frames per second</span></div><div class="c"><span lang="zh">真实录像叠加模拟相机噪声：40.1 对 34.4 dB（SUPPORT，以 16 倍通常步数训练）</span><span lang="en">Real movie with simulated camera noise: 40.1 against 34.4 dB for SUPPORT, trained sixteen times as long as usual</span></div></div>
-    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">网络对盲区的最大梯度</span><span lang="en">Gradient of the network into the blind region</span></div><div class="c"><span lang="zh">对 1,078 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验</span><span lang="en">Automatic differentiation in 1,078 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately</span></div></div>
-  </div>
-</div></section>
+    <article class="plate voltage" id="berst-3227" data-group>
+      <header class="plate-head"><h3 class="plate-title"><span lang="zh">BeRST1 电压成像</span><span lang="en">BeRST1 voltage imaging</span></h3>
+        <p class="acquisition"><span lang="zh">采集 495.784 Hz · 输入 247.892 Hz · 第 3,227 帧</span><span lang="en">495.784 Hz acquisition · 247.892 Hz input · Frame 3,227</span></p>
+        <a class="inspect" href="assets/showcase/gallery/berst-3227/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+      </header>
+      <div class="voltage-fields"><div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/berst-3227/raw.png">
+          <img src="assets/showcase/gallery/berst-3227/raw.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">原始插值</span><span lang="en">Raw · linear</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/berst-3227/ours.png">
+          <img src="assets/showcase/gallery/berst-3227/ours.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/berst-3227/gt.png">
+          <img src="assets/showcase/gallery/berst-3227/gt.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">留出实测帧</span><span lang="en">Withheld</span></span></a></div><div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/berst-3227/support.png">
+          <img src="assets/showcase/gallery/berst-3227/support.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/berst-3227/deepsemi.png">
+          <img src="assets/showcase/gallery/berst-3227/deepsemi.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/berst-3227/deepinterp.png">
+          <img src="assets/showcase/gallery/berst-3227/deepinterp.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/berst-3227/fast.png">
+          <img src="assets/showcase/gallery/berst-3227/fast.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/berst-3227/srdtrans.png">
+          <img src="assets/showcase/gallery/berst-3227/srdtrans.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/berst-3227/deepcad.png">
+          <img src="assets/showcase/gallery/berst-3227/deepcad.png" width="512" height="100" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div></div>
+      <p class="context"><span lang="zh">各方法均以偶数帧为输入，在相邻输出间做线性插值。这次放电由同步电极记录确定，实测图像仍含噪声。</span><span lang="en">Every estimate uses only even frames and linear interpolation. An independent electrode recording identifies this spike. The measured image still contains noise.</span></p>
+      <div class="under"><a class="go" href="evaluation.html#ds-berst500"><span lang="zh">查看电极对照</span><span lang="en">See the electrical comparison</span></a><details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">原采集 495.784 Hz · 保留偶数帧后输入 247.892 Hz</span><span lang="en">495.784 Hz acquisition · even frames retained at 247.892 Hz</span></p>
+      <p><span lang="zh">按电信号选取第 4 次放电。所有估计均在保留帧之间做线性插值，包括 MidSpot。各方法均用相同的 100 个保留时刻计算背景。</span><span lang="en">Fourth electrically detected spike. All estimates, including MidSpot, use linear interpolation between retained times. Backgrounds use the same 100 retained positions.</span> <span lang="zh">第 3227 帧的含噪实测荧光差值。</span><span lang="en">Noisy fluorescence difference at frame 3,227.</span></p>
+      <p class="credit">CellMincer · PairedBeRST · Fig. 3b</p>
+    </details></div>
+    </article>
+  </section>
 
-<section id="midpoint"><div class="wrap">
-  <header><h2><span lang="zh">为什么是中点</span><span lang="en">Why the midpoint</span></h2>
-  <p class="sub measure"><span lang="zh">改变速度，比较三种用相邻帧恢复目标帧的办法。三者都用六帧噪声图像，都不读取目标帧。</span><span lang="en">Change the speed and compare three ways to rebuild a frame from its neighbours. Each uses six noisy frames, and none of them reads the target frame.</span></p></header>
-  <div class="dials">
-    <label class="dial"><span lang="zh">速度</span><span lang="en">Speed</span><input id="toy-v" type="range" min="0" max="14" step="1" value="6"><output id="toy-vo"></output></label>
-    <label class="dial"><span lang="zh">噪声</span><span lang="en">Noise</span><input id="toy-n" type="range" min="10" max="90" step="5" value="45"><output id="toy-no"></output></label>
-  </div>
-  <div class="toy" id="toy">
-    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">目标帧，含噪</span><span lang="en">Target frame, noisy</span><span class="db"></span></figcaption></figure>
-    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">只用过去帧</span><span lang="en">Past frames only</span><span class="db"></span></figcaption></figure>
-    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">两侧直接平均</span><span lang="en">Plain average of both sides</span><span class="db"></span></figcaption></figure>
-    <figure class="is-ours"><canvas width="112" height="112"></canvas><figcaption><span lang="zh">对齐的中点</span><span lang="en">Aligned midpoint</span><span class="db"></span></figcaption></figure>
-    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">真实图像</span><span lang="en">Truth</span><span class="db"></span></figcaption></figure>
-  </div>
-  <p class="small" style="margin-top:16px"><span lang="zh">红线标出其中一个细胞的真实位置。这是在浏览器里实时计算的模拟示意，不是实验数据；位移只从目标帧两侧的图像测得。</span><span lang="en">The red line marks the true position of one cell. This is a simulation computed live in your browser, not recorded data; the displacement is measured from the frames on either side of the target only.</span></p>
-  <div class="steps">
-    <div><h3><span lang="zh">用两侧，不用一侧</span><span lang="en">Both sides, not one</span></h3><p><span lang="zh">只看过去，估计就会落后于运动。前后对称地取帧，滞后会相互抵消。</span><span lang="en">Looking only at the past, an estimate trails behind the motion. With symmetric neighbours the lag cancels.</span></p></div>
-    <div><h3><span lang="zh">在中间会合</span><span lang="en">Meet in the middle</span></h3><p><span lang="zh">两侧各移动一半位移，在目标时刻重合。对静止、整体漂移和局部形变的场景，对齐方式由原始数据自动选择。</span><span lang="en">Each side moves half the displacement and the two coincide at the target time. The kind of alignment, none, rigid or local, is chosen from the raw data.</span></p></div>
-    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。这一保证针对网络本身；电压成像在网络之后还有一步读出，它只用其他像素，并另行检验，见页末说明。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants. The guarantee covers the network. Voltage imaging adds a readout step after it, which uses other pixels only and is tested separately, see the notes at the end.</span></p></div>
-  </div>
-</div></section>
+  <section id="volume" class="wrap section">
+    <header class="section-head">
+      <div>
+        <p class="overline"><span lang="zh">光片显微成像 · 赤拟谷盗胚胎</span><span lang="en">Light-sheet microscopy · Tribolium embryo</span></p>
+        <h2><span lang="zh">从体积到光学切面</span><span lang="en">From volume to optical section</span></h2>
+      </div>
+      <p><span lang="zh">所有方法使用同一组低功率数据，保留全部 48 层。配对的高功率采集仅作结构对照，仍可能含有噪声。</span><span lang="en">Every method receives all 48 planes of the same low-power stack. The paired high-power acquisition provides a structural reference and may still contain noise.</span></p>
+    </header>
+    <article class="plate oblique" data-group id="oblique">
+      <header class="plate-head">
+        <h3 class="plate-title"><span lang="zh">三维斜视图</span><span lang="en">Oblique views</span></h3>
+        <p class="acquisition"><span lang="zh">第 13 组图像栈 · 相同视角与渲染参数</span><span lang="en">Stack 13 · Matched camera and rendering settings</span></p>
+        <a class="inspect" href="assets/showcase/volume/full_ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+      </header>
+      <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/volume/full_raw.png">
+          <img src="assets/showcase/volume/full_raw.png" width="1118" height="689" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">低功率图像栈</span><span lang="en">Low-power stack</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/volume/full_ours.png">
+          <img src="assets/showcase/volume/full_ours.png" width="1118" height="689" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/volume/full_gt.png">
+          <img src="assets/showcase/volume/full_gt.png" width="1118" height="689" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">高功率对照栈</span><span lang="en">High-power stack</span></span></a></div>
+      <a class="go" href="tribolium-3d/" data-viewer data-theme-link><span lang="zh">旋转体积，查看 XY 和 XZ 切面</span><span lang="en">Rotate and inspect XY and XZ sections</span></a>
+    </article>
+    <article class="plate plane" data-group id="tribolium-xy">
+      <header class="plate-head">
+        <h3 class="plate-title"><span lang="zh">赤拟谷盗胚胎 · XY 切面</span><span lang="en">Tribolium embryo · XY</span></h3>
+        <p class="acquisition"><span lang="zh">第 13 组图像栈 · 层索引 14</span><span lang="en">Stack 13 · Plane index 14</span></p>
+        <a class="inspect" href="assets/showcase/gallery/tribolium-xy/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+      </header>
+      <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/tribolium-xy/raw.png">
+          <img src="assets/showcase/gallery/tribolium-xy/raw.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">低功率原图</span><span lang="en">Low-laser plane</span></span></a>
+<a class="tile" data-method="ours" href="assets/showcase/gallery/tribolium-xy/ours.png">
+          <img src="assets/showcase/gallery/tribolium-xy/ours.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">MidSpot</span></a>
+<a class="tile" data-method="gt" href="assets/showcase/gallery/tribolium-xy/gt.png">
+          <img src="assets/showcase/gallery/tribolium-xy/gt.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label"><span lang="zh">高功率对照</span><span lang="en">High-laser plane</span></span></a></div>
+      <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/tribolium-xy/support.png">
+          <img src="assets/showcase/gallery/tribolium-xy/support.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SUPPORT</span></a>
+<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/tribolium-xy/deepsemi.png">
+          <img src="assets/showcase/gallery/tribolium-xy/deepsemi.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepSeMi</span></a>
+<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/tribolium-xy/deepinterp.png">
+          <img src="assets/showcase/gallery/tribolium-xy/deepinterp.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepInterp</span></a>
+<a class="tile" data-method="fast" href="assets/showcase/gallery/tribolium-xy/fast.png">
+          <img src="assets/showcase/gallery/tribolium-xy/fast.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">FAST</span></a>
+<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/tribolium-xy/srdtrans.png">
+          <img src="assets/showcase/gallery/tribolium-xy/srdtrans.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">SRDTrans</span></a>
+<a class="tile" data-method="deepcad" href="assets/showcase/gallery/tribolium-xy/deepcad.png">
+          <img src="assets/showcase/gallery/tribolium-xy/deepcad.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <span class="label">DeepCAD-RT</span></a></div>
+      <div class="under">
+        <span><span lang="zh">单个光学切面，所有图像的坐标一致。</span><span lang="en">One optical section at identical coordinates across methods.</span></span>
+        <details>
+      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
+      <p><span lang="zh">光片显微成像 · 低激光功率图像栈</span><span lang="en">Light-sheet microscopy · low-laser stack</span></p>
+      <p><span lang="zh">第 13 组图像栈，层索引 14。所有方法均使用同一组低功率数据，保留全部 48 层。</span><span lang="en">Stack 13, plane 14. All methods use the same low-power stack with all 48 planes retained.</span> <span lang="zh">同一层面配对采集的高功率图像，仍可能含有噪声。</span><span lang="en">Paired acquisition at higher laser power, same plane. Residual noise is possible.</span></p>
+      <p class="credit">Weigert et al. · CARE · doi:10.17617/3.FDFZOF · CC0 1.0 · Fig. 2f</p>
+    </details>
+      </div>
+    </article>
+  </section>
 
-<section id="results"><div class="wrap">
-  <header><h2><span lang="zh">结果</span><span lang="en">Results</span></h2>
-  <p class="sub measure"><span lang="zh">在每个数据集上，MidSpot v4 都与六个已发表方法中表现最好的一个比较：DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT 和 DeepSeMi。每种方法取其全部运行中最好的一次。点击名称可查看图像和全部方法的数值。</span><span lang="en">On every data set MidSpot v4 is compared with the best of six published methods: DeepCAD-RT, SRDTrans, FAST, DeepInterpolation, SUPPORT and DeepSeMi. For each of them the best of all its runs counts. Click a name for images and the numbers of all methods.</span></p></header>
-  <div class="scroll"><table class="board t-rule" id="board"></table></div>
-  <p class="small" id="board-note" style="margin-top:14px"></p>
-  <div id="simple" style="margin-top:56px" hidden></div>
-  <div id="subjects" style="margin-top:56px"></div>
-  <div class="duo" style="margin-top:64px">
-    <div id="speed"></div>
-    <div id="cohort"></div>
-  </div>
-</div></section>
-
-<section id="timing"><div class="wrap">
-  <header><h2><span lang="zh">时间是否忠实</span><span lang="en">Is the timing right?</span></h2>
-  <p class="sub measure"><span lang="zh">画面平滑，不等于事件出现在正确的时刻。全部候选事件和三个典型事件在打开任何方法的结果之前就已由参考录像确定；v4 最差的一例则是事后查出的。哪一格最接近参考？</span><span lang="en">A smooth picture can still show an event too late, too wide or too weak. The pool of events and the three typical ones were fixed from the reference before any result was opened; the worst case for v4 was looked up afterwards. Which tile comes closest to the reference?</span></p></header>
-  <div class="tm-bar" id="tm-bar"></div>
-  <div class="tm-grid" id="tm-grid" aria-live="polite"></div>
-  <p class="small" id="tm-cap" style="margin-top:14px"></p>
-  <h3 style="margin-top:56px"><span lang="zh">逐项比较</span><span lang="en">Measure by measure</span></h3>
-  <div class="tm-key" id="tm-key"></div>
-  <div class="scroll"><table class="t-rule tm-table" id="tm-table"></table></div>
-  <p class="small" id="tm-note" style="margin-top:14px"></p>
-  <h3 style="margin-top:44px"><span lang="zh">表格之外</span><span lang="en">Outside the table</span></h3>
-  <div class="notes" id="tm-out" style="margin-top:14px"></div>
-  <div class="duo" style="margin-top:56px" id="tm-spikes"></div>
-  <div id="aux122" style="margin-top:56px">
-    <h3><span lang="zh">单独的补充证据：122 Hz 双光子钙成像，6 只 jGCaMP8f 小鼠，以及分开统计的 3 只 jGCaMP8m 小鼠</span><span lang="en">Separate evidence: two-photon calcium imaging at 122 Hz, six mice with jGCaMP8f and, kept apart, three with jGCaMP8m</span></h3>
-    <div class="measure" id="aux122-text" style="margin-top:10px"></div>
-    <div class="cta" style="margin-top:18px"><a class="btn" lang="zh" href="calcium-122/?lang=zh&amp;v=70e75a74">打开逐帧对比</a><a class="btn" lang="en" href="calcium-122/?lang=en&amp;v=70e75a74">Compare frame by frame</a><a class="btn" lang="zh" href="calcium-122/?indicator=8m&amp;lang=zh&amp;v=70e75a74">另 3 只小鼠，jGCaMP8m</a><a class="btn" lang="en" href="calcium-122/?indicator=8m&amp;lang=en&amp;v=70e75a74">Three further mice, jGCaMP8m</a><a class="btn" lang="zh" href="calcium-122/?updates=5000&amp;lang=zh&amp;v=70e75a74">基线同为 5,000 步</a><a class="btn" lang="en" href="calcium-122/?updates=5000&amp;lang=en&amp;v=70e75a74">Baselines with 5,000 steps</a></div>
-  </div>
-</div></section>
-
-<section id="ablation"><div class="wrap">
-  <header><h2><span lang="zh">中点贡献了什么</span><span lang="en">What the midpoint contributes</span></h2>
-  <p class="sub measure"><span lang="zh">网络、数据、训练步数和随机种子完全相同，只改变相邻帧的使用规则。</span><span lang="en">Network, data, training steps and seeds are identical. Only the rule for using neighbouring frames changes.</span></p></header>
-  <div class="tabs" id="abl-tabs" role="tablist"></div>
-  <p class="measure" id="abl-say" style="margin-bottom:26px"></p>
-  <div class="abl" id="abl-charts"></div>
-  <div class="scroll" style="margin-top:40px"><table class="t-rule" id="abl-table"></table></div>
-  <p class="small" style="margin-top:12px"><span lang="zh">均值 ± 标准差来自不同的训练种子。逐帧增益先对种子取平均，再做双侧 Wilcoxon 符号秩检验。</span><span lang="en">Means ± s.d. are over training seeds. Gains per frame are averaged over seeds, then tested with a two-sided Wilcoxon signed-rank test.</span></p>
-  <div id="match" hidden>
-    <h3 style="margin-top:56px"><span lang="zh">逐项配对的对照</span><span lang="en">Matched controls on independent units</span></h3>
-    <p class="measure" style="margin:10px 0 24px"><span lang="zh">每一行只改变一件事，并在相互独立的录像、细胞分析组、受试者或片段上重复；最后一个表格每列只有一段录像。数字为前者减后者的差值（正值表示前者更好）、95% 区间，以及前者更好的单位数。</span><span lang="en">Every row changes one thing. It is repeated on independent clips, groups of cells, subjects or segments; the last table has only one recording in each column. The numbers are the difference between the two versions (positive: the first one is better), its 95 % interval, and the number of units in which the first one is better.</span></p>
-    <div id="match-tables"></div>
-  </div>
-  <div class="proof">
-    <div class="vlist" id="proof-list" role="tablist" aria-orientation="vertical"></div>
-    <figure class="plate"><button class="frame" type="button" id="proof-btn"><img id="proof-img" alt="" loading="lazy"></button><figcaption class="cap" id="proof-cap"></figcaption></figure>
-  </div>
-</div></section>
-
-<section id="gallery"><div class="wrap">
-  <header><h2><span lang="zh">全部数据集</span><span lang="en">All data sets</span></h2>
-  <p class="sub measure"><span lang="zh">缩略图左半是原始数据，右半是 MidSpot。打开任意一项，可拖动比较任意两种方法、查看同一视野下的全部方法和剖面曲线。同一数据集内所有方法使用同一灰度范围。</span><span lang="en">In each thumbnail the left half is the raw data and the right half is MidSpot. Open one to drag between any two methods, see every method on the same field, and compare line profiles. Within a data set all methods share one grey scale.</span></p></header>
-  <div class="gal-head"><div class="chips" id="gal-chips" role="group" aria-label="Filter"></div></div>
-  <div class="gal" id="gal"></div>
-</div></section>
-
-<section id="figures"><div class="wrap">
-  <header><h2><span lang="zh">论文主图</span><span lang="en">Main figures</span></h2>
-  <p class="sub measure" id="fig-sub"><span lang="zh">五张图均为当前模型 MidSpot v4 的结果。各图之间没有重复使用同一录像。</span><span lang="en">All five figures show the current model, MidSpot v4. No recording appears in more than one of them.</span></p></header>
-  <div class="tabs" id="fig-tabs" role="tablist"></div>
-  <div class="figs">
-    <figure class="plate"><button class="frame" type="button" id="fig-btn"><img id="fig-img" alt="" loading="lazy" width="2834" height="2892"></button></figure>
-    <div class="side" id="fig-side"></div>
-  </div>
-  <p class="small" style="margin-top:22px"><span lang="zh">图之外的交互补充：<a href="calcium-122/?lang=zh&amp;v=70e75a74">122 Hz 双光子钙成像，6 只 jGCaMP8f 小鼠与另外 3 只 jGCaMP8m 小鼠</a></span><span lang="en">An interactive supplement to the figures: <a href="calcium-122/?lang=en&amp;v=70e75a74">calcium imaging at 122 Hz in six jGCaMP8f mice and three separate jGCaMP8m mice</a></span></p>
-</div></section>
-
-<section id="videos"><div class="wrap">
-  <header><h2><span lang="zh">对比视频</span><span lang="en">Side-by-side videos</span></h2>
-  <p class="sub measure"><span lang="zh">同一视频内所有方法使用同一强度范围。视频由早期版本的模型生成。</span><span lang="en">Within a video all methods share one intensity range. The videos were rendered with earlier versions of the model.</span></p></header>
-  <div class="proof" style="margin-top:0">
-    <div class="vlist" id="vid-list" role="tablist" aria-orientation="vertical"></div>
-    <div class="video"><video id="vid" controls loop muted playsinline preload="metadata"></video><p class="cap" id="vid-cap" style="margin-top:14px"></p></div>
-  </div>
-</div></section>
-
-<section id="supplement"><div class="wrap">
-  <header><h2><span lang="zh">补充图</span><span lang="en">Supplementary figures</span></h2></header>
-  <div class="proof" style="margin-top:0">
-    <div class="vlist" id="si-list" role="tablist" aria-orientation="vertical"></div>
-    <figure class="plate"><button class="frame" type="button" id="si-btn"><img id="si-img" alt="" loading="lazy"></button><figcaption class="cap" id="si-cap"></figcaption></figure>
-  </div>
-</div></section>
-
-<section id="code"><div class="wrap">
-  <header><h2><span lang="zh">在你的数据上运行</span><span lang="en">Run it on your data</span></h2>
-  <p class="sub measure"><span lang="zh">一个文件，直接在你的录像上训练，不需要干净数据。默认设置即可使用；结果表中标 † 的数值训练更久、平均了多个模型，或调整过设置。</span><span lang="en">One file, trained directly on your recording, with no clean data. The defaults work as they are; results marked † trained longer, averaged several models or used adapted settings.</span></p></header>
-  <div class="code">
-    <div class="term">
-      <div class="tabs" id="cli-tabs" role="tablist"></div>
-      <pre id="cli" tabindex="0"></pre>
-      <div class="foot"><span id="cli-note"></span><button type="button" id="cli-copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+  <section id="paper" class="wrap section">
+    <header class="section-head">
+      <h2><span lang="zh">论文主图</span><span lang="en">Paper figures</span></h2>
+      <p><span lang="zh">点选主图放大查看，或下载原文件。</span><span lang="en">Select a figure to enlarge it or download the original files.</span></p>
+    </header>
+    <div class="figures">
+      <figure>
+        <a class="figure-open" href="paper_figs/Fig1_v45.png">
+          <img loading="lazy" src="paper_figs/Fig1_v45.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 1</span><span lang="en">Fig. 1</span></b><span lang="zh">光学采集与网络结构</span><span lang="en">Optics and model architecture</span></span>
+        </a>
+        <figcaption><a href="paper_figs/Fig1_v45.png" download>PNG</a> <a href="paper_figs/Fig1_v45.pdf" download>PDF</a> <a href="paper_figs/Fig1_v45.svg" download>SVG</a></figcaption>
+      </figure>
+<figure>
+        <a class="figure-open" href="paper_figs/Fig2_v45.png">
+          <img loading="lazy" src="paper_figs/Fig2_v45.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 2</span><span lang="en">Fig. 2</span></b><span lang="zh">运动与深度</span><span lang="en">Motion and depth</span></span>
+        </a>
+        <figcaption><a href="paper_figs/Fig2_v45.png" download>PNG</a> <a href="paper_figs/Fig2_v45.pdf" download>PDF</a> <a href="paper_figs/Fig2_v45.svg" download>SVG</a></figcaption>
+      </figure>
+<figure>
+        <a class="figure-open" href="paper_figs/Fig3_v45.png">
+          <img loading="lazy" src="paper_figs/Fig3_v45.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 3</span><span lang="en">Fig. 3</span></b><span lang="zh">电信号与光学时序</span><span lang="en">Electrical timing</span></span>
+        </a>
+        <figcaption><a href="paper_figs/Fig3_v45.png" download>PNG</a> <a href="paper_figs/Fig3_v45.pdf" download>PDF</a> <a href="paper_figs/Fig3_v45.svg" download>SVG</a></figcaption>
+      </figure>
+<figure>
+        <a class="figure-open" href="paper_figs/Fig4_v45.png">
+          <img loading="lazy" src="paper_figs/Fig4_v45.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 4</span><span lang="en">Fig. 4</span></b><span lang="zh">留出的实测帧</span><span lang="en">Withheld exposures</span></span>
+        </a>
+        <figcaption><a href="paper_figs/Fig4_v45.png" download>PNG</a> <a href="paper_figs/Fig4_v45.pdf" download>PDF</a> <a href="paper_figs/Fig4_v45.svg" download>SVG</a></figcaption>
+      </figure>
+<figure>
+        <a class="figure-open" href="paper_figs/Fig5_v45.png">
+          <img loading="lazy" src="paper_figs/Fig5_v45.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 5</span><span lang="en">Fig. 5</span></b><span lang="zh">跨传感器与跨数据集的适用性</span><span lang="en">Generality across sensors and datasets</span></span>
+        </a>
+        <figcaption><a href="paper_figs/Fig5_v45.png" download>PNG</a> <a href="paper_figs/Fig5_v45.pdf" download>PDF</a> <a href="paper_figs/Fig5_v45.svg" download>SVG</a></figcaption>
+      </figure>
     </div>
-    <div>
-      <h3><span lang="zh">程序自己决定什么</span><span lang="en">What it decides by itself</span></h3>
-      <table style="margin-top:10px"><tbody>
-        <tr><td><b><span lang="zh">盲区 Ψ</span><span lang="en">Blind region Ψ</span></b></td><td><span lang="zh">由噪声自相关得出：1 像素、整行或整帧</span><span lang="en">One pixel, a whole line or the whole frame, from the noise autocorrelation</span></td></tr>
-        <tr><td><b><span lang="zh">对齐方式</span><span lang="en">Alignment</span></b></td><td><span lang="zh">不对齐、刚性或局部，取原始中点残差最小者</span><span lang="en">None, rigid or local, whichever leaves the smallest raw midpoint residual</span></td></tr>
-        <tr><td><b><span lang="zh">时间窗</span><span lang="en">Window</span></b></td><td><span lang="zh">每侧 2 到 8 帧，外加长程平均</span><span lang="en">2 to 8 frames per side, plus long-range means</span></td></tr>
-        <tr><td><b><span lang="zh">何时停止</span><span lang="en">When to stop</span></b></td><td><span lang="zh">留出的原始数据块上误差最小时</span><span lang="en">At the lowest error on raw blocks held out from training</span></td></tr>
-        <tr><td><b><span lang="zh">自检</span><span lang="en">Self-check</span></b></td><td><span lang="zh">训练前后检验网络对 Ψ 的梯度，不为 0 即中止</span><span lang="en">Gradient of the network into Ψ before and after training; it aborts unless the result is exactly 0</span></td></tr>
-      </tbody></table>
-      <p class="small" style="margin-top:16px"><span lang="zh">代码仓库公开后，这里会给出链接。</span><span lang="en">The repository will be linked here once it is public.</span></p>
-    </div>
-  </div>
-  <p class="small measure" id="replay" style="margin-top:34px"></p>
-</div></section>
-
-<section id="notes"><div class="wrap">
-  <header><h2><span lang="zh">如何阅读这些数字</span><span lang="en">Reading the numbers</span></h2></header>
-  <div class="notes" id="notes-list"></div>
-</div></section>
-
-<section id="cite"><div class="wrap">
-  <h2><span lang="zh">引用</span><span lang="en">Cite</span></h2>
-  <div class="bib"><pre id="bib">@article{midspot2026,
-  title  = {MidSpot: Explicit Midpoint-Aligned Self-Supervised Denoising
-            Across Biological and Physical Scales},
-  author = {MidSpot Authors},
-  year   = {2026},
-  url    = {https://scu-winner.github.io/midpoint-denoising-results/}
-}</pre></div>
-  <button type="button" class="btn" id="bib-copy" style="margin-top:14px"><span lang="zh">复制 BibTeX</span><span lang="en">Copy BibTeX</span></button>
-</div></section>
+    <div class="downloads-v45"><a href="paper_figs/MidSpot-v45.pdf" download><span lang="zh">五张主图 · PDF</span><span lang="en">All five figures · PDF</span></a><a href="paper_figs/MidSpot-v45-supporting.pdf" download><span lang="zh">补充对照 · PDF</span><span lang="en">Matched comparisons · PDF</span></a><a href="checks/MidSpot-v45-source.zip" download><span lang="zh">数据表与图注</span><span lang="en">Source tables and legends</span></a></div>
+  </section>
 </main>
 
-<footer><div class="wrap">
-  <span><span lang="zh">MidSpot v4，2026 年 12 月 24 日更新</span><span lang="en">MidSpot v4, updated 24 December 2026</span></span>
-  <span><a href="explorer.html"><span lang="zh">早期录像的逐区域曲线浏览器</span><span lang="en">Trace explorer for four early recordings</span></a></span>
-</div></footer>
+<footer class="wrap">
+  <section id="methods" class="resources" aria-labelledby="research-heading">
+    <header>
+      <h2 id="research-heading"><a class="go" href="evaluation.html"><span lang="zh">完整评估与资料</span><span lang="en">Full evaluation</span></a></h2>
+      <a class="back" href="#top"><span lang="zh">回到顶部</span><span lang="en">Back to top</span> ↑</a>
+    </header>
+    <nav aria-label="Methods and evidence / 方法与验证">
+      <div class="routes">
+        <h3><span lang="zh">方法</span><span lang="en">Methods</span></h3>
+        <div>
+          <a href="evaluation.html#midpoint"><span lang="zh">中点对齐原理</span><span lang="en">Midpoint alignment</span></a>
+          <a href="evaluation.html#ablation"><span lang="zh">消融实验</span><span lang="en">Ablations</span></a>
+          <a href="evaluation.html#match"><span lang="zh">配对对照</span><span lang="en">Matched controls</span></a>
+          <a href="evaluation.html#code"><span lang="zh">运行代码</span><span lang="en">Run the code</span></a>
+        </div>
+      </div>
+      <div class="routes">
+        <h3><span lang="zh">验证</span><span lang="en">Evidence</span></h3>
+        <div>
+          <a href="evaluation.html#proof-list"><span lang="zh">逐图验证</span><span lang="en">Image proofs</span></a>
+          <a href="evaluation.html#timing"><span lang="zh">时序检验</span><span lang="en">Timing tests</span></a>
+          <a href="evaluation.html#results"><span lang="zh">定量结果</span><span lang="en">Quantitative results</span></a>
+          <a href="evaluation.html#notes"><span lang="zh">评估说明</span><span lang="en">Evaluation notes</span></a>
+        </div>
+      </div>
+      <div class="routes">
+        <h3><span lang="zh">资料</span><span lang="en">Materials</span></h3>
+        <div>
+          <a href="evaluation.html#gallery"><span lang="zh">全部数据集</span><span lang="en">All datasets</span></a>
+          <a href="evaluation.html#videos"><span lang="zh">对比视频</span><span lang="en">Videos</span></a>
+          <a href="evaluation.html#supplement"><span lang="zh">补充图</span><span lang="en">Supplementary figures</span></a>
+          <a href="evaluation.html#cite"><span lang="zh">引用</span><span lang="en">Cite</span></a>
+        </div>
+      </div>
+    </nav>
+  </section>
+</footer>
 
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"><div class="sheet-in">
-  <div class="sheet-bar"><h3 id="sheet-title"></h3>
-    <button class="tool" type="button" id="sheet-prev" aria-label="Previous / 上一个">←</button><button class="tool" type="button" id="sheet-next" aria-label="Next / 下一个">→</button><button class="tool" type="button" id="sheet-close" aria-label="Close / 关闭">✕</button></div>
-  <div class="sheet-body" id="sheet-body" tabindex="-1"></div>
-</div></dialog>
-
-<dialog class="lb" id="lb" aria-label="Image viewer / 图像查看"><div class="lb-in">
-  <div class="lb-bar"><span class="t" id="lb-title"></span>
-    <button type="button" id="lb-prev" aria-label="Previous / 上一张">←</button><button type="button" id="lb-next" aria-label="Next / 下一张">→</button>
-    <button type="button" id="lb-out" aria-label="Zoom out / 缩小">−</button><button type="button" id="lb-fit"><span lang="zh">适合窗口</span><span lang="en">Fit</span></button><button type="button" id="lb-in" aria-label="Zoom in / 放大">+</button>
-    <button type="button" id="lb-close" aria-label="Close / 关闭">✕</button></div>
-  <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
-  <div class="lb-cap" id="lb-cap"></div>
-</div></dialog>
-<script type="module" src="assets/app.js?v=20261223vd83023bdb2"></script>
+<dialog id="viewer" aria-labelledby="view-title">
+  <div class="lightbox">
+    <div class="viewer-head">
+      <h2 id="view-title"></h2>
+      <div class="tools">
+        <button type="button" data-do="prev" aria-label="Previous figure / 上一张">←</button>
+        <button type="button" data-do="next" aria-label="Next figure / 下一张">→</button>
+        <button type="button" data-do="out" aria-label="Zoom out / 缩小">−</button>
+        <button type="button" data-do="fit"><span lang="zh">适合窗口</span><span lang="en">Fit</span></button>
+        <button type="button" data-do="in" aria-label="Zoom in / 放大">+</button>
+      </div>
+      <button type="button" data-do="close" aria-label="Close / 关闭" autofocus>×</button>
+    </div>
+    <div class="view-body"></div>
+    <div class="view-foot">
+      <span class="hint"><span lang="zh">同步缩放 · 拖动平移 · 双击放大或复位</span><span lang="en">Linked zoom · Drag to pan · Double-click to zoom or reset</span></span>
+      <div class="downloads"></div>
+      <output id="scale" aria-live="polite"></output>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

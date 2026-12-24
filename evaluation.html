@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MidSpot: self-supervised denoising from both sides of a frame</title>
+<meta name="description" content="MidSpot restores microscopy movies and volumes from the noisy recording alone, by meeting at the midpoint between neighbouring frames. Results on 30 data sets against six published baselines.">
+<meta property="og:title" content="MidSpot: self-supervised denoising from both sides of a frame">
+<meta property="og:description" content="Restores each frame from the frames before and after it, aligned to their common midpoint. 30 data sets, six baselines.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fdfcfa">
+<link rel="icon" href="assets/showcase/icon.svg">
+<script>(function(d){var s=function(k){try{return localStorage.getItem(k)}catch(e){return null}},q=new URLSearchParams(location.search).get('lang'),l=(q==='en'||q==='zh')?q:(s('midspot-lang')||'zh'),t=s('midspot-theme')||'light';d.dataset.lang=l;d.lang=l==='en'?'en':'zh-CN';d.dataset.theme=t;})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/site.css?v=20261223vd83023bdb2">
+<link rel="stylesheet" href="assets/motion.css?v=20261223vd83023bdb2">
+<link rel="stylesheet" href="assets/motion-samples.css?v=205df662c1cc">
+<script src="assets/motion-samples.js?v=205df662c1cc" defer></script>
+<script defer src="assets/showcase/evaluation-links.js?v=92477cbcb9cd"></script>
+</head>
+<body>
+<a class="vh" href="#results">Skip to results</a>
+<nav class="nav" id="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top">Mid<b>Spot</b></a>
+  <div class="nav-links" id="nav-links">
+    <a href="#midpoint"><span lang="zh">原理</span><span lang="en">Idea</span></a>
+    <a href="#results"><span lang="zh">结果</span><span lang="en">Results</span></a>
+    <a href="#timing"><span lang="zh">时间</span><span lang="en">Timing</span></a>
+    <a href="#ablation"><span lang="zh">消融</span><span lang="en">Ablation</span></a>
+    <a href="#gallery"><span lang="zh">数据集</span><span lang="en">Data sets</span></a>
+    <a href="#figures"><span lang="zh">论文图</span><span lang="en">Figures</span></a>
+    <a href="#videos"><span lang="zh">视频</span><span lang="en">Videos</span></a>
+    <a href="#code"><span lang="zh">运行</span><span lang="en">Run it</span></a>
+  </div>
+  <div class="nav-tools">
+    <button class="tool" id="lang" type="button" aria-label="Switch language / 切换语言"><span lang="zh">EN</span><span lang="en">中文</span></button>
+    <button class="tool" id="theme" type="button" aria-label="Light or dark / 亮色或暗色"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7.2"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</div></nav>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <h1><span lang="zh">MidSpot：<br>从前后两侧恢复每一帧</span><span lang="en">MidSpot: denoising from both sides</span></h1>
+      <p class="lead"><span lang="zh">MidSpot 从带噪录像本身学习，必要时将前后帧对齐到中间时刻。固定权重和标定后，网络估计不依赖目标像素的当前测量值。我们用留出的实测帧和同步电信号检验位置、峰值和时序。</span><span lang="en">MidSpot learns from a noisy recording. To estimate a pixel, it aligns observations from either side to the target time when motion warrants it. With weights and calibration fixed, the network excludes the target measurement. Withheld images and synchronized electrodes test position, amplitude and timing.</span></p>
+      <div class="cta">
+        <a class="btn solid" href="#results"><span lang="zh">查看结果</span><span lang="en">See the results</span></a>
+        <a class="btn" href="#gallery"><span lang="zh">浏览 30 个数据集</span><span lang="en">Browse 30 data sets</span></a>
+        <a class="btn" href="#code"><span lang="zh">运行代码</span><span lang="en">Run it</span></a>
+      </div>
+    </div>
+    <div>
+      <div id="hero-cmp"></div>
+      <p class="cap" style="margin-top:14px"><span lang="zh"><b>模拟数据，非活体录像：</b>NAOMi 模拟的双光子神经元，再加上平均每帧 16 像素的模拟运动，单帧。拖动滑块比较；每种方法都直接在这段模拟录像上训练。</span><span lang="en"><b>Simulated, not a recording of living tissue:</b> two-photon neurons from the NAOMi simulation, moved by 16 pixels per frame on average, one single frame. Drag to compare; every method was trained on this very clip.</span></p>
+      <div class="motion-samples" id="motion-samples">
+        <div hidden class="sample-pair">
+          <button type="button" data-sample-frame="91" aria-controls="hero-cmp"><span lang="zh">第 91 帧</span><span lang="en">Frame 91</span><small><span lang="zh">24.4 px/帧</span><span lang="en">24.4 px/frame</span></small></button>
+          <button type="button" data-sample-frame="96" aria-controls="hero-cmp"><span lang="zh">第 96 帧</span><span lang="en">Frame 96</span><small><span lang="zh">7.8 px/帧</span><span lang="en">7.8 px/frame</span></small></button>
+        </div>
+        <div class="sample-files">
+          <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">六种基线对照图 · PDF</span><span lang="en">Six baselines · PDF</span></a>
+          <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">逐帧数据 · CSV</span><span lang="en">Frame data · CSV</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">+4.4<small>dB</small></div><div class="k"><span lang="zh">模拟高速运动的神经元</span><span lang="en">Neurons in fast simulated motion</span></div><div class="c"><span lang="zh">33.8 对 29.4 dB（FAST，在同一录像上以 16 倍通常步数训练）</span><span lang="en">33.8 against 29.4 dB for FAST, trained on the same clip sixteen times as long as usual</span></div></div>
+    <div class="kpi"><div class="v">37.6<small>dB</small></div><div class="k"><span lang="zh">NAOMi 模拟钙成像</span><span lang="en">NAOMi, simulated calcium imaging</span></div><div class="c"><span lang="zh">SRDTrans 为 36.1 dB</span><span lang="en">SRDTrans reaches 36.1 dB</span></div></div>
+    <div class="kpi"><div class="v">+1.7<small>dB</small></div><div class="k"><span lang="zh">同一录像中六段从未使用过的片段</span><span lang="en">Six untouched stretches of one recording</span></div><div class="c"><span lang="zh">中性粒细胞，时间平均：35.4 对 33.8 dB（SRDTrans），六段全部更好</span><span lang="en">Neutrophils, time mean: 35.4 against 33.8 dB for SRDTrans, better in all six</span></div></div>
+    <div class="kpi"><div class="v">+5.7<small>dB</small></div><div class="k"><span lang="zh">高速相机，每秒 5,000 帧</span><span lang="en">High-speed camera, 5,000 frames per second</span></div><div class="c"><span lang="zh">真实录像叠加模拟相机噪声：40.1 对 34.4 dB（SUPPORT，以 16 倍通常步数训练）</span><span lang="en">Real movie with simulated camera noise: 40.1 against 34.4 dB for SUPPORT, trained sixteen times as long as usual</span></div></div>
+    <div class="kpi"><div class="v">0.0</div><div class="k"><span lang="zh">网络对盲区的最大梯度</span><span lang="en">Gradient of the network into the blind region</span></div><div class="c"><span lang="zh">对 1,078 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验</span><span lang="en">Automatic differentiation in 1,078 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately</span></div></div>
+  </div>
+</div></section>
+
+<section id="midpoint"><div class="wrap">
+  <header><h2><span lang="zh">为什么是中点</span><span lang="en">Why the midpoint</span></h2>
+  <p class="sub measure"><span lang="zh">改变速度，比较三种用相邻帧恢复目标帧的办法。三者都用六帧噪声图像，都不读取目标帧。</span><span lang="en">Change the speed and compare three ways to rebuild a frame from its neighbours. Each uses six noisy frames, and none of them reads the target frame.</span></p></header>
+  <div class="dials">
+    <label class="dial"><span lang="zh">速度</span><span lang="en">Speed</span><input id="toy-v" type="range" min="0" max="14" step="1" value="6"><output id="toy-vo"></output></label>
+    <label class="dial"><span lang="zh">噪声</span><span lang="en">Noise</span><input id="toy-n" type="range" min="10" max="90" step="5" value="45"><output id="toy-no"></output></label>
+  </div>
+  <div class="toy" id="toy">
+    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">目标帧，含噪</span><span lang="en">Target frame, noisy</span><span class="db"></span></figcaption></figure>
+    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">只用过去帧</span><span lang="en">Past frames only</span><span class="db"></span></figcaption></figure>
+    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">两侧直接平均</span><span lang="en">Plain average of both sides</span><span class="db"></span></figcaption></figure>
+    <figure class="is-ours"><canvas width="112" height="112"></canvas><figcaption><span lang="zh">对齐的中点</span><span lang="en">Aligned midpoint</span><span class="db"></span></figcaption></figure>
+    <figure><canvas width="112" height="112"></canvas><figcaption><span lang="zh">真实图像</span><span lang="en">Truth</span><span class="db"></span></figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:16px"><span lang="zh">红线标出其中一个细胞的真实位置。这是在浏览器里实时计算的模拟示意，不是实验数据；位移只从目标帧两侧的图像测得。</span><span lang="en">The red line marks the true position of one cell. This is a simulation computed live in your browser, not recorded data; the displacement is measured from the frames on either side of the target only.</span></p>
+  <div class="steps">
+    <div><h3><span lang="zh">用两侧，不用一侧</span><span lang="en">Both sides, not one</span></h3><p><span lang="zh">只看过去，估计就会落后于运动。前后对称地取帧，滞后会相互抵消。</span><span lang="en">Looking only at the past, an estimate trails behind the motion. With symmetric neighbours the lag cancels.</span></p></div>
+    <div><h3><span lang="zh">在中间会合</span><span lang="en">Meet in the middle</span></h3><p><span lang="zh">两侧各移动一半位移，在目标时刻重合。对静止、整体漂移和局部形变的场景，对齐方式由原始数据自动选择。</span><span lang="en">Each side moves half the displacement and the two coincide at the target time. The kind of alignment, none, rigid or local, is chosen from the raw data.</span></p></div>
+    <div><h3><span lang="zh">从不偷看</span><span lang="en">Never peek</span></h3><p><span lang="zh">目标像素以及与它噪声相关的像素对网络不可见。这个盲区 Ψ 的形状由原始噪声测得，每次训练前后都检验梯度是否严格为 0。只有整段录像的均值、标准差和标定值会用到全部像素，检验时视为常数。这一保证针对网络本身；电压成像在网络之后还有一步读出，它只用其他像素，并另行检验，见页末说明。</span><span lang="en">The target pixel, and every pixel whose noise is correlated with it, stay hidden from the network. This region Ψ is measured from the raw noise, and its gradient is checked to be exactly 0 before and after every training run. Only the mean, the s.d. and the calibration of the whole recording use all pixels; the check treats them as constants. The guarantee covers the network. Voltage imaging adds a readout step after it, which uses other pixels only and is tested separately, see the notes at the end.</span></p></div>
+  </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+  <header><h2><span lang="zh">结果</span><span lang="en">Results</span></h2>
+  <p class="sub measure"><span lang="zh">在每个数据集上，MidSpot v4 都与六个已发表方法中表现最好的一个比较：DeepCAD-RT、SRDTrans、FAST、DeepInterpolation、SUPPORT 和 DeepSeMi。每种方法取其全部运行中最好的一次。点击名称可查看图像和全部方法的数值。</span><span lang="en">On every data set MidSpot v4 is compared with the best of six published methods: DeepCAD-RT, SRDTrans, FAST, DeepInterpolation, SUPPORT and DeepSeMi. For each of them the best of all its runs counts. Click a name for images and the numbers of all methods.</span></p></header>
+  <div class="scroll"><table class="board t-rule" id="board"></table></div>
+  <p class="small" id="board-note" style="margin-top:14px"></p>
+  <div id="simple" style="margin-top:56px" hidden></div>
+  <div id="subjects" style="margin-top:56px"></div>
+  <div class="duo" style="margin-top:64px">
+    <div id="speed"></div>
+    <div id="cohort"></div>
+  </div>
+</div></section>
+
+<section id="timing"><div class="wrap">
+  <header><h2><span lang="zh">时间是否忠实</span><span lang="en">Is the timing right?</span></h2>
+  <p class="sub measure"><span lang="zh">画面平滑，不等于事件出现在正确的时刻。全部候选事件和三个典型事件在打开任何方法的结果之前就已由参考录像确定；v4 最差的一例则是事后查出的。哪一格最接近参考？</span><span lang="en">A smooth picture can still show an event too late, too wide or too weak. The pool of events and the three typical ones were fixed from the reference before any result was opened; the worst case for v4 was looked up afterwards. Which tile comes closest to the reference?</span></p></header>
+  <div class="tm-bar" id="tm-bar"></div>
+  <div class="tm-grid" id="tm-grid" aria-live="polite"></div>
+  <p class="small" id="tm-cap" style="margin-top:14px"></p>
+  <h3 style="margin-top:56px"><span lang="zh">逐项比较</span><span lang="en">Measure by measure</span></h3>
+  <div class="tm-key" id="tm-key"></div>
+  <div class="scroll"><table class="t-rule tm-table" id="tm-table"></table></div>
+  <p class="small" id="tm-note" style="margin-top:14px"></p>
+  <h3 style="margin-top:44px"><span lang="zh">表格之外</span><span lang="en">Outside the table</span></h3>
+  <div class="notes" id="tm-out" style="margin-top:14px"></div>
+  <div class="duo" style="margin-top:56px" id="tm-spikes"></div>
+  <div id="aux122" style="margin-top:56px">
+    <h3><span lang="zh">单独的补充证据：122 Hz 双光子钙成像，6 只 jGCaMP8f 小鼠，以及分开统计的 3 只 jGCaMP8m 小鼠</span><span lang="en">Separate evidence: two-photon calcium imaging at 122 Hz, six mice with jGCaMP8f and, kept apart, three with jGCaMP8m</span></h3>
+    <div class="measure" id="aux122-text" style="margin-top:10px"></div>
+    <div class="cta" style="margin-top:18px"><a class="btn" lang="zh" href="calcium-122/?lang=zh&amp;v=70e75a74">打开逐帧对比</a><a class="btn" lang="en" href="calcium-122/?lang=en&amp;v=70e75a74">Compare frame by frame</a><a class="btn" lang="zh" href="calcium-122/?indicator=8m&amp;lang=zh&amp;v=70e75a74">另 3 只小鼠，jGCaMP8m</a><a class="btn" lang="en" href="calcium-122/?indicator=8m&amp;lang=en&amp;v=70e75a74">Three further mice, jGCaMP8m</a><a class="btn" lang="zh" href="calcium-122/?updates=5000&amp;lang=zh&amp;v=70e75a74">基线同为 5,000 步</a><a class="btn" lang="en" href="calcium-122/?updates=5000&amp;lang=en&amp;v=70e75a74">Baselines with 5,000 steps</a></div>
+  </div>
+</div></section>
+
+<section id="ablation"><div class="wrap">
+  <header><h2><span lang="zh">中点贡献了什么</span><span lang="en">What the midpoint contributes</span></h2>
+  <p class="sub measure"><span lang="zh">网络、数据、训练步数和随机种子完全相同，只改变相邻帧的使用规则。</span><span lang="en">Network, data, training steps and seeds are identical. Only the rule for using neighbouring frames changes.</span></p></header>
+  <div class="tabs" id="abl-tabs" role="tablist"></div>
+  <p class="measure" id="abl-say" style="margin-bottom:26px"></p>
+  <div class="abl" id="abl-charts"></div>
+  <div class="scroll" style="margin-top:40px"><table class="t-rule" id="abl-table"></table></div>
+  <p class="small" style="margin-top:12px"><span lang="zh">均值 ± 标准差来自不同的训练种子。逐帧增益先对种子取平均，再做双侧 Wilcoxon 符号秩检验。</span><span lang="en">Means ± s.d. are over training seeds. Gains per frame are averaged over seeds, then tested with a two-sided Wilcoxon signed-rank test.</span></p>
+  <div id="match" hidden>
+    <h3 style="margin-top:56px"><span lang="zh">逐项配对的对照</span><span lang="en">Matched controls on independent units</span></h3>
+    <p class="measure" style="margin:10px 0 24px"><span lang="zh">每一行只改变一件事，并在相互独立的录像、细胞分析组、受试者或片段上重复；最后一个表格每列只有一段录像。数字为前者减后者的差值（正值表示前者更好）、95% 区间，以及前者更好的单位数。</span><span lang="en">Every row changes one thing. It is repeated on independent clips, groups of cells, subjects or segments; the last table has only one recording in each column. The numbers are the difference between the two versions (positive: the first one is better), its 95 % interval, and the number of units in which the first one is better.</span></p>
+    <div id="match-tables"></div>
+  </div>
+  <div class="proof">
+    <div class="vlist" id="proof-list" role="tablist" aria-orientation="vertical"></div>
+    <figure class="plate"><button class="frame" type="button" id="proof-btn"><img id="proof-img" alt="" loading="lazy"></button><figcaption class="cap" id="proof-cap"></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <header><h2><span lang="zh">全部数据集</span><span lang="en">All data sets</span></h2>
+  <p class="sub measure"><span lang="zh">缩略图左半是原始数据，右半是 MidSpot。打开任意一项，可拖动比较任意两种方法、查看同一视野下的全部方法和剖面曲线。同一数据集内所有方法使用同一灰度范围。</span><span lang="en">In each thumbnail the left half is the raw data and the right half is MidSpot. Open one to drag between any two methods, see every method on the same field, and compare line profiles. Within a data set all methods share one grey scale.</span></p></header>
+  <div class="gal-head"><div class="chips" id="gal-chips" role="group" aria-label="Filter"></div></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="figures"><div class="wrap">
+  <header><h2><span lang="zh">论文主图</span><span lang="en">Main figures</span></h2>
+  <p class="sub measure" id="fig-sub"><span lang="zh">五张图均为当前模型 MidSpot v4 的结果。各图之间没有重复使用同一录像。</span><span lang="en">All five figures show the current model, MidSpot v4. No recording appears in more than one of them.</span></p></header>
+  <div class="tabs" id="fig-tabs" role="tablist"></div>
+  <div class="figs">
+    <figure class="plate"><button class="frame" type="button" id="fig-btn"><img id="fig-img" alt="" loading="lazy" width="2834" height="2892"></button></figure>
+    <div class="side" id="fig-side"></div>
+  </div>
+  <p class="small" style="margin-top:22px"><span lang="zh">图之外的交互补充：<a href="calcium-122/?lang=zh&amp;v=70e75a74">122 Hz 双光子钙成像，6 只 jGCaMP8f 小鼠与另外 3 只 jGCaMP8m 小鼠</a></span><span lang="en">An interactive supplement to the figures: <a href="calcium-122/?lang=en&amp;v=70e75a74">calcium imaging at 122 Hz in six jGCaMP8f mice and three separate jGCaMP8m mice</a></span></p>
+</div></section>
+
+<section id="videos"><div class="wrap">
+  <header><h2><span lang="zh">对比视频</span><span lang="en">Side-by-side videos</span></h2>
+  <p class="sub measure"><span lang="zh">同一视频内所有方法使用同一强度范围。视频由早期版本的模型生成。</span><span lang="en">Within a video all methods share one intensity range. The videos were rendered with earlier versions of the model.</span></p></header>
+  <div class="proof" style="margin-top:0">
+    <div class="vlist" id="vid-list" role="tablist" aria-orientation="vertical"></div>
+    <div class="video"><video id="vid" controls loop muted playsinline preload="metadata"></video><p class="cap" id="vid-cap" style="margin-top:14px"></p></div>
+  </div>
+</div></section>
+
+<section id="supplement"><div class="wrap">
+  <header><h2><span lang="zh">补充图</span><span lang="en">Supplementary figures</span></h2></header>
+  <div class="proof" style="margin-top:0">
+    <div class="vlist" id="si-list" role="tablist" aria-orientation="vertical"></div>
+    <figure class="plate"><button class="frame" type="button" id="si-btn"><img id="si-img" alt="" loading="lazy"></button><figcaption class="cap" id="si-cap"></figcaption></figure>
+  </div>
+</div></section>
+
+<section id="code"><div class="wrap">
+  <header><h2><span lang="zh">在你的数据上运行</span><span lang="en">Run it on your data</span></h2>
+  <p class="sub measure"><span lang="zh">一个文件，直接在你的录像上训练，不需要干净数据。默认设置即可使用；结果表中标 † 的数值训练更久、平均了多个模型，或调整过设置。</span><span lang="en">One file, trained directly on your recording, with no clean data. The defaults work as they are; results marked † trained longer, averaged several models or used adapted settings.</span></p></header>
+  <div class="code">
+    <div class="term">
+      <div class="tabs" id="cli-tabs" role="tablist"></div>
+      <pre id="cli" tabindex="0"></pre>
+      <div class="foot"><span id="cli-note"></span><button type="button" id="cli-copy"><span lang="zh">复制</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div>
+      <h3><span lang="zh">程序自己决定什么</span><span lang="en">What it decides by itself</span></h3>
+      <table style="margin-top:10px"><tbody>
+        <tr><td><b><span lang="zh">盲区 Ψ</span><span lang="en">Blind region Ψ</span></b></td><td><span lang="zh">由噪声自相关得出：1 像素、整行或整帧</span><span lang="en">One pixel, a whole line or the whole frame, from the noise autocorrelation</span></td></tr>
+        <tr><td><b><span lang="zh">对齐方式</span><span lang="en">Alignment</span></b></td><td><span lang="zh">不对齐、刚性或局部，取原始中点残差最小者</span><span lang="en">None, rigid or local, whichever leaves the smallest raw midpoint residual</span></td></tr>
+        <tr><td><b><span lang="zh">时间窗</span><span lang="en">Window</span></b></td><td><span lang="zh">每侧 2 到 8 帧，外加长程平均</span><span lang="en">2 to 8 frames per side, plus long-range means</span></td></tr>
+        <tr><td><b><span lang="zh">何时停止</span><span lang="en">When to stop</span></b></td><td><span lang="zh">留出的原始数据块上误差最小时</span><span lang="en">At the lowest error on raw blocks held out from training</span></td></tr>
+        <tr><td><b><span lang="zh">自检</span><span lang="en">Self-check</span></b></td><td><span lang="zh">训练前后检验网络对 Ψ 的梯度，不为 0 即中止</span><span lang="en">Gradient of the network into Ψ before and after training; it aborts unless the result is exactly 0</span></td></tr>
+      </tbody></table>
+      <p class="small" style="margin-top:16px"><span lang="zh">代码仓库公开后，这里会给出链接。</span><span lang="en">The repository will be linked here once it is public.</span></p>
+    </div>
+  </div>
+  <p class="small measure" id="replay" style="margin-top:34px"></p>
+</div></section>
+
+<section id="notes"><div class="wrap">
+  <header><h2><span lang="zh">如何阅读这些数字</span><span lang="en">Reading the numbers</span></h2></header>
+  <div class="notes" id="notes-list"></div>
+</div></section>
+
+<section id="cite"><div class="wrap">
+  <h2><span lang="zh">引用</span><span lang="en">Cite</span></h2>
+  <div class="bib"><pre id="bib">@article{midspot2026,
+  title  = {MidSpot: Explicit Midpoint-Aligned Self-Supervised Denoising
+            Across Biological and Physical Scales},
+  author = {MidSpot Authors},
+  year   = {2026},
+  url    = {https://scu-winner.github.io/midpoint-denoising-results/}
+}</pre></div>
+  <button type="button" class="btn" id="bib-copy" style="margin-top:14px"><span lang="zh">复制 BibTeX</span><span lang="en">Copy BibTeX</span></button>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span><span lang="zh">MidSpot v4，2026 年 12 月 24 日更新</span><span lang="en">MidSpot v4, updated 24 December 2026</span></span>
+  <span><a href="explorer.html"><span lang="zh">早期录像的逐区域曲线浏览器</span><span lang="en">Trace explorer for four early recordings</span></a></span>
+</div></footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"><div class="sheet-in">
+  <div class="sheet-bar"><h3 id="sheet-title"></h3>
+    <button class="tool" type="button" id="sheet-prev" aria-label="Previous / 上一个">←</button><button class="tool" type="button" id="sheet-next" aria-label="Next / 下一个">→</button><button class="tool" type="button" id="sheet-close" aria-label="Close / 关闭">✕</button></div>
+  <div class="sheet-body" id="sheet-body" tabindex="-1"></div>
+</div></dialog>
+
+<dialog class="lb" id="lb" aria-label="Image viewer / 图像查看"><div class="lb-in">
+  <div class="lb-bar"><span class="t" id="lb-title"></span>
+    <button type="button" id="lb-prev" aria-label="Previous / 上一张">←</button><button type="button" id="lb-next" aria-label="Next / 下一张">→</button>
+    <button type="button" id="lb-out" aria-label="Zoom out / 缩小">−</button><button type="button" id="lb-fit"><span lang="zh">适合窗口</span><span lang="en">Fit</span></button><button type="button" id="lb-in" aria-label="Zoom in / 放大">+</button>
+    <button type="button" id="lb-close" aria-label="Close / 关闭">✕</button></div>
+  <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
+  <div class="lb-cap" id="lb-cap"></div>
+</div></dialog>
+<script type="module" src="assets/app.js?v=82aa935040e9"></script>
+</body>
+</html>

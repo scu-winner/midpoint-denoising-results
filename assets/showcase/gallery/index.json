@@ -1,0 +1,322 @@
+[
+  {
+    "id": "optic-tectum",
+    "title": {
+      "en": "Zebrafish optic tectum",
+      "zh": "斑马鱼视顶盖"
+    },
+    "task": "denoising",
+    "width": 256,
+    "height": 256,
+    "methods": [
+      "raw",
+      "support",
+      "deepsemi",
+      "deepinterp",
+      "fast",
+      "srdtrans",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "acquisition": {
+      "en": "Two-photon calcium imaging · 15 Hz · low-power channel",
+      "zh": "双光子钙成像 · 15 Hz · 低功率通道"
+    },
+    "time": {
+      "frame": 349,
+      "unit": "frame",
+      "acquiredHz": 15,
+      "inputHz": 15,
+      "umPerPixel": 0.53267
+    },
+    "rawLabel": {
+      "en": "Low-power frame",
+      "zh": "低功率原帧"
+    },
+    "reference": {
+      "key": "gt",
+      "kind": "high-dose-mean",
+      "clean": false,
+      "label": {
+        "en": "Static high-dose mean",
+        "zh": "高剂量静态均值"
+      },
+      "description": {
+        "en": "Mean of 404 high-dose frames (48–451). This reference shows structure only.",
+        "zh": "高剂量通道第 48–451 帧共 404 帧的均值，仅供比较结构。"
+      }
+    },
+    "criteria": {
+      "en": "Raw and denoised images show frame 349 of the 15 Hz low-power recording. The paired high-dose reference averages 404 frames.",
+      "zh": "原图和去噪图均来自 15 Hz 低功率记录的第 349 帧。配对高剂量参考图为 404 帧的静态均值。"
+    },
+    "overlay": {
+      "x": 147,
+      "y": 0,
+      "width": 80,
+      "height": 80,
+      "label": {
+        "en": "Figure 2d detail",
+        "zh": "图 2d 局部视野"
+      }
+    },
+    "source": "DeepCAD-RT · zebrafish optic tectum · Fig. 2d"
+  },
+  {
+    "id": "tribolium-xy",
+    "title": {
+      "en": "Tribolium embryo · XY",
+      "zh": "赤拟谷盗胚胎 · XY 切面"
+    },
+    "task": "denoising",
+    "width": 256,
+    "height": 256,
+    "methods": [
+      "raw",
+      "support",
+      "deepsemi",
+      "deepinterp",
+      "fast",
+      "srdtrans",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "acquisition": {
+      "en": "Light-sheet microscopy · low-laser stack",
+      "zh": "光片显微成像 · 低激光功率图像栈"
+    },
+    "time": {
+      "stack": 13,
+      "plane": 14,
+      "unit": "z-index",
+      "planes": 48
+    },
+    "rawLabel": {
+      "en": "Low-laser plane",
+      "zh": "低功率原图"
+    },
+    "reference": {
+      "key": "gt",
+      "kind": "paired-high-dose",
+      "clean": false,
+      "label": {
+        "en": "High-laser plane",
+        "zh": "高功率对照"
+      },
+      "description": {
+        "en": "Paired acquisition at higher laser power, same plane. Residual noise is possible.",
+        "zh": "同一层面配对采集的高功率图像，仍可能含有噪声。"
+      }
+    },
+    "criteria": {
+      "en": "Stack 13, plane 14. All methods use the same low-power stack with all 48 planes retained.",
+      "zh": "第 13 组图像栈，层索引 14。所有方法均使用同一组低功率数据，保留全部 48 层。"
+    },
+    "overlay": {
+      "x": 80,
+      "y": 32,
+      "width": 64,
+      "height": 64,
+      "label": {
+        "en": "Figure 2f XY detail",
+        "zh": "图 2f 的 XY 局部视野"
+      }
+    },
+    "source": "Weigert et al. · CARE · doi:10.17617/3.FDFZOF · CC0 1.0 · Fig. 2f"
+  },
+  {
+    "id": "heart-200",
+    "title": {
+      "en": "Beating zebrafish heart",
+      "zh": "跳动的斑马鱼心脏"
+    },
+    "task": "withheld-exposure",
+    "width": 96,
+    "height": 96,
+    "methods": [
+      "raw",
+      "support",
+      "deepsemi",
+      "deepinterp",
+      "fast",
+      "srdtrans",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "acquisition": {
+      "en": "Light sheet · acquired at 200 Hz · even frames retained at 100 Hz",
+      "zh": "光片成像 · 原采集 200 Hz · 保留偶数帧后输入 100 Hz"
+    },
+    "time": {
+      "frame": 59,
+      "plane": 29,
+      "unit": "frame",
+      "acquiredHz": 200,
+      "inputHz": 100,
+      "inputFrames": [
+        58,
+        60
+      ],
+      "sampleIntervalMs": 5,
+      "inputIntervalMs": 10
+    },
+    "rawLabel": {
+      "en": "Raw · cubic interpolation",
+      "zh": "原始观测 · 三次样条插值"
+    },
+    "reference": {
+      "key": "gt",
+      "kind": "withheld-measurement",
+      "clean": false,
+      "label": {
+        "en": "Measured · withheld",
+        "zh": "留出实测帧"
+      },
+      "description": {
+        "en": "Noisy exposure at frame 59, withheld from all estimates.",
+        "zh": "第 59 帧的含噪实测曝光，所有方法均留出此帧。"
+      }
+    },
+    "criteria": {
+      "en": "Frame 59. Raw and six denoised series use natural cubic interpolation. The baselines joined five sections during denoising. MidSpot kept them separate and averaged three direct estimates.",
+      "zh": "第 59 帧。原始观测和六种去噪序列均做自然三次样条插值。六种基线将五个切面沿时间拼接去噪。MidSpot 保留各切面的独立时间轴，取三个网络直接估计的均值。"
+    },
+    "overlay": null,
+    "source": "Xinyuan Zhang (2023) · doi:10.5281/zenodo.7953887 · CC BY 4.0 · Fig. 4c"
+  },
+  {
+    "id": "jgcamp8f-122",
+    "title": {
+      "en": "Mouse calcium imaging · jGCaMP8f",
+      "zh": "小鼠钙成像 · jGCaMP8f"
+    },
+    "task": "withheld-exposure",
+    "width": 112,
+    "height": 112,
+    "methods": [
+      "raw",
+      "support",
+      "deepsemi",
+      "deepinterp",
+      "fast",
+      "srdtrans",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "acquisition": {
+      "en": "Two-photon · acquired at ≈122 Hz · even frames retained at ≈61 Hz",
+      "zh": "双光子成像 · 原采集约 122 Hz · 保留偶数帧后输入约 61 Hz"
+    },
+    "time": {
+      "frame": 10591,
+      "unit": "frame",
+      "acquiredHz": 121.962,
+      "inputHz": 60.981,
+      "inputFrames": [
+        10590,
+        10592
+      ],
+      "onsetMs": 29.7,
+      "umPerPixel": 0.39
+    },
+    "rawLabel": {
+      "en": "Raw · linear interpolation",
+      "zh": "原始观测 · 线性插值"
+    },
+    "reference": {
+      "key": "gt",
+      "kind": "withheld-measurement",
+      "clean": false,
+      "label": {
+        "en": "Measured · withheld",
+        "zh": "留出实测帧"
+      },
+      "description": {
+        "en": "Noisy camera exposure at the target time. Used only for comparison.",
+        "zh": "目标时刻的含噪实测曝光，仅用于对照。"
+      }
+    },
+    "criteria": {
+      "en": "Frame 10,591, 29.7 ms after electrical onset. Raw and the six denoised series use linear interpolation. MidSpot estimates the same time directly.",
+      "zh": "第 10591 帧，电信号起始后 29.7 毫秒。原始观测和六种去噪结果均做线性插值，MidSpot 直接估计同一时刻。"
+    },
+    "overlay": {
+      "x": 10,
+      "y": 16,
+      "width": 80,
+      "height": 80,
+      "label": {
+        "en": "Figure 4e soma detail",
+        "zh": "图 4e 胞体局部视野"
+      }
+    },
+    "source": "Márton Rózsa (2022) · DANDI 000362 · CC BY 4.0 · Fig. 4e"
+  },
+  {
+    "id": "naomi-91",
+    "title": {
+      "en": "NAOMi · fast motion simulation",
+      "zh": "NAOMi · 快速运动模拟"
+    },
+    "task": "simulation",
+    "width": 256,
+    "height": 256,
+    "methods": [
+      "raw",
+      "support",
+      "deepsemi",
+      "deepinterp",
+      "fast",
+      "srdtrans",
+      "deepcad",
+      "ours",
+      "gt"
+    ],
+    "acquisition": {
+      "en": "Simulated two-photon imaging · 30 Hz · moving field",
+      "zh": "双光子成像模拟 · 30 Hz · 移动视野"
+    },
+    "time": {
+      "frame": 91,
+      "unit": "frame",
+      "simulatedHz": 30,
+      "inputHz": 30
+    },
+    "rawLabel": {
+      "en": "Noisy simulation",
+      "zh": "含噪模拟帧"
+    },
+    "reference": {
+      "key": "gt",
+      "kind": "simulation",
+      "clean": true,
+      "label": {
+        "en": "Clean simulation",
+        "zh": "无噪模拟帧"
+      },
+      "description": {
+        "en": "Noise-free frame from the same simulated trajectory.",
+        "zh": "同一模拟轨迹、同一时刻的无噪帧。"
+      }
+    },
+    "criteria": {
+      "en": "Frame 91 ranks in the middle of the fastest quarter by displacement in the noisy movie. All methods use the same simulated clip.",
+      "zh": "按含噪序列的位移排序，第 91 帧位于最快四分之一组的中位。各方法使用同一段模拟序列。"
+    },
+    "overlay": {
+      "x": 48,
+      "y": 48,
+      "width": 64,
+      "height": 64,
+      "label": {
+        "en": "Fixed region from noisy frames 90–92",
+        "zh": "由含噪帧 90–92 固定的区域"
+      }
+    },
+    "source": "NAOMi · archived moving two-photon benchmark · Fig. 2c"
+  }
+]
