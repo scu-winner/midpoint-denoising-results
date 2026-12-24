@@ -241,7 +241,7 @@ details.data > div { margin-top: 10px; }
 .plate .frame img { display: block; width: 100%; height: auto; }
 .plate figcaption { margin-top: 14px; }
 .figs { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.figs .side { position: sticky; top: calc(var(--nav) + 24px); }
+.figs .side, .figs .plate { position: sticky; top: var(--stick, calc(var(--nav) + 24px)); }          /* the shorter of figure and caption stays in view; --stick (app.js) lets a column taller than the window scroll to its end first */
 .figs .side h3 { margin-bottom: 10px; }
 .figs ul { margin: 14px 0 0; padding: 0; list-style: none; font-size: .92rem; color: var(--ink-2); }
 .figs li { padding: 8px 0 8px 26px; border-top: 1px solid var(--line); position: relative; line-height: 1.55; }
@@ -319,7 +319,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 
 @media (max-width: 1020px) {
   .hero-grid, .duo, .code, .sheet-top, .figs { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .figs { gap: 22px; } .figs .side { position: static; }
+  .figs { gap: 22px; } .figs .side, .figs .plate { position: static; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { border-left: 0; padding: 18px 18px 18px 0; border-top: 1px solid var(--line); }
   .kpi:nth-child(-n + 2) { border-top: 0; }
