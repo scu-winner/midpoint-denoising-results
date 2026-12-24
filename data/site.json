@@ -1,5 +1,5 @@
 {
- "version": "20261223v35445809b7",
+ "version": "20261223v36868110ba",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -6177,8 +6177,8 @@
     "网络对盲区的最大梯度"
    ],
    "c": [
-    "Automatic differentiation in 1,076 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately",
-    "对 1,076 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验"
+    "Automatic differentiation in 1,078 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately",
+    "对 1,078 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验"
    ]
   }
  ],

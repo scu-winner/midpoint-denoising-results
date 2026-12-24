@@ -8,6 +8,7 @@ Page: https://scu-winner.github.io/midpoint-denoising-results/
 | --- | --- |
 | `index.html`, `assets/` | the page (plain HTML, CSS and one JavaScript module, no build step) |
 | `data/site.json` | numbers behind the charts and the ablation tables |
+| `data/gap_audit.json` | intervals inside one recording for the spine, ATP and fly wing scores, with the check on simulated series |
 | `all_ds/manifest.json`, `all_ds/*.webp` | results table, dataset sheets and method panels |
 | `proofs/` | visual comparisons of the ablation section |
 | `paper_figs/`, `si_figs/`, `videos/` | manuscript figures, supplementary figures, comparison videos |
