@@ -1,5 +1,5 @@
 {
- "version": "20261223v3ada13ddea",
+ "version": "20261223vff7977b5a1",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5664,7 +5664,7 @@
  },
  "no_interval": {
   "n": 8,
-  "total": 223,
+  "total": 208,
   "tsnr": [
    12.3,
    12.9,
@@ -6886,5 +6886,28 @@
   },
   "controls": 18,
   "frames": 100
+ },
+ "delaycal": {
+  "quarter": [
+   0.1,
+   0.15
+  ],
+  "full": [
+   0.75,
+   1.0
+  ],
+  "naomi": [
+   0.086,
+   0.411
+  ],
+  "one": 0.977,
+  "v4": 0.5082,
+  "best": "DeepCAD-RT",
+  "best_value": 0.6676,
+  "gain": 0.1594,
+  "ci": [
+   0.0547,
+   0.2846
+  ]
  }
 }

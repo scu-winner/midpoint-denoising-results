@@ -1,0 +1,350 @@
+{
+ "what": "What the delay function of the benchmark reads when the reference itself is delayed by a known part of a step (one step = the unit of the row); mean over the frozen events. NAOMi: sensitivity with an ordinary correlation coefficient at every lag. 24 December 2026, 02:3x UTC, programs temporal/unit_shift.py, unit_shift2.py, unit_shift3.py. The recordings of the Cell Tracking Challenge are not part of this file.",
+ "calibration": {
+  "motion4": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.142,
+    "0.5": 0.466,
+    "1.0": 0.975
+   }
+  },
+  "motion8": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.128,
+    "0.5": 0.489,
+    "1.0": 0.987
+   }
+  },
+  "motion12": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.118,
+    "0.5": 0.487,
+    "1.0": 0.99
+   }
+  },
+  "motion16": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.112,
+    "0.5": 0.484,
+    "1.0": 0.985
+   }
+  },
+  "neutrophil": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.107,
+    "0.5": 0.298,
+    "1.0": 0.836
+   }
+  },
+  "heart": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.137,
+    "0.5": 0.323,
+    "1.0": 0.746
+   }
+  },
+  "hydra": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.1,
+    "0.5": 0.406,
+    "1.0": 0.957
+   }
+  },
+  "spineclip": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.142,
+    "0.5": 0.472,
+    "1.0": 0.98
+   }
+  },
+  "atpclip": {
+   "events": 25,
+   "window": 3,
+   "reads": {
+    "0.25": 0.105,
+    "0.5": 0.33,
+    "1.0": 0.81
+   }
+  },
+  "ultrasound": {
+   "events": 15,
+   "window": 3,
+   "reads": {
+    "0.25": 0.107,
+    "0.5": 0.355,
+    "1.0": 0.902
+   }
+  },
+  "crvd": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.135,
+    "0.5": 0.52,
+    "1.0": 1.003
+   }
+  },
+  "spad": {
+   "events": 80,
+   "window": 6,
+   "reads": {
+    "0.25": 0.154,
+    "0.5": 0.375,
+    "1.0": 0.867
+   }
+  }
+ },
+ "spikes": {
+  "fast1k": {
+   "0.25": 0.391,
+   "0.5": 0.743,
+   "1.0": 1.0
+  },
+  "hdmea": {
+   "0.25": 0.143,
+   "0.5": 0.507,
+   "1.0": 1.0
+  }
+ },
+ "naomi": {
+  "events": 154,
+  "benchmark": {
+   "all": {
+    "deepcad": 0.2001,
+    "deepcad_r1": 0.243,
+    "deepcad_r2": 0.2447,
+    "deepcad_r3": 0.272,
+    "support": 0.5147,
+    "support_r1": 0.3154,
+    "support_r2": 0.2746,
+    "support_r3": 0.2884,
+    "srdtrans": 0.259,
+    "srdtrans_r1": 0.2441,
+    "srdtrans_r2": 0.2304,
+    "srdtrans_r3": 0.2586,
+    "srdtrans_r4": 0.3244,
+    "srdtrans_r5": 0.2291,
+    "fast": 0.2159,
+    "fast_r1": 0.3328,
+    "fast_r2": 0.3438,
+    "fast_r3": 0.2125,
+    "deepinterp": 0.3036,
+    "deepinterp_r1": 0.3675,
+    "deepinterp_r2": 0.2966,
+    "deepsemi": 0.4836,
+    "deepsemi_r1": 0.3488,
+    "deepsemi_r2": 0.4855,
+    "ours": 0.1643
+   },
+   "v4": 0.1643,
+   "best": "deepcad",
+   "best_value": 0.2001,
+   "gain": 0.0358,
+   "ci": [
+    0.0067,
+    0.0693
+   ]
+  },
+  "correlation": {
+   "all": {
+    "deepcad": 0.674,
+    "deepcad_r1": 0.7473,
+    "deepcad_r2": 0.6676,
+    "deepcad_r3": 0.7367,
+    "support": 0.9134,
+    "support_r1": 1.3939,
+    "support_r2": 0.7883,
+    "support_r3": 0.993,
+    "srdtrans": 0.6962,
+    "srdtrans_r1": 0.7992,
+    "srdtrans_r2": 0.7971,
+    "srdtrans_r3": 0.7432,
+    "srdtrans_r4": 0.8866,
+    "srdtrans_r5": 0.7918,
+    "fast": 0.7061,
+    "fast_r1": 0.8919,
+    "fast_r2": 0.9236,
+    "fast_r3": 0.6826,
+    "deepinterp": 0.802,
+    "deepinterp_r1": 1.3524,
+    "deepinterp_r2": 0.7916,
+    "deepsemi": 0.9672,
+    "deepsemi_r1": 0.7898,
+    "deepsemi_r2": 0.9778,
+    "ours": 0.5082
+   },
+   "v4": 0.5082,
+   "best": "deepcad_r2",
+   "best_value": 0.6676,
+   "gain": 0.1594,
+   "ci": [
+    0.0547,
+    0.2846
+   ]
+  },
+  "signed": {
+   "deepcad": -0.0248,
+   "deepcad_r1": -0.049,
+   "deepcad_r2": 0.1351,
+   "deepcad_r3": 0.1019,
+   "support": -0.4032,
+   "support_r1": 0.9816,
+   "support_r2": 0.1952,
+   "support_r3": 0.478,
+   "srdtrans": 0.1569,
+   "srdtrans_r1": 0.0319,
+   "srdtrans_r2": -0.2074,
+   "srdtrans_r3": 0.1696,
+   "srdtrans_r4": -0.1443,
+   "srdtrans_r5": 0.0415,
+   "fast": 0.207,
+   "fast_r1": -0.4575,
+   "fast_r2": -0.5295,
+   "fast_r3": 0.2101,
+   "deepinterp": 0.0375,
+   "deepinterp_r1": 0.8012,
+   "deepinterp_r2": 0.1041,
+   "deepsemi": 0.0146,
+   "deepsemi_r1": -0.0472,
+   "deepsemi_r2": 0.0209,
+   "ours": -0.0024
+  },
+  "reproduces_table": 0.0
+ },
+ "groups": {
+  "atpclip": {
+   "recorded_frames_per_step": 32,
+   "delays_by_recorded_frames": {
+    "16": {
+     "events": 21,
+     "median_delay_reported": 0.433,
+     "expected_in_steps": 0.5
+    },
+    "32": {
+     "events": 19,
+     "median_delay_reported": 0.972,
+     "expected_in_steps": 1.0
+    }
+   }
+  },
+  "spineclip": {
+   "recorded_frames_per_step": 4,
+   "delays_by_recorded_frames": {
+    "2": {
+     "events": 60,
+     "median_delay_reported": 0.495,
+     "expected_in_steps": 0.5
+    },
+    "4": {
+     "events": 60,
+     "median_delay_reported": 0.996,
+     "expected_in_steps": 1.0
+    }
+   }
+  },
+  "neutrophil": {
+   "recorded_frames_per_step": 8,
+   "delays_by_recorded_frames": {
+    "4": {
+     "events": 60,
+     "median_delay_reported": 0.425,
+     "expected_in_steps": 0.5
+    },
+    "8": {
+     "events": 60,
+     "median_delay_reported": 0.972,
+     "expected_in_steps": 1.0
+    }
+   }
+  },
+  "srdtrans30": {
+   "recorded_frames_per_step": 1,
+   "delays_by_recorded_frames": {
+    "1": {
+     "events": 60,
+     "median_delay_reported": 0.414,
+     "expected_in_steps": 1.0
+    },
+    "2": {
+     "events": 60,
+     "median_delay_reported": 1.147,
+     "expected_in_steps": 2.0
+    }
+   }
+  }
+ },
+ "naomi_calibration": {
+  "0.1": {
+   "events": 150,
+   "benchmark_mean": 0.033,
+   "benchmark_mean_abs": 0.033,
+   "benchmark_median": 0.029,
+   "correlation_mean": 0.085,
+   "correlation_median": 0.084
+  },
+  "0.25": {
+   "events": 150,
+   "benchmark_mean": 0.086,
+   "benchmark_mean_abs": 0.086,
+   "benchmark_median": 0.075,
+   "correlation_mean": 0.225,
+   "correlation_median": 0.224
+  },
+  "0.5": {
+   "events": 150,
+   "benchmark_mean": 0.185,
+   "benchmark_mean_abs": 0.185,
+   "benchmark_median": 0.159,
+   "correlation_mean": 0.503,
+   "correlation_median": 0.5
+  },
+  "1.0": {
+   "events": 150,
+   "benchmark_mean": 0.411,
+   "benchmark_mean_abs": 0.412,
+   "benchmark_median": 0.347,
+   "correlation_mean": 0.977,
+   "correlation_median": 0.979
+  },
+  "1.5": {
+   "events": 150,
+   "benchmark_mean": 0.618,
+   "benchmark_mean_abs": 0.618,
+   "benchmark_median": 0.458,
+   "correlation_mean": 1.504,
+   "correlation_median": 1.5
+  },
+  "2.0": {
+   "events": 150,
+   "benchmark_mean": 0.955,
+   "benchmark_mean_abs": 0.955,
+   "benchmark_median": 0.819,
+   "correlation_mean": 1.978,
+   "correlation_median": 1.979
+  },
+  "3.0": {
+   "events": 150,
+   "benchmark_mean": 1.617,
+   "benchmark_mean_abs": 1.617,
+   "benchmark_median": 1.923,
+   "correlation_mean": 2.978,
+   "correlation_median": 2.981
+  }
+ }
+}
