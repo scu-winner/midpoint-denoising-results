@@ -1,5 +1,5 @@
 {
- "version": "20261223va00c77cbef",
+ "version": "20261223v4bda47f4b5",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -6253,7 +6253,7 @@
   }
  },
  "audit": {
-  "runs": 349,
+  "runs": 355,
   "sets": 25,
   "rows": [
    {
@@ -6482,9 +6482,9 @@
      "Contracting Hydra, half frame rate",
      "收缩中的水螅，半帧率"
     ],
-    "own": 24.07,
+    "own": 24.21,
     "official": 24.27,
-    "diff": -0.2
+    "diff": -0.07
    },
    {
     "name": [
@@ -6712,78 +6712,7 @@
   ]
  },
  "figdiff": {
-  "5": [
-   {
-    "panel": "b",
-    "study": "vib5khz",
-    "method": "SUPPORT",
-    "old": "33.23",
-    "new": "34.37"
-   },
-   {
-    "panel": "b",
-    "study": "vib5khz",
-    "method": "DeepSeMi",
-    "old": "29.45",
-    "new": "30.90"
-   },
-   {
-    "panel": "b",
-    "study": "vib5khz",
-    "method": "DeepInterp",
-    "old": "31.97",
-    "new": "32.63"
-   },
-   {
-    "panel": "b",
-    "study": "vib5khz",
-    "method": "SRDTrans",
-    "old": "23.18",
-    "new": "28.32"
-   },
-   {
-    "panel": "d",
-    "study": "jwst_wasp39",
-    "method": "DeepCAD-RT",
-    "old": "36.16",
-    "new": "36.78"
-   },
-   {
-    "panel": "e",
-    "study": "vib5khz",
-    "method": "SUPPORT",
-    "old": "33.23",
-    "new": "34.37"
-   },
-   {
-    "panel": "e",
-    "study": "fibsem_3d",
-    "method": "DeepSeMi",
-    "old": "22.99",
-    "new": "23.00"
-   },
-   {
-    "panel": "e",
-    "study": "ct_3d",
-    "method": "DeepSeMi",
-    "old": "36.49",
-    "new": "36.75"
-   },
-   {
-    "panel": "e",
-    "study": "jwst_wasp39",
-    "method": "DeepCAD-RT",
-    "old": null,
-    "new": "36.78"
-   },
-   {
-    "panel": "e",
-    "study": "mri_3d",
-    "method": "FAST",
-    "old": null,
-    "new": "29.30"
-   }
-  ]
+  "5": []
  },
  "volume3d": {
   "v": "dce428ff"

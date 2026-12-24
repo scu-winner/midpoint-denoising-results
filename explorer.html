@@ -2078,10 +2078,10 @@ function renderCrossScale(items) {
 // =========================================================================
 async function main() {
   // Load Microscopy benchmarks
-  const sum = await (await fetch('summary.json?v=20261223va00c77cbef')).json();
+  const sum = await (await fetch('summary.json?v=20261223v4bda47f4b5')).json();
   const ids = Object.keys(sum);
   const data = {};
-  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261223va00c77cbef`)).json(); } catch {} }));
+  await Promise.all(ids.map(async id => { try { data[id] = await (await fetch(`${id}/data.json?v=20261223v4bda47f4b5`)).json(); } catch {} }));
 
   const host = $('#sections'), jump = $('#jump');
   let score = `<thead><tr><th class="tl">数据集 Dataset</th><th class="tl">模态 Modality</th><th>Ours vs 6 官方参数基线（DeepSeMi · DeepCAD-RT · SRDTrans · FAST · DeepInterp · SUPPORT）</th></tr></thead><tbody>`;

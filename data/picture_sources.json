@@ -359,10 +359,10 @@
    "frames": 499
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_x4_hydra/support.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_hydra/support.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 24.105,
+   "score": 24.15,
    "covered": 499,
    "frames": 499
   },
@@ -375,18 +375,18 @@
    "frames": 500
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_x4_hydra/fast.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_hydra/fast.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 24.098,
+   "score": 24.133,
    "covered": 499,
    "frames": 499
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_hydra/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_hydra/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 24.167,
+   "score": 24.186,
    "covered": 499,
    "frames": 499
   },

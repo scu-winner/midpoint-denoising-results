@@ -1,5 +1,5 @@
 {
- "made": "2026-12-24 00:39 UTC",
+ "made": "2026-12-24 00:46 UTC",
  "events": 20261223,
  "events_sha256": "2b7944522020c9060b246929911bf52077b5cc7e3494c4fdf036cf03b43fecbc",
  "evaluator_sha256": {
@@ -1035,12 +1035,20 @@
       "time_utc": "2026-12-23 07:33"
      }
     ],
+    "deepcad_r2": [
+     {
+      "file": "runs/b_x16_hydra/deepcad.npy",
+      "sha256": "0445660658b07e16ddec0da7cab80c3a6a38822aebad38861caf98cc580ff745",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 16:12"
+     }
+    ],
     "support": [
      {
-      "file": "runs/b_x4_hydra/support.npy",
-      "sha256": "bbe4328eef922b1b0a0802d2f8a2d7993fcc15d005b1c0fade5fbc97b57a9fe1",
+      "file": "runs/b_x16_hydra/support.npy",
+      "sha256": "55ca3165ab5e97a366a6482f0fc5d1eeb28b340f0605682b6a1ebbdbc12fed93",
       "bytes": 523239552,
-      "time_utc": "2026-12-23 12:47"
+      "time_utc": "2026-12-23 16:19"
      }
     ],
     "support_r1": [
@@ -1049,6 +1057,14 @@
       "sha256": "79a8efc2c10f55dbad813bd65eb8d0f48e6caef0feae434045ea47d680ee1436",
       "bytes": 523239552,
       "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "support_r2": [
+     {
+      "file": "runs/b_x4_hydra/support.npy",
+      "sha256": "bbe4328eef922b1b0a0802d2f8a2d7993fcc15d005b1c0fade5fbc97b57a9fe1",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 12:47"
      }
     ],
     "srdtrans": [
@@ -1069,6 +1085,14 @@
     ],
     "srdtrans_r2": [
      {
+      "file": "runs/b_x16_hydra/srdtrans.npy",
+      "sha256": "cb06fa7eb8f2f141646f1def61dd648eb52813aaafc65b1a4de3cbdf0defdc55",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 21:22"
+     }
+    ],
+    "srdtrans_r3": [
+     {
       "file": "runs/b_x4_hydra/srdtrans.npy",
       "sha256": "930ec2100c5c78db5a6767418d9856df6a74dc86cbf7ed0c7e5ee4097ef044cd",
       "bytes": 523239552,
@@ -1077,10 +1101,10 @@
     ],
     "fast": [
      {
-      "file": "runs/b_x4_hydra/fast.npy",
-      "sha256": "93c85c142e54223319bd4f97c3b7b050ddf25c9ca12783c88dd2aa32b2325018",
+      "file": "runs/b_x16_hydra/fast.npy",
+      "sha256": "c66941d7380da2bf1acd03614905dc2b394d94f6987b0eeb8370d8416b0bddf8",
       "bytes": 523239552,
-      "time_utc": "2026-12-23 14:17"
+      "time_utc": "2026-12-23 21:46"
      }
     ],
     "fast_r1": [
@@ -1091,12 +1115,20 @@
       "time_utc": "2026-12-23 07:34"
      }
     ],
+    "fast_r2": [
+     {
+      "file": "runs/b_x4_hydra/fast.npy",
+      "sha256": "93c85c142e54223319bd4f97c3b7b050ddf25c9ca12783c88dd2aa32b2325018",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 14:17"
+     }
+    ],
     "deepinterp": [
      {
-      "file": "runs/b_x4_hydra/deepinterp.npy",
-      "sha256": "f5b6c0a7f0d484c4b31b7bb670a166fb29c1b3b1fcfc99b5f302cb7db164dba7",
+      "file": "runs/b_x16_hydra/deepinterp.npy",
+      "sha256": "32e1e7e5c859f783f656490c40e65459b335c900cdbdd2947c0a8c4a1b0de4d1",
       "bytes": 523239552,
-      "time_utc": "2026-12-23 14:40"
+      "time_utc": "2026-12-24 00:18"
      }
     ],
     "deepinterp_r1": [
@@ -1115,6 +1147,14 @@
       "time_utc": "2026-12-23 07:34"
      }
     ],
+    "deepinterp_r3": [
+     {
+      "file": "runs/b_x4_hydra/deepinterp.npy",
+      "sha256": "f5b6c0a7f0d484c4b31b7bb670a166fb29c1b3b1fcfc99b5f302cb7db164dba7",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 14:40"
+     }
+    ],
     "deepsemi": [
      {
       "file": "runs/b_x4_hydra/deepsemi.npy",
@@ -1129,6 +1169,14 @@
       "sha256": "c6d305ad97728cf94426a8f9d942183276d11755e0ee43bb23cb37c6989a7813",
       "bytes": 523239552,
       "time_utc": "2026-12-23 07:34"
+     }
+    ],
+    "deepsemi_r2": [
+     {
+      "file": "runs/b_x16_hydra/deepsemi.npy",
+      "sha256": "507bbe1d7330b5467a8b5841df38c46e60b5a93650e1afc9f6e7b6f48da076d6",
+      "bytes": 523239552,
+      "time_utc": "2026-12-23 21:48"
      }
     ],
     "ours": [
