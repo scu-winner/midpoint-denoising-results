@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Compare Voltron1 fluorescence with simultaneous patch-clamp measurements in 31 native frames from one mouse cortical interneuron.">
+  <title>MidSpot · Voltron1 的连续放电</title>
+  <link rel="icon" href="assets/icon.svg">
+  <script>
+    (() => {
+      const query = new URLSearchParams(location.search);
+      const root = document.documentElement;
+      for (const [key, valid] of Object.entries({lang:["zh","en"], theme:["light","dark"]})) {
+        let v = query.get(key);
+        if (!valid.includes(v)) {
+          try { v = localStorage.getItem("midspot-"+key); } catch {}
+        }
+        root.dataset[key] = valid.includes(v) ? v : valid[0];
+      }
+      root.lang = root.dataset.lang === "en" ? "en" : "zh-CN";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/event.css?v=050e7fa9c15e">
+  <script type="application/json" id="measurements">{"frames":[4253,4254,4255,4256,4257,4258,4259,4260,4261,4262,4263,4264,4265,4266,4267,4268,4269,4270,4271,4272,4273,4274,4275,4276,4277,4278,4279,4280,4281,4282,4283],"ms":[-37.42499990039505,-34.92999990703538,-32.43499991367571,-29.93999992031604,-27.44499992695637,-24.9499999335967,-22.45499994023703,-19.95999994687736,-17.46499995351769,-14.96999996015802,-12.47499996679835,-9.97999997343868,-7.48499998007901,-4.98999998671934,-2.49499999335967,0.0,2.49499999335967,4.98999998671934,7.48499998007901,9.97999997343868,12.47499996679835,14.96999996015802,17.46499995351769,19.95999994687736,22.45499994023703,24.9499999335967,27.44499992695637,29.93999992031604,32.43499991367571,34.92999990703538,37.42499990039505],"center":4268,"hz":400.8016042731282,"peaks":[{"frame":4257,"rank":62},{"frame":4264,"rank":63},{"frame":4268,"rank":64},{"frame":4271,"rank":65},{"frame":4275,"rank":66}],"um":0.59,"selected":"support","controls":["support","deepsemi","deepinterp","fast","srdtrans","deepcad"],"electrode":[2.1811554576168177,1.346333866057492,0.9333653224133585,4.6712529553373585,10.44684736845727,0.8742227369671909,0.31143067586456397,1.438763549501111,0.6770669337418909,0.48264687723465727,1.5371980768775373,14.06342069722183,0.679741323959199,-0.38557995382924304,0.32236521628398407,12.668549885122594,3.777994691449905,9.21299376706574,10.539471652480685,2.6975739694387144,3.2719767629291994,9.83893657901767,9.880936029246499,1.7131917674347434,1.3727741608470083,0.2473434991460337,-0.7484698186909,-1.656668548840642,-0.44142371761413557,0.1014119834545042,0.5422097799799133],"electrodeBounds":[-4.0,18.0],"opticalBounds":[-6.0,20.0],"outline":"M43 22h1M43 22v1M44 22v1M46 22h1M46 22v1M47 22h1M48 22v1M40 23h1M40 23v1M41 23v1M42 23h1M42 23v1M44 23h1M45 23h1M48 23h1M49 23h1M50 23h1M51 23v1M58 23h1M58 23v1M58 24h1M59 23v1M37 24h1M37 24v1M38 24h1M39 24h1M41 24h1M51 24h1M52 24h1M53 24v1M37 25v1M53 25h1M54 25h1M55 25v1M35 26h1M35 26v1M36 26h1M55 26h1M56 26h1M56 27h1M57 26v1M34 27h1M34 27v1M56 27v1M33 28h1M33 28v1M56 28v1M33 29v1M56 29v1M32 30h1M32 30v1M56 30v1M32 31v1M56 31h1M57 31v1M31 32h1M31 32v1M57 32v1M30 33h1M30 33v1M57 33h1M58 33h1M59 33v1M29 34h1M29 34v1M59 34h1M60 34h1M61 34h1M62 34h1M63 34h1M64 34v1M28 35h1M28 35v1M64 35v1M28 36v1M64 36v1M26 37h1M26 37v1M27 37h1M62 38h1M63 38h1M64 37v1M26 38v1M62 38v1M26 39v1M59 40h1M60 40h1M61 40h1M62 39v1M26 40v1M57 41h1M58 41h1M59 40v1M25 41h1M25 41v1M57 41v1M24 42h1M24 42v1M57 42v1M58 42h1M58 42v1M58 43h1M59 42v1M24 43v1M57 43v1M23 44h1M23 44v1M56 45h1M57 44v1M23 45v1M56 45v1M22 46h1M22 46v1M28 47h1M29 47h1M33 47h1M56 46v1M22 47v1M27 48h1M28 47v1M30 47v1M30 48h1M32 48h1M33 47v1M34 47v1M34 48h1M36 48h1M37 48h1M56 47v1M20 48h1M20 48v1M21 48h1M24 49h1M25 49h1M26 49h1M27 48v1M29 48h1M29 48v1M29 49h1M30 48v1M31 48v1M31 49h1M32 48v1M35 48v1M35 49h1M36 48v1M38 48v1M38 49h1M39 49h1M42 49h1M56 48v1M19 49h1M19 49v1M24 49v1M40 49v1M40 50h1M41 50h1M42 49v1M43 49v1M44 50h1M46 50h1M47 50h1M52 50h1M56 49h1M57 49v1M18 50h1M18 50v1M21 51h1M23 51h1M24 50v1M43 50v1M43 51h1M44 50v1M45 50v1M45 51h1M46 50v1M48 50v1M48 51h1M49 51h1M50 51h1M51 51h1M52 50v1M53 50v1M57 50v1M17 51h1M17 51v1M19 52h1M20 52h1M21 51v1M22 51v1M22 52h1M23 51v1M52 51h1M52 51v1M52 52h1M53 52h1M57 51v1M17 52v1M17 53h1M18 53h1M19 52v1M54 52v1M54 53h1M57 52h1M58 52v1M55 53v1M58 53h1M59 53v1M55 54v1M55 55h1M59 54h1M60 54h1M60 55h1M61 54v1M56 55v1M56 56h1M59 56h1M60 55v1M57 56v1M57 57h1M58 57h1M59 56v1","series":{"raw":{"name":"Raw","file":"media/raw.png?v=7fcea3850dba","values":[4.849541167144707,0.31508912425215385,1.2330125799558118,4.7681951850904625,16.122505632554066,4.167080575388354,1.2485662966748805,1.6565542012899641,-1.8879815391367174,0.0861757379939263,-1.0193845408434754,17.155397676918938,4.480146678649135,1.3213386145564527,-0.5087729959925582,5.277861805907605,12.244909362977978,7.377789996082356,15.731694970383387,8.82245567174391,4.647742788770984,7.933338887461332,15.598566656960884,7.37658393241486,2.180718409716519,1.2253773335123697,0.06076810154695522,-1.9573813072195207,-0.3655990756024039,-4.345939443354837,-1.254532289183544]},"support":{"name":"SUPPORT","file":"media/support.png?v=bbdf87c6a1d4","values":[4.139142873113087,0.7796268712475012,2.7173574884836853,4.121431807773206,10.66044496176437,3.8350663680353136,2.2146535906535973,2.5949698137346786,0.5185093331540429,1.805432087588997,1.709434611426559,12.167978465017313,4.555725754230934,3.164148712440465,2.4573072205398603,5.504581257094287,9.452702778484309,8.049774984574924,12.276532033769627,8.980802812439833,6.158040328279185,7.393393536477106,11.34392964969129,7.123665901414142,2.9853330649168583,2.7019363510387393,1.297008687892685,0.4556974181980422,0.8067498004434128,-1.432772923176799,0.011916267030528616]},"deepsemi":{"name":"DeepSeMi","file":"media/deepsemi.png?v=c6a2561d4119","values":[-1.1640059280366586,-4.696338038070053,1.7595212102282858,5.16263086519416,14.29850439318625,6.206003150295828,4.023464183673468,4.818251581354161,5.870706479836372,6.554532365135856,5.126597952562861,17.93376539709766,6.29875728629645,1.5769740580840335,2.253396716763291,4.720166594571765,3.981278066418099,4.016349913609247,9.031183873586087,4.726700995186775,0.9615768151938937,2.1075208941958863,12.715739102342923,8.124361485397003,2.8163835678628857,3.1878526209291067,2.4600707791832974,2.907169875348245,5.6817576849655325,3.922183880988314,3.553996514795017]},"deepinterp":{"name":"DeepInterp","file":"media/deepinterp.png?v=a59ded1f5834","values":[1.1181425133484026,3.0225938431924533,2.558765844016534,5.914217446914563,2.84056968762593,5.383603706441818,2.4867684556757013,0.0652481551735491,2.392686242186528,-0.10906431741227607,6.154091092549379,1.0152186863815587,7.252837937480535,4.8310644262317055,4.089216784382415,7.032954566216176,6.162821556547897,12.026586711255504,8.864431639152372,10.84241759653355,11.195179654177991,9.86934647537555,7.937273440867557,8.246289122143708,5.463211119249763,2.2735064451253493,1.7613563264135337,1.0229764648670425,-1.0964610232674659,0.7343141892984022,3.2242433659671406]},"fast":{"name":"FAST","file":"media/fast.png?v=bbd8bb6776ac","values":[3.211034650325928,3.0083686602138187,3.4321554718274,4.370835323649999,5.28705883444627,4.165681604040174,3.34195277486765,2.8383611882422883,2.308849393219589,2.62749558884002,3.572224528693596,5.333962014124836,4.749792032337837,4.382921753574237,4.788041234597131,6.143285710945065,7.649775491818218,8.353514924707497,8.98559908218408,8.130793841937702,7.486024800737596,7.664509189239652,7.558609180861367,5.884025818447981,4.051318216923846,2.7332230342640287,1.8486661846861807,1.1981397569402361,0.701920597446815,0.26903330261779956,0.9245721139607213]},"srdtrans":{"name":"SRDTrans","file":"media/srdtrans.png?v=8923a929db90","values":[2.859742031864016,2.818711476357066,2.833921507620289,4.713628004090424,5.46114210070823,4.830747892917543,3.3436257992348146,2.089719275293646,2.155122684246635,2.941086393541127,3.619285564746633,5.139390713409739,5.1242036601991,4.742292996885681,5.125818033324549,6.407812842245676,8.35081598447141,8.81376530282796,8.168205944872852,8.416394090596668,8.341498509805433,8.507613644699177,7.8802298277635145,6.096734649743439,4.171883617432059,2.7357494753723586,0.8477599623408878,0.33404052623632197,0.761527943063129,1.2429225365917773,2.4308146593441506]},"deepcad":{"name":"DeepCAD-RT","file":"media/deepcad.png?v=5b46303e56b0","values":[2.5992958096285292,2.6376892770442737,3.6911355452527914,5.624295583429557,6.631404895759033,5.282850124523293,3.2195067014076812,1.6085404446755547,1.003573346291887,1.7803506435689087,3.788713244246537,5.693052879502375,5.254910845864515,4.205601013016803,4.238260039737725,6.014069628424295,8.190276012628146,9.732935723556693,10.387065610750142,9.566541378906322,8.616061237726171,8.768111244300826,8.993795561366824,7.1846618668398605,4.50310290757966,2.225248346405351,0.479372229829778,-0.5955375405867471,-0.8301279349127526,-0.28028787069206373,1.546353444296301]},"ours":{"name":"MidSpot","file":"media/ours.png?v=911c28c54668","values":[4.461901823807011,-1.2446287110881258,1.013567376592846,3.6328398277287306,14.578168382045533,2.5521604546247545,0.4412914921126685,1.2649318842888988,-1.7544349740046528,0.05331110895895108,-1.3425756109427311,17.117493388319645,4.6365615124718715,0.8264097825879162,-0.483689207813768,4.391729592875208,11.005306127594622,6.782582603636911,14.939104388631904,9.03608682273034,4.6788253868671745,7.439027246115302,15.152491390269915,7.460318093608066,2.209749626373423,1.5165603211908092,-0.77438172643906,-1.5149859449979886,-0.13277001773485608,-3.616781258019273,-0.7733625275127451]}},"responses":"media/responses.png?v=9cf4794d0936"}</script>
+  <script defer src="assets/event.js?v=17823e8808f3"></script>
+</head>
+<body>
+  <header class="mast">
+    <nav class="wrap">
+      <a id="home" href="../index.html?lang=zh#paper" aria-label="返回 MidSpot 论文主图">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <img class="day" src="assets/MidSpot.svg" width="400" height="103" alt="MidSpot">
+        <img class="night" src="assets/MidSpot-dark.svg" width="400" height="103" alt="MidSpot">
+      </a>
+      <a class="record-link" href="#record"><span lang="en">Whole record</span><span lang="zh">整段记录</span></a>
+      <div class="preferences">
+        <button id="lang" type="button"><span lang="en">中文</span><span lang="zh">EN</span></button>
+        <button id="theme" type="button" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path stroke="none" fill="currentColor" d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <header class="lead">
+      <div>
+        <p class="kicker"><span lang="en">Voltron1 · Mouse cortical interneuron · 400.8 Hz</span><span lang="zh">Voltron1 · 小鼠皮层中间神经元 · 400.8 Hz</span></p>
+        <h1><span lang="en">Five spikes in 31 frames</span><span lang="zh">31 帧里的五次放电</span></h1>
+      </div>
+      <p class="deck"><span lang="en">Spike 64 of 128 marks time zero at frame 4,268. The camera sampled every 2.495 ms.</span><span lang="zh">相机每 2.495 毫秒记录一帧。膜片钳共记录 128 次放电，以第 64 次放电所在的第 4,268 帧为零点。</span></p>
+    </header>
+    <noscript>请启用 JavaScript 逐帧查看。 Enable JavaScript for synchronized playback.</noscript>
+    <div id="status" role="status" hidden>
+      <span id="message"></span>
+      <button type="button" id="retry" hidden><span lang="en">Retry</span><span lang="zh">重试</span></button>
+    </div>
+    <section id="reader" aria-labelledby="reader-title" aria-busy="true">
+      <h2 class="sr" id="reader-title"><span lang="en">Synchronized native frames and traces</span><span lang="zh">同步图像与波形</span></h2>
+      <div class="images" id="images"></div>
+      <div class="calibration">
+        <span class="ruler"><i aria-hidden="true"></i>10 µm</span>
+        <span class="description">
+          <span class="full"><span lang="en">Sign-reversed fluorescence change · One scale</span><span lang="zh">反转极性后的共用 ΔF 色标</span></span>
+          <span class="short"><span lang="en">Shared ΔF scale</span><span lang="zh">共用 ΔF 色标</span></span>
+        </span>
+        <label class="outline"><input type="checkbox" id="mask"><span lang="en">Soma outline</span><span lang="zh">胞体轮廓</span></label>
+      </div>
+      <div class="instrument" id="instrument">
+        <div class="channel electrical"><span lang="en">Patch clamp</span><span lang="zh">膜片钳</span></div>
+        <label class="channel optical">
+          <span><span lang="en">Soma signal</span><span lang="zh">胞体信号</span></span>
+          <select id="method"></select>
+        </label>
+        <div id="plot">
+          <svg id="traces" aria-hidden="true">
+            <g id="guides"></g>
+            <path id="electrical" class="wave"></path>
+            <path id="optical" class="wave"></path>
+            <g id="spikes"></g>
+            <line id="cursor"></line>
+            <circle id="electrode-dot" r="4.4"></circle>
+            <circle id="signal-dot" r="4.4"></circle>
+          </svg>
+        </div>
+        <div id="transport" class="transport" role="group">
+          <button type="button" id="prev"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+          <button type="button" id="play" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path class="start" d="M5 3 17 10 5 17Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" id="next"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+        <div id="range">
+          <input type="range" min="4253" max="4283" step="1" value="4268" id="clock" aria-describedby="navigation">
+          <div id="ticks" aria-hidden="true"></div>
+        </div>
+        <output id="now" for="clock" aria-live="polite" aria-atomic="true">
+          <strong id="frame"></strong><span id="offset"></span>
+        </output>
+        <button type="button" id="central" class="link">
+          <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+          <span lang="en">Spike 64</span><span lang="zh">第 64 次</span>
+        </button>
+      </div>
+      <p id="navigation" class="hint">
+        <span class="mouse"><span lang="en">Hover over a trace to preview. Click or drag to select a frame. Use ← → to step or Space to play slowly. Click an image to enlarge.</span><span lang="zh">指针移过波形可预览，点按或拖动可选帧。用 ← → 逐帧查看，空格键慢放。点选图像可放大对比。</span></span>
+        <span class="touch"><span lang="en">Drag a trace to scrub. Tap an image to enlarge. Playback is slowed 80 times.</span><span lang="zh">拖动波形可选帧，点选图像可放大对比。慢放速度为原速的 1/80。</span></span>
+      </p>
+      <p id="sample-readout" class="sr"></p>
+      
+      <section id="controls" class="sequence">
+        <header>
+          <h2><span lang="en">Matched controls</span><span lang="zh">匹配对照</span></h2>
+          <span id="control-time"></span>
+        </header>
+        <div id="comparators"></div>
+      </section>
+      
+      <section class="sequence" aria-labelledby="peak-title">
+        <header>
+          <h2 id="peak-title"><span lang="en">At the five electrical peaks</span><span lang="zh">五次电峰对应的图像</span></h2>
+          <span id="active-name"></span>
+        </header>
+        <div id="peaks" role="group" aria-labelledby="peak-title"></div>
+        <p id="peak-note"></p>
+      </section>
+    </section>
+    <section id="record">
+      <div class="scope">
+        <h2><span lang="en">One cell across 8,018 frames</span><span lang="zh">一个细胞的 8,018 帧记录</span></h2>
+        <p><span lang="en">MidSpot’s correlation with the electrode is higher than Raw’s across this recording and slightly lower in the 31 frames above. This cell was chosen after cohort review because its earlier results favored MidSpot.</span><span lang="zh">在这段完整记录中，MidSpot 与电极波形的相关系数高于原始观测，在上方的 31 帧内则略低。这个细胞是在查看此前队列结果后选出的，当时它的结果有利于 MidSpot。</span></p>
+        <p><span lang="en">These overlapping spike windows come from one cell. They cannot establish a gain in temporal resolution or a ranking across cells.</span><span lang="zh">这些电峰窗口来自同一细胞，时间上有重叠。仅凭这组示例无法判断时间分辨率是否提高，或推断跨细胞的排名。</span></p>
+      </div>
+      <div class="evidence">
+        <details id="results">
+          <summary><span lang="en">Whole record and 31-frame results</span><span lang="zh">整段与 31 帧的结果</span></summary>
+          <p><span lang="en">Pearson’s <i>r</i> compares the soma trace with the electrode. The recording uses 7,422 valid samples after excluding the electrode gap and the first and last 80 frames. The last column uses only the 31 displayed samples.</span><span lang="zh">皮尔逊相关系数 <i>r</i> 用于比较胞体信号与电极波形。排除电极缺测区间与首尾各 80 帧后，整段共用 7,422 个有效样本。最后一列仅取展示的 31 帧。</span></p>
+          <table>
+            <caption class="sr"><span lang="en">Results for the displayed methods</span><span lang="zh">各方法测量结果</span></caption>
+            <thead><tr><th scope="col"><span lang="en">Signal</span><span lang="zh">信号</span></th><th scope="col"><span lang="en">Record <i>r</i></span><span lang="zh">整段 <i>r</i></span></th><th scope="col"><span lang="en">Spike SNR</span><span lang="zh">尖峰信噪比</span></th><th scope="col"><span lang="en">31-frame <i>r</i></span><span lang="zh">31 帧 <i>r</i></span></th></tr></thead>
+            <tbody><tr><th scope="row"><span lang="en">Raw</span><span lang="zh">原始观测</span></th><td>0.7055</td><td>5.68</td><td>0.8160</td></tr>
+<tr><th scope="row">SUPPORT</th><td>0.6525</td><td>4.38</td><td>0.8094</td></tr>
+<tr><th scope="row">DeepSeMi</th><td>0.3671</td><td>2.16</td><td>0.5782</td></tr>
+<tr><th scope="row">DeepInterp</th><td>0.4318</td><td>3.17</td><td>0.4195</td></tr>
+<tr><th scope="row">FAST</th><td>0.5083</td><td>2.53</td><td>0.6770</td></tr>
+<tr><th scope="row">SRDTrans</th><td>0.5077</td><td>2.52</td><td>0.6517</td></tr>
+<tr><th scope="row">DeepCAD-RT</th><td>0.5500</td><td>3.00</td><td>0.6739</td></tr>
+<tr><th scope="row">MidSpot</th><td>0.7994</td><td>15.38</td><td>0.8089</td></tr></tbody>
+          </table>
+          <figure id="responses" hidden>
+            <h3><span lang="en">Soma signal at all 128 spikes</span><span lang="zh">全部 128 次放电的胞体信号</span></h3>
+            <div id="raster-fields">
+              <div class="ordinals" aria-hidden="true"><span>1</span><span>64</span><span>128</span></div>
+            </div>
+            <figcaption>
+              <span lang="en">Each row spans 15 frames before and after a spike, in recording order. Ticks mark spike 64. Brighter pixels mean a larger soma response on one shared grayscale.</span>
+              <span lang="zh">每行是一条胞体波形，包含一次放电及前后各 15 帧，按记录顺序排列。刻度标出第 64 次放电。三图共用灰度映射，越亮表示响应越大。</span>
+            </figcaption>
+          </figure>
+          <p><span lang="en">Spike SNR divides the peak of the mean response to 128 electrical triggers by the standard deviation at 6,211 quiet samples. MidSpot has a slightly smaller mean peak than Raw and less quiet variation. Its event gate can affect this measure.</span><span lang="zh">尖峰信噪比为 128 次电峰触发的平均响应峰值除以 6,211 个静息样本的标准差。MidSpot 的平均响应峰值略低于原始观测，静息波动也更小。事件门控会影响该指标。</span></p>
+          <details id="individual">
+            <summary><span lang="en">Individual control fits</span><span lang="zh">对照的单次训练结果</span></summary>
+            <table>
+              <caption class="sr"><span lang="en">Control seeds 1 and 2</span><span lang="zh">对照的两个随机种子</span></caption>
+              <thead><tr><th scope="col"><span lang="en">Fit · seed</span><span lang="zh">方法 · 种子</span></th><th scope="col"><span lang="en">Record <i>r</i></span><span lang="zh">整段 <i>r</i></span></th><th scope="col"><span lang="en">Spike SNR</span><span lang="zh">尖峰信噪比</span></th><th scope="col"><span lang="en">31-frame <i>r</i></span><span lang="zh">31 帧 <i>r</i></span></th></tr></thead>
+              <tbody><tr><th scope="row">SUPPORT · 1</th><td>0.6641</td><td>4.55</td><td>0.8113</td></tr>
+<tr><th scope="row">SUPPORT · 2</th><td>0.6387</td><td>4.18</td><td>0.8066</td></tr>
+<tr><th scope="row">DeepSeMi · 1</th><td>0.4759</td><td>2.96</td><td>0.7469</td></tr>
+<tr><th scope="row">DeepSeMi · 2</th><td>0.2833</td><td>1.62</td><td>0.3585</td></tr>
+<tr><th scope="row">DeepInterp · 1</th><td>0.4535</td><td>3.32</td><td>0.4612</td></tr>
+<tr><th scope="row">DeepInterp · 2</th><td>0.4068</td><td>3.32</td><td>0.3733</td></tr>
+<tr><th scope="row">FAST · 1</th><td>0.5080</td><td>2.52</td><td>0.6665</td></tr>
+<tr><th scope="row">FAST · 2</th><td>0.5081</td><td>2.54</td><td>0.6858</td></tr>
+<tr><th scope="row">SRDTrans · 1</th><td>0.5178</td><td>2.61</td><td>0.6672</td></tr>
+<tr><th scope="row">SRDTrans · 2</th><td>0.4649</td><td>2.21</td><td>0.6087</td></tr>
+<tr><th scope="row">DeepCAD-RT · 1</th><td>0.5379</td><td>2.94</td><td>0.6530</td></tr>
+<tr><th scope="row">DeepCAD-RT · 2</th><td>0.5605</td><td>3.09</td><td>0.6913</td></tr></tbody>
+            </table>
+            <p><span lang="en">The main table scores the two-fit mean for each control. Only the combined gated MidSpot output is available.</span><span lang="zh">主表的对照先取两次预测的均值，再计算指标。MidSpot 只保留了合并后的门控读出。</span></p>
+          </details>
+        </details>
+        <details id="protocol">
+          <summary><span lang="en">Shared inputs and timing</span><span lang="zh">共同输入与时间轴</span></summary>
+          <p><span lang="en">Every method used the same 8,018 exposures, seeds 1 and 2 and 8,000 updates per fit. Each control averages two predictions. MidSpot retains its two-fit event-gated readout. Computation and postprocessing differed.</span><span lang="zh">各方法使用同一组 8,018 帧、随机种子 1 和 2，每次训练更新 8,000 步。每种对照取两次预测的算术平均，MidSpot 保留基于两次训练的事件门控读出。计算量与后处理存在差异。</span></p>
+          <p><span lang="en">The comparison opens on SUPPORT. The highest unrounded recording correlation among the six control means was achieved by SUPPORT. Display order breaks exact ties. The highest control spike SNR belongs to SUPPORT. The selection rule was set after the SUPPORT result.</span><span lang="zh">默认对照为 SUPPORT。六组对照的两次预测取均值后，整段相关系数最高的是 SUPPORT。按未舍入的数值选择，完全相同时取显示顺序在前者。对照中尖峰信噪比最高的是 SUPPORT。选择规则在获知 SUPPORT 结果后确定。</span></p>
+          <p><span lang="en">Camera numbering starts at zero. The 64th spike in time order sets the center. Lines join successive samples at the original rate. All methods share the same clock without temporal shifts or intermediate exposures. Slow playback runs at 1/80 of the camera rate.</span><span lang="zh">相机帧号从零开始，按时间顺序取第 64 次电峰为中心。折线连接原采样点，各方法共用相机时间轴，未平移波形或插入中间帧。慢放速度为原采样速率的 1/80。</span></p>
+        </details>
+        <details id="transfer">
+          <summary><span lang="en">Image scale and soma trace</span><span lang="zh">图像色标与胞体波形</span></summary>
+          <p><span lang="en">Each 96 × 96 field has 0.59 µm pixels. Raw shows the measured change in fluorescence. All optical images and traces subtract a slow Gaussian background (σ = 25 frames) and reverse the Voltron1 sign. The electrode keeps its own polarity and units.</span><span lang="zh">每张图像为 96 × 96 像素，每像素 0.59 µm。原始观测展示实测荧光变化。所有光学图像和波形均减去慢变高斯背景（σ = 25 帧），并反转 Voltron1 的信号极性。电信号保留原极性和单位。</span></p>
+          <div class="key">
+            <img src="assets/scale.png" width="256" height="1" alt="">
+            <div aria-hidden="true"><span>−93.66</span><span>0</span><span>46.83</span><span>117.07</span></div>
+          </div>
+          <p><span lang="en">All images use the same color scale. Camera values −93.66, 0, 46.83 and 117.07 map to 0%, 9%, 90% and 100% of the scale. Display saturation leaves the measurements unchanged.</span><span lang="zh">各图共用一套色标。相机读数 −93.66、0、46.83、117.07 分别映射至色标的 0%、9%、90%、100%。显示饱和不改变测量值。</span></p>
+          <p id="clipped"><span lang="en">Across 2,285,568 pixels in the displayed streams, 21 fall below the color range and 4 above it.</span><span lang="zh">各序列共 2,285,568 个像素，其中 21 个低于色标下限，4 个高于上限。</span></p>
+          <p><span lang="en">The 128-row maps show soma averages. Their separate grayscale maps −13, 0, 16 and 20 camera units to 0%, 9%, 90% and 100%.</span><span lang="zh">128 行的灰度图展示胞体平均值。独立的灰度色标将 −13、0、16、20 个相机单位映射至 0%、9%、90%、100%。</span></p>
+          <p><span lang="en">The fluorescence trace averages the same 820 soma pixels for every method. Vertical bars span 10 units of the respective signal. Optical limits stay fixed when switching methods. Quiet samples exclude the 20 frames on either side of each trigger and the trigger itself.</span><span lang="zh">荧光波形均取胞体内同一组 820 个像素的均值。竖标尺表示对应信号的 10 个单位，切换方法时荧光纵轴范围固定。静息样本排除了每个电峰及其前后各 20 帧。</span></p>
+        </details>
+        <details id="values">
+          <summary><span lang="en">Read the synchronized samples</span><span lang="zh">查看同步样本值</span></summary>
+          <p id="units"></p>
+          <table>
+            <thead><tr><th><span lang="en">Frame</span><span lang="zh">帧号</span></th><th>ms</th><th><span lang="en">Electrode</span><span lang="zh">电极</span></th><th id="data-name"></th></tr></thead>
+            <tbody id="samples"></tbody>
+          </table>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p><span lang="en">Images and traces derived from simultaneous Voltron1 and patch-clamp recordings by Rozsa et al.</span><span lang="zh">图像与波形来自 Rozsa 等人的 Voltron1 与膜片钳同步记录，经背景扣除、映射及重建处理。</span> <span>Janelia anm454597 · <span lang="en">cell 0</span><span lang="zh">细胞 0</span> · doi:10.25378/janelia.14143118.v1</span></p>
+  </footer>
+
+  <dialog id="zoom" aria-labelledby="zoom-title">
+    <div class="big">
+      <header><h2 id="zoom-title"></h2><button type="button" id="close">×</button></header>
+      <div id="zoom-tools"></div>
+      <div id="pair"></div>
+    </div>
+  </dialog>
+</body>
+</html>

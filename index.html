@@ -43,6 +43,46 @@
   <script defer src="assets/showcase/showcase.js?v=b4fde4f6c79f25ad"></script>
   <link rel="stylesheet" href="assets/longer/schedules.css">
   <script defer src="assets/longer/schedules.js"></script>
+  <style>
+#voltage-spikes { scroll-margin-top: calc(var(--header) + 8px); }
+#voltage-spikes .section-head { margin-bottom:clamp(16px,2.2vw,26px); }
+.ve-strip { --n:9; display:grid; grid-template-columns:6.2rem repeat(var(--n),minmax(0,1fr)); gap:clamp(2px, .3vw, 5px); align-items:center; font-variant-numeric: tabular-nums; }
+.ve-strip .ve-title { font-size: .91rem; font-weight:610; }
+.ve-title.ve-ours { color:var(--estimate); }
+.ve-strip .ve-time, .ve-strip .ve-unit { color:var(--muted); font-size:clamp(.77rem, 1.1vw, .93rem); white-space:nowrap; }
+.ve-strip .ve-time { justify-self:center; text-align:center; padding:0 0 5px; }
+.ve-strip .ve-time.ve-trigger { color:var(--accent); font-weight:590; text-decoration:underline 2px; text-underline-offset:4px; }
+.ve-shot { display:block; position:relative; width:100%; aspect-ratio:51/39; overflow:hidden; background:#080409; }
+.ve-shot img { position:absolute; top:-51.28205128205%; height:auto; width:5835.294117647059%; max-width:none; left:var(--frame); image-rendering:pixelated; }
+.ve-strip:focus-visible { outline-offset:4px; }
+.ve-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 22px; font-size:.94rem; margin-block:10px 0; }
+.ve-links a { display:inline-flex; align-items:center; color:var(--accent); min-height:42px; }
+.ve-links a:hover { text-decoration:underline; }
+.ve-legend { margin:10px 0 0; display:flex; flex-wrap:wrap; gap:5px 16px; align-items:center; color:var(--muted); line-height:1.5; font-size:.9rem; }
+.ve-source { font-size:.84rem; color:var(--muted); }
+.ve-source a { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:919px) {
+ .ve-strip { --n:7; grid-template-columns:5.65rem repeat(var(--n),minmax(0,1fr)); }
+ .ve-strip .ve-wide { display:none; }
+}
+@media (max-width:679px) {
+ .ve-strip { --n:5; grid-template-columns:repeat(var(--n),minmax(0,1fr)); }
+ .ve-strip .ve-mid, .ve-strip .ve-unit { display:none; }
+ .ve-strip .ve-title { grid-column:1/-1; margin-block:6px 2px; font-size:.88rem; }
+ .ve-strip .ve-time { font-size:clamp(.75rem,3.25vw,.91rem); }
+ .ve-strip .ve-shot { height:auto; }
+ .ve-links { gap:0 18px; margin-block:8px; }
+ .ve-links a { min-height:44px; }
+}
+@media (max-width:359px) {
+ .ve-strip .ve-time { font-size:.72rem; }
+}
+
+
+.ve-shot.ve-has-bar::after { content:""; display:block; position:absolute; bottom:8%; left:6%; background:#fff; height:2px; width:16.6168162%; }
+.ve-links .ve-file { font-size:.9rem; text-decoration:underline; text-underline-offset:.25em; }
+@media (max-width:679px) { .ve-shot.ve-has-bar::after { height:1.5px; } }
+</style>
 </head>
 <body id="top">
 <a class="skip" href="#images"><span lang="en">Skip to the images</span><span lang="zh">跳到图像对比</span></a>
@@ -309,6 +349,68 @@
     </div>
   </section>
 
+  <section id="voltage-spikes" class="wrap section" aria-labelledby="ve-heading">
+    <header class="section-head">
+      <div>
+        <p class="overline"><span lang="zh">Voltron1 电压成像</span><span lang="en">Voltron1 voltage imaging</span> · 400.8 Hz</p>
+        <h2 id="ve-heading"><span lang="zh">连续放电时的荧光变化</span><span lang="en">Fluorescence during a spike train</span></h2>
+      </div>
+      <p><span lang="zh">每列相隔 2.495 毫秒。以第 64 次放电为零点，下划线标出膜片钳记录到的电峰。三行取自同一细胞，使用相同的荧光色标。</span><span lang="en">Each column is one exposure, 2.495 ms apart. Underlines mark patch-clamp spikes, with spike 64 at zero. All rows show the same cell on one fluorescence scale.</span></p>
+    </header>
+    <a class="ve-strip" href="voltage-event/" data-viewer data-theme-link>
+      <span class="ve-unit"><span lang="zh">时间</span><span lang="en">Time</span> (ms)</span>
+      <span class="ve-time ve-wide ve-trigger" data-clock="4264">−9.980</span>
+      <span class="ve-time ve-mid" data-clock="4265">−7.485</span>
+      <span class="ve-time" data-clock="4266">−4.990</span>
+      <span class="ve-time" data-clock="4267">−2.495</span>
+      <span class="ve-time ve-trigger" data-clock="4268">0</span>
+      <span class="ve-time" data-clock="4269">2.495</span>
+      <span class="ve-time" data-clock="4270">4.990</span>
+      <span class="ve-time ve-mid ve-trigger" data-clock="4271">7.485</span>
+      <span class="ve-time ve-wide" data-clock="4272">9.980</span>
+      <span class="ve-title ve-raw"><span lang="zh">原始观测</span><span lang="en">Raw</span></span>
+      <span class="ve-shot ve-wide" data-key="raw" data-frame="4264" style="--frame:-2100.00000000000%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="raw" data-frame="4265" style="--frame:-2288.23529411765%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="raw" data-frame="4266" style="--frame:-2476.47058823529%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="raw" data-frame="4267" style="--frame:-2664.70588235294%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="raw" data-frame="4268" style="--frame:-2852.94117647059%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="raw" data-frame="4269" style="--frame:-3041.17647058824%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="raw" data-frame="4270" style="--frame:-3229.41176470588%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="raw" data-frame="4271" style="--frame:-3417.64705882353%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-wide" data-key="raw" data-frame="4272" style="--frame:-3605.88235294118%"><img loading="lazy" decoding="async" src="voltage-event/media/raw.png" alt="" width="2976" height="96"></span>
+      <span class="ve-title ve-support">SUPPORT</span>
+      <span class="ve-shot ve-wide" data-key="support" data-frame="4264" style="--frame:-2100.00000000000%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="support" data-frame="4265" style="--frame:-2288.23529411765%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="support" data-frame="4266" style="--frame:-2476.47058823529%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="support" data-frame="4267" style="--frame:-2664.70588235294%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="support" data-frame="4268" style="--frame:-2852.94117647059%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="support" data-frame="4269" style="--frame:-3041.17647058824%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="support" data-frame="4270" style="--frame:-3229.41176470588%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="support" data-frame="4271" style="--frame:-3417.64705882353%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-wide" data-key="support" data-frame="4272" style="--frame:-3605.88235294118%"><img loading="lazy" decoding="async" src="voltage-event/media/support.png" alt="" width="2976" height="96"></span>
+      <span class="ve-title ve-ours">MidSpot</span>
+      <span class="ve-shot ve-wide" data-key="ours" data-frame="4264" style="--frame:-2100.00000000000%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="ours" data-frame="4265" style="--frame:-2288.23529411765%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="ours" data-frame="4266" style="--frame:-2476.47058823529%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="ours" data-frame="4267" style="--frame:-2664.70588235294%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-has-bar" data-key="ours" data-frame="4268" style="--frame:-2852.94117647059%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="ours" data-frame="4269" style="--frame:-3041.17647058824%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot" data-key="ours" data-frame="4270" style="--frame:-3229.41176470588%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-mid" data-key="ours" data-frame="4271" style="--frame:-3417.64705882353%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+      <span class="ve-shot ve-wide" data-key="ours" data-frame="4272" style="--frame:-3605.88235294118%"><img loading="lazy" decoding="async" src="voltage-event/media/ours.png" alt="" width="2976" height="96"></span>
+    </a>
+    <div class="ve-legend"><span lang="zh">时间单位为毫秒，标尺 5 µm。</span><span lang="en">Time in ms. Scale bar, 5 µm.</span>
+      <span lang="zh">在整段录像中，SUPPORT 与电极的相关性在六种基线里最高。在这 31 帧的窗口内，三者与电极的相关系数均约为 0.81。</span><span lang="en">SUPPORT had the highest whole-record electrode correlation of the six controls. In the 31-frame window, all three correlations were close to 0.81.</span>
+    </div>
+    <div class="ve-links">
+      <a class="go" href="voltage-event/" data-viewer data-theme-link><span lang="zh">查看连续 31 帧与六种基线</span><span lang="en">Explore 31 frames and all six controls</span></a>
+      <a class="ve-file" href="checks/Voltron1.pdf" target="_blank" rel="noopener"><span lang="zh">新版图 3</span><span lang="en">Revised Fig. 3</span> · PDF</a>
+      <a class="ve-file" href="checks/Voltron1-controls.pdf" target="_blank" rel="noopener"><span lang="zh">完整对照图</span><span lang="en">Matched comparisons</span> · PDF</a>
+      <a class="ve-file" href="checks/Voltron1-controls.zip" download><span lang="zh">图注与数据</span><span lang="en">Legends and data</span> · ZIP</a>
+    </div>
+    <p class="ve-source"><span lang="zh">图像由 Rozsa 等人的</span><span lang="en">Images derived from the </span><a href="https://doi.org/10.25378/janelia.14143118.v1" target="_blank" rel="noopener"><span lang="zh">同步记录</span><span lang="en">paired recording by Rozsa et al.</span></a><span lang="zh">经背景扣除、极性反转、裁剪及去噪得到。</span><span lang="en"> with background subtraction, polarity reversal, cropping and denoising.</span></p>
+  </section>
+
   <section id="exposures" class="wrap section">
     <header class="section-head">
       <div>
@@ -549,6 +651,7 @@
           <img loading="lazy" src="paper_figs/Fig3_v47.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 3</span><span lang="en">Fig. 3</span></b><span lang="zh">电压成像与同步电信号</span><span lang="en">Optical spikes and electrical timing</span></span>
         </a>
+        <a class="go" href="voltage-event/" data-viewer data-theme-link><span lang="en">Voltron1 · 31 frames</span><span lang="zh">Voltron1 · 逐帧查看</span></a>
         <figcaption><a href="paper_figs/Fig3_v47.png" download>PNG</a> <a href="paper_figs/Fig3_v47.pdf" download>PDF</a> <a href="paper_figs/Fig3_v47.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
