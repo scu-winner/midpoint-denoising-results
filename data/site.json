@@ -1,5 +1,5 @@
 {
- "version": "20261223vd757b801dd",
+ "version": "20261223vcf234113d6",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -6091,8 +6091,8 @@
     "网络对盲区的最大梯度"
    ],
    "c": [
-    "Automatic differentiation in 622 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately",
-    "对 622 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验"
+    "Automatic differentiation in 1,076 trained networks, with the mean, s.d. and calibration of the recording held fixed. Steps after the network are tested separately",
+    "对 1,076 个训练好的网络做自动微分，录像的均值、标准差和标定视为固定。网络之后的步骤另行检验"
    ]
   }
  ],
@@ -6712,37 +6712,7 @@
   ]
  },
  "figdiff": {
-  "5": [
-   {
-    "panel": "e",
-    "study": "ct_3d",
-    "method": "DeepSeMi",
-    "old": "36.75",
-    "new": "36.77"
-   },
-   {
-    "panel": "f",
-    "study": "ct_3dB",
-    "name": [
-     "Second CT volume",
-     "第二个 CT 体积"
-    ],
-    "method": "DeepSeMi",
-    "old": "39.07",
-    "new": "40.55"
-   },
-   {
-    "panel": "f",
-    "study": "mri_3d1",
-    "name": [
-     "Brain MRI, second subject",
-     "脑部 MRI，第二位受试者"
-    ],
-    "method": "FAST",
-    "old": null,
-    "new": "30.60"
-   }
-  ]
+  "5": []
  },
  "volume3d": {
   "v": "dce428ff"
