@@ -1,0 +1,21 @@
+# A further optical section at the native 200 Hz camera rate
+
+Protocol fixed on 23 December 2026 at 23:17 UTC, before running any of the new fits or evaluating their predictions. A prior overview profile of the 30 sections exists, and sections 26–30 have already informed this study. This test examines transfer within one animal and acquisition. It provides no new independent specimen. Keep the original five-plane results and Figures 1–5 unchanged. Report the entire experiment separately, including any deterioration.
+
+## Sampling
+
+Use optical section 25, one-based. It is the immediately adjacent lower-index section outside the span of the previous five-plane experiment. Do not change to a different section after seeing its content. Use the same field of rows 144 to 655 and columns 200 to 711, zero-based, 512 by 512 pixels. No cropping based on brightness or predictions. Do not add noise. There are 300 camera readings at 5 ms intervals. The fitting input holds only the 150 recorded even frames, 0, 2, …, 298. Its float32 NPY digest is 6abc3b101156948988b7db5e0211037a6ad2fc7073a786b23a6627f6835315a1. The 149 bracketed target indices are 1, 3, …, 297. Exclude exposure 299, which has no subsequent observation.
+
+## Estimators and controls
+
+Run the archived standalone MidSpot CLI (5a38447a760d425aba776c6e0a3db5b8bdcdd5a6ce922deedf281b0c2b2f06b4), --preset halfrate, --axes TYX, on the even array alone. No parameter override. The built-in budget is 12 × 150 × 512² / (8 × 160²) = 2,304 optimizer iterations. Use seeds 1, 2 and 3 for the full method, with the same three seeds and otherwise identical options for --ablate noalign. Keep the automatic alignment choice even if identity is selected. Record the optimizer update count for every arm. Report an incomplete run if a numerical failure occurs. A technical interruption can be retried unchanged.
+
+One fit for each of the six previously used baseline implementations, with the requested update count of 2,304. Use the same 150 inputs. Retain all 150 denoised observed frames. Estimate the 149 missing times using both straight-line interpolation and natural cubic splines. Keep every combination. Equal update counts do not equate running time or memory. Additional raw controls are linear and natural cubic interpolation, symmetric DIS flow, and that same flow with the previously selected 0.7-pixel Gaussian filter. No filter search on this section. The 0.7 value was learned from the other five planes.
+
+Verify the recorded-input hash, configuration, training receipts and all 12 complete output arrays and freeze their hashes before the scoring code reads any omitted exposure. Use one-based plane 25 even for an unfavorable result. No metric or example may select an input or checkpoint.
+
+## Measurements
+
+Primary image endpoint is PSNR in original units over all 149 full fields. Use one 0.1–99.9 percentile span from the measured targets, with no fitted intensity mapping. The temporal endpoint is the correlation of the consecutive first differences on the fixed central 288 × 288 pixels averaged in 4 × 4 blocks. Compute this over all 148 differences without a shift. Report normalized first-difference RMSE and RMS amplitude relative to measurement. Retain 1–10, 10–25 and 25–50 Hz residuals using the existing Hann-window procedure on the omitted-frame sequence sampled at 100 Hz. Do not claim a frequency limit from the frame rate.
+
+Compare seed 1 to the best of the twelve learned-method combinations for each endpoint. Also compare it with all four raw controls. Report full against no alignment for each of the three seeds, along with the mean and spread of those three paired differences. No seed selection, ensembling, postprocessing, refinement or target-based retraining. For PSNR and first-difference correlation include descriptive paired resampling intervals over continuous time blocks of ten, circular starts, 5,000 replicates with RNG seed 251224. Keep the strongest comparator selection inside each replicate. Keep the separate precomputed frame-pair statistics intact. Intervals describe this movie alone. If examples are shown, use target index 149 (the middle target) and the adjacent two targets on each side, the whole field and the fixed central region. No new region selection.

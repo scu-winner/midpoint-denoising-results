@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check temporal alignment on a further optical section of one zebrafish heart. Compare the same 149 intervening exposures, six methods and matched ablations.">
+<title>MidSpot · Alignment in a beating heart</title>
+<link rel="icon" href="data:,">
+<style>:root{--paper:#fdfcf9;--ink:#1d1c1b;--soft:#595451;--hint:#776c62;--hair:#ddd7ce;--accent:#b93320;--hot:#e4452f;--shade:#efece5;--white:#fff;--mark:#ffd579;--gap:10px;--pointer:19%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;font-weight:400;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;text-rendering:optimizeLegibility}
+:root[data-theme=dark]{--paper:#161412;--ink:#f7f3ee;--soft:#cec3b7;--hint:#bbb0a7;--hair:#463e38;--accent:#ff775e;--hot:#ff7157;--shade:#312d29;color-scheme:dark}
+html[lang=en] [lang=zh],html[lang=zh] [lang=en],[hidden]{display:none!important}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{line-height:1.5}
+.wrap{width:min(1120px,calc(100% - 80px));margin:0 auto}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:var(--hair)}
+a:hover{color:var(--accent);text-decoration-color:currentColor}
+button,select,input{color:inherit;font:inherit;cursor:pointer;border:0;margin:0;background:none;padding:0}
+button,select,a,input{touch-action:manipulation}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+button:hover{color:var(--accent)}
+svg,canvas{display:block}
+canvas{width:100%;height:auto;image-rendering:pixelated}
+.topline{display:flex;align-items:center;gap:24px;min-height:66px;border-bottom:1px solid var(--hair);color:var(--soft);font-size:14px}
+.topline button{min-width:26px;min-height:42px;display:grid;place-items:center}
+.brand,.back{text-decoration:none}
+.brand{font-family:Georgia,"Times New Roman",serif;font-weight:bold;font-size:25px;color:var(--ink);margin-right:auto;letter-spacing:-.7px}
+.brand span{color:var(--accent)}
+.intro{display:grid;grid-template-columns:1.13fr 1fr;gap:24px;align-items:center;padding:37px 0 27px}
+.kicker{font-size:12px;letter-spacing:1.15px;text-transform:uppercase;font-weight:600;color:var(--accent);margin:0 0 7px}
+.intro p{font-size:16px;color:var(--soft);line-height:1.68}
+h1,h2{font-family:Georgia,"Iowan Old Style","Songti SC","Times New Roman",serif;font-weight:600;letter-spacing:-.034em;line-height:1.14}
+h1{font-size:clamp(30px,3.5vw,48px)}
+h2{font-size:clamp(22px,2.15vw,28px)}
+html[lang=zh] h1{font-size:clamp(25px,3.02vw,41px);letter-spacing:0}
+html[lang=zh] h2{letter-spacing:0;font-size:clamp(21px,2.07vw,25px)}
+/* Inherit the public heart viewer's type, color variables and page header. */
+button,select{min-height:36px}
+select{background:var(--paper);border:1px solid var(--hair);border-radius:5px;padding:6px 27px 6px 9px;font-size:13px;max-width:100%}
+select option{background:var(--paper)}
+.wrap{width:min(1120px,calc(100% - 64px))}
+.bar,.headd,.under,.links,footer,.options{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar{border-top:1px solid var(--hair);padding:15px 0 11px;flex-wrap:wrap}
+.options{font-size:13px}
+.options label{display:flex;align-items:center;gap:8px}
+.options span{white-space:nowrap;color:var(--soft)}
+.choice{background:var(--shade);border-radius:6px;padding:3px;display:inline-flex;gap:2px}
+.choice button{border-radius:4px;padding:0 14px;font-size:13px;font-weight:500;min-height:32px}
+.choice button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 2px #2318001c;font-weight:650}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+figure{margin:0;min-width:0;text-align:center}
+figcaption{min-height:32px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:620}
+figure canvas,#thumbs canvas{background:#150a12;image-rendering:auto}
+figure div{font-size:13px;margin-top:6px;color:var(--soft)}
+#loader,.mine{color:var(--accent)}
+#loader{font-size:14px;padding-top:6px}
+#scope.busy .tri{opacity:.38}
+#scope{position:relative}
+.under{padding:20px 0 14px;gap:20px}
+.under h2{font-family:inherit;letter-spacing:-.04em;font-size:clamp(20px,2.1vw,25px);margin-bottom:6px}
+#thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(58%,570px);gap:6px}
+#thumbs button{position:relative;padding-bottom:3px;font-size:12px;color:var(--soft);border-bottom:2px solid transparent}
+#thumbs span{display:block;line-height:1.7;margin-top:3px}
+#thumbs button[aria-pressed=true]{color:var(--accent);border-color:currentColor;font-weight:650}
+#thumbs button[aria-pressed=true] canvas{outline:2px solid var(--accent);outline-offset:1px}
+.cap,.notes p,footer{color:var(--soft);font-size:14px;line-height:1.64}
+.annotation{max-width:88ch;font-size:13px}
+.study{border-top:1px solid var(--hair);margin-top:34px;padding-top:26px}
+.headd{gap:32px;margin-bottom:18px}
+.headd h2{max-width:55%}
+.headd p{width:46%}
+.scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--hair);font-weight:400;vertical-align:middle;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:1px}
+thead th{font-size:12.5px;color:var(--soft);font-weight:580}
+#methods{margin:12px 0}
+#methods table{font-size:13.5px}
+#methods tbody th,#methods tbody td{padding-top:4px;padding-bottom:4px}
+#methods button{min-height:28px;display:flex;align-items:center;width:100%;text-align:left;gap:6px}
+#methods tr.anchor th,#methods tr.anchor td{font-weight:600;color:var(--accent)}
+#methods .leader{font-weight:720;text-decoration:underline;text-underline-offset:3px}
+#methods .chosen{background:var(--shade)}
+#methods tr[data-arm]:hover{background:var(--shade);cursor:pointer}
+#methods .group th{padding-top:15px;padding-bottom:6px;letter-spacing:.04em;font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--soft)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:20px}
+h3{margin:0 0 8px;font-size:15px}
+.links{justify-content:flex-start;flex-wrap:wrap;gap:10px 30px;margin:25px 0 38px;font-size:13px;font-weight:600}
+footer{border-top:1px solid var(--hair);padding:17px 0 28px;font-size:12px}
+@media(max-width:840px){
+ .wrap{width:calc(100% - 40px)}
+ .topline{gap:16px;min-height:57px;font-size:13px}
+ .intro{padding:24px 0;grid-template-columns:1fr;gap:11px}
+ .intro p{font-size:15px}
+ .notes{grid-template-columns:1fr;gap:16px}
+ .bar{gap:10px}
+ .under{align-items:flex-start;flex-direction:column;gap:9px}
+ #thumbs{width:100%;max-width:none}
+ .under h2{margin-bottom:3px}
+ .headd{flex-direction:column;align-items:flex-start;gap:9px}
+ .headd h2,.headd p{max-width:none;width:100%}
+ .headd{margin-bottom:12px}
+ .study{margin-top:24px;padding-top:20px}
+ .options{flex-wrap:wrap;gap:10px}
+ .choice button{padding:0 10px}
+}
+@media(max-width:630px){
+ .wrap{width:calc(100% - 28px)}
+ .brand{font-size:23px}
+ .topline{gap:10px;font-size:12px}
+ .intro{padding:21px 0 17px}
+ h1{font-size:30px}
+ .kicker{font-size:11px}
+ .tri{gap:3px}
+ figcaption{font-size:12px;line-height:1.2;min-height:34px;overflow-wrap:anywhere;padding:1px 2px}
+ figure div{font-size:11px;line-height:1.28}
+ .options{width:100%;display:grid;grid-template-columns:1fr 2fr;gap:7px}
+ .options label{display:block;min-width:0}
+ .options span{display:block;font-size:11px;margin-bottom:3px}
+ .options select{width:100%;padding:4px 2px;font-size:12px}
+ #thumbs button{font-size:11px}
+ .cap,.notes p{font-size:13px}
+ .headd{gap:7px}
+ #ablation table,#methods table{font-size:12px}
+ th,td{padding:7px 5px}
+ thead th{font-size:11px}
+ #methods button{white-space:normal;font-size:11px;line-height:1.28;min-height:36px}
+ #methods tbody th:first-child{min-width:88px;white-space:normal}
+ #methods .group th{font-size:10px;white-space:normal}
+ footer{gap:10px;flex-wrap:wrap}
+ .links{gap:8px 18px;line-height:2}
+}
+@media(max-width:400px){
+ #ablation table,#methods table{font-size:11px}
+ th,td{padding-left:3px;padding-right:3px}
+ thead th{font-size:10px}
+ #ablation thead th{white-space:normal}
+ .choice button{font-size:12px;padding:0 9px}
+ .options{grid-template-columns:80px 1fr}
+ #methods tbody th:first-child{min-width:68px}
+}
+
+</style>
+<script>
+const loc=new URLSearchParams(location.search);
+document.documentElement.lang=loc.get('lang')==='zh'?'zh':'en';
+document.documentElement.dataset.theme=loc.get('theme')==='dark'?'dark':'light';
+</script>
+</head>
+<body>
+<header class="wrap topline">
+ <a id="brand" class="brand" href="https://scu-winner.github.io/midpoint-denoising-results/">Mid<span>Spot</span></a>
+ <a id="return" class="back" href="https://scu-winner.github.io/midpoint-denoising-results/heart-200/"><span lang="en">Fig. 4 viewer</span><span lang="zh">图 4 交互页</span> ↗</a>
+ <button id="language" type="button">中文</button>
+ <button id="theme" type="button" aria-label="Change theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 3a7 7 0 0 1 0 14Z" fill="currentColor"/></svg></button>
+</header>
+<main class="wrap">
+ <section class="intro">
+   <div><div class="kicker"><span lang="en">Zebrafish heart　/　Optical section 25</span><span lang="zh">斑马鱼心脏　/　第 25 光学切面</span></div>
+   <h1><span lang="en">What does alignment change?</span><span lang="zh">中点配准改变了什么？</span></h1></div>
+   <p><span lang="en">The microscope recorded an image every 5 ms. After fitting on every other image, we compared estimates at 149 missing times with the actual exposures.</span><span lang="zh">显微镜每 5 毫秒采一帧。训练只用偶数帧，再把 149 个中间时刻的估计与相机实测逐一对照。</span></p>
+ </section>
+ <section id="scope">
+  <div class="bar">
+    <div class="choice" role="group"><button id="fullfield" aria-pressed="true"><span lang="en">Full field</span><span lang="zh">完整视野</span></button><button id="middle" aria-pressed="false"><span lang="en">Center</span><span lang="zh">中心区域</span></button></div>
+    <div class="options"><label><span lang="en">Training seed</span><span lang="zh">训练种子</span> <select id="seed"><option>1</option><option>2</option><option>3</option></select></label>
+    <label><span lang="en">Compare</span><span lang="zh">选择对照</span> <select id="other"></select></label></div>
+  </div>
+  <div class="tri">
+   <figure><figcaption id="caption0"></figcaption><canvas id="img0" width="512" height="512"></canvas><div id="stat0"></div></figure>
+   <figure><figcaption id="caption1" class="mine"></figcaption><canvas id="img1" width="512" height="512"></canvas><div id="stat1"></div></figure>
+   <figure><figcaption id="caption2"></figcaption><canvas id="img2" width="512" height="512"></canvas><div id="stat2"></div></figure>
+  </div>
+  <div id="loader" role="status"><span lang="en">Loading images…</span><span lang="zh">正在读取图像…</span></div>
+  <div class="under">
+   <div><h2 id="time" aria-live="polite"></h2>
+   <p class="cap"><span lang="en">Five consecutive withheld times. The bars span 50 pixels.</span><span lang="zh">五个连续的留出时刻。白色标尺为 50 像素。</span></p></div>
+   <div id="thumbs" role="group"></div>
+  </div>
+  <p class="cap annotation"><span lang="en">Select a measured exposure above. The frame error is RMSE in camera units over the selected field. The center is the same 288 × 288 region used for the temporal analysis.</span><span lang="zh">点选上方实测缩略图切换时刻。单帧 RMSE 使用所选视野的原始相机读数。中心视野与时间评测共用 288 × 288 像素区域。</span></p>
+ </section>
+ <section class="study">
+  <div class="headd"><h2><span lang="en">Alignment across three training seeds</span><span lang="zh">三个训练种子下的配准效果</span></h2>
+  <p class="cap"><span lang="en">Paired differences across the same 149 target times. Positive values favor alignment. The final column summarizes the three paired differences.</span><span lang="zh">每组使用相同种子和 149 个目标时刻，正值表示配准后改善。末列给出三次差值的均值与样本标准差。</span></p></div>
+  <div id="ablation" class="scroll"></div>
+ </section>
+ <section class="study">
+  <div class="headd"><h2><span lang="en">Six baselines, two interpolation rules</span><span lang="zh">六种基线与两种插值规则</span></h2><p class="cap"><span lang="en">Choose a method to inspect its images. Seed 1 was fixed as the primary comparison. Bold marks the strongest learned control in each column.</span><span lang="zh">点选方法查看图像。主比较预先指定种子 1。粗体标记每列最强的学习基线。</span></p></div>
+  <div class="choice"><button id="quality" aria-pressed="true"><span lang="en">Images and changes</span><span lang="zh">图像与变化</span></button><button id="bands" aria-pressed="false"><span lang="en">Frequency bands</span><span lang="zh">频段误差</span></button></div>
+  <div id="methods" class="scroll"></div>
+  <p class="cap annotation" id="explain"></p>
+ </section>
+ <section class="study">
+  <h2><span lang="en">How to read this test</span><span lang="zh">如何理解这个检验</span></h2>
+  <div class="notes">
+   <div><h3><span lang="en">One heart</span><span lang="zh">同一颗心脏</span></h3>
+   <p><span lang="en">The previous fits used optical sections 26–30. We fixed the adjacent section 25 before these fits. The earlier overview used both even and odd frames. This section ranked eighth of 30 by peak temporal variation. Each seed repeats training on the same movie.</span><span lang="zh">此前的拟合使用第 26 至 30 切面。本次在拟合前固定相邻的第 25 切面。早期采集概览用过奇数帧和偶数帧。该切面按时间标准差的最大值在 30 层中排第 8。三个种子均在同一段记录上训练。</span></p></div>
+   <div><h3><span lang="en">Fixed choices</span><span lang="zh">固定设置</span></h3>
+   <p><span lang="en">Every fit used 2,304 optimizer updates. We locked all predictions before scoring. Six algorithms denoise the 150 observed images before linear or natural cubic interpolation. The direct model uses the archived half-rate preset. Only the alignment option changes in its paired control.</span><span lang="zh">每次训练都完成 2,304 次优化器更新。先锁定所有预测再评分。六种基线先对 150 帧观测去噪，再进行线性或自然三次样条插值。主模型使用归档版的半速预设。配对消融只关闭配准。</span></p></div>
+   <div><h3><span lang="en">Measurements</span><span lang="zh">实测与标度</span></h3>
+   <p><span lang="en">The five displayed targets are centered on camera index 149. All methods use a common brightness scale from observed inputs. Scores retain the original values. The filtered flow uses a 0.7-pixel Gaussian chosen on the earlier sections. Time-block intervals describe this movie alone.</span><span lang="zh">五个展示时刻以相机第 149 帧为中心。显示亮度由输入帧统一确定，评分保留原始数值。光流加平滑使用此前切面确定的 0.7 像素高斯核标准差。时间分块区间只描述这段记录。</span></p></div>
+  </div>
+  <div class="links"><a id="csv" download="MidSpot-section25.csv" href="scores.csv"><span lang="en">All scores</span><span lang="zh">完整评分</span> · CSV ↓</a>
+   <a id="resample" download="MidSpot-section25-comparisons.csv" href="comparisons.csv"><span lang="en">Paired comparisons</span><span lang="zh">配对比较</span> · CSV ↓</a>
+   <a id="prot" download="MidSpot-section25.md" href="protocol.md"><span lang="en">Protocol</span><span lang="zh">预定方案</span> ↓</a>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span>MidSpot</span><span><span lang="en">Image crops and measurements from</span><span lang="zh">图像和测量取自</span> <a href="https://doi.org/10.5281/zenodo.7953887">Xinyuan Zhang (2023)</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span></footer>
+<script id="payload" type="application/json">{"raw":["linear","cubic","flow","flow_blur"],"learned":["support_linear","support_cubic","deepsemi_linear","deepsemi_cubic","deepinterp_linear","deepinterp_cubic","fast_linear","fast_cubic","srdtrans_linear","srdtrans_cubic","deepcad_linear","deepcad_cubic"],"models":["full_s1","noalign_s1","full_s2","noalign_s2","full_s3","noalign_s3"],"anchors":[97.0,120.0,813.0,1627.0],"lut":[[0,0,0],[1,0,1],[2,0,2],[3,0,2],[4,0,3],[4,1,4],[5,1,5],[6,1,5],[7,1,6],[8,1,7],[9,1,8],[10,1,9],[11,1,9],[12,1,10],[13,2,11],[13,2,12],[14,2,13],[15,2,13],[16,2,14],[17,2,15],[18,2,16],[19,2,16],[20,2,17],[21,3,18],[21,3,19],[22,3,20],[23,3,20],[24,3,21],[25,3,22],[26,3,23],[27,3,24],[28,3,24],[29,3,25],[29,4,26],[30,4,27],[31,4,27],[32,4,28],[33,4,29],[34,4,30],[35,4,31],[36,4,31],[37,4,32],[38,5,33],[38,5,34],[39,5,35],[40,5,35],[41,5,36],[43,5,37],[44,5,38],[46,6,39],[47,6,40],[49,6,41],[50,6,43],[52,7,44],[54,7,45],[55,7,46],[57,7,47],[58,7,48],[60,8,49],[61,8,50],[63,8,51],[64,8,52],[66,9,53],[68,9,54],[69,9,55],[71,9,57],[72,9,58],[74,10,59],[75,10,60],[77,10,61],[78,10,62],[80,10,63],[82,11,64],[83,11,65],[85,11,66],[86,11,67],[88,12,68],[89,12,69],[91,12,71],[92,12,72],[94,12,73],[96,13,74],[97,13,75],[99,13,76],[100,13,77],[102,14,78],[103,14,79],[105,14,80],[106,14,81],[108,14,82],[110,15,83],[111,15,84],[113,15,86],[114,15,87],[116,15,88],[117,16,89],[119,16,90],[120,16,91],[122,16,92],[124,17,93],[125,17,94],[127,17,95],[128,17,96],[130,17,97],[131,18,98],[133,18,100],[134,18,101],[136,18,102],[138,19,103],[139,19,104],[141,19,105],[142,19,106],[144,19,107],[145,20,108],[147,20,109],[148,20,110],[150,21,111],[151,21,112],[152,22,112],[153,22,113],[155,23,114],[156,23,115],[157,24,115],[158,24,116],[160,25,117],[161,26,118],[162,26,119],[164,27,119],[165,27,120],[166,28,121],[167,28,122],[169,29,122],[170,29,123],[171,30,124],[172,30,125],[174,31,125],[175,31,126],[176,32,127],[178,33,128],[179,33,128],[180,34,129],[181,34,130],[183,35,131],[184,35,131],[185,36,132],[186,36,133],[188,37,134],[189,37,134],[190,38,135],[192,39,136],[193,39,137],[194,40,137],[195,40,138],[197,41,139],[198,41,140],[199,42,140],[200,42,141],[202,43,142],[203,43,143],[204,44,144],[206,44,144],[207,45,145],[208,46,146],[209,46,147],[211,47,147],[212,47,148],[213,48,149],[214,48,150],[216,49,150],[217,49,151],[218,50,152],[220,50,153],[221,51,153],[222,52,154],[223,52,155],[225,53,156],[226,53,156],[227,54,157],[228,54,158],[230,55,159],[231,55,159],[232,56,160],[233,56,161],[235,57,162],[236,57,162],[237,58,163],[239,59,164],[240,59,165],[241,60,165],[242,61,166],[242,63,168],[243,66,169],[243,68,170],[243,71,172],[244,73,173],[244,76,174],[244,78,176],[245,81,177],[245,83,178],[245,86,180],[246,89,181],[246,91,182],[246,94,184],[247,96,185],[247,99,186],[247,101,188],[248,104,189],[248,106,190],[248,109,192],[248,111,193],[249,114,194],[249,116,196],[249,119,197],[250,121,198],[250,124,199],[250,126,201],[251,129,202],[251,131,203],[251,134,205],[252,136,206],[252,139,207],[252,142,209],[253,144,210],[253,147,211],[253,149,213],[254,152,214],[254,154,215],[254,157,217],[255,159,218],[255,162,219],[255,165,221],[255,168,222],[255,171,223],[255,174,224],[255,177,225],[255,180,226],[255,183,228],[255,186,229],[255,189,230],[255,192,231],[255,195,232],[255,198,234],[255,201,235],[255,204,236],[255,207,237],[255,210,238],[255,213,239],[255,216,241],[255,219,242],[255,222,243],[255,225,244],[255,228,245],[255,231,246],[255,234,248],[255,237,249],[255,240,250]],"sheets":{"linear":"img/linear-14f7366b5f.webp","cubic":"img/cubic-97667d23d5.webp","flow":"img/flow-cc44da7ea4.webp","flow_blur":"img/flow_blur-7c9f268562.webp","support_linear":"img/support_linear-11e7e54861.webp","support_cubic":"img/support_cubic-3de8b9eac3.webp","deepsemi_linear":"img/deepsemi_linear-0272f3935e.webp","deepsemi_cubic":"img/deepsemi_cubic-81d314a3c3.webp","deepinterp_linear":"img/deepinterp_linear-b771345c09.webp","deepinterp_cubic":"img/deepinterp_cubic-870f7437fc.webp","fast_linear":"img/fast_linear-5deecabf7d.webp","fast_cubic":"img/fast_cubic-1745e21da0.webp","srdtrans_linear":"img/srdtrans_linear-84ee790fc2.webp","srdtrans_cubic":"img/srdtrans_cubic-b817ec0356.webp","deepcad_linear":"img/deepcad_linear-de2f676cef.webp","deepcad_cubic":"img/deepcad_cubic-5cb72fb253.webp","full_s1":"img/full_s1-640ec40320.webp","noalign_s1":"img/noalign_s1-656b5b8a69.webp","full_s2":"img/full_s2-af4f26ba97.webp","noalign_s2":"img/noalign_s2-ca5f3351b6.webp","full_s3":"img/full_s3-087be13cd9.webp","noalign_s3":"img/noalign_s3-fb07275f33.webp","measured":"img/measured-95f6bb8d04.webp"},"cells":{"linear":{"psnr":35.448874750549805,"r":0.924856167923875,"nrmse":0.390984834990624,"amplitude":0.8341443379242818,"1-10":0.04284719043745811,"10-25":0.1799725600171114,"25-50":0.7148849638638753,"field":[16.183011909354605,16.06104827139025,15.991715968885785,16.654955987245142,22.3575011720415],"center":[22.625461199770378,22.234623140365088,22.079880904789228,22.925408686126534,29.303860535498572]},"cubic":{"psnr":35.00973313336706,"r":0.930631163710784,"nrmse":0.36644115730794163,"amplitude":0.9494447356865847,"1-10":0.04063446086773832,"10-25":0.14861264273975885,"25-50":0.6788874321485923,"field":[17.371042685526717,17.22545329670272,17.144198089798653,18.06238134256756,23.66759322897794],"center":[24.162362672702574,23.709046412815102,23.502844991698097,24.452757667173586,30.446747802238303]},"flow":{"psnr":36.620277149826855,"r":0.9545076369536889,"nrmse":0.30116752838542754,"amplitude":0.9122351946025544,"1-10":0.04097991130230229,"10-25":0.14951968133604623,"25-50":0.5409518906186059,"field":[14.603569871582668,14.385885953658631,14.408804436360994,14.664540050991924,17.548835582331055],"center":[20.31428471589136,19.770752170882396,19.795427250670272,20.07301914198141,23.205855107427134]},"flow_blur":{"psnr":37.00852122715468,"r":0.9550947104871442,"nrmse":0.3021853744450846,"amplitude":0.8957468361124694,"1-10":0.0452502043666145,"10-25":0.15429824181194252,"25-50":0.5401097753650372,"field":[13.925627124106892,13.701159429845271,13.72022026030926,13.917542422026424,16.884305147608035],"center":[19.581309951398403,19.004481402585025,19.04483645448677,19.2271143322509,22.435702571443045]},"support_linear":{"psnr":36.395602123790134,"r":0.9209739679479821,"nrmse":0.40544337709459527,"amplitude":0.8088234194439547,"1-10":0.050140001589389645,"10-25":0.19602359591609203,"25-50":0.7357601140598892,"field":[14.047212252976225,13.91812679393828,14.002013445664714,14.798153953282883,20.765706322380346],"center":[20.114393786634352,19.735852897224003,19.85406858936438,20.803212768685157,27.446662458403974]},"support_cubic":{"psnr":36.6224345188529,"r":0.9298529748747961,"nrmse":0.3683279337078705,"amplitude":0.9127606341847443,"1-10":0.04479103566806292,"10-25":0.15114410199605227,"25-50":0.680051605244923,"field":[13.880107347357761,13.741183790176809,13.782988258414374,15.078398572079056,20.992662992133752],"center":[19.73795062940627,19.333212072954026,19.371396950741236,20.694563018803077,26.909394226925443]},"deepsemi_linear":{"psnr":36.679880934804395,"r":0.9254349598877036,"nrmse":0.39123329704003257,"amplitude":0.8279982145436613,"1-10":0.04098692363628741,"10-25":0.17850573430284983,"25-50":0.7163720530407958,"field":[13.601461149921526,13.44507343781982,13.475479969661302,14.275922858141517,20.42218772225164],"center":[19.22004477379649,18.793235088591477,18.816314089872606,19.892627765195,26.915969702629322]},"deepsemi_cubic":{"psnr":36.881108912894895,"r":0.9341225353158712,"nrmse":0.3569700321652339,"amplitude":0.9377240067729647,"1-10":0.038484212961709084,"10-25":0.14113527789073418,"25-50":0.662205685660486,"field":[13.4746170530147,13.304215342821097,13.328100632039455,14.412129781518146,20.6791776318185],"center":[18.929989102833833,18.46810258869435,18.455197098979433,19.70528323625821,26.62552559248684]},"deepinterp_linear":{"psnr":35.84139616850784,"r":0.8664591246662731,"nrmse":0.507273752021742,"amplitude":0.7765762769593947,"1-10":0.05347418548426301,"10-25":0.2518480294720776,"25-50":0.9274130338896045,"field":[14.073310777449066,13.950209916398423,14.54033498211019,16.679115456384213,25.052313748902264],"center":[20.216913794286302,19.836052000863656,20.81466253642434,24.19794230372298,35.69191963686246]},"deepinterp_cubic":{"psnr":35.90979514905176,"r":0.8557420467045701,"nrmse":0.517421223388706,"amplitude":0.8601902429454676,"1-10":0.049865621026766234,"10-25":0.20572027466756615,"25-50":0.9675811582692427,"field":[13.96511393650245,13.923482257271544,15.095665625483814,17.201618353796672,25.380915685255076],"center":[19.97193956526253,19.726131568708823,21.597933098544008,24.64102690349373,35.759321350322935]},"fast_linear":{"psnr":36.022108087209375,"r":0.9006688819471985,"nrmse":0.4561581400280128,"amplitude":0.7617969949350704,"1-10":0.059131466624093326,"10-25":0.24228857732841608,"25-50":0.8198965189345461,"field":[14.181093867152235,14.129742553693971,14.511933992839921,15.998505746690643,22.496450653211955],"center":[20.31269227051341,20.084238786632262,20.603861731957046,22.360271549997705,30.306210336989178]},"fast_cubic":{"psnr":36.39479977691134,"r":0.9192782327349681,"nrmse":0.40301172366859195,"amplitude":0.8327244789756885,"1-10":0.053336117065368824,"10-25":0.18459921777056168,"25-50":0.7393084303872789,"field":[13.973335330907158,13.86499140880378,14.119152579320565,15.138719928383706,21.812058405250607],"center":[19.84160163114759,19.502186382233404,19.86740514175856,21.090656931223727,28.496330988324722]},"srdtrans_linear":{"psnr":36.29010072649218,"r":0.9218078464772342,"nrmse":0.3973148126673205,"amplitude":0.8346908598980064,"1-10":0.06458340300683377,"10-25":0.1903967917797545,"25-50":0.7215453011115043,"field":[14.33476038456347,14.212845367002776,14.507672100327802,15.636758787912507,22.324334255563887],"center":[20.26928184494615,19.9187514326537,20.341729784896796,21.890724550299474,29.41309656088826]},"srdtrans_cubic":{"psnr":36.3978730325051,"r":0.9266686497465962,"nrmse":0.3765995446948877,"amplitude":0.9499634266385356,"1-10":0.062098488012957725,"10-25":0.16554414932621683,"25-50":0.6901425527553426,"field":[14.256006187245164,14.330566198082618,14.360953530519788,15.838828918975091,22.562553611318233],"center":[20.070311797595718,20.13220185938869,20.04466698757232,22.308169104670718,28.95004505404942]},"deepcad_linear":{"psnr":35.040074174732226,"r":0.8953757471804196,"nrmse":0.49095619825645204,"amplitude":0.6886485330045463,"1-10":0.0991953449529547,"10-25":0.3074702968296572,"25-50":0.8439784694517931,"field":[15.988993842606344,15.797817714214984,15.928977798335433,17.305279738803076,23.031911865075063],"center":[23.580872994951704,23.050571528587945,23.075873833943234,25.002661369601103,32.27992340576662]},"deepcad_cubic":{"psnr":35.4867422517395,"r":0.914870148968399,"nrmse":0.4368197588996861,"amplitude":0.7481388467869288,"1-10":0.08994325657817646,"10-25":0.23961668513885415,"25-50":0.7718600726450087,"field":[15.598313485794016,15.331476311009013,15.436209125086208,16.496947031265655,21.784253506643974],"center":[22.745346973851994,22.047311604103218,22.078205944260347,23.647818013822587,30.081413936691998]},"full_s1":{"psnr":37.27734736758731,"r":0.9584763612494577,"nrmse":0.28594681989200615,"amplitude":0.9374380382969658,"1-10":0.04091047674420689,"10-25":0.13615063347773082,"25-50":0.5142714304309435,"field":[13.57197766523466,13.322469025358334,13.359405358360334,13.577703427055432,16.158155360556695],"center":[19.207910596199905,18.595609776732182,18.66280202665837,18.914884899665218,22.155768092889605]},"noalign_s1":{"psnr":36.94800526598324,"r":0.9426894198601629,"nrmse":0.33388366824334653,"amplitude":0.9307819469922934,"1-10":0.0433346584604357,"10-25":0.14084680314872516,"25-50":0.6084954290479423,"field":[13.613495325330206,13.42950012410527,13.39771352041548,14.060292973760873,19.072257548243243],"center":[19.277252730544575,18.80555716663967,18.710132352339876,19.721979786604987,25.796768141449427]},"full_s2":{"psnr":37.28081145327227,"r":0.9583055187992231,"nrmse":0.28643379652245327,"amplitude":0.9384570049898475,"1-10":0.04064618059240879,"10-25":0.1366203895761018,"25-50":0.5151653845621679,"field":[13.548949741869318,13.312326561544442,13.33586854247504,13.56459628062602,16.007786196077358],"center":[19.159970890743853,18.572658568074424,18.610390461765192,18.902025954043904,22.06710308964246]},"noalign_s2":{"psnr":37.038154749511975,"r":0.9479306061747301,"nrmse":0.3185489318080854,"amplitude":0.9411501589094021,"1-10":0.04220719148325135,"10-25":0.1384744792146394,"25-50":0.5730196321864984,"field":[13.550794676580905,13.391073794384734,13.3659072235938,14.012035502645974,17.951075952127635],"center":[19.151578517154743,18.72247227781137,18.642849508605305,19.60768813548913,24.52038579452282]},"full_s3":{"psnr":37.25919906817006,"r":0.9579228830540437,"nrmse":0.28766155198615245,"amplitude":0.9388043152051653,"1-10":0.04180845672819815,"10-25":0.13808163652093217,"25-50":0.5186342081506914,"field":[13.58192368718027,13.32293502335741,13.35076543037607,13.563076034096365,16.022914975817944],"center":[19.229339943688498,18.593991022076807,18.642200059402427,18.886011500779134,22.19018917094417]},"noalign_s3":{"psnr":36.93271098330002,"r":0.9408647886143491,"nrmse":0.3390341675381507,"amplitude":0.9277915529389619,"1-10":0.04345096529426847,"10-25":0.14127382806464872,"25-50":0.619308310092391,"field":[13.617531454331077,13.432293308717568,13.425401210404193,14.102064793496394,19.509036704285602],"center":[19.256932858858352,18.786551101464667,18.739905526068437,19.737868710368655,26.160636400599465]}},"diff":{"psnr":{"paired_gain":[0.3293421016040696,0.24265670376029647,0.3264880848700429],"mean":0.29949563007813634,"sd":0.04924463434327792},"r":{"paired_gain":[0.015786941389294817,0.010374912624492971,0.017058094439694638],"mean":0.014406649484494142,"sd":0.0035489623977444824},"nrmse":{"paired_gain":[0.04793684835134038,0.032115135285632146,0.051372615551998235],"mean":0.04380819972965692,"sd":0.010271170387709784},"amplitude":{"paired_gain":[0.0066560913046723735,-0.002693153919554603,0.011012762266203402],"mean":0.0049918998837737245,"sd":0.007002869728675546},"1-10":{"paired_gain":[0.00242418171622881,0.001561010890842554,0.0016425085660703234],"mean":0.0018759003910472291,"sd":0.00047657085142089364},"10-25":{"paired_gain":[0.0046961696709943435,0.0018540896385376149,0.003192191543716555],"mean":0.0032474836177495046,"sd":0.0014218465591653898},"25-50":{"paired_gain":[0.09422399861699882,0.05785424762433056,0.10067410194169957],"mean":0.08425078272767632,"sd":0.023086440984297525}},"indices":[145,147,149,151,153]}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id), body=document.documentElement;
+const D=JSON.parse($('payload').textContent), cn=()=>body.lang==='zh', msg=(a,b)=>cn()?b:a;
+const names={linear:['Linear','线性插值'],cubic:['Cubic','三次插值'],flow:['Optical flow','光流'],flow_blur:['Flow + blur','光流加平滑'],measured:['Measured','实测中间帧'],noalign:['No alignment','去配准'],full:['MidSpot','MidSpot']};
+const methods={support:'SUPPORT',deepsemi:'DeepSeMi',deepinterp:'DeepInterp',fast:'FAST',srdtrans:'SRDTrans',deepcad:'DeepCAD-RT'};
+let bands=false,center=loc.get('view')==='center',step=[145,147,149,151,153].indexOf(Number(loc.get('frame')));
+if(step<0)step=2;
+let seed=['1','2','3'].includes(loc.get('seed'))?Number(loc.get('seed')):1;
+const label=name=>{
+ if(names[name])return names[name][Number(cn())];
+ const [l,r]=name.split('_');
+ if(l==='noalign'||l==='full')return label(l)+' · '+r.slice(1);
+ return methods[l]+' · '+label(r);
+};
+const choices=['noalign',...D.learned,...D.raw];
+let compare=choices.includes(loc.get('method'))?loc.get('method'):'noalign';
+const cache=new Map();
+let ticket=0;
+function sync(){
+ const u=new URL(location.href);
+ for(const [k,v]of Object.entries({method:compare==='noalign'?null:compare,seed:seed===1?null:seed,frame:step===2?null:145+2*step,view:center?'center':null,theme:body.dataset.theme==='dark'?'dark':null,lang:body.lang})){
+  if(v===null)u.searchParams.delete(k);else u.searchParams.set(k,v);
+ }
+ if(location.protocol!=='file:'&&u.href!==location.href)history.replaceState({},'',u);
+ for(const el of [$('brand'),$('return')]){
+  const q=new URL(el.href);q.searchParams.set('lang',body.lang);q.searchParams.set('theme',body.dataset.theme);el.href=q;
+ }
+}
+function element(n,t){
+ const a=document.createElement(n);if(t!==undefined)a.textContent=t;return a;
+}
+function mark(a,v){a.setAttribute('aria-label',v)}
+function toggles(a,b,second){
+ $(a).setAttribute('aria-pressed',String(!second));$(b).setAttribute('aria-pressed',String(second));
+}
+function load(k){
+ if(!cache.has(k))cache.set(k,new Promise((accept,reject)=>{
+  const img=new Image();
+  img.onload=()=>{
+   try{
+    if(img.naturalWidth!==2560||img.naturalHeight!==512)throw new Error(k);
+    const temp=element('canvas');temp.width=2560;temp.height=512;
+    const ctx=temp.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0);
+    const p=ctx.getImageData(0,0,2560,512),v=p.data;
+    const index=new Uint8Array(2560*512);
+    for(let i=0,j=0;i<v.length;i+=4,j++){
+     if(v[i]!==v[i+1]||v[i]!==v[i+2]||v[i+3]!==255)throw new Error('display');
+     index[j]=v[i];
+    }
+    accept(index);
+   }catch(e){cache.delete(k);reject(e)}
+  };
+  img.onerror=()=>{cache.delete(k);reject(new Error(k))};
+  img.src=D.sheets[k]
+ }));
+ return cache.get(k)
+}
+function paint(canvas,bytes,i,cut,bar){
+ const h=cut?288:512,offset=cut?112:0;
+ canvas.width=h;canvas.height=h;
+ const c=canvas.getContext('2d'),out=c.createImageData(h,h),v=out.data;
+ for(let y=0,j=0;y<h;y++){
+  let p=(offset+y)*2560+i*512+offset;
+  for(let x=0;x<h;x++,p++){
+   const rgb=D.lut[bytes[p]];
+   v[j++]=rgb[0];v[j++]=rgb[1];v[j++]=rgb[2];v[j++]=255;
+  }
+ }
+ c.putImageData(out,0,0);
+ if(bar){
+  const o=cut?10:16;
+  c.fillStyle='#fff';c.fillRect(o,h-o-4,50,4);
+ }
+}
+const active=()=>compare==='noalign'?'noalign_s'+seed:compare;
+const withAlign=()=>'full_s'+seed;
+async function render(){
+ const stamp=++ticket,keys=[active(),withAlign(),'measured'];
+ const scope=$('scope');scope.classList.add('busy');scope.setAttribute('aria-busy','true');
+ const T=step,mid=145+2*T;
+ $('loader').hidden=true;
+ $('seed').value=String(seed);$('other').value=compare;
+ toggles('fullfield','middle',center);
+ sync();
+ try{
+  const series=await Promise.all(keys.map(load));
+  if(stamp!==ticket)return;
+  keys.forEach((k,j)=>{
+   const cv=$('img'+j);paint(cv,series[j],T,center,true);
+   const title=j===0&&compare==='noalign'?label('noalign'):j===1?label('full'):label(k);
+   $('caption'+j).textContent=title;
+   mark(cv,title+msg(', frame ',', 第 ')+mid+msg('',' 帧'));
+   const rmse=j<2?'RMSE '+D.cells[k][center?'center':'field'][T].toFixed(2):msg('Camera · ','相机 · ')+mid*5+' ms';
+   $('stat'+j).textContent=rmse;
+  });
+  $('time').textContent=msg('Frame '+mid+'   ·   '+mid*5+' ms','第 '+mid+' 帧　·　'+mid*5+' ms');
+  for(let i=0;i<5;i++){
+   const key=$('thumbs').children[i];
+   key.setAttribute('aria-pressed',String(i===T));
+   mark(key,msg('Measured exposure ','实测帧 ')+(145+i*2));
+   paint(key.firstChild,series[2],i,false,false);
+  }
+  scope.dataset.frame=mid;scope.dataset.control=keys[0];scope.dataset.seed=seed;scope.dataset.view=center?'center':'fullfield';
+  paintSelection();
+ }catch(e){
+  if(stamp===ticket){
+   $('loader').hidden=false;
+   $('loader').textContent=msg('Could not load this comparison. Select a method to retry.','这组对照未能载入。请再次选择方法。');
+  }
+ }finally{if(stamp===ticket){scope.classList.remove('busy');scope.setAttribute('aria-busy','false')}}
+}
+function tableStart(head){
+ const a=element('table'),h=a.createTHead(),row=h.insertRow();
+ for(const s of head){const t=element('th',s);t.scope='col';row.append(t)}
+ return [a,a.createTBody()]
+}
+function val(v,d=4){return (v>=0?'+':'−')+Math.abs(v).toFixed(d)}
+function ablations(){
+ const [a,b]=tableStart([msg('Paired gain','配准改善'),...['1','2','3'].map(x=>msg('Seed ','种子 ')+x),msg('Mean ± s.d.','均值 ± 标准差')]);
+ const rows=[['psnr','PSNR (dB)'],['r',msg('Change r','差分相关')],['nrmse',msg('Error reduction','误差下降')]];
+ for(const [k,name]of rows){
+  const d=D.diff[k],row=b.insertRow(),num=k==='psnr'?3:4;
+  const t=element('th',name);t.scope='row';row.append(t);
+  for(const v of d.paired_gain)row.insertCell().textContent=val(v,num);
+  row.insertCell().textContent=val(d.mean,num)+' ± '+d.sd.toFixed(num);
+ }
+ $('ablation').replaceChildren(a);
+}
+function paintSelection(){
+ for(const el of $('methods').querySelectorAll('tr[data-arm]')){
+  const k=el.dataset.arm;
+  el.classList.toggle('chosen',k===active());
+  el.classList.toggle('anchor',k===withAlign());
+  el.querySelector('button').setAttribute('aria-pressed',String(k===active()||k===withAlign()));
+ }
+}
+function table(){
+ toggles('quality','bands',bands);
+ const metrics=bands?['1-10','10-25','25-50']:['psnr','r','nrmse','amplitude'];
+ const labels=bands?['1–10 Hz ↓','10–25 Hz ↓','25–50 Hz ↓']:['PSNR ↑',msg('Change r ↑','差分相关 ↑'),msg('Error ↓','误差 ↓'),msg('RMS ratio','幅度比')];
+ const [a,b]=tableStart([msg('Method','方法'),...labels]);
+ function quality(k,v){return k==='psnr'||k==='r'?v:k==='amplitude'?-Math.abs(1-v):-v}
+ const strongest=metrics.map(k=>Math.max(...D.learned.map(m=>quality(k,D.cells[m][k]))));
+ function pick(m){
+  if(m.includes('_s')){
+   seed=Number(m.slice(-1));compare='noalign';
+  }else compare=m;
+  render();$('scope').scrollIntoView({block:'start'});
+ }
+ for(const [head,group]of [
+  [msg('With and without alignment','配准与去配准'),D.models],
+  [msg('Trained baselines','学习基线'),D.learned],
+  [msg('Interpolation of the input','在输入帧上直接插值'),D.raw]
+ ]){
+  const labelRow=b.insertRow(),cell=element('th',head);labelRow.className='group';cell.colSpan=metrics.length+1;labelRow.append(cell);
+  for(const m of group){
+   const row=b.insertRow(),titles=element('th'),button=element('button',label(m));titles.scope='row';titles.append(button);
+   row.dataset.arm=m;row.append(titles);row.onclick=()=>pick(m);
+   metrics.forEach((k,i)=>{
+    const c=row.insertCell();const v=D.cells[m][k];
+    c.textContent=v.toFixed(k==='psnr'?3:4);
+    if(D.learned.includes(m)&&quality(k,v)===strongest[i])c.className='leader';
+   });
+  }
+ }
+ $('methods').replaceChildren(a);paintSelection();
+ $('explain').textContent=bands?
+ msg('Each entry is the RMS of the Fourier residual divided by measured RMS in that band. The withheld sequence is sampled at 100 Hz. Frequencies above 50 Hz are outside this analysis.',
+ '表中为各频段内预测与实测之差的均方根，除以该频段的实测均方根。留出序列的采样率为 100 Hz，分析上限为 50 Hz。'):
+ msg('PSNR in dB uses all 149 frames. Change r, relative RMS error and RMS ratio use the 148 consecutive changes, after averaging 4 × 4 pixels in the center. A ratio near one means similar change amplitude. The images use the same brightness mapping for all methods.',
+ 'PSNR 使用全部 149 帧，单位为 dB。差分相关、相对均方根误差和幅度比使用中心区域按 4 × 4 像素平均后的 148 次连续变化。幅度比越接近 1，表示变化幅度越接近实测值。');
+}
+function language(){
+ document.title=msg('MidSpot · Alignment in a beating heart','MidSpot · 心脏成像的配准消融');
+ $('language').textContent=msg('中文','EN');mark($('theme'),msg('Switch theme','切换亮暗主题'));
+ mark($('thumbs'),msg('Choose a camera exposure','选择实测帧'));
+ $('other').replaceChildren(...choices.map(k=>new Option(label(k),k)));
+ $('other').value=compare;
+ ablations();table();render();
+}
+$('language').onclick=()=>{body.lang=cn()?'en':'zh';language()};
+$('theme').onclick=()=>{body.dataset.theme=body.dataset.theme==='dark'?'light':'dark';sync()};
+$('fullfield').onclick=()=>{center=false;render()};
+$('middle').onclick=()=>{center=true;render()};
+$('quality').onclick=()=>{bands=false;table()};
+$('bands').onclick=()=>{bands=true;table()};
+$('other').onchange=e=>{compare=e.target.value;render()};
+$('seed').onchange=e=>{seed=Number(e.target.value);render()};
+for(let i=0;i<5;i++){
+ const key=element('button');key.append(element('canvas'),element('span',(145+2*i)*5+' ms'));
+ key.onclick=()=>{step=i;render()};
+ key.onkeydown=event=>{
+  if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+  event.preventDefault();const n=Math.min(4,Math.max(0,i+(event.key==='ArrowRight'?1:-1)));
+  $('thumbs').children[n].focus();step=n;render();
+ };
+ $('thumbs').append(key);
+}
+if(D.downloads)for(const [id,url]of Object.entries(D.downloads))$(id).href=url;
+language();
+</script>
+</body>
+</html>
