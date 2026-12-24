@@ -1,5 +1,5 @@
 {
- "version": "20261223v296b135cf8",
+ "version": "20261223vf155ab5833",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5141,7 +5141,7 @@
   },
   {
    "four": true,
-   "sixteen": false,
+   "sixteen": true,
    "name": [
     "Brain MRI, fourth subject",
     "脑部 MRI，第四位受试者"
@@ -5152,13 +5152,13 @@
      "光流"
     ],
     "raw": 32.426,
-    "best": "DeepSeMi",
-    "best_value": 30.299,
+    "best": "SRDTrans",
+    "best_value": 30.492,
     "ours": 32.561,
-    "gain": 2.262,
+    "gain": 2.068,
     "ci": [
-     1.275,
-     3.406
+     1.071,
+     3.226
     ],
     "better": 66,
     "s": "better"
@@ -5169,13 +5169,13 @@
      "光流"
     ],
     "raw": 0.936,
-    "best": "SRDTrans",
-    "best_value": 0.915,
+    "best": "FAST",
+    "best_value": 0.92,
     "ours": 0.938,
-    "gain": 0.023,
+    "gain": 0.018,
     "ci": [
-     0.018,
-     0.029
+     0.01,
+     0.027
     ],
     "better": 70,
     "s": "better"
@@ -5596,7 +5596,7 @@
     "脑部 MRI，第四位受试者"
    ],
    "simple": 32.43,
-   "base": 30.3,
+   "base": 30.49,
    "ours": 32.56,
    "short": [
     "brain MRI 4",
@@ -6340,7 +6340,7 @@
   }
  },
  "audit": {
-  "runs": 421,
+  "runs": 427,
   "sets": 25,
   "rows": [
    {
@@ -6799,7 +6799,19 @@
   ]
  },
  "figdiff": {
-  "5": []
+  "5": [
+   {
+    "panel": "f",
+    "study": "mri_3d3",
+    "name": [
+     "Brain MRI, fourth subject",
+     "脑部 MRI，第四位受试者"
+    ],
+    "method": "SRDTrans",
+    "old": null,
+    "new": "30.49"
+   }
+  ]
  },
  "align25": {
   "v": "f61e0f06",
