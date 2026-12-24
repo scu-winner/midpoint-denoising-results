@@ -401,92 +401,92 @@
  },
  "ct_3d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_ct/deepcad.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/deepcad.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 31.764,
+   "score": 33.027,
    "covered": 79,
    "frames": 79
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_ct/support.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/support.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 30.808,
+   "score": 32.511,
    "covered": 79,
    "frames": 79
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_ct/srdtrans.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/srdtrans.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 28.652,
+   "score": 32.828,
    "covered": 79,
    "frames": 79
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_ct/fast.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/fast.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 29.096,
+   "score": 33.33,
    "covered": 79,
    "frames": 79
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_ct/deepinterp.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/deepinterp.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 31.699,
+   "score": 32.882,
    "covered": 79,
    "frames": 79
   },
   "deepsemi": {
-   "file": "sota_v4_opus56/runs/b_ct/deepsemi.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_ct/deepsemi.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 36.489,
+   "score": 36.753,
    "covered": 79,
    "frames": 79
   }
  },
  "mri_3d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_mri/deepcad.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_mri/deepcad.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.924,
+   "score": 28.753,
    "covered": 76,
    "frames": 76
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_mri/support.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_mri/support.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.274,
+   "score": 28.693,
    "covered": 76,
    "frames": 76
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_mri/srdtrans.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_mri/srdtrans.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.771,
+   "score": 29.191,
    "covered": 76,
    "frames": 76
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_mri/fast.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_mri/fast.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.178,
+   "score": 29.241,
    "covered": 76,
    "frames": 76
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_mri/deepinterp.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_mri/deepinterp.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 27.942,
+   "score": 28.461,
    "covered": 76,
    "frames": 76
   },
@@ -501,50 +501,50 @@
  },
  "fibsem_3d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_fib/deepcad.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/deepcad.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 22.842,
+   "score": 23.047,
    "covered": 63,
    "frames": 63
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_fib/support.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/support.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 22.426,
+   "score": 22.646,
    "covered": 63,
    "frames": 63
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_fib/srdtrans.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/srdtrans.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 20.872,
+   "score": 23.263,
    "covered": 63,
    "frames": 63
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_fib/fast.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/fast.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 22.58,
+   "score": 23.261,
    "covered": 63,
    "frames": 63
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_fib/deepinterp.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/deepinterp.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 22.463,
+   "score": 22.486,
    "covered": 63,
    "frames": 63
   },
   "deepsemi": {
-   "file": "sota_v4_opus56/runs/b_fib/deepsemi.npy",
-   "run": "our run",
+   "file": "sota_v4_opus56/runs/b_x4_fib/deepsemi.npy",
+   "run": "our run, four times as long",
    "measure": "psnr",
-   "score": 22.991,
+   "score": 23.0,
    "covered": 63,
    "frames": 63
   }
@@ -932,13 +932,13 @@
    "frame_sha256": "ddb5f0110c3647b95fc496a90308baf29974fc205e89974115f1ef38f8cb66a5"
   },
   "support": {
-   "run": "our run, b_vib",
-   "version": "plain",
+   "run": "our run, sixteen times as long, b_x16_vib",
+   "version": "corrected",
    "measure": "psnr",
-   "score": 33.23,
-   "file": "sota_v4_opus56/runs/b_vib/support.npy",
+   "score": 34.369,
+   "file": "sota_v4_opus56/runs/b_x16_vib/support.npy",
    "frame": 320,
-   "frame_sha256": "fcbaf58df5e43ca3a30b6119711770e24b66d719881a5136f61ccc9e273ff3ba"
+   "frame_sha256": "b789ab045ffcb84255fecf37cecd17b4a889dde2231e43d91b6ab0438cc2c76a"
   },
   "srdtrans": {
    "run": "our run, b_vib_uc2",
@@ -959,22 +959,22 @@
    "frame_sha256": "eba4a99012c877b5e6a5fe3de2e9268f4e005b8975636730bdcd0b8e18efcace"
   },
   "deepinterp": {
-   "run": "our run, b_vib",
-   "version": "plain",
+   "run": "our run, sixteen times as long, b_x16_vib",
+   "version": "corrected",
    "measure": "psnr",
-   "score": 31.969,
-   "file": "sota_v4_opus56/runs/b_vib/deepinterp.npy",
+   "score": 32.631,
+   "file": "sota_v4_opus56/runs/b_x16_vib/deepinterp.npy",
    "frame": 320,
-   "frame_sha256": "6a8452c30826464ae2bf0ac74545c2b41b919a4caa47ae2959f631df99c92770"
+   "frame_sha256": "7af9811310c24fea90d11412ad80bdae44fdf5a25213ea84a194139106c2c327"
   },
   "deepsemi": {
-   "run": "our run, b_vib_uc2",
+   "run": "our run, sixteen times as long, b_x16_vib",
    "version": "plain",
    "measure": "psnr",
-   "score": 29.447,
-   "file": "sota_v4_opus56/runs/b_vib_uc2/deepsemi.npy",
+   "score": 29.776,
+   "file": "sota_v4_opus56/runs/b_x16_vib/deepsemi.npy",
    "frame": 320,
-   "frame_sha256": "90c772a51ecefb8b318ebc67f2608299b13842762eaf7c346aca7778e2cc5e95"
+   "frame_sha256": "b6bdffc1515e779dc15c1dfefd80f960248bf49c1a8a6185a953cfe0a45d1284"
   }
  }
 }

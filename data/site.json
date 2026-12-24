@@ -1,5 +1,5 @@
 {
- "version": "20261223v9dda1f03a8",
+ "version": "20261223vb87a1bd57f",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5486,7 +5486,7 @@
     "高速相机"
    ],
    "simple": 28.81,
-   "base": 33.23,
+   "base": 34.37,
    "ours": 40.09,
    "short": [
     "5 kHz camera",
@@ -5500,7 +5500,7 @@
     "腹部 CT"
    ],
    "simple": 36.82,
-   "base": 36.49,
+   "base": 36.75,
    "ours": 37.34,
    "short": [
     "CT 1",
@@ -5514,7 +5514,7 @@
     "脑部 T1 加权 MRI"
    ],
    "simple": 31.05,
-   "base": 29.1,
+   "base": 29.24,
    "ours": 31.35,
    "short": [
     "brain MRI 1",
@@ -5528,7 +5528,7 @@
     "HeLa 细胞 FIB-SEM"
    ],
    "simple": 23.34,
-   "base": 22.99,
+   "base": 23.26,
    "ours": 23.39,
    "short": [
     "FIB-SEM 1",
@@ -6072,15 +6072,15 @@
    ]
   },
   {
-   "v": "96",
-   "u": "%",
+   "v": "+5.7",
+   "u": "dB",
    "k": [
-    "Vibration kept at 5,000 frames per second",
-    "每秒 5,000 帧下保留的振动"
+    "High-speed camera, 5,000 frames per second",
+    "高速相机，每秒 5,000 帧"
    ],
    "c": [
-    "Real movie with simulated camera noise; 50 to 200 Hz, judged by sensors on the plate. DeepCAD-RT keeps 92 %",
-    "真实录像叠加模拟相机噪声；50 到 200 Hz，由板上的传感器评判；DeepCAD-RT 为 92%"
+    "Real movie with simulated camera noise: 40.1 against 34.4 dB for SUPPORT, trained sixteen times as long as usual",
+    "真实录像叠加模拟相机噪声：40.1 对 34.4 dB（SUPPORT，以 16 倍通常步数训练）"
    ]
   },
   {
@@ -6253,7 +6253,7 @@
   }
  },
  "audit": {
-  "runs": 313,
+  "runs": 337,
   "sets": 25,
   "rows": [
    {
@@ -6290,6 +6290,14 @@
    },
    {
     "name": [
+     "High-speed camera, 5 kHz",
+     "高速相机，5 kHz"
+    ],
+    "before": 6.86,
+    "after": 5.72
+   },
+   {
+    "name": [
      "Neurons moving 16 px per frame",
      "每帧移动 16 像素的神经元"
     ],
@@ -6314,6 +6322,22 @@
    },
    {
     "name": [
+     "FIB-SEM of a HeLa cell",
+     "HeLa 细胞 FIB-SEM"
+    ],
+    "before": 0.4,
+    "after": 0.13
+   },
+   {
+    "name": [
+     "Abdominal CT",
+     "腹部 CT"
+    ],
+    "before": 0.85,
+    "after": 0.59
+   },
+   {
+    "name": [
      "Cardiac ultrasound",
      "心脏超声"
     ],
@@ -6327,6 +6351,14 @@
     ],
     "before": 0.53,
     "after": 0.38
+   },
+   {
+    "name": [
+     "Brain MRI, T1-weighted",
+     "脑部 T1 加权 MRI"
+    ],
+    "before": 2.25,
+    "after": 2.11
    },
    {
     "name": [
@@ -6391,10 +6423,38 @@
    },
    {
     "name": [
+     "High-speed camera, 5 kHz",
+     "高速相机，5 kHz"
+    ],
+    "gain": 0.68
+   },
+   {
+    "name": [
+     "FIB-SEM of a HeLa cell",
+     "HeLa 细胞 FIB-SEM"
+    ],
+    "gain": 0.27
+   },
+   {
+    "name": [
+     "Abdominal CT",
+     "腹部 CT"
+    ],
+    "gain": 0.26
+   },
+   {
+    "name": [
      "Cardiac ultrasound",
      "心脏超声"
     ],
     "gain": 0.15
+   },
+   {
+    "name": [
+     "Brain MRI, T1-weighted",
+     "脑部 T1 加权 MRI"
+    ],
+    "gain": 0.14
    }
   ],
   "factor": 16,
@@ -6652,7 +6712,60 @@
   ]
  },
  "figdiff": {
-  "5": []
+  "5": [
+   {
+    "panel": "b",
+    "study": "vib5khz",
+    "method": "SUPPORT",
+    "old": "33.23",
+    "new": "34.37"
+   },
+   {
+    "panel": "b",
+    "study": "vib5khz",
+    "method": "DeepSeMi",
+    "old": "29.45",
+    "new": "29.78"
+   },
+   {
+    "panel": "b",
+    "study": "vib5khz",
+    "method": "DeepInterp",
+    "old": "31.97",
+    "new": "32.63"
+   },
+   {
+    "panel": "e",
+    "study": "vib5khz",
+    "method": "SUPPORT",
+    "old": "33.23",
+    "new": "34.37"
+   },
+   {
+    "panel": "e",
+    "study": "fibsem_3d",
+    "method": "DeepSeMi",
+    "old": "22.99",
+    "new": "23.00"
+   },
+   {
+    "panel": "e",
+    "study": "ct_3d",
+    "method": "DeepSeMi",
+    "old": "36.49",
+    "new": "36.75"
+   },
+   {
+    "panel": "e",
+    "study": "mri_3d",
+    "method": "FAST",
+    "old": null,
+    "new": "29.24"
+   }
+  ]
+ },
+ "volume3d": {
+  "v": "dce428ff"
  },
  "heart200": {
   "v": "c67910e2",

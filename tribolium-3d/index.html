@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MidSpot · Three-dimensional microscopy</title>
+<meta name="description" content="Rotate registered 3D views of the same 48-plane light-sheet acquisition. Compare MidSpot and six baselines against the higher-dose measurement.">
+<script>document.documentElement.lang=new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en'</script>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="volume.css?v=aba0d4492efc">
+</head>
+<body>
+<header class="wrap">
+<a href="https://scu-winner.github.io/midpoint-denoising-results/" class="brand">Mid<span>Spot</span></a>
+<span class="mini"><span lang="zh">光片显微镜</span><span lang="en">Light-sheet microscopy</span></span>
+<a href="../#figures" id="backlink"><span lang="zh">论文主图</span><span lang="en">Main figures</span> ↗</a>
+<button type="button" id="lang">中文</button>
+<button type="button" id="theme" aria-label="配色"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.4" fill="none" stroke-width="1.3" stroke="currentColor"/><path fill="currentColor" d="M9 1.6a7.4 7.4 0 1 1 0 14.8z"/></svg></button>
+</header>
+<main class="wrap">
+<section class="intro">
+ <div><p class="tag" lang="zh">图 2b　/　赤拟谷盗胚胎</p><p class="tag" lang="en">Fig. 2b　/　Tribolium embryo</p>
+ <h1 lang="zh">从不同角度看细胞核</h1><h1 lang="en">Nuclei in three dimensions</h1></div>
+ <div class="about"><p lang="zh">第 13 号体积的 48 层实测切片。拖动任一立体视图即可同步旋转。移动切面，检查同一位置在不同方法下的形状和亮度。</p><p lang="en">Explore all 48 measured planes of stack 13. Drag any volume to rotate all three views or move the cuts to check the same structures across methods.</p></div>
+</section>
+<div id="status" role="status"><span lang="zh">正在核验切片…</span><span lang="en">Checking image data…</span></div>
+<div id="workspace" hidden>
+<div class="controls">
+ <span class="seg" role="group" id="depth"><button id="sub" type="button"><span lang="zh">局部 20 层</span><span lang="en">20 planes</span></button><button id="full" type="button"><span lang="zh">全部 48 层</span><span lang="en">48 planes</span></button></span>
+ <span class="settings">
+  <label><input id="lines" type="checkbox" checked><span lang="zh">显示切面</span><span lang="en">Guides</span></label>
+  <button id="top" type="button"><span lang="zh">俯视</span><span lang="en">Top</span></button>
+  <button id="side" type="button"><span lang="zh">侧视</span><span lang="en">Side</span></button>
+  <button id="reset" type="button"><span lang="zh">复位</span><span lang="en">Reset</span></button>
+ </span>
+</div>
+<div class="triplet heads">
+  <div><select id="method"></select></div>
+  <strong class="accent">MidSpot</strong>
+  <strong><span lang="zh">高剂量参考</span><span lang="en">High dose</span></strong>
+</div>
+<div class="triplet volumes">
+ <canvas id="base" tabindex="0" width="480" height="365"></canvas>
+ <canvas id="ours" tabindex="0" width="480" height="365"></canvas>
+ <canvas id="gt" tabindex="0" width="480" height="365"></canvas>
+</div>
+<div class="footnote"><span id="angle"></span><span id="range"></span><span id="backend"></span></div>
+<div class="levels">
+ <label><strong>XY</strong><span lang="zh">深度</span><span lang="en">Depth</span><input id="z" type="range" min="0" max="47" value="14"><output for="z" id="zvalue">14</output></label>
+ <label><strong>XZ</strong><span lang="zh">行</span><span lang="en">Row</span><input id="y" type="range" min="24" max="103" value="28"><output for="y" id="yvalue">28</output></label>
+</div>
+<div class="triplet slices" id="sections">
+ <div class="section"><div class="xy"><canvas id="baseXY" width="100" height="80"></canvas></div><div class="xz"><canvas id="baseXZ" width="100" height="48"></canvas></div></div>
+ <div class="section"><div class="xy"><canvas id="oursXY" width="100" height="80"></canvas></div><div class="xz"><canvas id="oursXZ" width="100" height="48"></canvas></div></div>
+ <div class="section"><div class="xy"><canvas id="gtXY" width="100" height="80"></canvas><span></span></div><div class="xz"><canvas id="gtXZ" width="100" height="48"></canvas></div></div>
+</div>
+<p class="explain" lang="zh">上排是 XY 横截面，下排是 XZ 纵截面。青色标记对应所选行，金色标记对应所选深度。点击任一切片可移动另一切面。白色标尺长 20 像素。</p>
+<p class="explain" lang="en">XY above, XZ below. Cyan marks the selected row and gold marks the selected depth. Click a section to move the other cut. Scale bar, 20 pixels.</p>
+<section class="bench">
+ <h2 lang="zh">同一层的全部方法</h2><h2 lang="en">All methods on the same plane</h2>
+ <p lang="zh">点击图像切换三维对照。每列显示当前 XY 切面相同的 64 × 64 像素区域。下方是用第 13、14 号体积计算的平均 PSNR。</p><p lang="en">Select a tile to change the 3D comparison. Each image shows the same 64 × 64 region of the current XY plane. PSNR is averaged over stacks 13 and 14.</p>
+ <div id="matrix"></div>
+ <div class="caption"><span id="baselineText"></span><span id="compareText"></span></div>
+</section>
+</div>
+<section class="notes">
+ <div>
+ <h3 lang="zh">共享的成像范围</h3><h3 lang="en">Matched views</h3>
+ <p lang="zh">所有方法共享相机、颜色和透明度曲线。黄色边框圈出原图的 XY 选区。局部模式按图 2b 显示 80 × 80 × 20 个体素，切换到全部深度后可看 100 × 80 × 48 个体素。坐标按图中的局部窗口从零开始。深度按层号呈现，不用于物理长度测量。</p>
+ <p lang="en">Camera, color and opacity are shared. Gold outlines the XY region in Fig. 2b. Local mode shows 80 × 80 × 20 voxels. Full depth covers 100 × 80 × 48. Coordinates are zero-based within the cropped field used for the figure. Depth is in index units and cannot be used to measure physical distances.</p>
+ </div>
+ <div><h3 lang="zh">训练和评分</h3><h3 lang="en">Training and scoring</h3>
+ <p lang="zh">第 13 号和第 14 号分别来自源数据的训练、测试目录。两组低剂量图像分别拟合。平均分用于描述这两份体积。DeepInterp 展示完整复跑的图像，分数为 27.12 dB。较早记录的最佳分数为 27.19 dB，只保存了其中一个切面。</p>
+ <p lang="en">Stacks 13 and 14 came from the source training and test directories, respectively. Each noisy input was fitted separately. The mean describes these two volumes. DeepInterp uses the complete repeat at 27.12 dB. The earlier best was 27.19 dB, with one archived section.</p>
+ </div>
+</section>
+<footer>
+ <span lang="zh">图像来自 </span><span lang="en">Images from </span>Weigert et al., <i>Nature Methods</i> (2018) · <a href="https://csbdeep.bioimagecomputing.com/scenarios/denoisingtribolium/">CARE · <i>Tribolium castaneum</i></a> · <a href="https://doi.org/10.17617/3.FDFZOF">Edmond</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
+ <p lang="zh">这里使用第 13 号体积局部的量化显示纹理，保留 48 层。各方法共用采样位置和亮度变换，评分使用归档的完整预测。原数据的完整图像和模型权重未包含在本页。</p>
+ <p lang="en">These quantized textures cover a cropped field of stack 13 across all 48 planes. The views share sampling positions and a display transform. Scores use the archived measurements. The full image files and model weights are outside this viewer.</p>
+</footer>
+</main>
+<script src="data.js?v=4b196e99d08e"></script>
+<script src="raycast.js?v=9756dbe44fbf"></script>
+<script src="inspect.js?v=cc98dcf7492f"></script>
+</body></html>

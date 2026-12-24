@@ -2252,8 +2252,8 @@
    1
   ],
   "note": [
-   "Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here. No movie, picture or log of such a run has been found, and a new run of 23 December gives 16.06 dB, so the old value is reported here as unresolved. All six baselines were trained again on that day with their usual training. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 16.06 dB, r 0.124 (9 Dec.). The row “Raw, simple filter” is the best of 32 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 7 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, DeepInterp and DeepSeMi.",
-   "极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值。没有找到这次运行的录像、图片或日志，12 月 23 日的重新训练为 16.06 dB，因此旧值仅在此注明，来源未明。六个基线均于当日以通常的训练量重新训练。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 16.06 dB, r 0.124 （12 月 9 日）。“原始数据，简单滤波”一行是 32 种组合中最好的一种（平均、三次或光流插值加 0 至 7 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、DeepInterp、DeepSeMi。"
+   "Baselines ahead of MidSpot here. Pearson r: SRDTrans 0.131, MidSpot 0.127. Limit case. Part of the shared signal is the fixed column pattern of the camera, so small differences here should not be read as a ranking. An earlier MidSpot value of 16.85 dB could not be reproduced and has been removed. For DeepCAD-RT the previous page listed 16.21 dB (SSIM 0.052, r 0.185), above every value here. No movie, picture or log of such a run has been found, and a new run of 23 December gives 16.06 dB, so the old value is reported here as unresolved. All six baselines were trained again on that day with their usual training. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 16.06 dB, r 0.124 (9 Dec.). The row “Raw, simple filter” is the best of 32 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 7 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SUPPORT, DeepInterp and DeepSeMi.",
+   "此处有基线领先于 MidSpot。相关系数 r：SRDTrans 0.131，MidSpot 0.127。极限案例。各层共有的信号中有一部分是相机的固定列纹，因此这里的微小差异不应视为排名。此前 MidSpot 的 16.85 dB 无法复现，已移除。旧页面上 DeepCAD-RT 为 16.21 dB（SSIM 0.052，r 0.185），高于此处所有数值。没有找到这次运行的录像、图片或日志，12 月 23 日的重新训练为 16.06 dB，因此旧值仅在此注明，来源未明。六个基线均于当日以通常的训练量重新训练。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 16.06 dB, r 0.124 （12 月 9 日）。“原始数据，简单滤波”一行是 32 种组合中最好的一种（平均、三次或光流插值加 0 至 7 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SUPPORT、DeepInterp、DeepSeMi。"
   ],
   "trace": null,
   "status": "v4",
@@ -2935,9 +2935,9 @@
     "support",
     "SUPPORT",
     [
-     "33.23",
-     "0.9855",
-     "0.9968"
+     "34.37",
+     "0.9901",
+     "0.9976"
     ]
    ],
    [
@@ -2954,17 +2954,17 @@
     "FAST",
     [
      "29.09",
-     "0.9695",
-     "0.9912"
+     "0.9768",
+     "0.9920"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "31.97",
-     "0.9850",
-     "0.9960"
+     "32.63",
+     "0.9873",
+     "0.9966"
     ]
    ],
    [
@@ -2980,9 +2980,9 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "29.45",
-     "0.9758",
-     "0.9938"
+     "29.78",
+     "0.9792",
+     "0.9945"
     ]
    ],
    [
@@ -3001,8 +3001,8 @@
    1
   ],
   "note": [
-   "The noisy movie is clipped at 0 and 255. The same correction, computed from the raw movie alone, was applied to every method, and the best value of each baseline is listed. Vibration, measured against sensors on the plate, in another 128 ms of the same recording (frames 2,300 to 2,939, none of them in the ten scored blocks; opened once, with all settings fixed): MidSpot keeps 96 % of it between 50 and 200 Hz and 91 % between 200 and 800 Hz, the best baseline (DeepCAD-RT) 92 % and 87 %. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: FAST SSIM 0.978, r 0.992 (10 Dec.); DeepInterp 32.03 dB (10 Dec.); DeepCAD-RT r 0.994 (10 Dec.); DeepSeMi SSIM 0.976 (10 Dec.). The row “Raw, simple filter” is the best of 46 combinations of a running mean (1 to 65 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans.",
-   "带噪录像在 0 和 255 处被截断。对所有方法都应用了同样的、仅由原始录像算出的校正，并列出每个基线的最好数值。以板上的传感器为准衡量振动，取自同一录像的另一段 128 毫秒（第 2,300 至 2,939 帧，与评分用的十个片段没有重叠；在所有设置固定后只打开一次）：MidSpot 在 50 到 200 Hz 保留 96%，在 200 到 800 Hz 保留 91%；最好的基线（DeepCAD-RT）为 92% 和 87%。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：FAST SSIM 0.978, r 0.992 （12 月 10 日）；DeepInterp 32.03 dB （12 月 10 日）；DeepCAD-RT r 0.994 （12 月 10 日）；DeepSeMi SSIM 0.976 （12 月 10 日）。“原始数据，简单滤波”一行是 46 种组合中最好的一种（1 至 65 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans。"
+   "The noisy movie is clipped at 0 and 255. The same correction, computed from the raw movie alone, was applied to every method, and the best value of each baseline is listed. Vibration, measured against sensors on the plate, in another 128 ms of the same recording (frames 2,300 to 2,939, none of them in the ten scored blocks; opened once, with all settings fixed): MidSpot keeps 96 % of it between 50 and 200 Hz and 91 % between 200 and 800 Hz, the best baseline (DeepCAD-RT) 92 % and 87 %. There the baselines had their usual training. On the scored blocks they were also trained four and sixteen times as long, and FAST with four times the training keeps as much of the slower vibration as MidSpot (96.5 and 96.6 %). SUPPORT, DeepInterp and DeepSeMi are listed with sixteen times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: FAST SSIM 0.978 (10 Dec.); DeepCAD-RT r 0.994 (10 Dec.). The row “Raw, simple filter” is the best of 46 combinations of a running mean (1 to 65 frames) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above SRDTrans.",
+   "带噪录像在 0 和 255 处被截断。对所有方法都应用了同样的、仅由原始录像算出的校正，并列出每个基线的最好数值。以板上的传感器为准衡量振动，取自同一录像的另一段 128 毫秒（第 2,300 至 2,939 帧，与评分用的十个片段没有重叠；在所有设置固定后只打开一次）：MidSpot 在 50 到 200 Hz 保留 96%，在 200 到 800 Hz 保留 91%；最好的基线（DeepCAD-RT）为 92% 和 87%。在该段上基线采用通常的训练量。在评分用的片段上，它们还以 4 倍和 16 倍训练量训练，其中 4 倍训练量的 FAST 保留的较慢振动与 MidSpot 一样多（96.5% 与 96.6%）。SUPPORT、DeepInterp、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：FAST SSIM 0.978 （12 月 10 日）；DeepCAD-RT r 0.994 （12 月 10 日）。“原始数据，简单滤波”一行是 46 种组合中最好的一种（1 至 65 帧滑动平均加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于 SRDTrans。"
   ],
   "trace": null,
   "status": "v4",
@@ -3074,48 +3074,48 @@
     "support",
     "SUPPORT",
     [
-     "30.81",
-     "0.842"
+     "32.51",
+     "0.892"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "28.65",
-     "0.784"
+     "32.83",
+     "0.891"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "29.10",
-     "0.832"
+     "33.33",
+     "0.924"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "31.70",
-     "0.873"
+     "32.88",
+     "0.919"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "31.76",
-     "0.818"
+     "33.03",
+     "0.915"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "36.49",
-     "0.959"
+     "36.75",
+     "0.960"
     ]
    ],
    [
@@ -3148,8 +3148,8 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices. It already beats all six baselines here, and also v4 with default settings; only the adapted v4 is better. All rows use one scorer. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT SSIM 0.854 (9 Dec.); SRDTrans 28.67 dB (9 Dec.); FAST 29.37 dB (9 Dec.); DeepInterp 31.80 dB, SSIM 0.894 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.49 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
-   "“原始数据”一行是对已记录切片的直接插值，在此处已优于全部六个基线，也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT SSIM 0.854 （12 月 9 日）；SRDTrans 28.67 dB （12 月 9 日）；FAST 29.37 dB （12 月 9 日）；DeepInterp 31.80 dB, SSIM 0.894 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.49 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
+   "The raw row is plain interpolation between the recorded slices (36.80 dB). It beats all six baselines here (DeepSeMi, 36.75 dB). It also beats v4 with default settings; only the adapted v4 is better. All rows use one scorer. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.75 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
+   "“原始数据”一行是对已记录切片的直接插值（36.80 dB），在此处优于全部六个基线（DeepSeMi，36.75 dB）。它也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.75 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
   ],
   "trace": null,
   "status": "v4",
@@ -3218,40 +3218,40 @@
     "support",
     "SUPPORT",
     [
-     "27.27",
-     "0.872"
+     "28.69",
+     "0.904"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "27.77",
-     "0.815"
+     "29.19",
+     "0.914"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "27.18",
-     "0.793"
+     "29.24",
+     "0.912"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "27.94",
-     "0.887"
+     "28.46",
+     "0.901"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "27.92",
-     "0.748"
+     "28.75",
+     "0.870"
     ]
    ],
    [
@@ -3292,8 +3292,8 @@
    1
   ],
   "note": [
-   "Plain interpolation of the raw slices (29.12 dB) is level with the best baseline here. All rows use one scorer; the previous page mixed two PSNR definitions for this data set. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans SSIM 0.825 (9 Dec.); FAST 27.31 dB (9 Dec., after a fit of gain and offset); DeepInterp SSIM 0.887 (9 Dec.); DeepCAD-RT 28.29 dB, SSIM 0.833 (9 Dec., after a fit of gain and offset); DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 31.05 dB. That is more than every baseline (DeepSeMi 29.10 dB) and 0.30 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.43 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
-   "对原始切片的直接插值（29.12 dB）在此处与最好的基线相当。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans SSIM 0.825 （12 月 9 日）；FAST 27.31 dB （12 月 9 日，经增益与偏移拟合）；DeepInterp SSIM 0.887 （12 月 9 日）；DeepCAD-RT 28.29 dB, SSIM 0.833 （12 月 9 日，经增益与偏移拟合）；DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 31.05 dB，高于全部基线（DeepSeMi 29.10 dB），比 MidSpot 低 0.30 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.43）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
+   "The raw row is plain interpolation between the recorded slices (29.12 dB). It stays below the best baseline (FAST, 29.24 dB). All rows use one scorer; the previous page mixed two PSNR definitions for this data set. SUPPORT, SRDTrans, FAST, DeepInterp and DeepCAD-RT are listed with four times the usual training, which scores higher here. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: DeepSeMi 29.13 dB, SSIM 0.916 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 31.05 dB. That is more than every baseline (FAST 29.24 dB) and 0.30 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.43 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
+   "“原始数据”一行是对已记录切片的直接插值（29.12 dB），在此处低于最好的基线（FAST，29.24 dB）。所有行使用同一评分方式；旧页面在这一数据集上混用了两种 PSNR 定义。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT 列出的是训练量为通常 4 倍的结果，在此处得分更高。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：DeepSeMi 29.13 dB, SSIM 0.916 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 31.05 dB，高于全部基线（FAST 29.24 dB），比 MidSpot 低 0.30 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.43）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
   ],
   "trace": null,
   "status": "v4",
@@ -3370,47 +3370,47 @@
     "support",
     "SUPPORT",
     [
-     "22.43",
-     "0.654"
+     "22.65",
+     "0.662"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "20.87",
-     "0.579"
+     "23.26",
+     "0.722"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "22.58",
-     "0.678"
+     "23.26",
+     "0.727"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "22.46",
-     "0.653"
+     "22.49",
+     "0.654"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "22.84",
-     "0.673"
+     "23.05",
+     "0.687"
     ]
    ],
    [
     "deepsemi",
     "DeepSeMi",
     [
-     "22.99",
+     "23.00",
      "0.713"
     ]
    ],
@@ -3444,8 +3444,8 @@
    1
   ],
   "note": [
-   "Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SRDTrans 21.00 dB, SSIM 0.587 (9 Dec.); FAST 22.88 dB, SSIM 0.692 (9 Dec.); DeepInterp SSIM 0.654 (9 Dec.). Optical flow between the recorded slices, which needs no training, reaches 23.10 dB. That is more than every baseline (DeepSeMi 22.99 dB) and 0.29 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
-   "以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SRDTrans 21.00 dB, SSIM 0.587 （12 月 9 日）；FAST 22.88 dB, SSIM 0.692 （12 月 9 日）；DeepInterp SSIM 0.654 （12 月 9 日）。在已记录的层之间做光流插值无需任何训练，即可达到 23.10 dB，高于全部基线（DeepSeMi 22.99 dB），比 MidSpot 低 0.29 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
+   "Baselines ahead of MidSpot here. SSIM: FAST 0.727, SRDTrans 0.722, MidSpot 0.715. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.45 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. The row “Raw, simple filter” is the best of 28 combinations of an interpolation (mean, cubic, optical flow) and a Gaussian blur (0 to 3 pixels), chosen with the reference, so it is an upper limit for such filters. It is above every baseline and 0.05 dB below MidSpot.",
+   "此处有基线领先于 MidSpot。SSIM：FAST 0.727，SRDTrans 0.722，MidSpot 0.715。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.45）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。“原始数据，简单滤波”一行是 28 种组合中最好的一种（平均、三次或光流插值加 0 至 3 像素高斯模糊），以参考图像选定，因此是这类滤波的上限。它高于所有基线，比 MidSpot 低 0.05 dB。"
   ],
   "trace": null,
   "status": "v4",
@@ -3812,8 +3812,8 @@
    1
   ],
   "note": [
-   "v4 leads the six baselines when the response map is smoothed by 1 or 2 pixels; unsmoothed, its lead over SRDTrans is within the uncertainty. It keeps the response that is in the raw data but does not add to it, and plain smoothing finds the responding voxels better, at the price of blurred anatomy. Temporal SNR rewards averaging over time, which erases a response that repeats every six volumes. On the split-half score every method is at chance. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT tSNR 10.2 (9 Dec.); SRDTrans tSNR 14.4 (9 Dec.); FAST tSNR 13.6 (9 Dec.); DeepInterp 30.24 dB, split-half AUC 0.493 (9 Dec.).",
-   "在反应图平滑 1 或 2 像素时，v4 优于六个基线；不平滑时，它相对 SRDTrans 的优势在不确定范围内。v4 保留了原始数据中已有的反应，但没有使其增强；直接做平滑能更好地找到有反应的体素，代价是解剖结构变模糊。时间信噪比偏向时间平均，而每 6 个时间点重复一次的反应会因此被抹掉。在折半指标上所有方法都处于随机水平。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT tSNR 10.2 （12 月 9 日）；SRDTrans tSNR 14.4 （12 月 9 日）；FAST tSNR 13.6 （12 月 9 日）；DeepInterp 30.24 dB, split-half AUC 0.493 （12 月 9 日）。"
+   "Baselines ahead of MidSpot here. Median tSNR: FAST 12.9, MidSpot 12.3; Split-half AUC: DeepSeMi 0.520, SRDTrans 0.504, FAST 0.500, MidSpot 0.499. v4 leads the six baselines when the response map is smoothed by 1 or 2 pixels; unsmoothed, its lead over SRDTrans is within the uncertainty. It keeps the response that is in the raw data but does not add to it, and plain smoothing finds the responding voxels better, at the price of blurred anatomy. Temporal SNR rewards averaging over time, which erases a response that repeats every six volumes. On the split-half score every method is at chance. Older runs scored higher on some measures, but their movies were not kept, so they cannot be checked and are not in the table: SUPPORT tSNR 10.2 (9 Dec.); SRDTrans tSNR 14.4 (9 Dec.); FAST tSNR 13.6 (9 Dec.); DeepInterp 30.24 dB, split-half AUC 0.493 (9 Dec.).",
+   "此处有基线领先于 MidSpot。中位 tSNR：FAST 12.9，MidSpot 12.3；折半 AUC：DeepSeMi 0.520，SRDTrans 0.504，FAST 0.500，MidSpot 0.499。在反应图平滑 1 或 2 像素时，v4 优于六个基线；不平滑时，它相对 SRDTrans 的优势在不确定范围内。v4 保留了原始数据中已有的反应，但没有使其增强；直接做平滑能更好地找到有反应的体素，代价是解剖结构变模糊。时间信噪比偏向时间平均，而每 6 个时间点重复一次的反应会因此被抹掉。在折半指标上所有方法都处于随机水平。以下较早的运行在某些指标上得分更高，但其完整录像没有保存，无法核对，因此不列入表格：SUPPORT tSNR 10.2 （12 月 9 日）；SRDTrans tSNR 14.4 （12 月 9 日）；FAST tSNR 13.6 （12 月 9 日）；DeepInterp 30.24 dB, split-half AUC 0.493 （12 月 9 日）。"
   ],
   "trace": null,
   "status": "v4",
@@ -3967,8 +3967,8 @@
    1
   ],
   "note": [
-   "This benchmark was rebuilt. The previous version (287 σ) scored amplifier saturation steps, not spikes, and has been withdrawn.",
-   "该基准已重建。旧版本（287 σ）评的是放大器饱和台阶而非尖峰，已撤下。"
+   "Baselines ahead of MidSpot here. Match to independent template, r: DeepCAD-RT 0.763, FAST 0.751, DeepInterp 0.747, MidSpot 0.741. This benchmark was rebuilt. The previous version (287 σ) scored amplifier saturation steps, not spikes, and has been withdrawn.",
+   "此处有基线领先于 MidSpot。与独立模板的相关 r：DeepCAD-RT 0.763，FAST 0.751，DeepInterp 0.747，MidSpot 0.741。该基准已重建。旧版本（287 σ）评的是放大器饱和台阶而非尖峰，已撤下。"
   ],
   "trace": "hdmea_trace",
   "status": "v4",
