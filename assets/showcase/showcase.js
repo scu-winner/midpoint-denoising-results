@@ -126,6 +126,11 @@
     note.hidden = true;
     host.setAttribute("aria-busy", "true");
     try {
+      if (host.dataset.motion100) {
+        const {matchedMotion} = await import("../motion100/matched.js?v=" + host.dataset.motion100);
+        await matchedMotion(host);
+        return;
+      }
       const [module, response] = await Promise.all([
         import("../motion.js" + revision),
         fetch("all_ds/manifest.json" + revision)
@@ -148,7 +153,15 @@
     }
   }
   $("#retry").onclick = startMotion;
-  startMotion();
+  const motionHost = $("#hero-cmp");
+  if (motionHost.dataset.motion100 && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      startMotion();
+    }, {rootMargin: "180px 0px"});
+    observer.observe(motionHost);
+  } else startMotion();
 
   // Both sides use the same normalized center and magnification. Changing
   // the method preserves this view. The original pixels stay in <img> elements.

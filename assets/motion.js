@@ -55,17 +55,21 @@ function paint(canvas,pixels,frame,poster,lut){
  }
  ctx.putImageData(result,0,0);
 }
-export async function enhanceMotion(host,scoreFor) {
+async function originalIndex() {
  const target=new URL('index.json',dir);target.search=new URL(import.meta.url).search;
  const rsp=await fetch(target);
  if(!rsp.ok)throw new Error('Motion index unavailable');
- const meta=await rsp.json(),M=meta.methods;
- if(meta.first!==30||meta.last!==129||meta.selected!==96||meta.lut.length!==256)throw new Error('Unverified motion index');
+ return rsp.json();
+}
+export async function enhanceMotion(host,scoreFor,source=null) {
+ const meta=source?source.index:await originalIndex(),M=meta.methods;
+ if(source && typeof scoreFor!=='function')throw new Error('Missing matched score guard');
+ if(meta.first!==30||meta.last!==129||meta.selected!==(source?91:96)||meta.lut.length!==256)throw new Error('Unverified motion index');
  // Never show a comparison from one revision under scores from another.
  if(typeof scoreFor==='function'){
   for(const key of ['raw','ours',...main]){
    const value=Number.parseFloat(scoreFor(key));
-   if(!Number.isFinite(value)||Math.abs(value-M[key].score)>.0052)throw new Error('Motion scores changed, keeping the static viewer');
+   if(!Number.isFinite(value)||!Number.isFinite(M[key]?.score)||Math.abs(value-M[key].score)>.0052)throw new Error('Motion scores changed, keeping the static viewer');
   }
  }
  const best=main.reduce((u,v)=>M[u].score>=M[v].score?u:v);
@@ -84,15 +88,18 @@ export async function enhanceMotion(host,scoreFor) {
    const record=M[key],asset=poster?{file:record.poster,sha256:record.poster_sha}:record.sheets[index];
    const s=asset.file;
    if(cache.has(s)){const val=cache.get(s);cache.delete(s);cache.set(s,val);return val}
-   const v=decode(url(s,asset.sha256),poster).catch(err=>{cache.delete(s);throw err});
-   cache.set(s,v);if(cache.size>16)cache.delete(cache.keys().next().value);
+   const v=(source ? source.read(poster?{...asset,bytes:record.poster_bytes}:asset,poster,decode)
+                   : decode(url(s,asset.sha256),poster)).catch(err=>{cache.delete(s);throw err});
+   cache.set(s,v);if(cache.size>(source?22:16))cache.delete(cache.keys().next().value);
    return v;
  };
  let current=meta.selected,desired=current,serial=0,running=false,timer=null,retry=null,drag=null,percent=50;
  for(const [i,key] of [best,'ours'].entries()){
     const canvas=el('canvas','ms-half ms-half-'+i);canvas.width=256;canvas.height=256;canvas.setAttribute('role','img');
     const select=el('select'),score=el('span','ms-score'),wrap=elem('label','pick ms-choice',[select,score]);
-    for(const name of Object.keys(names)){const o=el('option',null,names[name][0]);o.value=name;select.append(o)}
+    for(const name of Object.keys(names)){
+      if(source && !Object.hasOwn(M,name))continue;
+      const o=el('option',null,names[name][0]);o.value=name;select.append(o)}
     select.value=key;
     states.push({canvas,select,score,wrap});
     row.append(wrap);wipe.append(canvas);
@@ -189,7 +196,15 @@ export async function enhanceMotion(host,scoreFor) {
  const step=direction=>{stop();move(meta.first+(desired-meta.first+100+direction)%100)};
  prev.onclick=()=>step(-1);next.onclick=()=>step(1);
  for(const a of states)a.select.onchange=()=>{stop();move(desired)};
- clock.oninput=()=>{stop();move(+clock.value)};
+ clock.oninput=e=>{
+   stop();
+   const frame=+clock.value;
+   if(source && e.isTrusted){
+     // Native changes commit on release. Coalesce intermediate drag events.
+     timer=setTimeout(()=>move(frame),110);
+   }else move(frame);
+ };
+ if(source)clock.onchange=()=>{stop();if(+clock.value!==desired)move(+clock.value)};
  redraw();
  await move(current);
  if(!host.isConnected||!view.dataset.frame)return;

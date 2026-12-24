@@ -39,7 +39,8 @@
     .masthead { position: static; }
   </style></noscript>
   <script defer src="assets/motion-samples.js?v=205df662c1cc"></script>
-  <script defer src="assets/showcase/showcase.js?v=692205bf3c9b"></script>
+  <link rel="stylesheet" href="assets/motion100/motion100.css?v=0fef73aad4887ee6">
+  <script defer src="assets/showcase/showcase.js?v=b4fde4f6c79f25ad"></script>
 </head>
 <body id="top">
 <a class="skip" href="#images"><span lang="en">Skip to the images</span><span lang="zh">跳到图像对比</span></a>
@@ -126,7 +127,7 @@
       </div>
       <div class="rp-caption">
         <p id="pair-choice"><span class="rp-static"><span lang="en">Six controls</span><span lang="zh">六种对照</span></span><span class="rp-pick"><span lang="en"><span class="rp-prompt">Select a control</span><span class="rp-compact-prompt">Controls</span></span><span lang="zh">点选切换对照</span></span></p>
-        <a href="#hero-cmp" class="rp-all"><span lang="en">Earlier comparison · 100 frames</span><span lang="zh">早期对照 · 100 帧</span><span aria-hidden="true"> ↓</span></a>
+        <a href="#hero-cmp" class="rp-all"><span lang="en">Compare all 100 frames</span><span lang="zh">同步对比 100 帧</span><span aria-hidden="true"> ↓</span></a>
       </div>
       <div class="rp-controls" id="pair-controls" role="group" aria-labelledby="pair-choice">
         <button type="button" disabled data-rp-image="support" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/support.png?v=3751b0b848bdf100"><span>SUPPORT</span></button>
@@ -136,7 +137,7 @@
         <button type="button" disabled data-rp-image="srdtrans" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/srdtrans.png?v=3751b0b848bdf100"><span>SRDTrans</span></button>
         <button type="button" disabled data-rp-image="deepcad" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/deepcad.png?v=3751b0b848bdf100"><span>DeepCAD-RT</span></button>
       </div>
-      <p class="rp-note"><span lang="en">Matched training. All methods used the same noisy 30 Hz simulated input. We averaged predictions from three fits per method, with 2,000 updates per fit. The six learned controls are project implementations. The linked 100-frame player uses earlier training budgets.</span><span lang="zh">等训练量对照。所有方法使用同一段 30 Hz 含噪模拟序列。每种方法训练 3 次，每次更新 2,000 步，取三次预测的均值。六种对照方法均由本项目实现。链接中的 100 帧播放器仍采用早期训练预算。</span></p>
+      <p class="rp-note"><span lang="en">All seven methods used the same noisy 30 Hz simulation. Each image averages three predictions from separate fits of 2,000 updates each. We implemented the six comparison methods. Open the full sequence to follow the same pair of rings.</span><span lang="zh">七种方法使用同一段 30 Hz 含噪模拟序列。每种方法独立训练 3 次，每次更新 2,000 步，图中显示三次预测的均值。六种对照方法由本项目实现。打开完整序列可继续追踪这对亮环。</span></p>
       <img class="rp-sheet" data-rp-view="field" hidden alt="" src="assets/pair/field.png?v=3751b0b848bdf100" width="1152" height="240">
       <img class="rp-sheet" data-rp-view="detail" hidden alt="" src="assets/pair/detail.png?v=3751b0b848bdf100" width="432" height="180">
       <script defer src="assets/pair/pair.js?v=47a89c61abba"></script>
@@ -188,18 +189,18 @@
     </article>
   </section>
 
-  <section id="motion" class="theater">
+  <section id="motion" class="theater" data-motion100>
     <div class="wrap">
       <header class="section-head">
         <div>
           <p class="overline"><span lang="zh">NAOMi · 双光子模拟 · 30 Hz</span><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span></p>
-          <h2><span lang="zh">快速运动的三档训练对照</span><span lang="en">Motion across training budgets</span></h2>
+          <h2><span lang="zh">逐帧查看快速运动</span><span lang="en">Fast motion, frame by frame</span></h2>
         </div>
-        <p><span lang="zh">这是此前的三档训练比较，和上方每次 2,000 步的实验分开。拖动白线或慢放完整 100 帧。</span><span lang="en">This earlier comparison uses three training schedules, separate from the 2,000-update study above. Drag the divider or play all 100 frames.</span></p>
+        <p><span lang="zh">同一段含噪模拟录像，<span class="m100-budget">每种方法训练 3 次，每次更新 2,000 步，取预测均值。</span>拖动分隔线或慢放 100 帧。</span><span lang="en">Drag to compare 100 frames of one noisy movie. <span class="m100-budget">Each method averages predictions from three 2,000-update fits.</span></span></p>
       </header>
       <div class="motion-layout">
         <div class="player">
-          <div id="hero-cmp" aria-busy="true">
+          <div id="hero-cmp" data-motion100="44b964e3e73b0931" aria-busy="true">
             <noscript>请启用 JavaScript 播放序列，或直接查看下方第 91 帧的静态对比。</noscript>
             <p class="loading" role="status" hidden><span lang="zh">正在载入同步对比…</span><span lang="en">Loading synchronized frames…</span></p>
             <p class="unavailable" role="status" hidden>
@@ -214,51 +215,57 @@
               <button type="button" data-sample-frame="96" aria-controls="hero-cmp"><span lang="zh">第 96 帧 · 较慢</span><span lang="en">Frame 96 · Slower</span></button>
             </div>
             <div class="sample-files">
-              <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">六种基线对照 · PDF</span><span lang="en">Six baselines · PDF</span></a>
-              <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">逐帧数据 · CSV</span><span lang="en">Frame data · CSV</span></a>
+              <a href="assets/motion100/frames.csv?v=52b2336a9bd3b627" download="MidSpot-matched-100-frames.csv"><span lang="zh">等步数逐帧数据 · CSV</span><span lang="en">Matched<span class="m100-extra"> frames ·</span> CSV</span></a>
+              <a href="evaluation.html#hero-cmp" class="m100-earlier"><span lang="zh">早期对照 · 100 帧</span><span lang="en">Earlier budgets · 100 frames</span><span aria-hidden="true">↗</span></a>
             </div>
           </div>
         </div>
         <article class="plate still" data-group id="naomi-91">
           <header class="plate-head">
             <h3 class="plate-title"><span lang="zh">静态对比 · 第 91 帧</span><span lang="en">Still comparison · Frame 91</span></h3>
-            <a class="inspect" href="assets/showcase/gallery/naomi-91/ours.png" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
+            <a class="inspect" href="assets/motion100/stills/ours.png?v=0c2f17d01f6de63c" data-compare><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5M10 3v14"/></svg><span lang="zh">放大对比</span><span lang="en">Compare<span class="zoom-text"> &amp; zoom</span></span></a>
           </header>
-          <div class="primary"><a class="tile" data-method="raw" href="assets/showcase/gallery/naomi-91/raw.png">
-          <img src="assets/showcase/gallery/naomi-91/raw.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <div class="primary"><a class="tile" data-method="raw" href="assets/motion100/stills/raw.png?v=720c7f78505f360c">
+          <img src="assets/motion100/stills/raw.png?v=720c7f78505f360c" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label"><span lang="zh">含噪模拟帧</span><span lang="en">Noisy simulation</span></span></a>
-<a class="tile" data-method="ours" href="assets/showcase/gallery/naomi-91/ours.png">
-          <img src="assets/showcase/gallery/naomi-91/ours.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="ours" href="assets/motion100/stills/ours.png?v=0c2f17d01f6de63c">
+          <img src="assets/motion100/stills/ours.png?v=0c2f17d01f6de63c" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">MidSpot</span></a>
-<a class="tile" data-method="gt" href="assets/showcase/gallery/naomi-91/gt.png">
-          <img src="assets/showcase/gallery/naomi-91/gt.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="gt" href="assets/motion100/stills/gt.png?v=e637890fa2614d5d">
+          <img src="assets/motion100/stills/gt.png?v=e637890fa2614d5d" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label"><span lang="zh">无噪模拟帧</span><span lang="en">Clean simulation</span></span></a></div>
-          <div class="strip"><a class="tile" data-method="support" href="assets/showcase/gallery/naomi-91/support.png">
-          <img src="assets/showcase/gallery/naomi-91/support.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+          <div class="strip"><a class="tile" data-method="support" href="assets/motion100/stills/support.png?v=538e5e2f59691cb3">
+          <img src="assets/motion100/stills/support.png?v=538e5e2f59691cb3" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">SUPPORT</span></a>
-<a class="tile" data-method="deepsemi" href="assets/showcase/gallery/naomi-91/deepsemi.png">
-          <img src="assets/showcase/gallery/naomi-91/deepsemi.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="deepsemi" href="assets/motion100/stills/deepsemi.png?v=99826007633370fa">
+          <img src="assets/motion100/stills/deepsemi.png?v=99826007633370fa" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">DeepSeMi</span></a>
-<a class="tile" data-method="deepinterp" href="assets/showcase/gallery/naomi-91/deepinterp.png">
-          <img src="assets/showcase/gallery/naomi-91/deepinterp.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="deepinterp" href="assets/motion100/stills/deepinterp.png?v=b68f8b99077725ff">
+          <img src="assets/motion100/stills/deepinterp.png?v=b68f8b99077725ff" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">DeepInterp</span></a>
-<a class="tile" data-method="fast" href="assets/showcase/gallery/naomi-91/fast.png">
-          <img src="assets/showcase/gallery/naomi-91/fast.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="fast" href="assets/motion100/stills/fast.png?v=763571de3daaecdb">
+          <img src="assets/motion100/stills/fast.png?v=763571de3daaecdb" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">FAST</span></a>
-<a class="tile" data-method="srdtrans" href="assets/showcase/gallery/naomi-91/srdtrans.png">
-          <img src="assets/showcase/gallery/naomi-91/srdtrans.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="srdtrans" href="assets/motion100/stills/srdtrans.png?v=809a6f20eaeb878c">
+          <img src="assets/motion100/stills/srdtrans.png?v=809a6f20eaeb878c" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">SRDTrans</span></a>
-<a class="tile" data-method="deepcad" href="assets/showcase/gallery/naomi-91/deepcad.png">
-          <img src="assets/showcase/gallery/naomi-91/deepcad.png" width="256" height="256" loading="lazy" decoding="async" alt="">
+<a class="tile" data-method="deepcad" href="assets/motion100/stills/deepcad.png?v=97cc1800effff379">
+          <img src="assets/motion100/stills/deepcad.png?v=97cc1800effff379" width="256" height="256" loading="lazy" decoding="async" alt="">
           <span class="label">DeepCAD-RT</span></a></div>
           <div class="under">
             <span><span lang="zh">仅模拟序列有无噪参考帧。</span><span lang="en">Only the simulation has a noise-free reference.</span></span>
-            <details>
-      <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
-      <p><span lang="zh">双光子成像模拟 · 30 Hz · 移动视野</span><span lang="en">Simulated two-photon imaging · 30 Hz · moving field</span></p>
-      <p><span lang="zh">按含噪序列的位移排序，第 91 帧位于最快四分之一组的中位。各方法使用同一段模拟序列。</span><span lang="en">Frame 91 ranks in the middle of the fastest quarter by displacement in the noisy movie. All methods use the same simulated clip.</span> <span lang="zh">同一模拟轨迹、同一时刻的无噪帧。</span><span lang="en">Noise-free frame from the same simulated trajectory.</span></p>
-      <p class="credit">NAOMi · archived moving two-photon benchmark · Fig. 2c</p>
-    </details>
+            <details id="motion100-evidence">
+              <summary><span lang="zh">比较方法与数据</span><span lang="en">Methods and evidence</span></summary>
+              <p><span lang="zh">各方法均使用同一段 30 Hz 含噪 NAOMi 双光子模拟录像。所有方法在原始采样时刻估计信号，使用相同的荧光强度映射。六种去噪对照均由本项目实现。训练步数相同，计算成本可能不同。</span><span lang="en">Every method received the same noisy 30 Hz NAOMi simulation. All images show the original sampling times and share one fluorescence scale. The six controls are project implementations. Computation costs may differ even at equal update counts.</span></p>
+              <p><span lang="zh">在第 30–129 帧的完整视野上，MidSpot 的 PSNR 为 33.72 dB，六种对照中最高的是 DeepSeMi（29.15 dB）。逐帧表中的 global 对每种方法的整段录像做一次仿射强度标定，native 保留原始单位。标定仅用于评分。</span><span lang="en">Over the full field in frames 30–129, PSNR was 33.72 dB for MidSpot and 29.15 dB for DeepSeMi, the strongest of the six controls. The CSV reports both global scores, using one affine intensity fit per movie, and native scores in the original units. The fit is used only for scoring.</span></p>
+              <p><span lang="zh">第 91 帧是按含噪输入位移排序后最快四分之一组的中位示例。静态图固定在该帧。</span><span lang="en">Frame 91 is the median example in the fastest quarter by displacement in the noisy input. The stills stay at this frame.</span></p>
+              <p class="credit"><span lang="zh">早期不等训练量对照</span><span lang="en">Earlier comparison with unequal training budgets</span></p>
+              <div class="m100-archive">
+                <a href="evaluation.html#hero-cmp"><span lang="zh">早期 100 帧播放器</span><span lang="en">Earlier 100-frame player</span></a>
+                <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">早期对照图 · PDF</span><span lang="en">Earlier check · PDF</span></a>
+                <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">早期逐帧数据 · CSV</span><span lang="en">Earlier frames · CSV</span></a>
+              </div>
+            </details>
           </div>
         </article>
       </div>
