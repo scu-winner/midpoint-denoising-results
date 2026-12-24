@@ -1,5 +1,5 @@
 // MidSpot project page. No framework, no build step. Data: data/site.json, all_ds/manifest.json (both generated from the result files).
-const V = '?v=20261223vf155ab5833', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
+const V = '?v=20261223vd83023bdb2', NS = 'http://www.w3.org/2000/svg', D = document, root = D.documentElement;
 const $ = (s, e = D) => e.querySelector(s), $$ = (s, e = D) => [...e.querySelectorAll(s)];
 const lang = () => root.dataset.lang, pick = o => Array.isArray(o) ? o[lang() === 'en' ? 0 : 1] : o;      // [english, chinese]
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
@@ -198,7 +198,7 @@ $('#notes-list').replaceChildren(...NOTES().map(([t, p, a]) => h('div', {}, h('h
 const rowOf = (c, k) => c.rows.find(r => r[0] === k), val = (c, k, j) => { const r = rowOf(c, k); return r ? num(r[2][j]) : NaN; }, unit = t => /dB/.test(t) ? ' dB' : /σ/.test(t) ? ' σ' : '';
 function best(c, j) { let b = null; for (const r of c.rows) if (!['raw', 'flow', 'filt', 'smooth', 'ours', 'oursx', 'oursn', 'oursm', 'ours2', 'oursd', 'oursd3', 'oursc', 'ours_ns'].includes(r[0]) && !r[0].endsWith('_r')) { const v = num(r[2][j]); if (Number.isFinite(v) && (!b || v > b.v)) b = {k: r[0], v, s: r[2][j]}; } return b; }
 /* scores that changed after a figure was drawn: named below its captions until it is redrawn */
-const figDiff = () => { const e = $('#fig-diff'), k = [...document.querySelectorAll('#fig-tabs button')].findIndex(b => b.getAttribute('aria-selected') === 'true') + 1, L = (site.figdiff || {})[k] || []; if (!e) return; e.hidden = !L.length; if (!L.length) return;
+const figDiff = () => { const e = $('#fig-diff'), k = [...document.querySelectorAll('#fig-tabs button')].findIndex(b => b.getAttribute('aria-selected') === 'true') + 1, L = ((site.figdiff || {})[k] || []).filter(q => !q.unseen); if (!e) return; e.hidden = !L.length; if (!L.length) return;
   const nm = q => q.name ? {en: q.name[0], zh: q.name[1]} : byId[q.study], one = (q, z) => `${q.panel}${z ? '，' : ', '}${z ? nm(q).zh : nm(q).en}${z ? '：' : ': '}${q.method === 'raw' ? (z ? '最好的简单方法' : 'best simple method') : q.method} ${q.old ? (z ? `${q.old} → ${q.new} dB` : `${q.old} → ${q.new} dB`) : (z ? `${q.new} dB，现为最好的基线` : `${q.new} dB, now the best baseline`)}`;
   e.replaceChildren(bi([`After this figure was drawn, longer training of baselines and stronger simple methods raised some of its comparison values (${L.map(q => one(q, 0)).join('; ')}). The tables on this page use the new values.`, `此图绘制之后，基线的更长训练和更强的简单方法提高了图中部分对照数值（${L.map(q => one(q, 1)).join('；')}）。本页表格采用新数值。`])); };
 figDiff(); $('#fig-tabs').addEventListener('click', () => setTimeout(figDiff, 0));

@@ -1,5 +1,5 @@
 {
- "version": "20261223vf155ab5833",
+ "version": "20261223vd83023bdb2",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5037,9 +5037,9 @@
    "gain": -0.11,
    "flow": 40.04,
    "rel": 1.18,
-   "base": 44.16,
+   "base": 44.17,
    "who": "DeepSeMi",
-   "bw": 0.02,
+   "bw": 0.03,
    "kind": "cubic"
   }
  ],
@@ -5183,7 +5183,7 @@
   },
   {
    "four": true,
-   "sixteen": false,
+   "sixteen": true,
    "name": [
     "Second CT volume",
     "第二个 CT 体积"
@@ -5195,12 +5195,12 @@
     ],
     "raw": 44.161,
     "best": "DeepSeMi",
-    "best_value": 40.551,
+    "best_value": 41.037,
     "ours": 42.466,
-    "gain": 1.915,
+    "gain": 1.429,
     "ci": [
-     1.81,
-     2.074
+     1.323,
+     1.591
     ],
     "better": 78,
     "s": "better"
@@ -5212,12 +5212,12 @@
     ],
     "raw": 0.983,
     "best": "DeepSeMi",
-    "best_value": 0.954,
+    "best_value": 0.958,
     "ours": 0.968,
-    "gain": 0.013,
+    "gain": 0.009,
     "ci": [
-     0.013,
-     0.015
+     0.009,
+     0.01
     ],
     "better": 79,
     "s": "better"
@@ -5610,7 +5610,7 @@
     "第二个 CT 体积"
    ],
    "simple": 44.16,
-   "base": 40.55,
+   "base": 41.04,
    "ours": 42.47,
    "short": [
     "CT 2",
@@ -6340,7 +6340,7 @@
   }
  },
  "audit": {
-  "runs": 427,
+  "runs": 433,
   "sets": 25,
   "rows": [
    {
@@ -6802,6 +6802,18 @@
   "5": [
    {
     "panel": "f",
+    "study": "ct_3dB",
+    "name": [
+     "Second CT volume",
+     "第二个 CT 体积"
+    ],
+    "method": "DeepSeMi",
+    "old": "40.55",
+    "new": "41.04",
+    "unseen": 1
+   },
+   {
+    "panel": "f",
     "study": "mri_3d3",
     "name": [
      "Brain MRI, fourth subject",
@@ -6809,7 +6821,8 @@
     ],
     "method": "SRDTrans",
     "old": null,
-    "new": "30.49"
+    "new": "30.49",
+    "unseen": 1
    }
   ]
  },
