@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>MidSpot · 一颗心脏的八个光学切面</title>
+  <meta name="description" content="Compare midpoint predictions with exposures withheld from 200 Hz light-sheet recordings of eight optical sections of one zebrafish heart.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/icon.svg">
+  <script>
+    (() => {
+      const html = document.documentElement, query = new URLSearchParams(location.search);
+      for (const [key, choices] of Object.entries({lang:["zh","en"],theme:["light","dark"]})) {
+        let value = query.get(key);
+        if (!choices.includes(value)) {
+          try { value = localStorage.getItem("midspot-" + key); } catch {}
+        }
+        html.dataset[key] = choices.includes(value) ? value : choices[0];
+      }
+      html.lang = html.dataset.lang === "en" ? "en" : "zh-CN";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/sections.css?v=5e06c3ca0c0c">
+  <script id="fields" type="application/json">{"s03":{"frame":241,"x":207,"y":244,"v":"6a3a5571738b"},"s06":{"frame":147,"x":186,"y":287,"v":"68d0aaa8cda0"},"s09":{"frame":31,"x":116,"y":257,"v":"ab7b875d48f7"},"s12":{"frame":259,"x":298,"y":132,"v":"eaa5423e8c2f"},"s15":{"frame":89,"x":305,"y":153,"v":"7c3555c19e29"},"s18":{"frame":157,"x":325,"y":149,"v":"847ead488254"},"s21":{"frame":85,"x":304,"y":164,"v":"4fcd4d813434"},"s24":{"frame":263,"x":333,"y":291,"v":"743a3f4bf0dc"}}</script>
+  <script defer src="assets/sections.js?v=19c12dfcf72f"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <a id="home" href="../../index.html?lang=zh#heart-200" aria-label="返回 MidSpot">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <img class="day" src="assets/MidSpot.svg" width="400" height="103" alt="MidSpot">
+        <img class="night" src="assets/MidSpot-dark.svg" width="400" height="103" alt="MidSpot">
+      </a>
+      <a class="notes-link" href="#study"><span lang="en">Study notes</span><span lang="zh">实验说明</span></a>
+      <div class="preferences">
+        <button type="button" id="lang"><span lang="en">中文</span><span lang="zh">EN</span></button>
+        <button type="button" id="theme" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path fill="currentColor" stroke="none" d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <p class="eyebrow"><span lang="en">One zebrafish heart · Eight light-sheet sections</span><span lang="zh">光片显微成像 · 同一颗斑马鱼心脏的八个光学切面</span></p>
+      <h1><span lang="en">Where was the signal between frames?</span><span lang="zh">两帧之间，荧光信号在哪里？</span></h1>
+      <p><span lang="en">The 200 Hz camera recorded every 5 ms. All methods used the same even frames at 100 Hz. We held out the noisy odd frames.</span><span lang="zh">200 Hz 相机每 5 毫秒记录一帧。各方法共用 100 Hz 的偶数帧输入，留出含噪的奇数帧检验预测。</span></p>
+    </header>
+    <noscript>请启用 JavaScript 逐帧查看。 Enable JavaScript to compare frames.</noscript>
+    <div id="status" role="status" hidden><span id="message"></span> <button id="retry" type="button" hidden><span lang="en">Retry</span><span lang="zh">重试</span></button></div>
+    <div id="reader" aria-busy="true">
+      <div class="dock" id="dock">
+        <div class="planes">
+          <span id="plane-label"><span lang="en">Section</span><span lang="zh">切面</span></span>
+          <div class="plane-list" role="group" aria-labelledby="plane-label"></div>
+          <select id="plane" aria-labelledby="plane-label"></select>
+        </div>
+        <label class="fit">
+          <span><span lang="en">Updates</span><span lang="zh">训练步数</span></span>
+          <select id="budget"></select>
+        </label>
+        <div class="transport" id="transport" role="group">
+          <button type="button" id="play" aria-pressed="false">
+            <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><path class="start" d="M5 3 17 10 5 17Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" id="prev"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+          <input id="clock" type="range" min="259" max="267" step="2" value="263">
+          <button type="button" id="next"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+          <output for="clock" aria-live="polite" id="frame"></output>
+        </div>
+      </div>
+      <p id="settings" hidden><span lang="en">Each fit uses 6,000 updates. This MidSpot research configuration also changes other training settings.</span><span lang="zh">每种方法训练 6,000 步。此处的 MidSpot 研究配置还改变了其他训练设置。</span></p>
+      <div class="comparison">
+        <figure id="locator">
+          <figcaption>
+            <span><span lang="en">Fixed field</span><span lang="zh">固定视野</span></span>
+            <span class="dim" id="field-label"></span>
+          </figcaption>
+          <button class="photo" type="button" id="show-field" aria-haspopup="dialog">
+            <span class="location-note">
+              <span lang="en">Outlined area · 96 × 96 px</span><span lang="zh">方框区域 · 96 × 96 像素</span>
+              <span class="enlarge"><span lang="en">Enlarge</span><span lang="zh">放大</span> ↗</span>
+            </span>
+          </button>
+        </figure>
+        <div class="series">
+          <section aria-labelledby="instant-label" id="instant">
+            <h2 id="instant-label" class="sr"><span lang="zh">两次输入、预测与实测帧</span><span lang="en">Two inputs, prediction and withheld exposure</span></h2>
+            <div id="quartet" class="quartet">
+              <div class="moment earlier"><span>−5 ms</span><span id="left-time"></span></div>
+              <div class="moment midway" id="mid-time"></div>
+              <div class="moment later"><span>+5 ms</span><span id="right-time"></span></div>
+            </div>
+          </section>
+          <section class="sequence" aria-labelledby="film-title">
+            <div class="subtitle">
+              <h2 id="film-title"><span lang="en">Five MidSpot predictions</span><span lang="zh">五次 MidSpot 预测</span></h2>
+              <span class="dim"><span lang="en">10 ms apart</span><span lang="zh">相邻预测相隔 10 毫秒</span></span>
+            </div>
+            <div id="film" role="group" aria-labelledby="film-title"></div>
+          </section>
+        </div>
+        <div class="selection">
+          <p id="choice"></p>
+          <button id="contrast" class="text-action" type="button"></button>
+        </div>
+      </div>
+      <section id="controls" aria-labelledby="controls-title">
+        <header class="control-head">
+          <div>
+            <h2 id="controls-title"></h2>
+            <p class="dim" id="fit-note"><span lang="en">One fit per method. MidSpot predicts the midpoint directly. The six denoisers use interpolation.</span><span lang="zh">每种方法训练一次。MidSpot 直接预测中间时刻，六种去噪方法先去噪再插值。</span></p>
+          </div>
+          <label class="interpolation">
+            <span><span lang="zh">去噪后插值</span><span lang="en">After denoising</span></span>
+            <select id="interpolate"></select>
+          </label>
+        </header>
+        <div class="control-grid">
+          <div>
+            <h3><span lang="en">Raw input controls</span><span lang="zh">原始观测的插值对照</span></h3>
+            <div class="raw" id="raw"></div>
+          </div>
+          <div>
+            <h3 id="method-title"></h3>
+            <div class="denoisers" id="six"></div>
+          </div>
+        </div>
+        <p class="dim help"><span lang="en">Select an image to enlarge it beside the withheld exposure. Each section uses one intensity scale set from its retained frames.</span><span lang="zh">点选图像，放大后与留出的实测帧对比。同一切面始终使用由保留帧确定的统一亮度映射。</span></p>
+      </section>
+    </div>
+    <section id="study">
+      <div class="study-main">
+        <h2><span lang="en">A harder case in section 12</span><span lang="zh">更难的第 12 切面</span></h2>
+        <p><span lang="en">Across all 149 withheld times in this section, default MidSpot had higher mean squared error in fast regions than two controls. One used optical flow and smoothing on raw images. The other used flow after 6,000 updates of DeepSeMi.</span><span lang="zh">综合整个视野的 149 个留出时刻，默认 MidSpot 在快速运动区的均方误差高于原始输入经光流插值并平滑后的结果，也高于训练 6,000 步的 DeepSeMi 接光流插值后的结果。</span></p>
+        <button type="button" class="text-action" id="inspect-12"><span lang="en">Inspect section 12 · Frame 259</span><span lang="zh">查看第 12 切面 · 第 259 帧</span></button>
+      </div>
+      <div class="study-secondary">
+        <h2><span lang="en">What the eight sections tell us</span><span lang="zh">八个切面的证据范围</span></h2>
+        <p><span lang="en">The five examples in each section illustrate motion. The full analysis covers 1,192 withheld exposures from one heart. Against the best raw control and the best 6,000-update denoiser with flow, the paired 95% intervals include zero.</span><span lang="zh">每个切面的五个时刻仅用于展示运动。完整分析覆盖同一颗心脏的 1,192 次留出曝光。与最强原始观测对照、训练 6,000 步接光流的最强去噪对照相比，差值的 95% 配对区间均包含零。</span></p>
+        <details id="uncertainty">
+          <summary><span lang="en">How uncertain are the differences?</span><span lang="zh">差异的区间有多大？</span></summary>
+          <p><span lang="en">Fast regions are structured blocks that moved over 4 pixels between inputs. The differences below compare default MidSpot with the strongest member of each control group. Negative values mean lower error for MidSpot.</span><span lang="zh">快速区指两张输入之间位移超过 4 像素的结构区块。以下比较默认 MidSpot 与各组最强对照。负值表示 MidSpot 误差更小。</span></p>
+          <table>
+            <caption><span lang="en">Relative change in mean squared error</span><span lang="zh">均方误差的相对变化</span></caption>
+            <thead><tr><th><span lang="en">Control</span><span lang="zh">对照</span></th><th><span lang="en">Change</span><span lang="zh">变化</span></th><th><span lang="en">95% interval</span><span lang="zh">95% 区间</span></th></tr></thead>
+            <tbody><tr><td><span lang="zh">DeepSeMi 加光流 · 2,304 步</span><span lang="en">DeepSeMi + flow · 2,304</span></td><td>−7.52%</td><td>−13.29% <span lang="zh">至</span><span lang="en">to</span> −1.69%</td></tr>
+<tr><td><span lang="zh">DeepSeMi 加光流 · 6,000 步</span><span lang="en">DeepSeMi + flow · 6,000</span></td><td>−5.71%</td><td>−11.10% <span lang="zh">至</span><span lang="en">to</span> +0.20%</td></tr>
+<tr><td><span lang="zh">原始观测光流加平滑</span><span lang="en">Raw flow + smoothing</span></td><td>−5.89%</td><td>−12.06% <span lang="zh">至</span><span lang="en">to</span> +2.36%</td></tr></tbody>
+          </table>
+          <p><span lang="en">We took the geometric mean of the eight section error ratios, weighting each section equally. The 4,000 paired draws resample sections, then contiguous time blocks, reselecting each group’s best control. Sections from the same heart do not represent independent animals.</span><span lang="zh">各切面的误差比取等权几何平均。4,000 次配对重采样先抽切面，再抽连续时间块，每次重新选择各组最强对照。同一颗心脏的不同切面不能视为独立动物。</span></p>
+        </details>
+      </div>
+    </section>
+    <details id="protocol">
+      <summary><span lang="zh">如何选取位置和时刻</span><span lang="en">How the windows and times were chosen</span></summary>
+      <p><span lang="en">In each section, matches came only from the 150 retained exposures. We followed a bright feature across three 10 ms steps. Each step had to move forward, and net travel had to reach at least 85% of the path length. We selected the track whose smallest forward step was largest. It need not represent one nucleus throughout.</span><span lang="zh">每个切面的匹配只用 150 次保留曝光。连续跟踪亮点三个 10 毫秒间隔，每一步都需向前，净位移至少是路径总长的 85%。沿净位移方向计算每步的前进距离，选择其中最小一步仍最大的轨迹。亮点未必始终是同一个细胞核。</span></p>
+      <p><span lang="en">The same 96 × 96 pixel window stays fixed across methods and times. Zero is the central withheld exposure for that section. Changing section preserves the relative time. Each neighbour is 5 ms from the target. The full field shows the input 5 ms before time zero. These windows were chosen for illustration after some results were known.</span><span lang="zh">各方法和时刻使用同一固定的 96 × 96 像素窗口。零点为各切面独立选出的中央留出帧，切换切面保留相对时间。前后输入距目标各 5 毫秒。全景固定显示零点前 5 毫秒的输入帧。示例在部分汇总结果已知后选定。</span></p>
+      <p><span lang="en">All methods use the same 150 retained frames within each section. Each learned result comes from one fit. MidSpot predicts at the middle time directly. The six denoisers predict at retained times and use the selected interpolation. The 6,000-update MidSpot research configuration also changes other settings. The raw controls do not depend on training.</span><span lang="zh">各方法共用本切面的 150 张保留帧，每个学习结果均来自单次训练。MidSpot 直接预测中间时刻，六种去噪方法在保留时刻预测后再按所选方法插值。6,000 步的 MidSpot 研究配置还改变了其他设置。原始观测对照不依赖训练。</span></p>
+    </details>
+  </main>
+  <footer class="wrap">
+    <nav>
+      <a href="../../heart.html" id="old25"><span lang="en">Earlier · Section 25 · Frame 105 · Alignment</span><span lang="zh">此前 · 切面 25 · 第 105 帧 · 对齐对照</span></a>
+      <a href="../?frame=59" id="old30"><span lang="en">Original · Section 30 · Frame 59 · 149 times</span><span lang="zh">最初 · 切面 30 · 第 59 帧 · 149 个时刻</span></a>
+    </nav>
+    <p><span lang="en">Crops, intensity mapping and reconstructions derived from light-sheet recordings by Xinyuan Zhang (2023)</span><span lang="zh">图像由 Xinyuan Zhang（2023）的光片显微录像裁切、映射及重建而来</span> · doi:10.5281/zenodo.7953887 · <span class="license">CC BY 4.0</span></p>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="viewer-content">
+      <header><h2 id="view-title"></h2><button id="close" type="button">×</button></header>
+      <div id="view-tools"></div>
+      <div id="view-images"></div>
+    </div>
+  </dialog>
+</body>
+</html>
