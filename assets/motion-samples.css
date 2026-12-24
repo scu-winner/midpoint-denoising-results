@@ -1,0 +1,16 @@
+.motion-samples { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; color: var(--ink-2); font-size: .83rem; line-height: 1.4; }
+.motion-samples .sample-pair:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.motion-samples button { display: flex; align-items: baseline; justify-content: center; gap: .55em; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r); background: transparent; color: var(--ink-2); white-space: nowrap; }
+.motion-samples button span:first-child, .motion-samples button span:nth-child(2) { font-weight: 500; }
+.motion-samples button small { font: 400 .9em var(--mono); }
+.motion-samples button:hover { border-color: var(--ink-3); color: var(--ink); }
+.motion-samples button[aria-pressed=true] { color: var(--ours-text); background: var(--ours-wash); border-color: var(--ours-text); }
+.motion-samples .sample-files { display: flex; gap: 14px; align-items: center; }
+.motion-samples .sample-files a { padding: 7px 0; }
+@media(max-width: 570px) {
+  .motion-samples .sample-pair { width: 100%; }
+  .motion-samples button { min-height: 42px; flex: 1 1 auto; padding: 10px 7px; }
+  .motion-samples { gap: 3px; }
+  .motion-samples .sample-files { gap: 18px; }
+  .motion-samples .sample-files a { padding: 10px 0; }
+}

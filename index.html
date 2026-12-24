@@ -16,6 +16,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap">
 <link rel="stylesheet" href="assets/site.css?v=20261223vd83023bdb2">
 <link rel="stylesheet" href="assets/motion.css?v=20261223vd83023bdb2">
+<link rel="stylesheet" href="assets/motion-samples.css?v=205df662c1cc">
+<script src="assets/motion-samples.js?v=205df662c1cc" defer></script>
 </head>
 <body>
 <a class="vh" href="#results">Skip to results</a>
@@ -52,6 +54,16 @@
     <div>
       <div id="hero-cmp"></div>
       <p class="cap" style="margin-top:14px"><span lang="zh"><b>模拟数据，非活体录像：</b>NAOMi 模拟的双光子神经元，再加上平均每帧 16 像素的模拟运动，单帧。拖动滑块比较；每种方法都直接在这段模拟录像上训练。</span><span lang="en"><b>Simulated, not a recording of living tissue:</b> two-photon neurons from the NAOMi simulation, moved by 16 pixels per frame on average, one single frame. Drag to compare; every method was trained on this very clip.</span></p>
+      <div class="motion-samples" id="motion-samples">
+        <div hidden class="sample-pair">
+          <button type="button" data-sample-frame="91" aria-controls="hero-cmp"><span lang="zh">第 91 帧</span><span lang="en">Frame 91</span><small><span lang="zh">24.4 px/帧</span><span lang="en">24.4 px/frame</span></small></button>
+          <button type="button" data-sample-frame="96" aria-controls="hero-cmp"><span lang="zh">第 96 帧</span><span lang="en">Frame 96</span><small><span lang="zh">7.8 px/帧</span><span lang="en">7.8 px/frame</span></small></button>
+        </div>
+        <div class="sample-files">
+          <a href="checks/MidSpot-fast-motion-check.pdf" target="_blank" rel="noopener"><span lang="zh">六种基线对照图 · PDF</span><span lang="en">Six baselines · PDF</span></a>
+          <a href="checks/MidSpot-motion-frames.csv" download><span lang="zh">逐帧数据 · CSV</span><span lang="en">Frame data · CSV</span></a>
+        </div>
+      </div>
     </div>
   </div>
   <div class="kpis">
