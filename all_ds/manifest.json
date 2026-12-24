@@ -3074,39 +3074,39 @@
     "support",
     "SUPPORT",
     [
-     "32.51",
-     "0.892"
+     "35.50",
+     "0.938"
     ]
    ],
    [
     "srdtrans",
     "SRDTrans",
     [
-     "32.83",
-     "0.891"
+     "33.06",
+     "0.918"
     ]
    ],
    [
     "fast",
     "FAST",
     [
-     "33.33",
-     "0.924"
+     "36.45",
+     "0.953"
     ]
    ],
    [
     "deepinterp",
     "DeepInterp",
     [
-     "32.88",
-     "0.919"
+     "34.62",
+     "0.934"
     ]
    ],
    [
     "deepcad",
     "DeepCAD-RT",
     [
-     "33.03",
+     "34.11",
      "0.915"
     ]
    ],
@@ -3114,7 +3114,7 @@
     "deepsemi",
     "DeepSeMi",
     [
-     "36.75",
+     "36.77",
      "0.960"
     ]
    ],
@@ -3148,8 +3148,8 @@
    1
   ],
   "note": [
-   "The raw row is plain interpolation between the recorded slices (36.80 dB). It beats all six baselines here (DeepSeMi, 36.75 dB). It also beats v4 with default settings; only the adapted v4 is better. All rows use one scorer. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with four times the usual training, which scores higher here. Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.75 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
-   "“原始数据”一行是对已记录切片的直接插值（36.80 dB），在此处优于全部六个基线（DeepSeMi，36.75 dB）。它也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 4 倍的结果，在此处得分更高。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.75 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
+   "The raw row is plain interpolation between the recorded slices (36.80 dB). It beats all six baselines here (DeepSeMi, 36.77 dB). It also beats v4 with default settings; only the adapted v4 is better. All rows use one scorer. SUPPORT, SRDTrans, FAST, DeepInterp, DeepCAD-RT and DeepSeMi are listed with sixteen times the usual training, which scores higher here. Optical flow between the recorded slices, which needs no training, reaches 36.82 dB. That is more than every baseline (DeepSeMi 36.77 dB) and 0.52 dB below MidSpot. The network learns to bridge two recorded slices and is used to bridge one. That situation was copied within the recorded slices: every second one was withheld, new networks were trained on the rest, and one weight between network and interpolation was fitted there (0.29 for the network). The weighted combination was then measured once on the slices of this test. Over eight volumes the clear gain on recorded slices did not carry over (see the table below the comparison with methods without training), so the main row stays. No Gaussian blur (tried up to 3 pixels, judged with the reference) improves on the better interpolation.",
+   "“原始数据”一行是对已记录切片的直接插值（36.80 dB），在此处优于全部六个基线（DeepSeMi，36.77 dB）。它也优于默认设置的 v4；只有经过调整的 v4 更好。所有行使用同一评分方式。SUPPORT、SRDTrans、FAST、DeepInterp、DeepCAD-RT、DeepSeMi 列出的是训练量为通常 16 倍的结果，在此处得分更高。在已记录的层之间做光流插值无需任何训练，即可达到 36.82 dB，高于全部基线（DeepSeMi 36.77 dB），比 MidSpot 低 0.52 dB。网络学习的是跨越两个已记录层的间隔，而使用时只需跨越一个。我们在已记录的层内复现了这一情形：每隔一层再抽掉一层，用其余的层训练新的网络，并在那里拟合网络与插值之间的一个权重（网络占 0.29）。随后在本检验的层上对加权组合只测量一次。就八个体积而言，在已记录层上的明显提升没有延续下来（见“与无需训练的方法相比”一节下方的表格），因此主要结果一行保持不变。高斯模糊（最多 3 像素，以参考评判）不能进一步提高较好的插值结果。"
   ],
   "trace": null,
   "status": "v4",

@@ -1,5 +1,5 @@
 {
- "version": "20261223v4bda47f4b5",
+ "version": "20261223vd757b801dd",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5066,15 +5066,15 @@
      "光流"
     ],
     "raw": 32.365,
-    "best": "DeepSeMi",
-    "best_value": 30.58,
+    "best": "FAST",
+    "best_value": 30.597,
     "ours": 32.605,
-    "gain": 2.025,
+    "gain": 2.008,
     "ci": [
-     1.252,
-     2.8
+     1.175,
+     2.858
     ],
-    "better": 71,
+    "better": 70,
     "s": "better"
    },
    "ssim": {
@@ -5083,13 +5083,13 @@
      "光流"
     ],
     "raw": 0.942,
-    "best": "DeepSeMi",
+    "best": "FAST",
     "best_value": 0.924,
     "ours": 0.945,
-    "gain": 0.021,
+    "gain": 0.02,
     "ci": [
-     0.015,
-     0.027
+     0.014,
+     0.026
     ],
     "better": 72,
     "s": "better"
@@ -5187,14 +5187,14 @@
     ],
     "raw": 44.161,
     "best": "DeepSeMi",
-    "best_value": 39.065,
+    "best_value": 40.551,
     "ours": 42.466,
-    "gain": 3.401,
+    "gain": 1.915,
     "ci": [
-     3.239,
-     3.628
+     1.81,
+     2.074
     ],
-    "better": 79,
+    "better": 78,
     "s": "better"
    },
    "ssim": {
@@ -5204,12 +5204,12 @@
     ],
     "raw": 0.983,
     "best": "DeepSeMi",
-    "best_value": 0.94,
+    "best_value": 0.954,
     "ours": 0.968,
-    "gain": 0.028,
+    "gain": 0.013,
     "ci": [
-     0.027,
-     0.029
+     0.013,
+     0.015
     ],
     "better": 79,
     "s": "better"
@@ -5500,7 +5500,7 @@
     "腹部 CT"
    ],
    "simple": 36.82,
-   "base": 36.75,
+   "base": 36.77,
    "ours": 37.34,
    "short": [
     "CT 1",
@@ -5556,7 +5556,7 @@
     "脑部 MRI，第二位受试者"
    ],
    "simple": 32.37,
-   "base": 30.58,
+   "base": 30.6,
    "ours": 32.6,
    "short": [
     "brain MRI 2",
@@ -5598,7 +5598,7 @@
     "第二个 CT 体积"
    ],
    "simple": 44.16,
-   "base": 39.06,
+   "base": 40.55,
    "ours": 42.47,
    "short": [
     "CT 2",
@@ -6253,7 +6253,7 @@
   }
  },
  "audit": {
-  "runs": 355,
+  "runs": 373,
   "sets": 25,
   "rows": [
    {
@@ -6322,6 +6322,14 @@
    },
    {
     "name": [
+     "Abdominal CT",
+     "腹部 CT"
+    ],
+    "before": 0.85,
+    "after": 0.57
+   },
+   {
+    "name": [
      "NAOMi calcium imaging, 30 Hz",
      "NAOMi 钙成像，30 Hz"
     ],
@@ -6335,14 +6343,6 @@
     ],
     "before": 0.4,
     "after": 0.13
-   },
-   {
-    "name": [
-     "Abdominal CT",
-     "腹部 CT"
-    ],
-    "before": 0.85,
-    "after": 0.59
    },
    {
     "name": [
@@ -6430,17 +6430,17 @@
    },
    {
     "name": [
+     "Abdominal CT",
+     "腹部 CT"
+    ],
+    "gain": 0.28
+   },
+   {
+    "name": [
      "FIB-SEM of a HeLa cell",
      "HeLa 细胞 FIB-SEM"
     ],
     "gain": 0.27
-   },
-   {
-    "name": [
-     "Abdominal CT",
-     "腹部 CT"
-    ],
-    "gain": 0.26
    },
    {
     "name": [
@@ -6712,7 +6712,37 @@
   ]
  },
  "figdiff": {
-  "5": []
+  "5": [
+   {
+    "panel": "e",
+    "study": "ct_3d",
+    "method": "DeepSeMi",
+    "old": "36.75",
+    "new": "36.77"
+   },
+   {
+    "panel": "f",
+    "study": "ct_3dB",
+    "name": [
+     "Second CT volume",
+     "第二个 CT 体积"
+    ],
+    "method": "DeepSeMi",
+    "old": "39.07",
+    "new": "40.55"
+   },
+   {
+    "panel": "f",
+    "study": "mri_3d1",
+    "name": [
+     "Brain MRI, second subject",
+     "脑部 MRI，第二位受试者"
+    ],
+    "method": "FAST",
+    "old": null,
+    "new": "30.60"
+   }
+  ]
  },
  "volume3d": {
   "v": "dce428ff"
