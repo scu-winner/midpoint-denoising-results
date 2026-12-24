@@ -451,42 +451,42 @@
  },
  "mri_3d": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_x4_mri/deepcad.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_mri/deepcad.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 28.753,
+   "score": 29.268,
    "covered": 76,
    "frames": 76
   },
   "support": {
-   "file": "sota_v4_opus56/runs/b_x4_mri/support.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_mri/support.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 28.693,
+   "score": 28.892,
    "covered": 76,
    "frames": 76
   },
   "srdtrans": {
-   "file": "sota_v4_opus56/runs/b_x4_mri/srdtrans.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_mri/srdtrans.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 29.191,
+   "score": 29.246,
    "covered": 76,
    "frames": 76
   },
   "fast": {
-   "file": "sota_v4_opus56/runs/b_x4_mri/fast.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_mri/fast.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 29.241,
+   "score": 29.296,
    "covered": 76,
    "frames": 76
   },
   "deepinterp": {
-   "file": "sota_v4_opus56/runs/b_x4_mri/deepinterp.npy",
-   "run": "our run, four times as long",
+   "file": "sota_v4_opus56/runs/b_x16_mri/deepinterp.npy",
+   "run": "our run, sixteen times as long",
    "measure": "psnr",
-   "score": 28.461,
+   "score": 28.917,
    "covered": 76,
    "frames": 76
   },
@@ -885,10 +885,10 @@
  },
  "jwst_wasp39": {
   "deepcad": {
-   "file": "sota_v4_opus56/runs/b_jwS/deepcad.npy",
-   "run": "our run, usual training, even frames",
+   "file": "sota_v4_opus56/runs/b_x16_jwS/deepcad.npy",
+   "run": "our run, 16 times as long, even frames",
    "measure": "psnr, other half",
-   "score": 36.1646
+   "score": 36.7756
   },
   "support": {
    "file": "sota_v4_opus56/runs/b_jwS/support.npy",
@@ -941,13 +941,13 @@
    "frame_sha256": "b789ab045ffcb84255fecf37cecd17b4a889dde2231e43d91b6ab0438cc2c76a"
   },
   "srdtrans": {
-   "run": "our run, b_vib_uc2",
+   "run": "our run, four times as long, b_x4_vib",
    "version": "plain",
    "measure": "psnr",
-   "score": 23.175,
-   "file": "sota_v4_opus56/runs/b_vib_uc2/srdtrans.npy",
+   "score": 28.322,
+   "file": "sota_v4_opus56/runs/b_x4_vib/srdtrans.npy",
    "frame": 320,
-   "frame_sha256": "8f3767a2c6c866d10ee5ac8e1536aed050080c4f487db1cc6e252c7f633ea046"
+   "frame_sha256": "13f365128496866e6bc1dc1fc1e1f36c352dbcf03ed907767a6aa26fbe9fcdd3"
   },
   "fast": {
    "run": "our run, b_vib",
@@ -968,13 +968,13 @@
    "frame_sha256": "7af9811310c24fea90d11412ad80bdae44fdf5a25213ea84a194139106c2c327"
   },
   "deepsemi": {
-   "run": "our run, sixteen times as long, b_x16_vib",
+   "run": "our run, four times as long, b_x4_vib",
    "version": "plain",
    "measure": "psnr",
-   "score": 29.776,
-   "file": "sota_v4_opus56/runs/b_x16_vib/deepsemi.npy",
+   "score": 30.896,
+   "file": "sota_v4_opus56/runs/b_x4_vib/deepsemi.npy",
    "frame": 320,
-   "frame_sha256": "b6bdffc1515e779dc15c1dfefd80f960248bf49c1a8a6185a953cfe0a45d1284"
+   "frame_sha256": "b38b6970225342e15b8625f7b1eb5e9c5accfbd64c810a32d8b7e111d021e60e"
   }
  }
 }

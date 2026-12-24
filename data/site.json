@@ -1,5 +1,5 @@
 {
- "version": "20261223vb87a1bd57f",
+ "version": "20261223va00c77cbef",
  "methods": {
   "raw": "Raw",
   "support": "SUPPORT",
@@ -5458,7 +5458,7 @@
     "JWST 近红外相机"
    ],
    "simple": 38.55,
-   "base": 36.6,
+   "base": 36.78,
    "ours": 38.55,
    "short": [
     "JWST NIRCam",
@@ -5514,7 +5514,7 @@
     "脑部 T1 加权 MRI"
    ],
    "simple": 31.05,
-   "base": 29.24,
+   "base": 29.3,
    "ours": 31.35,
    "short": [
     "brain MRI 1",
@@ -6253,7 +6253,7 @@
   }
  },
  "audit": {
-  "runs": 337,
+  "runs": 349,
   "sets": 25,
   "rows": [
    {
@@ -6314,6 +6314,14 @@
    },
    {
     "name": [
+     "JWST NIRCam, WASP-39",
+     "JWST 近红外相机，WASP-39"
+    ],
+    "before": 2.09,
+    "after": 1.77
+   },
+   {
+    "name": [
      "NAOMi calcium imaging, 30 Hz",
      "NAOMi 钙成像，30 Hz"
     ],
@@ -6338,6 +6346,14 @@
    },
    {
     "name": [
+     "Brain MRI, T1-weighted",
+     "脑部 T1 加权 MRI"
+    ],
+    "before": 2.25,
+    "after": 2.05
+   },
+   {
+    "name": [
      "Cardiac ultrasound",
      "心脏超声"
     ],
@@ -6354,27 +6370,11 @@
    },
    {
     "name": [
-     "Brain MRI, T1-weighted",
-     "脑部 T1 加权 MRI"
-    ],
-    "before": 2.25,
-    "after": 2.11
-   },
-   {
-    "name": [
      "Contracting Hydra, half frame rate",
      "收缩中的水螅，半帧率"
     ],
     "before": 0.24,
     "after": 0.1
-   },
-   {
-    "name": [
-     "JWST NIRCam, WASP-39",
-     "JWST 近红外相机，WASP-39"
-    ],
-    "before": 2.09,
-    "after": 1.95
    },
    {
     "name": [
@@ -6444,17 +6444,17 @@
    },
    {
     "name": [
+     "Brain MRI, T1-weighted",
+     "脑部 T1 加权 MRI"
+    ],
+    "gain": 0.2
+   },
+   {
+    "name": [
      "Cardiac ultrasound",
      "心脏超声"
     ],
     "gain": 0.15
-   },
-   {
-    "name": [
-     "Brain MRI, T1-weighted",
-     "脑部 T1 加权 MRI"
-    ],
-    "gain": 0.14
    }
   ],
   "factor": 16,
@@ -6725,7 +6725,7 @@
     "study": "vib5khz",
     "method": "DeepSeMi",
     "old": "29.45",
-    "new": "29.78"
+    "new": "30.90"
    },
    {
     "panel": "b",
@@ -6733,6 +6733,20 @@
     "method": "DeepInterp",
     "old": "31.97",
     "new": "32.63"
+   },
+   {
+    "panel": "b",
+    "study": "vib5khz",
+    "method": "SRDTrans",
+    "old": "23.18",
+    "new": "28.32"
+   },
+   {
+    "panel": "d",
+    "study": "jwst_wasp39",
+    "method": "DeepCAD-RT",
+    "old": "36.16",
+    "new": "36.78"
    },
    {
     "panel": "e",
@@ -6757,10 +6771,17 @@
    },
    {
     "panel": "e",
+    "study": "jwst_wasp39",
+    "method": "DeepCAD-RT",
+    "old": null,
+    "new": "36.78"
+   },
+   {
+    "panel": "e",
     "study": "mri_3d",
     "method": "FAST",
     "old": null,
-    "new": "29.24"
+    "new": "29.30"
    }
   ]
  },
