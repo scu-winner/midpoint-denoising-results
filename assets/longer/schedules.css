@@ -1,0 +1,58 @@
+#training-schedules {
+  --ts-gap: clamp(5px, .8vw, 12px);
+  margin: 24px 0 0;
+  border-block: 1px solid var(--line);
+  padding-block: 0;
+  min-width: 0;
+  color: var(--ink);
+  scroll-margin-top: calc(var(--nav, 58px) + 17px);
+}
+#training-schedules summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 18px; padding: 15px 0; }
+#training-schedules summary::-webkit-details-marker { display: none; }
+#training-schedules .ts-prompt { font-size: 1rem; font-weight: 550; line-height: 1.55; }
+
+
+#training-schedules .ts-small { font-size: .84rem; color: var(--ink-2); line-height: 1.6; }
+#training-schedules .ts-info { margin-left: auto; }
+#training-schedules .ts-menu { border: 0; padding: 0; margin: 14px 0 10px; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 32px; min-inline-size: 0; }
+#training-schedules .ts-axis { display:flex; align-items:center; gap: 8px; flex-wrap: wrap; }
+#training-schedules .ts-axis > span { font-size: .87rem; }
+#training-schedules .ts-choices { display:inline-flex; gap:4px; }
+#training-schedules .ts-choices label { display: inline-flex; position:relative; flex:1 1 auto; }
+#training-schedules .ts-choices input { position:absolute; width:100%; height:100%; opacity:0; inset:0; margin:0; cursor:pointer; }
+#training-schedules .ts-choices input + span { display:grid; place-content:center; box-sizing:border-box; width:100%; min-width:42px; min-height:40px; padding:6px 10px; font:500 .9rem var(--mono); color:var(--ink-2); border:1px solid var(--line-2); border-radius:4px; }
+#training-schedules .ts-choices input:checked + span { background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:650; }
+#training-schedules .ts-choices input:focus-visible + span { outline:2px solid var(--ours-text); outline-offset:2px; }
+#training-schedules .ts-choices input:hover + span { border-color:var(--ink-2); }
+#training-schedules .ts-meta { display:flex; flex-wrap:wrap; gap:5px 16px; align-items:baseline; justify-content:space-between; min-height:29px; margin-top:8px; }
+#training-schedules .ts-label { font-size:.91rem; font-weight:550; }
+#training-schedules .ts-pics { display:grid; grid-template-columns: repeat(9, minmax(0,1fr)); gap:16px var(--ts-gap); }
+#training-schedules .ts-pics[hidden], #training-schedules [hidden] { display:none; }
+#training-schedules .ts-tile { margin:0; min-width:0; text-align:center; }
+#training-schedules .ts-header { font-weight:500; line-height:1.5; font-size:clamp(.8rem,1.2vw,.95rem); }
+#training-schedules .ts-ours .ts-header { color:var(--ours-text); font-weight:650; }
+#training-schedules canvas { width:100%; aspect-ratio:1; display:block; image-rendering:pixelated; background: #000; margin:5px auto; }
+#training-schedules .ts-steps { font:400 .8rem var(--mono); color:var(--ink-2); }
+#training-schedules .ts-end { display:flex; gap:8px 28px; justify-content:space-between; flex-wrap:wrap; align-items:baseline; margin:16px 0 20px; }
+#training-schedules .ts-note { flex:1 1 420px; margin:0; max-width:78ch; }
+#training-schedules .ts-links { display:flex; flex-wrap:wrap; gap:4px 16px; font-size:.87rem; }
+#training-schedules .ts-links a { color:var(--ink); padding-block:6px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--line-2); }
+#training-schedules .ts-links a:hover { text-decoration-color:currentColor; }
+@media (max-width:980px) {
+ #training-schedules .ts-pics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px var(--ts-gap); max-width:660px; margin:0 auto; }
+ #training-schedules .ts-meta { margin-bottom:7px; }
+ #training-schedules .ts-info { display:none; }
+ #training-schedules summary { justify-content:flex-start; }
+ #training-schedules .ts-axis { gap:6px; }
+ #training-schedules .ts-choices input + span { min-height:44px; min-width:44px; }
+ #training-schedules .ts-steps { font-size:.76rem; }
+}
+@media (max-width:580px) {
+ #training-schedules .ts-axis, #training-schedules .ts-choices { width:100%; }
+ #training-schedules .ts-menu { margin-top:12px;gap:10px; }
+ #training-schedules .ts-axis > span { font-size:.8rem; }
+ #training-schedules .ts-header { font-size:clamp(.71rem,3.55vw,.83rem); }
+ #training-schedules .ts-small { font-size:.8rem; }
+ #training-schedules .ts-end { margin-top:14px; }
+ #training-schedules .ts-links a { padding-block:10px; }
+}

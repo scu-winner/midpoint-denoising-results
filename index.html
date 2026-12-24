@@ -41,6 +41,8 @@
   <script defer src="assets/motion-samples.js?v=205df662c1cc"></script>
   <link rel="stylesheet" href="assets/motion100/motion100.css?v=0fef73aad4887ee6">
   <script defer src="assets/showcase/showcase.js?v=b4fde4f6c79f25ad"></script>
+  <link rel="stylesheet" href="assets/longer/schedules.css">
+  <script defer src="assets/longer/schedules.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#images"><span lang="en">Skip to the images</span><span lang="zh">跳到图像对比</span></a>
@@ -269,6 +271,41 @@
           </div>
         </article>
       </div>
+      <details id="training-schedules" data-pixels="assets/longer/fields.png">
+        <summary>
+          <span class="ts-prompt"><span lang="zh">对照方法训练更久，细节恢复得怎样？</span><span lang="en">How much detail returns with longer training?</span></span>
+          <span class="ts-info ts-small"><span lang="zh">4 档速度 · 4 个额外片段</span><span lang="en">Four speeds and four more segments</span></span>
+        </summary>
+        <p class="ts-small"><span lang="zh">同一双光子模拟中，每组方法都接收相同的含噪录像。这里各显示一次拟合。MidSpot 更新 2,000 步，六种对照各使用本次测试的最长训练方案。</span><span lang="en">Each method received the same noisy input within each condition of one two-photon simulation. These are single fits, with 2,000 updates for MidSpot and the longest tested schedule for each control.</span></p>
+        <div class="ts-menu" role="radiogroup" aria-labelledby="ts-instruction">
+          <div class="ts-axis"><span id="ts-instruction"><span lang="zh">标称位移（像素/帧）</span><span lang="en">Nominal pixels per frame</span></span><div class="ts-choices"><label><input type="radio" name="ts-case" value="m4" data-frame="101" data-zh="4 像素/帧 · 第 101 帧" data-en="4 px/frame · Frame 101"><span>4</span></label><label><input type="radio" name="ts-case" value="m8" data-frame="35" data-zh="8 像素/帧 · 第 35 帧" data-en="8 px/frame · Frame 35"><span>8</span></label><label><input type="radio" name="ts-case" value="m12" data-frame="55" data-zh="12 像素/帧 · 第 55 帧" data-en="12 px/frame · Frame 55"><span>12</span></label><label><input type="radio" name="ts-case" value="m16" data-frame="91" data-zh="16 像素/帧 · 第 91 帧" data-en="16 px/frame · Frame 91" checked><span>16</span></label></div></div>
+          <div class="ts-axis"><span><span lang="zh">其他片段（16 像素/帧）</span><span lang="en">Other segments at 16 pixels per frame</span></span><div class="ts-choices"><label><input type="radio" name="ts-case" value="c1" data-frame="81" data-zh="16 像素/帧，片段 I · 第 81 帧" data-en="16 px/frame, segment I · Frame 81"><span>I</span></label><label><input type="radio" name="ts-case" value="c2" data-frame="43" data-zh="16 像素/帧，片段 II · 第 43 帧" data-en="16 px/frame, segment II · Frame 43"><span>II</span></label><label><input type="radio" name="ts-case" value="c3" data-frame="105" data-zh="16 像素/帧，片段 III · 第 105 帧" data-en="16 px/frame, segment III · Frame 105"><span>III</span></label><label><input type="radio" name="ts-case" value="c4" data-frame="53" data-zh="16 像素/帧，片段 IV · 第 53 帧" data-en="16 px/frame, segment IV · Frame 53"><span>IV</span></label></div></div>
+        </div>
+        <div class="ts-meta">
+          <span class="ts-label" aria-live="polite"><span lang="zh"></span><span lang="en"></span></span>
+          <span class="ts-small"><span lang="zh">64 × 64 像素 · 图下数字为训练步数</span><span lang="en">64 × 64 pixels · Training updates below each estimate</span></span>
+        </div>
+        <p class="ts-loading ts-small" role="status" hidden><span lang="zh">正在载入同位图像…</span><span lang="en">Loading the matched fields…</span></p>
+        <p class="ts-failed ts-small" role="status" hidden><span lang="zh">暂时无法切换，请打开下方的八组对照图。</span><span lang="en">The viewer is unavailable. The full comparison is in the PDF below.</span></p>
+        <div class="ts-pics" aria-busy="true" hidden>
+          <div class="ts-tile ts-raw"><div class="ts-header"><span lang="zh">原始</span><span lang="en">Raw</span></div><canvas role="img" aria-label="Raw" data-name="Raw" data-method="raw" width="64" height="64"></canvas><div class="ts-steps">—</div></div>
+          <div class="ts-tile ts-support"><div class="ts-header">SUPPORT</div><canvas role="img" aria-label="SUPPORT" data-name="SUPPORT" data-method="support" width="64" height="64"></canvas><div class="ts-steps">9,600</div></div>
+          <div class="ts-tile ts-deepsemi"><div class="ts-header">DeepSeMi</div><canvas role="img" aria-label="DeepSeMi" data-name="DeepSeMi" data-method="deepsemi" width="64" height="64"></canvas><div class="ts-steps">7,200</div></div>
+          <div class="ts-tile ts-deepinterp"><div class="ts-header">DeepInterp</div><canvas role="img" aria-label="DeepInterp" data-name="DeepInterp" data-method="deepinterp" width="64" height="64"></canvas><div class="ts-steps">9,600</div></div>
+          <div class="ts-tile ts-fast"><div class="ts-header">FAST</div><canvas role="img" aria-label="FAST" data-name="FAST" data-method="fast" width="64" height="64"></canvas><div class="ts-steps">11,200</div></div>
+          <div class="ts-tile ts-srdtrans"><div class="ts-header">SRDTrans</div><canvas role="img" aria-label="SRDTrans" data-name="SRDTrans" data-method="srdtrans" width="64" height="64"></canvas><div class="ts-steps">11,200</div></div>
+          <div class="ts-tile ts-deepcad"><div class="ts-header">DeepCAD-RT</div><canvas role="img" aria-label="DeepCAD-RT" data-name="DeepCAD-RT" data-method="deepcad" width="64" height="64"></canvas><div class="ts-steps">9,600</div></div>
+          <div class="ts-tile ts-ours"><div class="ts-header">MidSpot</div><canvas role="img" aria-label="MidSpot" data-name="MidSpot" data-method="ours" width="64" height="64"></canvas><div class="ts-steps">2,000</div></div>
+          <div class="ts-tile ts-gt"><div class="ts-header"><span lang="zh">参考</span><span lang="en">Reference</span></div><canvas role="img" aria-label="Reference" data-name="Reference" data-method="gt" width="64" height="64"></canvas><div class="ts-steps">—</div></div>
+        </div>
+        <div class="ts-end">
+          <p class="ts-small ts-note"><span lang="zh">根据含噪输入的运动和梯度选取视野，所有图像使用相同的亮度映射。比较整段录像时，MidSpot 三次拟合的平均 PSNR 和帧间变化相关性在八组中均更高，变化幅度在其中三组更接近参考。</span><span lang="en">Fields were selected by motion and gradients in the noisy input. All share one intensity scale. Across the full fields, mean PSNR and change correlation over three MidSpot fits exceeded the best control in all eight conditions. Change magnitude was closer to the reference in three.</span></p>
+          <div class="ts-links">
+            <a href="checks/MidSpot-longer-training.pdf" target="_blank" rel="noopener"><span lang="zh">八组对照图 · PDF</span><span lang="en">All eight conditions · PDF</span></a>
+            <a href="checks/MidSpot-longer-training.zip" download><span lang="zh">图注与完整数据 · ZIP</span><span lang="en">Legends and data · ZIP</span></a>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
