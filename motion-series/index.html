@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Inspect the same pixels in a noisy NAOMi two-photon simulation, seven denoising estimates and the noise-free reference.">
+  <title>MidSpot · 移动视野中的去噪</title>
+  <link rel="icon" href="assets/icon.svg">
+  <script>
+    (() => {
+      const root=document.documentElement, query=new URLSearchParams(location.search);
+      for(const [key,valid] of Object.entries({lang:["zh","en"],theme:["light","dark"]})){
+        let value=query.get(key);
+        if(!valid.includes(value)){
+          try {value=localStorage.getItem("midspot-"+key);}catch{}
+        }
+        root.dataset[key]=valid.includes(value)?value:valid[0];
+      }
+      root.lang=root.dataset.lang==="zh"?"zh-CN":"en";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/series.css?v=43a56bc28267">
+  <script id="series-data" type="application/json">{"methods":{"raw":"Raw","support":"SUPPORT","deepsemi":"DeepSeMi","deepinterp":"DeepInterp","fast":"FAST","srdtrans":"SRDTrans","deepcad":"DeepCAD-RT","ours":"MidSpot","gt":"Reference"},"clips":{"m4":{"frames":[99,100,101,102,103],"source":[499,500,501,502,503],"speed":4,"center":101,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/m4/99.png?v=9ed9c093cd60","media/m4/100.png?v=5d22fd9a410a","media/m4/101.png?v=3f47e3418b63","media/m4/102.png?v=7b8872431c4a","media/m4/103.png?v=63e7a66a2ff5"],"cut":[111329,62]},"m8":{"frames":[33,34,35,36,37],"source":[433,434,435,436,437],"speed":8,"center":35,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/m8/33.png?v=1421bed030f8","media/m8/34.png?v=0bd16c2bb3d9","media/m8/35.png?v=7003f46297e7","media/m8/36.png?v=ddeefc71c4b4","media/m8/37.png?v=c4cd41cf5e80"],"cut":[114927,11]},"m12":{"frames":[53,54,55,56,57],"source":[453,454,455,456,457],"speed":12,"center":55,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/m12/53.png?v=22b5267792d3","media/m12/54.png?v=d8a0821a01e9","media/m12/55.png?v=6afffa7cbba4","media/m12/56.png?v=c111b3340006","media/m12/57.png?v=9f7d1c07ea74"],"cut":[110162,22]},"m16":{"frames":[89,90,91,92,93],"source":[489,490,491,492,493],"speed":16,"center":91,"xy":[130,22],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/m16/89.png?v=7f3edf1924e6","media/m16/90.png?v=80c1f68765b3","media/m16/91.png?v=901b9c7d6c87","media/m16/92.png?v=42ab586fba46","media/m16/93.png?v=589c311c9a89"],"cut":[104307,33]},"c1":{"frames":[79,80,81,82,83],"source":[79,80,81,82,83],"speed":16,"center":81,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/c1/79.png?v=550f87e06231","media/c1/80.png?v=b61dc581691d","media/c1/81.png?v=1638025b7832","media/c1/82.png?v=7ef1aee8ae54","media/c1/83.png?v=ae0a345d83f6"],"cut":[109124,17]},"c2":{"frames":[41,42,43,44,45],"source":[241,242,243,244,245],"speed":16,"center":43,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/c2/41.png?v=245316c05a31","media/c2/42.png?v=7d81e4079ef2","media/c2/43.png?v=3c357cfbd81b","media/c2/44.png?v=889b9c3e02a8","media/c2/45.png?v=7b5d76e214a1"],"cut":[97103,24]},"c3":{"frames":[103,104,105,106,107],"source":[703,704,705,706,707],"speed":16,"center":105,"xy":[128,128],"adjusted":false,"knots":[18.85056652069092,326.824267578125,1843.9325408935538,7207.839826952908],"sheets":["media/c3/103.png?v=e54d9eb645eb","media/c3/104.png?v=b99784c4bdfe","media/c3/105.png?v=73db515c3cce","media/c3/106.png?v=a2be9bbb37d3","media/c3/107.png?v=7d76e66bb3c5"],"cut":[107451,15]},"c4":{"frames":[51,52,53,54,55],"source":[851,852,853,854,855],"speed":16,"center":53,"xy":[128,128],"adjusted":true,"knots":[49.41791741784242,445.0096794150021,2393.7330052076672,9283.663954493191],"sheets":["media/c4/51.png?v=bb06f318062e","media/c4/52.png?v=11088ea31838","media/c4/53.png?v=e0ac20d8e978","media/c4/54.png?v=36c5ebdce748","media/c4/55.png?v=16c440278007"],"cut":[152002,85]}}}</script>
+  <script defer src="assets/series.js?v=ae7569d6bb82"></script>
+</head>
+<body>
+  <header class="mast">
+    <nav class="wrap">
+      <a class="back" id="home" href="../index.html?lang=zh#motion" aria-label="返回 MidSpot">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <img class="day" src="assets/MidSpot.svg" width="400" height="103" alt="MidSpot">
+        <img class="night" src="assets/MidSpot-dark.svg" width="400" height="103" alt="MidSpot">
+      </a>
+      <a class="back" id="movie" href="../index.html?lang=zh#motion"><span lang="en"><span class="long">100-frame player</span><span class="short">100 frames</span></span><span lang="zh">100 帧播放器</span></a>
+      <div class="prefs">
+        <button id="lang" type="button"><span lang="en">中文</span><span lang="zh">EN</span></button>
+        <button id="theme" type="button" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path fill="currentColor" stroke="none" d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <div>
+        <p class="eyebrow"><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span><span lang="zh">NAOMi · 双光子模拟 · 30 Hz</span></p>
+        <h1><span lang="en">Denoising a moving field</span><span lang="zh">移动视野中的去噪</span></h1>
+      </div>
+      <div id="clock-home">
+        <div id="clock" role="group">
+          <button type="button" id="play" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path class="play" d="M5 3 17 10 5 17Z"/><path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+          </button>
+          <button type="button" id="prev"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="m13 4-6 6 6 6"/></svg></button>
+          <input type="range" id="time" min="89" max="93" value="91" step="1">
+          <button type="button" id="next"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"/></svg></button>
+          <output id="stamp" for="time" aria-live="polite" aria-atomic="true"><strong id="frame"></strong><span id="source-time"></span></output>
+        </div>
+      </div>
+    </header>
+    <noscript>请启用 JavaScript 逐帧对比。 Enable JavaScript to compare frames.</noscript>
+
+    <section id="conditions" aria-labelledby="condition-title">
+      <h2 class="sr" id="condition-title"><span lang="en">Motion conditions</span><span lang="zh">运动条件</span></h2>
+      <div class="cases">
+        <span id="speed-label"><span lang="en">Setting · px/frame</span><span lang="zh">位移设定 · 像素/帧</span></span>
+        <div id="speed" role="group" aria-labelledby="speed-label"></div>
+      </div>
+      <div class="cases">
+        <span id="extra-label"><span lang="en">Other segments · 16 px/frame</span><span lang="zh">其他片段 · 每帧 16 像素</span></span>
+        <div id="extra" role="group" aria-labelledby="extra-label"></div>
+      </div>
+      <select id="condition" aria-labelledby="condition-title"></select>
+    </section>
+    
+    <div id="status" role="status" hidden><span id="message"></span> <button id="retry" type="button" hidden><span lang="en">Retry</span><span lang="zh">重试</span></button></div>
+    <section id="reader" aria-busy="true" aria-labelledby="reader-title">
+      <h2 id="reader-title" class="sr"><span lang="en">Nine synchronized views</span><span lang="zh">九幅同步图像</span></h2>
+      <div class="board" id="board">
+        <div class="panel-head" id="overview-label">
+          <label class="method"><span><span lang="en">Overview</span><span lang="zh">全景</span></span><select id="method"></select></label>
+          <span id="setting"></span>
+        </div>
+        <div id="tools">
+          <div class="modes" role="group">
+            <button type="button" data-view="detail"><span lang="en">Detail</span><span lang="zh">局部</span> <span class="size">48 × 36</span></button>
+            <button type="button" data-view="field"><span lang="en">Full field</span><span lang="zh">全视野</span> <span class="size">256 × 256</span></button>
+          </div>
+          <div id="position">
+            <div id="coords">
+              <label>x<input type="number" inputmode="numeric" min="0" max="255" step="1" id="x" value="130"></label>
+              <label>y<input type="number" inputmode="numeric" min="0" max="255" step="1" id="y" value="22"></label>
+            </div>
+            <div class="presets">
+              <button type="button" id="first"></button>
+              <button type="button" id="second"></button>
+            </div>
+          </div>
+        </div>
+        <div id="overview">
+          <div id="locator" role="group" tabindex="0" aria-describedby="guide">
+            <canvas id="field" width="256" height="256" role="img"></canvas>
+            <svg viewBox="0 0 256 256" id="mark" aria-hidden="true">
+              <rect id="box" x="106" y="4" width="48" height="36"/>
+              <path id="sight"/>
+            </svg>
+          </div>
+        </div>
+        <div id="film" role="group"></div>
+        <div id="views" role="group"></div>
+      </div>
+      <div class="guide" id="guide">
+        <p class="pointer"><span lang="en">Drag or use the arrow keys on the overview. Hover to locate a pixel. Click an image to compare.</span><span lang="zh">在全景中拖动或用方向键选点。悬停查看像素坐标，点选图像可放大对比。</span></p>
+        <p class="touch"><span lang="en">Drag to select a point in the overview. Tap a comparison image to enlarge it.</span><span lang="zh">在全景图上拖动选点。点按对照图可放大比较。</span></p>
+        <output id="bounds" for="x y"></output>
+      </div>
+      <div id="shift" hidden><span lang="en">This clip uses a shared intensity range adjusted from its noisy input.</span><span lang="zh">本片段按自身含噪输入调整了统一亮度范围。</span></div>
+    </section>
+    <aside class="study">
+      <div>
+        <h2><span lang="en">One clock and one scale</span><span lang="zh">同一时刻，同一标尺</span></h2>
+        <p><span lang="en">All seven methods used the same noisy frames. Each estimate is the mean of three predictions, with 2,000 updates per fit. The reference is the noise-free simulation.</span><span lang="zh">七种方法使用同一组含噪帧，各自训练三次，每次更新 2,000 步，展示三次预测的均值。参考图为无噪模拟结果。</span></p>
+
+        <p><span lang="en">The four settings use source frames 430–529 in differently displaced windows. C1–C4 are additional segments at 16 pixels per frame. All eight conditions share one simulation and may overlap.</span><span lang="zh">四个位移设定使用同一模拟源的第 430–529 帧，取景位置随运动轨迹变化。C1–C4 是每帧 16 像素下的另外四段。八种条件都来自同一模拟，内容可能重叠。</span></p>
+        
+      </div>
+      <div class="details">
+        <details id="selection">
+          <summary><span lang="en">How the five frames were chosen</span><span lang="zh">如何选择这五帧</span></summary>
+          <p><span lang="en">We ranked frames 30–129 by motion in the noisy input. For each frame, we estimated displacement between its two neighbors and divided the distance by two. The center is the median of the fastest quarter. We show it with its two neighbors on either side.</span><span lang="zh">用含噪输入估计每一帧前后两帧之间的位移，取距离的一半，对第 30–129 帧排序。在位移最大的四分之一中取中位帧，并展示其前后各两帧。</span></p>
+          <p id="time-note"></p>
+          <p><span lang="en">Each step is one original frame, about 33.3 ms. Displacement is measured in pixels per frame. The simulation provides no evidence of a higher acquisition rate.</span><span lang="zh">每步为一个原始帧间隔，约 33.3 毫秒。位移用每帧的像素数表示。这组模拟无法证明采集帧率提高。</span></p>
+        </details>
+        <details id="calibration">
+          <summary><span lang="en">Coordinates and display scale</span><span lang="zh">图像坐标与亮度映射</span></summary>
+          <p><span lang="en">Coordinates start at zero in the upper left. The column x increases to the right and row y increases downward. The selected position stays fixed in the field over time. At the boundary the window stays inside the image.</span><span lang="zh">左上角坐标为零，列 x 向右、行 y 向下增加。切换时刻时，选点在视野中的位置保持不变。靠近边界时，窗口仍完全位于图内。</span></p>
+          <p id="areas"></p>
+          <img id="palette" width="256" height="1" src="assets/scale.png" alt="">
+          <p id="levels"></p>
+          <p><span lang="en">All nine images at all five times share the Figure 2 palette. The display uses native intensities, without per-method or per-frame adjustment. Values beyond the limits take the endpoint colors.</span><span lang="zh">五个时刻的九幅图像均使用图 2 的色表和原始强度，不针对方法或帧单独调整。范围外的读数使用端点颜色。</span></p>
+          <p id="clip-counts"></p>
+
+          <p><span lang="en">Each segment is checked against the original noisy input scale. If its intensity range, floor or median falls outside the prespecified limits, the four knots are mapped together using the noisy 0.1st and 99.9th percentiles. The viewer flags any such change.</span><span lang="zh">每个片段均以含噪输入核对原始亮度范围。若动态范围、低端值或中位值超出预设容差，就根据含噪帧的 0.1 和 99.9 百分位数一起换算四个锚点，页面会明确标出调整。</span></p>
+          
+        </details>
+        <details id="protocol">
+          <summary><span lang="en">What was matched</span><span lang="zh">各方法的共同条件</span></summary>
+          <p><span lang="en">Raw shows the noisy simulation. The six controls are project implementations. Each control and MidSpot used seeds 1, 2 and 3 with 2,000 optimizer updates per fit. Their architectures, use of context and computational costs differ.</span><span lang="zh">原始图为含噪模拟图像。六种对照均由本项目实现。各对照和 MidSpot 都使用随机种子 1、2、3，每次训练更新 2,000 步。各方法的结构、上下文范围及计算成本不同。</span></p>
+          <p><span lang="en">The views illustrate fixed positions and times. The original 100-frame player covers the 16 px/frame speed-series window, with full-field results in its evidence section.</span><span lang="zh">这里展示固定位置和时刻的局部差异。原有 100 帧播放器对应速度系列中每帧 16 像素的片段，全视野结果见该处的比较说明。</span></p>
+          <a class="back" id="return" href="../index.html?lang=zh#motion"><span lang="en">Open the 100-frame comparison</span><span lang="zh">打开 100 帧对比</span> ↗</a>
+        </details>
+      </div>
+    </aside>
+  </main>
+  <dialog id="pair" aria-labelledby="zoom-title">
+    <div class="zoom">
+      <header>
+        <h2 id="zoom-title"></h2>
+        <button id="close" type="button">×</button>
+      </header>
+      <div id="zoom-tools"></div>
+      <div id="panes"></div>
+      <output id="point"></output>
+    </div>
+  </dialog>
+</body>
+</html>
