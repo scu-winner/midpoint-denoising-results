@@ -1,0 +1,114 @@
+/* Only the five recorded optic-tectum frames. The image grids belong to the gallery. */
+#optic-tectum .plate-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  grid-template-areas: "title acquisition frames compare";
+  align-items: center;
+  column-gap: clamp(14px, 1.55vw, 22px);
+}
+#optic-tectum .plate-title { grid-area: title; }
+#optic-tectum .acquisition { grid-area: acquisition; }
+#optic-tectum .inspect { grid-area: compare; justify-self: end; margin-inline: 0; }
+#optic-tectum .ot49-frames {
+  grid-area: frames;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 2px;
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  margin-block: -4px;
+}
+#optic-tectum #ot49-frame-label { margin-right: .45rem; }
+#optic-tectum .ot49-frames label {
+  position: relative;
+  min-width: 2.75rem;
+  flex: 1;
+  text-align: center;
+}
+#optic-tectum .ot49-frames input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+#optic-tectum .ot49-frames label span {
+  display: block;
+  padding-block: .54rem;
+  border-bottom: 2px solid transparent;
+}
+#optic-tectum .ot49-frames input:checked + span {
+  color: var(--accent);
+  font-weight: 650;
+  border-bottom-color: currentColor;
+}
+#optic-tectum .ot49-frames input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#optic-tectum[aria-busy="true"] .ot49-frames input:checked + span { border-bottom-style: dotted; }
+#optic-tectum .ot49-error { margin-bottom: .85rem; font-size: .9rem; color: var(--estimate); }
+#optic-tectum[data-ot-ready] .ot49-now {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  #optic-tectum .ot49-frames input:hover + span { background: var(--tint); color: var(--accent); }
+}
+@media (min-width: 761px) {
+  #optic-tectum .under > span { max-width: calc(100% - 210px); }
+}
+@media (min-width: 761px) and (max-width: 1079px) {
+  #optic-tectum:lang(en) .plate-head {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "title frames compare" "acquisition frames compare";
+    gap: 3px 14px;
+  }
+}
+@media (max-width: 760px) {
+  #optic-tectum .plate-head {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title compare" "acquisition frames";
+    row-gap: 10px;
+  }
+  #optic-tectum .inspect { padding-block: 7px; margin-block: -4px; }
+  #optic-tectum .ot49-frames { font-size: .865rem; margin-block: -2px; }
+}
+@media (max-width: 579px) {
+  #optic-tectum .plate-head {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "title compare" "acquisition acquisition" "frames frames";
+    gap: 4px 8px;
+    margin-bottom: 10px;
+  }
+  #optic-tectum .ot49-frames {
+    width: 100%;
+    margin: 1px 0 0;
+    justify-content: space-between;
+  }
+  #optic-tectum .ot49-frames label { min-width: 0; }
+  #optic-tectum .ot49-frames label span { padding-block: .63rem; }
+  #optic-tectum .ot49-now { display: block; font-size: .82rem; font-weight: 400; }
+}
+@media (max-width: 399px) {
+  #optic-tectum .zoom-text { display: none; }
+}
+@media (max-width: 349px) {
+  #optic-tectum .plate-title { font-size: 1rem; }
+  #optic-tectum .inspect { font-size: .8rem; }
+}
+@media (pointer: coarse) {
+  #optic-tectum .ot49-frames label span { display: grid; min-height: 44px; place-items: center; }
+  #optic-tectum .inspect { min-height: 44px; }
+}
+@media (forced-colors: active) {
+  #optic-tectum .ot49-frames input:checked + span { border-bottom-color: Highlight; }
+}

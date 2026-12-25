@@ -39,6 +39,7 @@
 #heart-200.ht-pair .ht-switch button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
 #heart-200.ht-pair .ht-switch button:enabled:hover { color: var(--accent); }
 #heart-200.ht-pair .ht-camera { color: var(--muted); font-size: .86rem; }
+#heart-200.ht-pair .ht-word { white-space: nowrap; }
 #heart-200.ht-pair .ht-caption { display: grid; grid-template-columns: minmax(0,1fr); }
 #heart-200.ht-pair .ht-reason { grid-area: 1 / 1; margin: 0; }
 #heart-200.ht-pair .ht-reason[aria-hidden=true] { visibility: hidden; pointer-events: none; }

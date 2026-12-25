@@ -6,7 +6,11 @@
   const tr = (en, zh) => root.dataset.lang === "en" ? en : zh;
   const data = JSON.parse($("#measurements").textContent);
   const {frames, ms, peaks, controls, series} = data;
+  // "ours" is the persistent slot in every selector. Resolve it to one of
+  // the two genuine stored streams, with a common camera and comparator.
   const methods = Object.keys(series);
+  const sources = {...series, network:data.network};
+  const order = Object.keys(sources);
   const last = frames.length-1;
   const center = frames.indexOf(data.center);
   const params = new URLSearchParams(location.search);
@@ -15,6 +19,9 @@
   const images = new Map(), fields = [], peakButtons = [], options = [];
   const SIZE = 96;
 
+  let readout = params.get("readout")==="network" ? "network" : "gate";
+  const source = k => k==="ours" && readout==="network" ? "network" : k;
+  const signal = k => sources[source(k)].values;
   let pinned = requested < 0 ? center : requested;
   let shown = pinned;
   let method = methods.includes(params.get("method")) ? params.get("method") : "ours";
@@ -28,7 +35,13 @@
   const timestamp = i => (i < center ? "−" : i > center ? "+" : "") +
     (i === center ? "0" : Math.abs(ms[i]).toFixed(3))+" ms";
   const peakName = peak => tr("Spike "+peak.rank,"第 "+peak.rank+" 次放电");
-  const name = key => key === "raw" ? tr("Raw","原始观测") : series[key].name;
+  function name(key) {
+    if (key==="raw") return tr("Raw","原始观测");
+    if (key==="ours") return readout==="gate"
+      ? tr("MidSpot + event gate","MidSpot + 事件门控")
+      : tr("MidSpot before readout","MidSpot 读出前");
+    return sources[key].name;
+  }
   const phrase = (key, i) => name(key)+" · "+frameLabel(i)+" · "+timestamp(i);
   const el = (tag, cls = "", text) => {
     const node=document.createElement(tag);
@@ -59,11 +72,21 @@
     p.set("theme",root.dataset.theme);
     p.set("frame",String(frames[pinned]));
     p.set("method",method);
+    p.set("readout",readout);
     if (controls.length>1) p.set("control",comparator);
     else p.delete("control");
     // The file-only version also works when the browser disallows history changes.
     if (url.href!==location.href) {
       try {history.replaceState(null,"",url);} catch {}
+    }
+  }
+
+  function stageLabels() {
+    root.dataset.readout=readout;
+    for (const r of $$('input[name="stage"]')) r.checked=r.value===readout;
+    for (const opt of [...options, ...$$("#pair option")]) opt.text=name(opt.value);
+    for (const [i,pick] of $$("#pair select").entries()) {
+      label(pick,i?tr("Second signal","第二幅图像"):tr("First signal","第一幅图像"));
     }
   }
 
@@ -86,7 +109,7 @@
     label($("#method"),tr("Fluorescence trace and peak images","荧光波形与电峰时刻的图像"));
     $("#zoom-title").textContent=tr("Same exposure · 96 × 96 px","同一曝光 · 96 × 96 像素");
     $("#ticks").replaceChildren(...[0,center,last].map(i=>el("span","",timestamp(i))));
-    for (const opt of options) opt.text=name(opt.value);
+    stageLabels();
     playLabel();
     if (ready) { describe(); paint(shown); }
     if (failed || !$("#status").hidden) notice();
@@ -122,11 +145,13 @@
     return wrap;
   }
   function draw(cv,key,i) {
-    if (cv.dataset.arm!==key || cv.dataset.frame!==String(frames[i])) {
+    const id=source(key);
+    if (cv.dataset.source!==id || cv.dataset.frame!==String(frames[i])) {
       const ctx=cv.getContext("2d",{alpha:false});
       ctx.imageSmoothingEnabled=false;
-      ctx.drawImage(images.get(key),SIZE*i,0,SIZE,SIZE,0,0,SIZE,SIZE);
+      ctx.drawImage(images.get(id),SIZE*i,0,SIZE,SIZE,0,0,SIZE,SIZE);
       cv.dataset.arm=key;
+      cv.dataset.source=id;
       cv.dataset.frame=String(frames[i]);
     }
     label(cv,phrase(key,i));
@@ -140,25 +165,58 @@
     else $("#results > table").after(maps);
     maps.hidden=!$("#results").open;
   }
+  // Each strip spans the same 31 offsets. The two maps use
+  // different physical values, with their own locked Fig. 3 palettes.
+  function raster(type, key, height) {
+    const canvas=el("canvas");
+    const id=source(key);
+    canvas.width=frames.length;
+    canvas.height=height;
+    canvas.dataset.signal=key;
+    canvas.dataset.source=id;
+    canvas.setAttribute("role","img");
+    const ctx=canvas.getContext("2d",{alpha:false});
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(images.get(type),order.indexOf(id)*frames.length,0,frames.length,height,0,0,frames.length,height);
+    return canvas;
+  }
+
+  function renderSections(keys) {
+    const strips=$("#sections");
+    // Keep the interactive containers stable when switching language or signal.
+    keys.forEach((key,i)=>{
+      let strip=strips.children[i];
+      if (!strip) {
+        strip=el("figure","slice");
+        const area=el("div","cross-section");
+        strip.append(area,el("figcaption"));
+        strips.append(strip);
+        scrub(area,true);
+      }
+      const area=$(".cross-section",strip);
+      const id=source(key);
+      if (area.firstChild?.dataset.source!==id) area.replaceChildren(raster("sections",key,84));
+      label(area.firstChild,name(key)+tr(", space–time section. 31 frames from left to right. 84 positions down the field.",
+        "，时空剖面。从左至右 31 帧，从上至下 84 个位置。"));
+      strip.dataset.tone=tone(key);
+      $("figcaption",strip).textContent=name(key);
+    });
+  }
+
   function renderResponses(keys) {
     const row=$("#raster-fields");
     for(const old of $$(".raster",row))old.remove();
     for(const key of keys) {
       const tile=el("div","raster");
       const wrap=el("div","event-map");
-      const canvas=el("canvas");
-      canvas.width=frames.length;canvas.height=128;
-      canvas.dataset.signal=key;
-      canvas.setAttribute("role","img");
+      const canvas=raster("responses",key,128);
       label(canvas,name(key)+tr(", 128 spike windows in time order, 31 samples per row","，128 次电峰按时间排列，每行 31 个样本"));
-      const ctx=canvas.getContext("2d",{alpha:false});
-      ctx.imageSmoothingEnabled=false;
-      ctx.drawImage(images.get("responses"),methods.indexOf(key)*31,0,31,128,0,0,31,128);
       wrap.append(canvas);
       tile.append(el("strong","",name(key)),wrap);
       row.append(tile);
     }
   }
+
   function createViews() {
     $("#results").addEventListener("toggle",placeResponses);
     sideBySide.addEventListener("change",placeResponses);
@@ -210,12 +268,26 @@
       root.toggleAttribute("data-mask",$("#mask").checked);
     };
     $("#method").onchange=e=>select(e.target.value);
+    for (const r of $$('input[name="stage"]')) r.onchange=()=>{
+      if (!r.checked || r.value===readout) return;
+      stop();
+      preview=false;
+      readout=r.value;
+      // Reveal this output in the optical lane and five-peak strip. Never
+      // re-select the external method or change the committed exposure.
+      method="ours";
+      stageLabels();
+      describe();
+      paint(pinned);
+      save();
+    };
   }
 
   function describe() {
     const keys=["raw",comparator,"ours"];
     renderResponses(keys);
-    const kinds=[tr("Camera","相机"),tr("Two-fit mean","两次预测均值"),tr("Event-gated","事件门控")];
+    renderSections(keys);
+    const kinds=[tr("Camera","相机"),tr("Two-fit mean","两次预测均值"),readout==="gate"?tr("Fig. 3","图 3"):tr("Two-fit mean","两次预测均值")];
     fields.forEach((tile,i)=>{
       tile.dataset.arm=keys[i];
       tile.dataset.tone=tone(keys[i]);
@@ -233,12 +305,12 @@
       label(b,tr("Go to ","查看")+peakName(peaks[j])+" · "+phrase(method,i));
     }
     for (const b of $$("#comparators button")) press(b,b.dataset.arm===comparator);
-    const a=series[method].values;
+    const a=signal(method);
     let peak=center-1;
     for (let i=center;i<=center+1;i++) if(a[i]>a[peak]) peak=i;
     const link=button("link",frameLabel(peak)+tr(" (","（")+timestamp(peak)+tr(")","）"));
     link.onclick=()=>{seek(peak); focusField();};
-    const before=tr("Of the three samples around spike 64, the "+name(method)+" soma signal peaks at ",
+    const before=tr("In the three frames around spike 64, the soma signal for "+name(method)+" peaks at ",
                     "在第 64 次放电及前后各一帧中，"+name(method)+" 的胞体信号在");
     $("#peak-note").replaceChildren(before,link,tr(".","达到峰值。"));
     $("#data-name").textContent=name(method);
@@ -268,7 +340,7 @@
     describe();paint(pinned);save();
   }
   function focusField() {
-    const y=window.scrollY+$("#images").getBoundingClientRect().top-8;
+    const y=window.scrollY+$("#mode-home").getBoundingClientRect().top-8;
     window.scrollTo({top:y,behavior:"instant"});
     clock.focus({preventScroll:true});
   }
@@ -297,7 +369,7 @@
       marks.append(svg("circle",{cx:x(i),cy:e(data.electrode[i]),r:3.1}));
     }
     $("#electrical").setAttribute("d",path(data.electrode,e));
-    $("#optical").setAttribute("d",path(series[method].values,f));
+    $("#optical").setAttribute("d",path(signal(method),f));
     $("#cursor").setAttribute("y2",H);
     moveDots(shown);
   }
@@ -307,7 +379,7 @@
     const px=x(i);
     const cursor=$("#cursor");
     cursor.setAttribute("x1",px);cursor.setAttribute("x2",px);
-    for(const [id,y] of [["#electrode-dot",e(data.electrode[i])],["#signal-dot",f(series[method].values[i])]]){
+    for(const [id,y] of [["#electrode-dot",e(data.electrode[i])],["#signal-dot",f(signal(method)[i])]]){
       $(id).setAttribute("cx",px);$(id).setAttribute("cy",y);
     }
   }
@@ -335,11 +407,13 @@
     $("#frame").textContent=frameLabel(i);
     $("#offset").textContent=timestamp(i);
     $("#sample-readout").textContent=tr("Patch clamp ","膜片钳信号 ")+
-      data.electrode[i].toFixed(3)+" · "+name(method)+" "+series[method].values[i].toFixed(3);
+      data.electrode[i].toFixed(3)+" · "+name(method)+" "+signal(method)[i].toFixed(3);
     $("#prev").disabled=i===0;
     $("#next").disabled=i===last;
     const reader=$("#reader");
     reader.dataset.frame=frames[i];
+    reader.dataset.readout=readout;
+    $("#sections").style.setProperty("--position",100*(i+.5)/frames.length+"%");
     reader.dataset.pinned=frames[pinned];
     reader.dataset.method=method;
     reader.dataset.control=comparator;
@@ -392,30 +466,41 @@
   $("#central").onclick=()=>seek(center);
   clock.oninput=()=>seek(frames.indexOf(clock.valueAsNumber));
   clock.setAttribute("aria-describedby","navigation sample-readout");
-  function at(e) {
-    const box=plot.getBoundingClientRect();
-    return Math.max(0,Math.min(last,Math.round((e.clientX-box.left)*last/box.width)));
+  function scrub(area,columns=false) {
+    function at(e) {
+      const box=area.getBoundingClientRect();
+      const f=(e.clientX-box.left)/box.width;
+      const i=columns ? Math.floor(frames.length*f) : Math.round(last*f);
+      return Math.max(0,Math.min(last,i));
+    }
+    area.onpointerdown=e=>{
+      if (!e.isPrimary||e.button!==0) return;
+      drag=e.pointerId;
+      area.setPointerCapture(drag);
+      seek(at(e));
+    };
+    area.onpointermove=e=>{
+      if (drag===e.pointerId) seek(at(e));
+      else if (e.pointerType==="mouse"||e.pointerType==="pen") peek(at(e));
+    };
+    area.onpointerup=e=>{
+      if (e.pointerId!==drag) return;
+      drag=null;
+      seek(at(e));
+    };
+    // Wait until the tap resolves before bringing the field into view.
+    // Scrolling during pointerup can send the synthetic click to a photo.
+    if (columns) area.onclick=()=>{
+      if ($("#images").getBoundingClientRect().bottom < 40) focusField();
+    };
+    area.onlostpointercapture=area.onpointercancel=()=>{drag=null;restore();save();};
+    area.onpointerleave=restore;
   }
-  plot.onpointerdown=e=>{
-    if(!e.isPrimary||e.button!==0)return;
-    drag=e.pointerId;
-    plot.setPointerCapture(drag);
-    seek(at(e));
-  };
-  plot.onpointermove=e=>{
-    if(drag===e.pointerId)seek(at(e));
-    else if(e.pointerType==="mouse"||e.pointerType==="pen")peek(at(e));
-  };
-  plot.onpointerup=e=>{
-    if(e.pointerId!==drag)return;
-    drag=null;seek(at(e));
-  };
-  plot.onlostpointercapture=plot.onpointercancel=()=>{drag=null;restore();save();};
-  plot.onpointerleave=restore;
+  scrub(plot);
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stop();restore();}});
   addEventListener("pagehide",()=>{stop();restore();});
   document.addEventListener("keydown",e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey||!ready||e.target.closest("select,summary"))return;
+    if(e.altKey||e.metaKey||e.ctrlKey||!ready||e.target.closest("select,summary,input[type=radio]"))return;
     if(e.key==="Escape"){restore();return;}
     if(e.key===" "&&(e.target===document.body||e.target===clock)){
       e.preventDefault();if(!e.repeat)toggle();return;
@@ -452,6 +537,8 @@
       $("#pair").append(pane);
     }
     $("#instrument").style.minHeight=$("#instrument").offsetHeight+"px";
+    $("#mode-home").style.minHeight=$("#mode-home").offsetHeight+"px";
+    $("#mode-zoom").append($("#mode"));
     for(const id of moving)$("#zoom-tools").append($("#"+id));
     dialog.showModal();
     $("#close").focus({preventScroll:true});
@@ -462,6 +549,8 @@
     stop();
     for(const id of moving)$("#instrument").append($("#"+id));
     $("#instrument").style.removeProperty("min-height");
+    $("#mode-home").append($("#mode"));
+    $("#mode-home").style.removeProperty("min-height");
     $("#pair").replaceChildren();
     if(opener)opener.focus({preventScroll:true});
     opener=null;
@@ -478,13 +567,14 @@
     failed=false;$("#status").hidden=true;
     const delayed=setTimeout(notice,350);
     try {
-      const loaded=await Promise.all([...methods,"responses"].map(async key=>{
+      const loaded=await Promise.all([...order,"responses","sections"].map(async key=>{
         const img=new Image();
-        const maps=key==="responses";
-        img.src=maps?data.responses:series[key].file;
+        const maps=key==="responses"||key==="sections";
+        img.src=maps?data[key]:sources[key].file;
         await img.decode();
-        const columns=maps?frames.length*methods.length:SIZE*frames.length;
-        if(img.naturalWidth!==columns||img.naturalHeight!==(maps?128:SIZE))throw Error("Sheet dimensions");
+        const columns=frames.length*(maps?order.length:SIZE);
+        const rows=key==="responses"?128:key==="sections"?84:SIZE;
+        if(img.naturalWidth!==columns||img.naturalHeight!==rows) throw Error("Sheet dimensions");
         return [key,img];
       }));
       for(const [k,img] of loaded)images.set(k,img);

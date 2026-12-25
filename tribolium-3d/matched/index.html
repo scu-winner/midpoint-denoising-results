@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Inspect an acquired 48-plane Tribolium volume with a shared 3D camera, native XY and XZ sections, and three fixed nuclear pairs.">
+  <title>MidSpot · 沿深度观察相邻细胞核</title>
+  <link rel="icon" href="assets/icon.svg">
+  <script>
+    (() => {
+      const h=document.documentElement,p=new URLSearchParams(location.search);
+      for(const [k,choices] of Object.entries({lang:["zh","en"],theme:["light","dark"]})){
+        let v=p.get(k);
+        if(!choices.includes(v))try{v=localStorage.getItem("midspot-"+k)}catch{}
+        h.dataset[k]=choices.includes(v)?v:choices[0];
+      }
+      h.lang=h.dataset.lang==="en"?"en":"zh-CN";
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/volume.css?v=2e21e3055be2">
+  <script type="application/json" id="record">{"sites":{"13":{"point":[22,135,89,96,102],"measurements":{"raw":{"planes":[-1.3333333333333321,1.8888888888888884,-4.0],"median":-1.3333333333333321,"error":8.47070264816284},"support":{"planes":[-1.205810785293579,0.5107117229037819,-2.946313540140787],"median":-1.205810785293579,"error":8.343180100123087},"deepsemi":{"planes":[-1.842984285619524,2.310163444942898,-4.157593342992994],"median":-1.842984285619524,"error":8.980353600449032},"deepinterp":{"planes":[4.348647753397623,5.182963901095919,3.9451302422417545],"median":4.348647753397623,"error":2.7887215614318848},"fast":{"planes":[1.0640990999009876,2.472280396355524,-1.2533540195888957],"median":1.0640990999009876,"error":6.07327021492852},"srdtrans":{"planes":[1.8204923205905494,3.081736193762886,0.7105730374654122],"median":1.8204923205905494,"error":5.316876994238958},"deepcad":{"planes":[3.5618247985839844,1.6028816435072155,0.6969267527262382],"median":1.6028816435072155,"error":5.534487671322292},"ours":{"planes":[6.399422963460285,6.4486291673448335,5.376753701104059],"median":6.399422963460285,"error":0.7379463513692226},"gt":{"planes":[7.812476899888782,7.137369314829508,6.039549191792807],"median":7.137369314829508,"error":0.0}}},"17":{"point":[34,203,206,214,223],"measurements":{"raw":{"planes":[16.22222222222222,17.0,-3.0],"median":16.22222222222222,"error":4.271374384562174},"support":{"planes":[15.706529564327663,16.796459330452812,-2.1841768688625756],"median":15.706529564327663,"error":3.755681726667616},"deepsemi":{"planes":[16.35741870601972,16.43659865193897,-2.7903509893351135],"median":16.35741870601972,"error":4.406570868359671},"deepinterp":{"planes":[10.76942941877577,11.712518956926134,9.145222769843206],"median":10.76942941877577,"error":1.1814184188842773},"fast":{"planes":[14.414755556318497,14.64089192284478,2.3382578425937215],"median":14.414755556318497,"error":2.463907718658449},"srdtrans":{"planes":[11.168835428025986,13.969552410973442,4.692724969651964],"median":11.168835428025986,"error":0.7820124096340617},"deepcad":{"planes":[8.145678891075983,8.572001457214354,7.245386388566759],"median":8.145678891075983,"error":3.8051689465840646},"ours":{"planes":[12.133944617377388,12.562941869099935,11.518267737494575],"median":12.133944617377388,"error":0.1830967797173404},"gt":{"planes":[11.932379881540934,13.993613931867813,11.950847837660048],"median":11.950847837660048,"error":0.0}}},"19":{"point":[24,47,168,178,187],"measurements":{"raw":{"planes":[11.666666666666668,9.0,-2.777777777777777],"median":9.0,"error":3.157586786482071},"support":{"planes":[12.725578705469767,8.834706571367052,-1.7238015333811436],"median":8.834706571367052,"error":3.3228802151150187},"deepsemi":{"planes":[10.256609598795572,8.76360681321886,-2.2670498689015712],"median":8.76360681321886,"error":3.3939799732632103},"deepinterp":{"planes":[11.242806275685627,11.868289841545952,5.506393962436253],"median":11.242806275685627,"error":0.9147805107964437},"fast":{"planes":[12.576351536644829,9.487247149149578,1.295756604936388],"median":9.487247149149578,"error":2.670339637332493},"srdtrans":{"planes":[11.497111373477512,8.57619677649604,3.50756581624349],"median":8.57619677649604,"error":3.5813900099860305},"deepcad":{"planes":[7.59829330444336,9.017174031999376,7.4567682478162975],"median":7.59829330444336,"error":4.5592934820387105},"ours":{"planes":[11.775461620754664,12.455179956224228,8.622129228379992],"median":11.775461620754664,"error":0.3821251657274072},"gt":{"planes":[13.76686822043525,12.15758678648207,10.92279619640774],"median":12.15758678648207,"error":0.0}}}},"palette":[0,0,0,0,0,0,0,0,0,0,0,1,0,0,1,0,1,1,0,1,2,0,1,2,0,1,3,0,1,3,0,2,3,0,2,4,0,2,4,0,2,4,0,2,5,0,3,5,0,3,6,0,3,6,0,3,6,0,4,7,0,4,7,0,4,8,0,4,8,0,4,8,0,5,9,0,5,9,0,5,9,0,5,10,0,5,10,1,6,11,1,6,11,1,6,11,1,6,12,1,7,12,1,7,13,1,7,13,1,7,13,1,7,14,1,8,14,1,8,14,1,8,15,1,8,15,1,8,16,1,9,16,1,9,16,1,9,17,1,9,17,1,10,17,1,10,18,1,10,18,1,10,19,1,10,19,1,11,19,1,11,20,1,11,20,1,11,21,1,11,21,2,12,21,2,12,22,2,12,22,2,12,22,2,13,23,2,13,23,2,13,24,2,13,24,2,13,24,2,14,25,2,14,25,2,14,26,2,14,26,2,14,26,2,15,27,2,15,27,2,15,27,2,15,28,2,16,28,2,16,29,2,16,29,2,16,29,2,16,30,2,17,30,2,17,30,2,17,31,2,17,31,2,17,32,3,18,32,3,18,32,3,18,33,3,18,33,3,19,34,3,19,34,3,19,34,3,19,35,3,19,35,3,20,35,3,20,36,3,20,36,3,20,37,3,20,37,3,21,37,3,21,38,3,21,38,3,21,39,3,21,39,3,22,39,3,22,40,3,22,40,3,22,40,3,23,41,3,23,41,3,23,42,3,23,42,3,23,42,4,24,43,4,24,43,4,24,44,4,25,44,4,25,45,4,26,45,4,26,46,4,26,46,4,27,47,4,27,48,4,27,48,4,28,49,4,28,49,4,29,50,4,29,50,4,29,51,4,30,51,4,30,52,4,30,52,4,31,53,4,31,53,4,31,54,4,32,54,4,32,55,4,33,55,4,33,56,4,33,56,4,34,57,4,34,57,4,34,58,4,35,59,4,35,59,4,36,60,4,36,60,4,36,61,4,37,61,4,37,62,4,37,62,4,38,63,4,38,63,4,39,64,4,39,64,4,39,65,4,40,65,4,40,66,4,40,66,4,41,67,4,41,67,4,41,68,4,42,68,4,42,69,4,43,70,4,43,70,4,43,71,4,44,71,4,44,72,4,44,72,4,45,73,4,45,73,4,46,74,4,46,74,4,46,75,4,47,75,4,47,76,4,47,76,4,48,77,4,48,77,4,49,78,4,49,78,4,49,79,4,50,79,5,50,80,5,50,81,5,51,81,5,51,82,5,51,82,5,52,83,5,52,83,5,53,84,5,53,84,5,53,85,5,54,85,5,54,86,5,54,86,5,55,87,5,55,87,5,56,88,5,56,88,5,56,89,5,57,89,5,57,90,5,57,91,5,58,91,5,58,92,5,59,92,5,59,93,5,59,93,5,60,94,5,60,94,5,60,95,5,61,95,5,61,96,5,61,96,5,62,97,5,62,97,5,63,98,5,63,98,5,63,99,5,64,99,5,64,100,5,64,100,5,65,101,5,65,102,5,66,102,5,66,103,5,66,103,5,67,104,5,67,104,5,67,105,5,68,105,5,68,106,5,69,106,5,69,107,5,69,107,5,70,108,5,70,108,5,70,109,5,71,109,5,71,110,5,71,110,5,72,111,5,72,111,5,73,112,5,73,113,5,73,113,5,74,114,5,74,114,5,74,115,5,75,115,5,75,116,5,76,116,5,76,117,5,76,117,6,77,118,6,78,119,6,78,119,6,79,120,6,80,121,7,81,122,7,81,122,7,82,123,7,83,124,7,83,125,8,84,125,8,85,126,8,86,127,8,86,127,9,87,128,9,88,129,9,89,130,9,89,130,9,90,131,10,91,132,10,92,133,10,92,133,10,93,134,10,94,135,11,94,136,11,95,136,11,96,137,11,97,138,11,97,139,12,98,139,12,99,140,12,100,141,12,100,142,13,101,142,13,102,143,13,102,144,13,103,144,13,104,145,14,105,146,14,105,147,14,106,147,14,107,148,14,108,149,15,108,150,15,109,150,15,110,151,15,111,152,15,111,153,16,112,153,16,113,154,16,113,155,16,114,156,17,115,156,17,116,157,17,116,158,17,117,159,17,118,159,18,119,160,18,119,161,18,120,161,18,121,162,18,122,163,19,122,164,19,123,164,19,124,165,19,124,166,19,125,167,20,126,167,20,127,168,20,127,169,20,128,170,21,129,170,21,130,171,21,130,172,21,131,173,21,132,173,22,133,174,22,133,175,22,134,176,22,135,176,22,135,177,23,136,178,23,137,178,23,138,179,23,138,180,23,139,181,24,140,181,24,141,182,24,141,183,24,142,184,25,143,184,25,143,185,25,144,186,25,145,187,25,146,187,26,146,188,26,147,189,26,148,190,26,149,190,26,149,191,27,150,192,27,151,193,27,152,193,27,152,194,27,153,195,28,154,195,28,154,196,28,155,197,28,156,198,29,157,198,29,157,199,29,158,200,29,159,201,29,160,201,30,160,202,30,161,203,30,162,204,30,163,204,30,163,205,31,164,206,31,165,207,31,165,207,31,166,208,31,167,209,32,168,210,32,168,210,32,169,211,32,170,212,33,171,212,33,171,213,33,172,214,33,173,215,33,173,215,34,174,216,34,175,217,34,176,218,34,176,218,34,177,219,35,178,220,37,179,220,39,179,220,41,180,221,42,180,221,44,181,221,46,182,221,47,182,222,49,183,222,51,184,222,53,184,223,54,185,223,56,186,223,58,186,224,59,187,224,61,188,224,63,188,224,65,189,225,66,190,225,68,190,225,70,191,226,72,192,226,73,192,226,75,193,227,77,194,227,78,194,227,80,195,227,82,196,228,84,196,228,85,197,228,87,198,229,89,198,229,90,199,229,92,199,229,94,200,230,96,201,230,97,201,230,99,202,231,101,203,231,102,203,231,104,204,232,106,205,232,108,205,232,109,206,232,111,207,233,113,207,233,114,208,233,116,209,234,118,209,234,120,210,234,121,211,235,123,211,235,125,212,235,127,213,235,128,213,236,130,214,236,132,215,236,133,215,237,135,216,237,137,217,237,139,217,238,140,218,238,142,218,238,144,219,238,145,220,239,147,220,239,149,221,239,151,222,240,152,222,240,154,223,240,156,224,241,157,224,241,159,225,241,161,226,241,163,226,242,164,227,242,166,228,242,168,228,243,169,229,243,171,230,243,173,230,243,175,231,244,176,232,244,178,232,244,180,233,245,182,234,245,183,234,245,185,235,246,187,236,246,188,236,246,190,237,246,192,237,247,194,238,247,195,239,247,197,239,248,199,240,248,200,241,248,202,241,249,204,242,249,206,243,249,207,243,249,209,244,250,211,245,250,212,245,250,214,246,251,216,247,251,218,247,251,219,248,252,221,249,252,223,249,252,224,250,252,226,251,253,228,251,253,230,252,253,231,253,254,233,253,254,235,254,254,237,255,255],"opacity":[[8.893949508666992,0.0],[10.214411735534668,0.002],[12.610634803771973,0.023],[15.861002922058105,0.084],[20.08555793762207,0.18],[26.184614181518555,0.41]],"volumes":{"raw":{"dictionary":202,"lanes":1,"bytes":2008833,"sha256":"731d4298d6b3746250573485e4fbdf6b242f2b33c57327d47304259082ef5924","url":"volumes/raw.e9cd7a234177.js","size":2678483,"name":"Low power"},"support":{"dictionary":1117171,"lanes":3,"bytes":8958317,"sha256":"0723461c6848c28cae72767703a3664ba2e5b61352051c47a21ef1c7182be59d","url":"volumes/support.686e17240dfb.js","size":11944463,"name":"SUPPORT"},"deepsemi":{"dictionary":0,"lanes":4,"bytes":10202831,"sha256":"985092a5e58d62933c20a9f59b77d1a2ed409b39364e22c2cd41da054ada92b9","url":"volumes/deepsemi.0b0df835108d.js","size":13603815,"name":"DeepSeMi"},"deepinterp":{"dictionary":40858,"lanes":2,"bytes":5218212,"sha256":"fe6977ad4c64c0fcb4b8fab9151b07fd99310d055875a84d314064abdf421359","url":"volumes/deepinterp.343aaa317ff3.js","size":6957655,"name":"DeepInterp"},"fast":{"dictionary":980667,"lanes":3,"bytes":8484708,"sha256":"3ed42ea013c2ef1d41e613f1f5b540414e1d4279eeb238e98200a6f83df7bd44","url":"volumes/fast.10259f38986b.js","size":11312983,"name":"FAST"},"srdtrans":{"dictionary":0,"lanes":4,"bytes":9565765,"sha256":"2943240bce5b10e59fc920a49f0cda9188726d8f8d60c3de024cf8fef520cf07","url":"volumes/srdtrans.8cba8f449ec0.js","size":12754395,"name":"SRDTrans"},"deepcad":{"dictionary":1259574,"lanes":3,"bytes":7642081,"sha256":"03c56dc146d924c88c7cf360216b9ade154454fe51427c5af046b57af77cd275","url":"volumes/deepcad.eb9ed6a6f959.js","size":10189483,"name":"DeepCAD-RT"},"ours":{"dictionary":243415,"lanes":3,"bytes":6450243,"sha256":"40164b56b988e62c4243cc3ca695ade60c788d8610c352301b55c3a4080748f0","url":"volumes/ours.57c6c1109c76.js","size":8600363,"name":"MidSpot"},"gt":{"dictionary":4096,"lanes":2,"bytes":3770983,"sha256":"840b8c4b18dfa3f8d36db00c55034778980a2556c13a1042b72750425aded061","url":"volumes/gt.e5b32e850a8c.js","size":5028019,"name":"Higher power"}}}</script>
+  <script defer src="assets/ray.js?v=2d9788c520b5"></script>
+  <script defer src="assets/viewer.js?v=ec771a1d170b"></script>
+</head>
+<body>
+  <header class="mast">
+    <nav class="wrap">
+      <a id="home" href="../../index.html?lang=zh#volume" aria-label="返回 MidSpot 体积图像">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+        <img class="day" width="400" height="103" src="assets/MidSpot.svg" alt="MidSpot">
+        <img class="night" width="400" height="103" src="assets/MidSpot-dark.svg" alt="MidSpot">
+      </a>
+      <a id="previous" href="../?lang=zh"><span lang="en">Earlier 3D<span class="long"> viewer</span></span><span lang="zh">早期三维版</span></a>
+      <div class="preferences">
+        <button type="button" id="lang"><span lang="en">中文</span><span lang="zh">EN</span></button>
+        <button type="button" id="theme" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <header class="intro">
+      <div>
+        <p class="eyebrow"><span lang="en">CARE · <i>Tribolium</i> embryo · Volume 13</span><span lang="zh">CARE · 赤拟谷盗胚胎 · 第 13 号体积</span></p>
+        <h1><span lang="en">Nuclear pairs in depth</span><span lang="zh">沿深度观察相邻细胞核</span></h1>
+      </div>
+      <div class="sites">
+        <span id="pair-title"><span lang="en">Pair spacing along x</span><span lang="zh">沿 x 轴的间距</span></span>
+        <div id="sites" role="group" aria-labelledby="pair-title">
+          <button type="button" data-site="13">13 px</button>
+          <button type="button" data-site="17" aria-pressed="true">17 px</button>
+          <button type="button" data-site="19">19 px</button>
+        </div>
+      </div>
+    </header>
+    <noscript>请启用 JavaScript 查看原始切面与三维体积。 Enable JavaScript to inspect the volume.</noscript>
+    <div id="status" role="status" aria-live="polite" hidden><span id="message"></span><button type="button" id="retry" hidden><span lang="en">Retry</span><span lang="zh">重试</span></button></div>
+    <div id="workspace" aria-busy="true">
+      <section id="spatial" aria-labelledby="spatial-heading">
+        <h2 class="sr" id="spatial-heading"><span lang="en">One camera for three full volumes</span><span lang="zh">三个完整体积共享同一视角</span></h2>
+        <div class="three heads">
+          <div><select id="method"></select></div>
+          <strong class="ours">MidSpot</strong>
+          <strong class="ref"><span lang="en"><span class="large-ref">Higher-power reference</span><span class="short-ref">Higher power</span></span><span lang="zh">高功率参考</span></strong>
+        </div>
+        <div id="volumes" class="three"></div>
+        <div class="camera" id="camera-row">
+          <div class="angle">
+            <span class="rotate"><span lang="en">Drag to rotate</span><span lang="zh">拖动旋转</span></span>
+            <output id="angles"></output>
+            <span class="volume-size">256 × 256 × 48</span>
+          </div>
+          <div id="camera-tools">
+            <label><input type="checkbox" id="guides" checked><span lang="en">Locator</span><span lang="zh">定位框</span></label>
+            <button type="button" id="top"><span lang="en">Top</span><span lang="zh">俯视</span></button>
+            <button type="button" id="side"><span lang="en">Side</span><span lang="zh">侧视</span></button>
+            <button type="button" id="reset"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg><span lang="en">Reset</span><span lang="zh">复位</span></button>
+          </div>
+        </div>
+      </section>
+      <section id="slices" aria-labelledby="cuts-title">
+        <h2 class="sr" id="cuts-title"><span lang="en">Synchronized optical sections</span><span lang="zh">同步光学切面</span></h2>
+        <div class="cut-tools" id="cut-tools">
+          <div class="modes" role="group">
+            <button id="detail" type="button" aria-pressed="true"><span lang="en">Pair detail</span><span lang="zh">局部</span></button>
+            <button id="full" type="button" aria-pressed="false"><span lang="en">Full field</span><span lang="zh">全视野</span></button>
+          </div>
+          <label class="axis"><b>XY</b><span>z</span><input id="z" type="range" min="0" max="47" value="34" step="1"><output for="z" id="z-now">34</output></label>
+          <label class="axis"><b>XZ</b><span>y</span><input id="y" type="range" min="0" max="255" value="203" step="1"><output for="y" id="y-now">203</output></label>
+        </div>
+        <div id="xy" class="three"></div>
+        <div id="xz" class="three"></div>
+        <div class="section-note">
+          <div class="ruler" aria-hidden="true"><i></i><span></span></div>
+          <p id="cut-caption"></p>
+          <output id="cursor" aria-live="polite"></output>
+        </div>
+        <p class="hint"><span lang="en">Pick a point to move the other cut. White ticks locate the intersection. Gold ticks show the sampled columns. Select a cut label to enlarge it.</span><span lang="zh">选点可移动另一切面。白色刻度标出交点，金色刻度标出测量列。点选切面标题可放大查看。</span></p>
+      </section>
+    </div>
+
+    <section id="reading">
+      <div class="measure">
+        <div class="section-head">
+          <h2 id="gap-title"><span lang="en">Dip between peaks</span><span lang="zh">两个峰之间的谷深</span></h2>
+          <span id="measure-site"></span>
+        </div>
+        <p id="measure-text"></p>
+        <div id="dip-content">
+          <table id="dip-table" aria-labelledby="gap-title" aria-describedby="measure-text">
+            <thead><tr id="dip-head"></tr></thead><tbody></tbody>
+          </table>
+          <div class="dip-actions">
+            <button type="button" class="link" id="more" aria-expanded="false"></button>
+            <button type="button" class="link" id="locate"></button>
+          </div>
+        </div>
+        <p><span lang="en">MidSpot’s median dip was closest to the higher-power reference among the seven fitted methods at these three selected sites. These examples share one field of one embryo.</span><span lang="zh">在这三处选定位置，七种拟合方法中 MidSpot 的谷深中位数与高功率参考值最接近。三处都在同一胚胎的同一视野内。</span></p>
+      </div>
+      <div class="notes">
+        <h2><span lang="en">What is matched?</span><span lang="zh">如何进行匹配比较？</span></h2>
+        <p><span lang="en">All seven methods used the same full low-power acquisition. Each estimate averages three predictions from fits with 2,000 updates each. The higher-power reference is a separate acquisition.</span><span lang="zh">七种方法使用同一份完整低功率采集，各自训练三次，每次更新 2,000 步。图像取三次预测的均值。高功率参考来自另一次采集。</span></p>
+        <p><span lang="en">The three pairs were chosen from the higher-power reference for a retrospective check of morphology. They cannot establish resolution, timing or a ranking across specimens.</span><span lang="zh">这项回顾性形态比较仅依据高功率参考选取三对亮点。不能据此判定分辨率、时间性能或跨样本的排名。</span></p>
+        <details id="evidence">
+          <summary><span lang="en">Full-stack results for individual fits</span><span lang="zh">各次拟合的整栈结果</span></summary>
+          <p><span lang="en">DeepInterp had the highest mean PSNR of the six controls on both stacks. The original weighted MidSpot CLI differed from DeepInterp by +0.483 dB on volume 13 and −0.090 dB on volume 14, averaging +0.196 dB. The two stacks have equal weight.</span><span lang="zh">按三次拟合的 PSNR 均值，DeepInterp 在两个体积中均为六种对照里最高。原始加权 MidSpot 命令行版本相对 DeepInterp 的差值为第 13 号体积 +0.483 dB，第 14 号体积 −0.090 dB，平均 +0.196 dB。两个体积等权。</span></p>
+          <p><span lang="en">These are averages of single-fit scores for seeds 1, 2 and 3. Every pixel of the scoring planes was included, z = 7–40 for volume 13 and 7–37 for volume 14. These scores do not describe the averaged images shown here. The earlier viewer uses different fits and training budgets.</span><span lang="zh">各分数取种子 1、2、3 三次独立拟合所得 PSNR 的均值。计分包含指定层的全部像素，第 13 号体积取 z = 7–40，第 14 号取 z = 7–37。这些分数不对应本页的预测均值图像。早期三维版使用了不同的模型拟合和训练量。</span></p>
+        </details>
+        <details id="definition">
+          <summary><span lang="en">How the dip is measured</span><span lang="zh">谷深的计算方法</span></summary>
+          <p><span lang="en">At the registered row we average a 3 × 3 XY square at each of the left, middle and right columns. Dip is min(L, R) − M. A positive dip puts the middle below both sides. We take the median over three adjacent planes and report its absolute difference from the reference median. Both excessive and missing contrast contribute to error.</span><span lang="zh">在固定行的左、中、右三列分别取 3 × 3 的 XY 区域均值。谷深为 min(L, R) − M，正值表示中点低于两侧。对相邻三层的谷深取中位数，再计算它与参考中位数的绝对差。过强或过弱的对比都会产生误差。</span></p>
+          <p><span lang="en">The apertures stay fixed as you explore. The reference-only rule retained all three eligible pairs and chose the middle x separation of 17 pixels as the primary example. Spacing is a projected distance between sampled columns.</span><span lang="zh">浏览时测量位置保持固定。仅按参考图筛选，保留全部三处合格位置，主例采用沿 x 轴间距居中的 17 像素。间距指两采样列之间的投影距离。</span></p>
+        </details>
+        <details id="scale">
+          <summary><span lang="en">Field, color and 3D rendering</span><span lang="zh">视野、色标与三维渲染</span></summary>
+          <p><span lang="en">The retained field contains all 48 planes, each 256 × 256. Local coordinates begin at zero. Add 204 to x and 258 to y for the original array. One z step spans a nominal 1.5 lateral pixels. No absolute length is inferred.</span><span lang="zh">固定视野包含全部 48 层，每层 256 × 256 像素。局部坐标从零开始。横坐标 x 加 204、纵坐标 y 加 258 即原数组位置。z 轴层距按标称 1.5 个横向像素显示，未换算成实际长度。</span></p>
+          <p><span lang="en">XY and XZ are single native cuts. The same 512-color lookup maps 0, 7.28, 25.4 and 150 intensity units to 0%, 7%, 90% and 100%. The higher-power recording was supplied in common units. All aperture values use unclipped samples.</span><span lang="zh">XY 和 XZ 均为原始网格的单切面。相同的 512 色查找表将 0、7.28、25.4 和 150 映射至 0%、7%、90% 和 100%。高功率记录已转换至共同强度单位。测量均使用未截断的数值。</span></p>
+          <p><span lang="en">Parallel rays use trilinear samples and front-to-back compositing. All three volumes share the same angle, scale and distance-corrected opacity curve. Rotation changes only the camera. The section coordinates and sampled intensities remain fixed.</span><span lang="zh">平行光线经三线性采样后从前向后合成。三个体积共用视角、比例和按采样距离校正的不透明度曲线。旋转只改变相机，切面坐标与采样强度保持不变。</span></p>
+          <p id="engine"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p><span lang="en">Nuclear GFP in a developing <i>Tribolium castaneum</i> embryo. Images derived from Weigert et al., CARE</span><span lang="zh">发育中的赤拟谷盗胚胎，细胞核 GFP 荧光。图像来自 Weigert 等的 CARE 数据</span> · <a href="https://doi.org/10.17617/3.FDFZOF" rel="noopener noreferrer">doi:10.17617/3.FDFZOF</a> · CC0</p>
+  </footer>
+  <dialog id="zoom" aria-labelledby="zoom-label">
+    <div class="inside">
+      <header><h2 id="zoom-label"></h2><button type="button" id="close">×</button></header>
+      <div id="zoom-picks"></div>
+      <div id="zoom-stage"></div>
+      <div id="zoom-tools"></div>
+    </div>
+  </dialog>
+</body>
+</html>
