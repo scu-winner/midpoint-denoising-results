@@ -122,7 +122,7 @@
       <h1><span lang="zh">将前后帧对齐到目标时刻</span><span lang="en">Denoising microscopy in motion</span></h1>
       <p><span lang="zh">MidSpot 从含噪录像中学习，在保留采样时刻的同时恢复荧光信号。</span><span lang="en">MidSpot learns from the noisy recording and aligns neighbouring observations to estimate fluorescence at the target time.</span></p>
     </div>
-    <article id="ring-pair" aria-labelledby="pair-question" data-frame="91" data-view="field" data-series="matched" data-source-sha256="3751b0b848bdf10083268095a84b33c86655f5ed4b5a7d8df5b139559a6a493a" data-markers="[[108.4890369,35.5656849],[82.8567106,34.1357564],[56.5,32.5],[34.2552959,30.9054795],[19.4203487,29.2760069]]">
+    <article id="ring-pair" aria-labelledby="pair-question" data-frame="91" data-view="field" data-series="matched86" data-source-sha256="8cbb28c957d34aa2db5550b24518004d83d22e09b1eb5d2974917f993d447864" data-markers="[[108.4890369,35.5656849],[82.8567106,34.1357564],[56.5,32.5],[34.2552959,30.9054795],[19.4203487,29.2760069]]">
       <link rel="stylesheet" href="assets/pair/pair.css?v=cb6e0d984e94">
       <header class="rp-header">
         <div>
@@ -156,33 +156,33 @@
       </div>
       <div id="pair-fields" class="rp-fields">
         <figure data-rp-image="raw"><figcaption><span lang="en">Noisy input</span><span lang="zh">含噪输入</span></figcaption>
-          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair/raw.png?v=3751b0b848bdf100" fetchpriority="high"><i aria-hidden="true"></i></button>
+          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair86/raw.png?v=8cbb28c957d34aa2" fetchpriority="high"><i aria-hidden="true"></i></button>
         </figure>
-        <figure data-rp-image="deepsemi" class="rp-chosen"><figcaption>DeepSeMi</figcaption>
-          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair/deepsemi.png?v=3751b0b848bdf100" fetchpriority="high"></button>
+        <figure data-rp-image="fast" class="rp-chosen"><figcaption>FAST</figcaption>
+          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair86/fast.png?v=8cbb28c957d34aa2" fetchpriority="high"></button>
         </figure>
         <figure data-rp-image="ours"><figcaption>MidSpot</figcaption>
-          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair/ours.png?v=3751b0b848bdf100" fetchpriority="high"></button>
+          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair86/ours.png?v=8cbb28c957d34aa2" fetchpriority="high"></button>
         </figure>
         <figure data-rp-image="gt"><figcaption><span lang="en">Noise-free reference</span><span lang="zh">无噪参考</span></figcaption>
-          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair/gt.png?v=3751b0b848bdf100" fetchpriority="high"><i aria-hidden="true"></i></button>
+          <button type="button" class="rp-photo" disabled><img width="128" height="48" alt="" src="assets/pair86/gt.png?v=8cbb28c957d34aa2" fetchpriority="high"><i aria-hidden="true"></i></button>
         </figure>
       </div>
       <div class="rp-caption">
         <p id="pair-choice"><span class="rp-static"><span lang="en">Six controls</span><span lang="zh">六种对照</span></span><span class="rp-pick"><span lang="en"><span class="rp-prompt">Select a control</span><span class="rp-compact-prompt">Controls</span></span><span lang="zh">点选切换对照</span></span></p>
-        <a href="#hero-cmp" class="rp-all"><span lang="en">Compare all 100 frames</span><span lang="zh">同步对比 100 帧</span><span aria-hidden="true"> ↓</span></a>
+        <a href="#hero-cmp" class="rp-all"><span lang="en">Original 100-frame comparison</span><span lang="zh">原版对比 · 100 帧</span><span aria-hidden="true"> ↓</span></a>
       </div>
       <div class="rp-controls" id="pair-controls" role="group" aria-labelledby="pair-choice">
-        <button type="button" disabled data-rp-image="support" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/support.png?v=3751b0b848bdf100"><span>SUPPORT</span></button>
-        <button type="button" disabled data-rp-image="deepsemi" aria-controls="pair-fields" aria-pressed="true"><img width="128" height="48" alt="" src="assets/pair/deepsemi.png?v=3751b0b848bdf100"><span>DeepSeMi</span></button>
-        <button type="button" disabled data-rp-image="deepinterp" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/deepinterp.png?v=3751b0b848bdf100"><span>DeepInterp</span></button>
-        <button type="button" disabled data-rp-image="fast" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/fast.png?v=3751b0b848bdf100"><span>FAST</span></button>
-        <button type="button" disabled data-rp-image="srdtrans" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/srdtrans.png?v=3751b0b848bdf100"><span>SRDTrans</span></button>
-        <button type="button" disabled data-rp-image="deepcad" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair/deepcad.png?v=3751b0b848bdf100"><span>DeepCAD-RT</span></button>
+        <button type="button" disabled data-rp-image="support" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/support.png?v=8cbb28c957d34aa2"><span>SUPPORT</span></button>
+        <button type="button" disabled data-rp-image="deepsemi" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/deepsemi.png?v=8cbb28c957d34aa2"><span>DeepSeMi</span></button>
+        <button type="button" disabled data-rp-image="deepinterp" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/deepinterp.png?v=8cbb28c957d34aa2"><span>DeepInterp</span></button>
+        <button type="button" disabled data-rp-image="fast" aria-controls="pair-fields" aria-pressed="true"><img width="128" height="48" alt="" src="assets/pair86/fast.png?v=8cbb28c957d34aa2"><span>FAST</span></button>
+        <button type="button" disabled data-rp-image="srdtrans" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/srdtrans.png?v=8cbb28c957d34aa2"><span>SRDTrans</span></button>
+        <button type="button" disabled data-rp-image="deepcad" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/deepcad.png?v=8cbb28c957d34aa2"><span>DeepCAD-RT</span></button>
       </div>
-      <p class="rp-note"><span lang="en">All seven methods used the same noisy 30 Hz simulation. Each image averages three predictions from separate fits of 2,000 updates each. MidSpot estimates rigid shifts internally. The six controls receive unregistered frames. Our group implemented all six controls.</span><span lang="zh">七种方法使用同一段 30 Hz 含噪模拟序列。每种方法独立训练 3 次，每次更新 2,000 步，图中显示三次预测的均值。MidSpot 内部估计刚性平移。六种对照由本项目实现，输入均为未经配准的原始帧。</span></p>
-      <img class="rp-sheet" data-rp-view="field" hidden alt="" src="assets/pair/field.png?v=3751b0b848bdf100" width="1152" height="240">
-      <img class="rp-sheet" data-rp-view="detail" hidden alt="" src="assets/pair/detail.png?v=3751b0b848bdf100" width="432" height="180">
+      <p class="rp-note"><span lang="zh">图 2e · 每帧移动 16 像素的模拟。七种方法使用相同的含噪输入，三次训练各 2,000 步，预测均值采用同一套离线位置校正。校正使用当前观测。100 帧全视野 PSNR：MidSpot 36.37 dB，最强同处理对照 FAST 29.58 dB。</span><span lang="en">Fig. 2e · Simulated motion at 16 pixels per frame. Identical inputs, three 2,000-update fits per method. The same offline position correction uses the current measurement on each mean prediction. Full-field PSNR over 100 frames: MidSpot 36.37 dB; best matched control FAST 29.58 dB.</span></p>
+      <img class="rp-sheet" data-rp-view="field" hidden alt="" src="assets/pair86/field.png?v=8cbb28c957d34aa2" width="1152" height="240">
+      <img class="rp-sheet" data-rp-view="detail" hidden alt="" src="assets/pair86/detail.png?v=8cbb28c957d34aa2" width="432" height="180">
       <script defer src="assets/pair/pair.js?v=47a89c61abba"></script>
     </article>
 
@@ -261,9 +261,9 @@
       <header class="section-head">
         <div>
           <p class="overline"><span lang="zh">NAOMi · 双光子模拟 · 30 Hz</span><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span></p>
-          <h2><span lang="zh">逐帧查看快速运动</span><span lang="en">Fast motion, frame by frame</span></h2>
+          <h2><span lang="zh">原版快速运动逐帧对照</span><span lang="en">Original motion comparison, frame by frame</span></h2>
         </div>
-        <p><span lang="zh">同一段含噪模拟录像，<span class="m100-budget">每种方法训练 3 次，每次更新 2,000 步，取预测均值。</span>拖动分隔线或慢放 100 帧。</span><span lang="en">Drag to compare 100 frames of one noisy movie. <span class="m100-budget">Each method averages predictions from three 2,000-update fits.</span></span></p>
+        <p><span lang="zh">独立保留的原始网络对照，不含新版图 2 的离线位置校正。<span class="m100-budget">每种方法训练 3 次，每次更新 2,000 步，取预测均值。</span>拖动分隔线或慢放 100 帧。</span><span lang="en">This earlier 100-frame comparison does not use the offline correction in the updated Fig. 2. <span class="m100-budget">Each method averages predictions from three 2,000-update fits.</span></span></p>
       </header>
       <div class="motion-layout">
         <div class="player">
@@ -690,7 +690,7 @@
   <section id="paper" class="wrap section">
     <header class="section-head">
       <h2><span lang="zh">论文主图</span><span lang="en">Paper figures</span></h2>
-      <p><span lang="zh">点选主图放大查看，或下载原文件。</span><span lang="en">Select a figure to enlarge it or download the original files.</span></p>
+      <p><span lang="zh">点击放大。图 2–5 可查看同帧对照、放电读出、实拍中间时刻和跨帧误差。</span><span lang="en">Enlarge each figure to inspect matched images, spike timing, withheld frames or error maps.</span></p>
     </header>
     <div class="figures">
       <figure>
@@ -702,39 +702,39 @@
         <figcaption><a href="paper_figs/Fig1_v50.png" download>PNG</a> <a href="paper_figs/Fig1_v50.pdf" download>PDF</a> <a href="paper_figs/Fig1_v50.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig2_v50.png">
-          <img loading="lazy" src="paper_figs/Fig2_v50.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig2_v86.png">
+          <img loading="lazy" src="paper_figs/Fig2_v86.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 2</span><span lang="en">Fig. 2</span></b><span lang="zh">双光子成像与快速运动</span><span lang="en">Two-photon imaging during fast motion</span></span>
         </a>
-        <a class="go" href="#motion"><span lang="zh">看双环运动</span><span lang="en">Track the ring pair</span></a>
-        <figcaption><a href="paper_figs/Fig2_v50.png" download>PNG</a> <a href="paper_figs/Fig2_v50.pdf" download>PDF</a> <a href="paper_figs/Fig2_v50.svg" download>SVG</a></figcaption>
+        <a class="go" href="#ring-pair"><span lang="zh">看双环运动</span><span lang="en">Track the ring pair</span></a>
+        <figcaption><a href="paper_figs/Fig2_v86.png" download>PNG</a> <a href="paper_figs/Fig2_v86.pdf" download>PDF</a> <a href="paper_figs/Fig2_v86.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig3_v50.png">
-          <img loading="lazy" src="paper_figs/Fig3_v50.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig3_v86.png">
+          <img loading="lazy" src="paper_figs/Fig3_v86.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 3</span><span lang="en">Fig. 3</span></b><span lang="zh">电压成像中的放电读出</span><span lang="en">Optical readout during an electrical spike train</span></span>
         </a>
         <a class="go" href="voltage-event/" data-viewer data-theme-link><span lang="en">Voltron1 · 31 frames</span><span lang="zh">Voltron1 · 逐帧查看</span></a>
-        <figcaption><a href="paper_figs/Fig3_v50.png" download>PNG</a> <a href="paper_figs/Fig3_v50.pdf" download>PDF</a> <a href="paper_figs/Fig3_v50.svg" download>SVG</a></figcaption>
+        <figcaption><a href="paper_figs/Fig3_v86.png" download>PNG</a> <a href="paper_figs/Fig3_v86.pdf" download>PDF</a> <a href="paper_figs/Fig3_v86.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig4_v50.png">
-          <img loading="lazy" src="paper_figs/Fig4_v50.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig4_v86.png">
+          <img loading="lazy" src="paper_figs/Fig4_v86.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 4</span><span lang="en">Fig. 4</span></b><span lang="zh">心肌细胞核荧光显微成像</span><span lang="en">Cardiac GFP fluorescence</span></span>
         </a>
         <a class="go" href="heart-200/acceleration/" data-viewer data-theme-link><span lang="zh">查看八个切面</span><span lang="en">Explore eight sections</span></a>
-        <figcaption><a href="paper_figs/Fig4_v50.png" download>PNG</a> <a href="paper_figs/Fig4_v50.pdf" download>PDF</a> <a href="paper_figs/Fig4_v50.svg" download>SVG</a></figcaption>
+        <figcaption><a href="paper_figs/Fig4_v86.png" download>PNG</a> <a href="paper_figs/Fig4_v86.pdf" download>PDF</a> <a href="paper_figs/Fig4_v86.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig5_v50.png">
-          <img loading="lazy" src="paper_figs/Fig5_v50.png" alt="">
+        <a class="figure-open" href="paper_figs/Fig5_v86.png">
+          <img loading="lazy" src="paper_figs/Fig5_v86.png" alt="">
           <span class="figure-name"><b><span lang="zh">图 5</span><span lang="en">Fig. 5</span></b><span lang="zh">多模态时序成像</span><span lang="en">Time series across sensors</span></span>
         </a>
         <a class="go" href="checks/MidSpot-v50-cameras.pdf" target="_blank" rel="noopener"><span lang="zh">相机对照图</span><span lang="en">Camera comparisons</span></a>
-        <figcaption><a href="paper_figs/Fig5_v50.png" download>PNG</a> <a href="paper_figs/Fig5_v50.pdf" download>PDF</a> <a href="paper_figs/Fig5_v50.svg" download>SVG</a></figcaption>
+        <figcaption><a href="paper_figs/Fig5_v86.png" download>PNG</a> <a href="paper_figs/Fig5_v86.pdf" download>PDF</a> <a href="paper_figs/Fig5_v86.svg" download>SVG</a></figcaption>
       </figure>
     </div>
-    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v50.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a download href="paper_figs/MidSpot-v50.1-supporting.pdf"><span lang="zh">补充材料 16 页 · PDF</span><span lang="en">Sixteen supporting pages · PDF</span></a><a download href="checks/MidSpot-v50.1-source.zip"><span lang="zh">测量数据与图注</span><span lang="en">Tables and legends</span></a></div>
+    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v86.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a download href="paper_figs/MidSpot-v50.1-supporting.pdf"><span lang="zh">补充材料 16 页 · PDF</span><span lang="en">Sixteen supporting pages · PDF</span></a><a download href="checks/MidSpot-v86-figures.zip"><span lang="zh">主图数据与图注</span><span lang="en">Main tables and legends</span></a><a download href="checks/MidSpot-v50.1-source.zip"><span lang="zh">原版与补图数据</span><span lang="en">Original and supporting data</span></a></div>
   </section>
 </main>
 
