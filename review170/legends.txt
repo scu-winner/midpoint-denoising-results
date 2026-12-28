@@ -1,0 +1,90 @@
+MidSpot | Figures 1–5 · 图 1–5
+
+Fig. 1    Locating the temporal midpoint
+图 1     中点位置与去噪框架
+
+a  Follow the same branch point through four observations. The diamond marks the time to be estimated. The upper row also shows how the sampling interval differs between training and insertion.
+   在四个观测时刻追踪同一分叉点。菱形标出目标时刻的位置。上方同时给出训练和插帧所用的时间间距。
+
+b  A structure moving at constant velocity reaches the spatial mean of its near endpoints halfway in time. Acceleration shifts the position away from that mean.
+   匀速运动时，分叉点在时间中点到达两个近端位置的平均值。若速度变化，时间中点的位置便会偏离这个空间平均值。
+
+c  Panel b moves from the spatial mean to the target (−C). Panel c traces back from the target to both sampling positions (+C). For symmetric dense motion, C is one sixteenth of the sum of the two outward displacements.
+   图 b 从空间均值指向目标，修正量为 −C。图 c 从目标反推两侧采样位置，两侧都加上 C。在时距对称的稠密位移分支上，C 为两个外向位移之和的十六分之一。
+
+d  Aligned neighbours feed a temporal U-Net. A same-frame branch can use the masked target frame. Weighted squared error is optional; Fig. 2 uses plain masked MSE.
+   将对齐的邻帧输入时间 U-Net。可选的同帧分支屏蔽目标区域。平方误差可加权；图 2 只用普通掩膜均方误差。
+
+Fig. 2    Motion in simulated two-photon imaging
+图 2     双光子模拟中的快速运动
+
+a  Frame 79 of a 30 Hz NAOMi two-photon simulation at four speeds. Input, all six baselines, MidSpot and the reference share a single intensity scale. Bars, 32 pixels. Each estimate averages three fits of 2,000 updates. MidSpot uses plain masked MSE and the final exponential moving average, with no pilot or checkpoint selection.
+   30 Hz NAOMi 双光子模拟，四档速度都显示第 79 帧的完整视野。输入、六种基线、MidSpot 与参考共用线性灰度标尺。白线为 32 像素。各方法均训练三次，每次更新 2,000 步，展示三次预测均值。MidSpot 用普通掩膜均方误差，取末步指数移动平均参数，不预跑、不挑检查点。
+
+b  At 16 pixels per frame, the seven absolute-error maps use the same 0–2,800 camera-unit scale. Predictions are not shifted, rescaled to match the reference or otherwise postprocessed.
+   每帧位移 16 像素时的全场绝对误差。七张图共用 0–2,800 相机单位的标尺。预测不做位置修正、不按参考拟合亮度，也不加其他后处理。
+
+c  In each frame, subtract MidSpot’s full-field RMSE from the lowest RMSE among the six baselines. The difference is positive for all 800 frames. The four speeds share a source clip; all eight conditions come from one simulation, not eight independent recordings.
+   每帧在六种基线中重新选取全场 RMSE 最低者，再减去 MidSpot 的 RMSE。800 帧的差值均为正。四档速度共用一个源片段，另四个时间窗也来自同一模拟，并非八份独立录像。
+
+d  Compare the changes between consecutive frames, not just their appearance. Points show the RMSE of the mean movies; whiskers span individual fits. In all 792 pairs MidSpot has lower full-field error than the best baseline for that pair. Motion contributes to frame differences, so this does not measure physiological bandwidth. Equal update counts do not imply equal computation.
+   比较相邻帧之差。点为三次预测先平均再计算的帧差 RMSE，线段为单次训练的范围。逐对重选最佳基线，MidSpot 在 792 对中全场误差均更低。帧差含运动，不能据此推断生理信号带宽。更新次数相同不代表计算量相同。
+
+Fig. 3    Voltage imaging during an electrical spike train
+图 3     电压成像中的连续放电
+
+a  The first exposure after electrical spike 64 in one Voltron1 interneuron. White marks the soma mask, gold the section below. SUPPORT led six direct controls by correlation with the electrode.
+   同一 Voltron1 中间神经元第 64 次电峰之后的首帧。白线为胞体掩膜，金线为取样位置。六个直接去噪对照中，SUPPORT 与电极的整段相关性最高。
+
+b  Nine measured exposures, 2.495 ms apart. Underlined times are electrical peaks. The gate uses the current measured frame. Scale bars: 10 µm in a and 5 µm in b.
+   连续九次实拍曝光，间隔 2.495 ms。下划线为电峰时刻。MidSpot 的事件门控使用当前测量帧。a、b 标尺分别为 10、5 µm。
+
+c  The same five detector rows averaged over 31 exposures for all methods. Gold marks the five electrical peaks. Time runs to the right; bars are 15 ms and 10 µm. The six baselines were evaluated without this gate.
+   各方法在同一条五行平均剖面上比较 31 次曝光，时间向右。金色标记为五次电峰，标尺为 15 ms 和 10 µm。六个对照未使用该事件门控。
+
+d  128 overlapping trigger windows in chronological order; lines are means. The SNR gain comes mostly from lower quiet SD (0.66 versus 1.61 for SUPPORT). Record r is 0.799 versus 0.653. In the approximate common-readout check the advantage is not clear (S14). One cell does not establish general timing accuracy. The gate uses the current observation. This is a comparison of complete pipelines, not of the networks alone.
+   128 个触发窗口按时间排序，曲线为均值。SNR 优势主要来自静息波动下降（0.66 对 SUPPORT 的 1.61），整段相关为 0.799 对 0.653。窗口重叠，近似统一读出的优势不明确（S14），不能由一个细胞推断普遍时序精度。门控使用当前观测，因此这里比较整套流程，不能把差异都归于网络。
+
+Fig. 4    Nuclear motion in a beating zebrafish heart
+图 4     跳动心脏中的细胞核运动
+
+a  One GFP light-sheet recording. We retained the even 100 Hz inputs from a 200 Hz acquisition. The six-input maximum and four tracked positions in section 12 show the largest central displacement among eight predefined examples. The three images are frames 258–260.
+   同一颗斑马鱼心脏的 GFP 光片显微录像。200 Hz 实拍，仅保留 100 Hz 偶数帧作输入。第 12 切面在八个预定示例中具有最大的中心位移；左图是六个输入的最大投影及四个跟踪位置，右侧为第 258–260 帧。
+
+b  The structure travels 18.4 pixels in 10 ms. Gold ticks locate the nucleus at the withheld time. Each external denoiser has 2,304 updates followed by cubic interpolation. MidSpot uses its acceleration variant. The actual frame is a noisy reference.
+   结构在 10 ms 内移动 18.4 像素。金线标出实拍留出时刻的细胞核高度。六个外部方法各训练 2,304 步后做三次插值；MidSpot 为加速度配置。留出实拍含噪。
+
+c  Five consecutive held exposures from the same field. In addition to the cubic control, DeepSeMi with 6,000 updates and optical flow was the strongest pooled fast-region control among 42 alternatives.
+   同一视野连续五次留出曝光。除三次插值对照，还展示训练 6,000 步后接光流的 DeepSeMi，后者在 42 种对照中快速区域汇总误差最低。
+
+d  Section 24: pixelwise RMSE over the five earlier registered exposures (frames 259–267, step 2), with the same 0–110 scale. Darker indicates smaller error. Scale bars in a–d: 20 pixels.
+   第 24 切面：第 259–267 帧中五个奇数时刻的逐像素 RMSE。同一 0–110 灰度标尺，越暗误差越低。a–d 空间标尺均为 20 像素。
+
+e  Fast-region MSE was lower in all eight sections versus the pooled strongest control, by 18.4% overall (paired 95% interval, 8.4–25.2%). Position error did not clearly differ. These are sections of one development heart, not eight animals. See S16 for the additional sections. The fast region (>4 pixels) accounts for 0.768% of pixel–time samples. Full-field MSE fell by 2.76%; in structured regions moving at most 2 pixels it rose by 1.51%.
+   相对汇总最强对照，八个切面的快速区域 MSE 均下降，合计降低 18.4%（配对 95% 区间 8.4–25.2%）。定位差异仍不明确。这是同一颗开发心脏的八个切面，不是八只动物；追加切面见 S16。位移超过 4 像素的快速区只占 0.768% 的像素时间点。全场 MSE 降低 2.76%；位移不超过 2 像素的结构区反而升高 1.51%。
+
+Fig. 5    Time-resolved signals across sensors
+图 5     多模态时序测量
+
+a  Each SwissSPAD2 input sums eight binary exposures. The disjoint reference uses 128 before and 128 after. The lower strip follows the light through the occlusion. The 52-sample vehicle-region PSNR was 35.12 versus 33.33 dB. MidSpot uses two fits, DeepSeMi one. Over all 96 full frames, RMSE was lower (0.1803 versus 0.2348) but frame-difference RMSE was higher (0.2289 versus 0.1934). These historical comparisons use different training budgets.
+   SwissSPAD2 每个输入合并八个二值曝光，参考由前后各 128 次不重叠曝光组成。下方时空条显示车灯经过遮挡。52 个时刻车区 PSNR 为 35.12 对 33.33 dB，MidSpot 为两次拟合均值、DeepSeMi 为单次。96 帧全场 RMSE 更低（0.1803 对 0.2348），但帧差 RMSE 更高（0.2289 对 0.1934）。这些历史对照的训练预算不同。
+
+b  CRVD, ISO 25,600, seven repeated positions. Frame 29 and the strip from 17 to 41 use the earlier fixed region. This replay uses fresh exposures, not continuous motion. Measurement and reference noise may be correlated.
+   CRVD，ISO 25,600，七个反复播放的位置。展示第 29 帧与第 17–41 帧时空条，沿用原位置。不同曝光的回放不等同连续运动，输入与参考噪声可能相关。
+
+c  Camera frame 5,520 at 5 kHz. All methods use the same simulated shot and read noise. Both estimates use the clipping correction. The reference is the recorded frame before noise addition.
+   5 kHz 相机第 5,520 帧。所有方法使用相同的模拟散粒和读出噪声；两张估计图都做了截断校正。参考是加噪前的记录。
+
+d  In the fixed 96 × 96 pixel field, MidSpot had lower MSE than DeepSeMi on 70 of 70 exposures. Pooled RMSE was 42.59 versus 67.71 in detector units. This is not the moving 194-pair benchmark reported in the original camera analysis.
+   固定 96 × 96 像素区域内，70 次曝光的 MSE 均低于 DeepSeMi，合并 RMSE 为 42.59 对 67.71（探测器单位）。原相机分析另统计 194 个随时间变化的区域–时刻配对，不能混算。
+
+e  Fixed 80 × 96 marker region, ten 64-frame blocks. MidSpot had lower MSE than SUPPORT in all 640 frames; pooled RMSE was 2.49 versus 4.86. This does not establish greater vibration bandwidth. Each sensor was fitted independently. The ultrasound and spectral comparisons remain in the archive.
+   固定 80 × 96 像素标记区域，十个 64 帧区块。640 帧的 MSE 均低于 SUPPORT，合并 RMSE 为 2.49 对 4.86。不能由此推出振动带宽提高。各设备独立训练；超声及频谱比较保留在存档中。
+
+Figure 2 | Reading figure2.csv · 图 2 表格说明
+Each entry aggregates a full 100-frame movie or its 99 consecutive differences, in camera units. “Mean movie” scores the average prediction, not the average of three scores. The four speed conditions share the same source clip. The 224 rows describe 8 conditions × 7 methods × (3 fits and their mean).
+各行汇总 100 帧全视野或相邻 99 对帧差，单位为相机原始强度。“mean movie”指先平均三次预测再评分，不是三次评分的平均。四档速度共用源片段。共 224 行，即 8 个条件 × 7 种方法 ×（3 次拟合与其预测均值）。
+
+Structure check | Optic tectum · 视顶盖结构核对
+The separate diagnostic uses 404 exposures and a high-dose mean as the structural reference. MidSpot used a separate 600-step pilot per fit in addition to 2,000 retained updates. This is neither the matched simulation in Fig. 2 nor a measurement of temporal resolution.
+独立核对图采用 404 次曝光和高剂量均值作为结构参考。MidSpot 每次训练除保留的 2,000 步外还使用 600 步预跑。这不是图 2 同步数模拟对比，也不测量时间分辨率。

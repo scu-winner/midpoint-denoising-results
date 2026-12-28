@@ -84,6 +84,26 @@
 .ve-links .ve-file { font-size:.9rem; text-decoration:underline; text-underline-offset:.25em; }
 @media (max-width:679px) { .ve-shot.ve-has-bar::after { height:1.5px; } }
 </style>
+  <style>
+    .ms-jump { display:inline-flex; flex-wrap:wrap; gap:.35em; margin-top:12px; color:var(--accent); align-items:baseline; line-height:1.5; font-weight:600 }
+    #benchmark { display:grid; grid-template-columns:minmax(0,1.85fr) minmax(250px,1fr); align-items:start; gap:clamp(24px,3.2vw,54px); margin:var(--section) 0; border-top:1px solid var(--rule); padding-top:clamp(20px,3vw,40px) }
+    #benchmark .ms-print { display:block; padding:8px; background:white; border:1px solid var(--rule) }
+    #benchmark img { display:block; width:100%; height:auto }
+    #benchmark .ms-text { grid-column:2; grid-row:1; padding-top:4px; min-width:0 }
+    #benchmark .ms-kicker { color:var(--accent); font-size:.88rem; font-weight:650; letter-spacing:.03em }
+    #benchmark h2 { line-height:1.21; font-size:clamp(1.4rem,2.25vw,2rem); margin:.65em 0 .75em; text-wrap:balance }
+    #benchmark p, .ms-reading { color:var(--muted); font-size:1rem; line-height:1.65; margin:0 0 1em }
+    #benchmark strong { color:var(--ink); font-variant-numeric:tabular-nums }
+    #benchmark .downloads-v45 { gap:8px 18px; margin:1.4em 0 0 }
+    .ms-reading { border-top:1px solid var(--rule); padding-top:16px; margin:20px 0 0; font-size:.94rem }
+    .ms-reading summary { cursor:pointer; color:var(--ink); font-weight:600 }
+    .ms-reading p { margin:.6em 0 0; max-width:92ch }
+    @media(max-width:810px) {
+      #benchmark { display:flex; flex-direction:column; gap:20px }
+      #benchmark .ms-text { padding-top:0 }
+      #benchmark .ms-print { padding:4px; width:100%; box-sizing:border-box }
+    }
+  </style>
 </head>
 <body id="top">
 <a class="skip" href="#images"><span lang="en">Skip to the images</span><span lang="zh">跳到图像对比</span></a>
@@ -121,13 +141,14 @@
     <div class="intro">
       <h1><span lang="zh">将前后帧对齐到目标时刻</span><span lang="en">Denoising microscopy in motion</span></h1>
       <p><span lang="zh">MidSpot 从含噪录像中学习，在保留采样时刻的同时恢复荧光信号。</span><span lang="en">MidSpot learns from the noisy recording and aligns neighbouring observations to estimate fluorescence at the target time.</span></p>
+      <a class="ms-jump" href="#benchmark"><span lang="zh">图 2 · 不做位置或亮度校正，运动细节还能保留吗？</span><span lang="en">Fig. 2 · What survives without position or brightness correction?</span><span aria-hidden="true">↓</span></a>
     </div>
     <article id="ring-pair" aria-labelledby="pair-question" data-frame="91" data-view="field" data-series="matched86" data-source-sha256="8cbb28c957d34aa2db5550b24518004d83d22e09b1eb5d2974917f993d447864" data-markers="[[108.4890369,35.5656849],[82.8567106,34.1357564],[56.5,32.5],[34.2552959,30.9054795],[19.4203487,29.2760069]]">
       <link rel="stylesheet" href="assets/pair/pair.css?v=cb6e0d984e94">
       <header class="rp-header">
         <div>
           <h2 id="pair-question"><span lang="en">Do the two rings stay distinct?</span><span lang="zh">视野移动时，还能分清双环吗？</span></h2>
-          <p><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span><span lang="zh">NAOMi · 双光子成像模拟 · 30 Hz</span></p>
+          <p><span lang="en">NAOMi · Two-photon simulation · 30 Hz · With position correction</span><span lang="zh">NAOMi · 双光子成像模拟 · 30 Hz · 含位置校正</span></p>
         </div>
         <div class="rp-nav" role="group" aria-label="Frames 89–93 / 第 89–93 帧" hidden>
           <button type="button" class="rp-play" aria-pressed="false" aria-label="Slow playback / 慢放">
@@ -180,10 +201,26 @@
         <button type="button" disabled data-rp-image="srdtrans" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/srdtrans.png?v=8cbb28c957d34aa2"><span>SRDTrans</span></button>
         <button type="button" disabled data-rp-image="deepcad" aria-controls="pair-fields" aria-pressed="false"><img width="128" height="48" alt="" src="assets/pair86/deepcad.png?v=8cbb28c957d34aa2"><span>DeepCAD-RT</span></button>
       </div>
-      <p class="rp-note"><span lang="zh">图 2e · 每帧移动 16 像素的模拟。七种方法使用相同的含噪输入，三次训练各 2,000 步，预测均值采用同一套离线位置校正。校正使用当前观测。100 帧全视野 PSNR：MidSpot 36.37 dB，最强同处理对照 FAST 29.58 dB。</span><span lang="en">Fig. 2e · Simulated motion at 16 pixels per frame. Identical inputs, three 2,000-update fits per method. The same offline position correction uses the current measurement on each mean prediction. Full-field PSNR over 100 frames: MidSpot 36.37 dB; best matched control FAST 29.58 dB.</span></p>
+      <p class="rp-note"><span lang="zh">早期演示，非图 2 · 每帧移动 16 像素的模拟。七种方法使用相同的含噪输入，三次训练各 2,000 步，预测均值采用同一套离线位置校正。校正使用当前观测。100 帧全视野 PSNR：MidSpot 36.37 dB，最强同处理对照 FAST 29.58 dB。</span><span lang="en">Earlier demonstration, not Fig. 2 · Simulated motion at 16 pixels per frame. Identical inputs, three 2,000-update fits per method. The same offline position correction uses the current measurement on each mean prediction. Full-field PSNR over 100 frames: MidSpot 36.37 dB; best matched control FAST 29.58 dB.</span></p>
       <img class="rp-sheet" data-rp-view="field" hidden alt="" src="assets/pair86/field.png?v=8cbb28c957d34aa2" width="1152" height="240">
       <img class="rp-sheet" data-rp-view="detail" hidden alt="" src="assets/pair86/detail.png?v=8cbb28c957d34aa2" width="432" height="180">
       <script defer src="assets/pair/pair.js?v=47a89c61abba"></script>
+    </article>
+    <article id="benchmark" aria-labelledby="benchmark-question">
+      <div class="ms-text">
+        <div class="ms-kicker"><span lang="zh">图 2　双光子模拟 · 30 Hz</span><span lang="en">Fig. 2　Two-photon simulation · 30 Hz</span></div>
+        <h2 id="benchmark-question"><span lang="zh">快速运动时，能否还原相邻帧之间的变化？</span><span lang="en">Can denoising preserve changes between frames during fast motion?</span></h2>
+        <p><span lang="zh">先看第 79 帧。四档速度下，输入、六种对照、MidSpot 与参考都显示完整视野，共用一个灰度标尺。第二行图组标出最快运动时误差出现在哪里。</span><span lang="en">Start with frame 79. At each speed, the input, six baselines, MidSpot and the reference share one intensity scale. Panel b maps the errors at the highest speed.</span></p>
+        <p><span lang="zh">逐帧选择误差最低的对照，MidSpot 在 <strong>800/800 帧</strong>的全场误差更低。再比较相邻帧之差，<strong>792/792 对</strong>的误差也更低。</span><span lang="en">MidSpot had lower full-field error than the best baseline for each of <strong>800/800 frames</strong>. For changes between frames, it also had lower error for <strong>792/792 pairs</strong>, reselecting the best baseline for each pair.</span></p>
+        <p><span lang="zh">每种方法训练三次，每次 2,000 步，先平均预测再评分。MidSpot 用普通掩膜均方误差，取末步参数的指数移动平均。不做离线位置校正，不用参考图拟合亮度。</span><span lang="en">Each method averages predictions from three 2,000-update fits. MidSpot uses plain masked MSE and the final exponential moving average. No offline position correction or intensity fitting to the reference.</span></p>
+        <p><span lang="zh">四档速度和四个附加时间窗都来自同一段 NAOMi 模拟。帧差包含运动，不是生理带宽测量。</span><span lang="en">The four speeds and four additional windows come from one NAOMi simulation. Frame differences include motion and do not measure physiological bandwidth.</span></p>
+        <div class="downloads-v45">
+          <a href="paper_figs/Fig2_v170.pdf"><span lang="zh">图 2 · PDF</span><span lang="en">Fig. 2 · PDF</span></a>
+          <a download href="review170/figure2.csv"><span lang="zh">各方法与种子 · CSV</span><span lang="en">All methods and seeds · CSV</span></a>
+          <a href="review170/legends.txt"><span lang="zh">中英文图注</span><span lang="en">Bilingual legends</span></a>
+        </div>
+      </div>
+      <a class="ms-print" href="paper_figs/Fig2_v170.png" aria-label="放大图 2 / Enlarge Fig. 2"><img loading="lazy" decoding="async" width="2125" height="2397" src="paper_figs/Fig2_v170.png" alt="图 2：双光子模拟全场对照与帧差误差 / Full-field two-photon simulation and frame-difference errors"></a>
     </article>
 
     <article class="plate lead" id="optic-tectum" data-group data-frame="349">
@@ -249,7 +286,7 @@
           <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
           <p><span lang="zh">第 347–351 帧是原始 15 Hz 低功率录像中的连续采样。此片段从相机第 6,100 帧开始，片段内从 0 编号。所有图像显示同一 256 × 256 视野，共用一个强度色标。</span><span lang="en">Frames 347–351 are consecutive exposures in the original 15 Hz recording. Numbering starts at zero in the segment beginning at camera frame 6,100. All images use the same 256 × 256 field and intensity scale.</span></p>
           <p><span lang="zh">这段视顶盖录像中，MidSpot 每次拟合前另用 600 步选择分支，随后重新训练。参考图为配对高剂量通道第 48–451 帧的均值，无法验证信号变化的时间。</span><span lang="en">On this recording MidSpot discarded a 600-step branch test and restarted each fit. The reference averages high-dose frames 48–451 from the paired recording. It cannot establish the timing of changes.</span></p>
-          <p class="credit">DeepCAD-RT · <span lang="zh">斑马鱼视顶盖 · 图 2a、b</span><span lang="en">zebrafish optic tectum · Fig. 2a,b</span></p>
+          <p class="credit">DeepCAD-RT · <span lang="zh">斑马鱼视顶盖 · 结构核对</span><span lang="en">zebrafish optic tectum · structure check</span></p>
         </details>
       </div>
       <script defer src="assets/optic49/frames.js"></script>
@@ -263,7 +300,7 @@
           <p class="overline"><span lang="zh">NAOMi · 双光子模拟 · 30 Hz</span><span lang="en">NAOMi · Two-photon simulation · 30 Hz</span></p>
           <h2><span lang="zh">原版快速运动逐帧对照</span><span lang="en">Original motion comparison, frame by frame</span></h2>
         </div>
-        <p><span lang="zh">独立保留的原始网络对照，不含新版图 2 的离线位置校正。<span class="m100-budget">每种方法训练 3 次，每次更新 2,000 步，取预测均值。</span>拖动分隔线或慢放 100 帧。</span><span lang="en">This earlier 100-frame comparison does not use the offline correction in the updated Fig. 2. <span class="m100-budget">Each method averages predictions from three 2,000-update fits.</span></span></p>
+        <p><span lang="zh">早期网络输出，未做双环演示中的位置校正，评分口径与图 2 不同。<span class="m100-budget">每种方法训练 3 次，每次更新 2,000 步，取预测均值。</span>拖动分隔线或慢放 100 帧。</span><span lang="en">These earlier outputs have no position correction. Scores differ in definition from Fig. 2. <span class="m100-budget">Each method averages predictions from three 2,000-update fits.</span> Drag the divider or play 100 frames in slow motion.</span></p>
       </header>
       <div class="motion-layout">
         <div class="player">
@@ -325,7 +362,7 @@
             <details id="motion100-evidence">
               <summary><span lang="zh">比较方法与数据</span><span lang="en">Methods and evidence</span></summary>
               <p><span lang="zh">各方法均使用同一段 30 Hz 含噪 NAOMi 双光子模拟录像。所有方法在原始采样时刻估计信号，使用相同的荧光强度映射。六种去噪对照均由本项目实现。训练步数相同，计算成本可能不同。</span><span lang="en">Every method received the same noisy 30 Hz NAOMi simulation. All images show the original sampling times and share one fluorescence scale. The six controls are project implementations. Computation costs may differ even at equal update counts.</span></p>
-              <p><span lang="zh">在第 30–129 帧的完整视野上，MidSpot 的 PSNR 为 33.72 dB，六种对照中最高的是 DeepSeMi（29.15 dB）。逐帧表中的 global 对每种方法的整段录像做一次仿射强度标定，native 保留原始单位。标定仅用于评分。</span><span lang="en">Over the full field in frames 30–129, PSNR was 33.72 dB for MidSpot and 29.15 dB for DeepSeMi, the strongest of the six controls. The CSV reports both global scores, using one affine intensity fit per movie, and native scores in the original units. The fit is used only for scoring.</span></p>
+              <p><span lang="zh">早期评分（第 30–129 帧）：global 对每种方法用整段参考拟合一次增益与偏置，再算全场 PSNR（MidSpot 33.72 dB，DeepSeMi 29.15 dB）。这不能检验原始强度是否准确。CSV 的 native 列与新版图 2 都保留原单位。</span><span lang="en">Earlier scoring (frames 30–129): global fits one gain and offset per method to the reference movie before computing full-field PSNR (MidSpot 33.72 dB, DeepSeMi 29.15 dB). It does not test absolute intensity. The native column and the revised Fig. 2 retain camera units.</span></p>
               <p><span lang="zh">第 91 帧是按含噪输入位移排序后最快四分之一组的中位示例。静态图固定在该帧。</span><span lang="en">Frame 91 is the median example in the fastest quarter by displacement in the noisy input. The stills stay at this frame.</span></p>
               <p class="credit"><span lang="zh">早期不等训练量对照</span><span lang="en">Earlier comparison with unequal training budgets</span></p>
               <div class="m100-archive">
@@ -679,7 +716,7 @@
       <summary><span lang="zh">采集与来源</span><span lang="en">Acquisition and source</span></summary>
       <p><span lang="zh">赤拟谷盗胚胎细胞核 · 低功率图像栈</span><span lang="en">Tribolium nuclei · low-power stack</span></p>
       <p><span lang="zh">第 13 组图像栈，层索引 34。所有方法均使用同一组低功率数据，保留全部 48 层。</span><span lang="en">Stack 13, plane 34. All methods use the same low-power stack with all 48 planes retained.</span> <span lang="zh">同一层面配对采集的高功率图像，仍可能含有噪声。</span><span lang="en">Paired acquisition at higher laser power, same plane. Residual noise is possible.</span></p>
-      <p><span lang="zh">三个位置都按高功率图像预先选定，不能代表整个体积。三次单独训练的 PSNR 取平均后，MidSpot 在第 13 组比 DeepInterp 高 0.483 dB，在第 14 组低 0.090 dB。这里的轴向坐标表示深度。</span><span lang="en">The three reference-selected sites do not represent the entire volume. In mean single-fit PSNR, MidSpot was 0.483 dB above DeepInterp on stack 13 and 0.090 dB below it on stack 14. The axial coordinate represents depth.</span></p>
+      <p><span lang="zh">三个位置由高功率图像选定，不能代表整个体积。旧评分按各预测与同卷参考拟合亮度增益和偏置。三次训练的平均 PSNR 相对 DeepInterp 在第 13 组高 0.483 dB，第 14 组低 0.090 dB，不能据此判断原始亮度准确度。轴向坐标为深度，不是时间。</span><span lang="en">The three reference-selected sites do not represent the entire volume. Earlier scores fit gain and offset for each prediction to the corresponding reference. Mean PSNR over three fits was 0.483 dB above DeepInterp on stack 13 and 0.090 dB below on stack 14. This does not measure absolute intensity accuracy. The axial coordinate is depth, not time.</span></p>
       <p><a href="checks/MidSpot-v49-volume.pdf" target="_blank" rel="noopener"><span lang="zh">补充图 S2 · 三处双核</span><span lang="en">Supplementary Fig. S2 · Three nuclear pairs</span></a> · <a href="tribolium-3d/" data-viewer data-theme-link><span lang="zh">旧版体视图</span><span lang="en">Earlier volume viewer</span></a></p>
       <p class="credit">Weigert et al. · CARE · doi:10.17617/3.FDFZOF · CC0 1.0 · Fig. S2</p>
     </details>
@@ -702,12 +739,12 @@
         <figcaption><a href="paper_figs/Fig1_v50.png" download>PNG</a> <a href="paper_figs/Fig1_v50.pdf" download>PDF</a> <a href="paper_figs/Fig1_v50.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
-        <a class="figure-open" href="paper_figs/Fig2_v86.png">
-          <img loading="lazy" src="paper_figs/Fig2_v86.png" alt="">
-          <span class="figure-name"><b><span lang="zh">图 2</span><span lang="en">Fig. 2</span></b><span lang="zh">双光子成像与快速运动</span><span lang="en">Two-photon imaging during fast motion</span></span>
+        <a class="figure-open" href="paper_figs/Fig2_v170.png">
+          <img loading="lazy" src="paper_figs/Fig2_v170.png" alt="">
+          <span class="figure-name"><b><span lang="zh">图 2</span><span lang="en">Fig. 2</span></b><span lang="zh">双光子模拟中的快速运动</span><span lang="en">Motion in simulated two-photon imaging</span></span>
         </a>
-        <a class="go" href="#ring-pair"><span lang="zh">看双环运动</span><span lang="en">Track the ring pair</span></a>
-        <figcaption><a href="paper_figs/Fig2_v86.png" download>PNG</a> <a href="paper_figs/Fig2_v86.pdf" download>PDF</a> <a href="paper_figs/Fig2_v86.svg" download>SVG</a></figcaption>
+        <a class="go" href="#benchmark"><span lang="zh">看全场对照</span><span lang="en">Full fields</span></a>
+        <figcaption><a href="paper_figs/Fig2_v170.png" download>PNG</a> <a href="paper_figs/Fig2_v170.pdf" download>PDF</a> <a href="paper_figs/Fig2_v170.svg" download>SVG</a></figcaption>
       </figure>
 <figure>
         <a class="figure-open" href="paper_figs/Fig3_v86.png">
@@ -734,7 +771,13 @@
         <figcaption><a href="paper_figs/Fig5_v86.png" download>PNG</a> <a href="paper_figs/Fig5_v86.pdf" download>PDF</a> <a href="paper_figs/Fig5_v86.svg" download>SVG</a></figcaption>
       </figure>
     </div>
-    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v86.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a download href="paper_figs/MidSpot-v50.1-supporting.pdf"><span lang="zh">补充材料 16 页 · PDF</span><span lang="en">Sixteen supporting pages · PDF</span></a><a download href="checks/MidSpot-v86-figures.zip"><span lang="zh">主图数据与图注</span><span lang="en">Main tables and legends</span></a><a download href="checks/MidSpot-v50.1-source.zip"><span lang="zh">原版与补图数据</span><span lang="en">Original and supporting data</span></a></div>
+    <div class="downloads-v45"><a download href="paper_figs/MidSpot-v170.pdf"><span lang="zh">正文 5 张 · PDF</span><span lang="en">Five main figures · PDF</span></a><a href="review170/legends.txt"><span lang="zh">新版中英文图注</span><span lang="en">Updated bilingual legends</span></a><a href="review170/structure.pdf"><span lang="zh">视顶盖结构核对 · PDF</span><span lang="en">Optic tectum structure check · PDF</span></a><a download href="paper_figs/MidSpot-v50.1-supporting.pdf"><span lang="zh">原补充材料 16 页 · PDF</span><span lang="en">Earlier supplement (16 pages) · PDF</span></a><a download href="checks/MidSpot-v86-figures.zip"><span lang="zh">旧版主图与图注（存档）</span><span lang="en">Earlier tables and legends (archive)</span></a><a download href="checks/MidSpot-v50.1-source.zip"><span lang="zh">原版与补图数据</span><span lang="en">Original and supporting data</span></a></div>
+    <details class="ms-reading">
+      <summary><span lang="zh">哪些结果可以直接比较？</span><span lang="en">Which results can be directly compared?</span></summary>
+      <p><span lang="zh">图 2 固定更新步数而非总计算量。视顶盖结构核对单独使用 600 步预跑，以高剂量均值为参考，不验证单帧真值。</span><span lang="en">Fig. 2 fixes update counts, not total compute. The separate optic tectum check uses an extra 600-step pilot for MidSpot and a high-dose mean, not framewise truth.</span></p>
+      <p><span lang="zh">图 3 比较含门控的整套流程，不能把增益全归于网络。图 4 的高速区只占像素时间点的 0.768%，MSE 降低 18.39%；全场降低 2.76%，慢速结构区反而升高 1.51%。</span><span lang="en">Fig. 3 includes a gated readout. In Fig. 4, MSE fell 18.39% in fast regions (0.768% of pixel–time samples) and 2.76% overall, but rose 1.51% in slow structured regions.</span></p>
+      <p><span lang="zh">图 5 的 SPAD 全场 RMSE 较低，但帧差 RMSE 高于最强对照（0.2289 对 0.1934）。不同传感器分别训练，并非一个模型直接迁移。</span><span lang="en">In Fig. 5, full-field SPAD RMSE was lower, but frame-difference RMSE was higher than the best control (0.2289 versus 0.1934). Each sensor was fitted separately.</span></p>
+    </details>
   </section>
 </main>
 
